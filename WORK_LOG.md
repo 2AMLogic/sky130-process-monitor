@@ -3,6 +3,12 @@
 Chronological record of merged PRs and closed issues, maintained by the Guide
 role. Newest first.
 
+## Entries
+
+### 2026-11-30
+
+- **PR #349**: chore: resync installed Loom surfaces
+
 ### 2026-11-26
 
 - **PR #346**: refactor: remove the readout bench's always-running clk_ref counter
