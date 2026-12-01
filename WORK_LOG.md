@@ -7,6 +7,8 @@ role. Newest first.
 
 ### 2026-12-01
 
+- **PR #365**: test: discover tracked test_*.py suites in npm test instead of a hand-maintained chain
+- **Issue #363** (closed): Remove the hand-maintained 15-suite test chain in package.json: discover tracked test_*.py files like scripts.lint
 - **PR #361**: refactor: derive the oscillator stage/W/L table from gen_schematics.py SPECS
 - **PR #360**: refactor: drop two dead constants from test_inventory_inputs.py
 - **Issue #359** (closed): Remove the hand-copied oscillator stage/W/L table: layout/gen/gen_osc_bank.py::stages_for and check_connectivity.py restate design/osc_bank/gen_schematics.py SPECS in nm
