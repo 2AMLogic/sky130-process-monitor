@@ -7,6 +7,7 @@ role. Newest first.
 
 ### 2026-12-01
 
+- **PR #356**: chore(loom): resync installed Loom to v0.20.59
 - **PR #365**: test: discover tracked test_*.py suites in npm test instead of a hand-maintained chain
 - **Issue #363** (closed): Remove the hand-maintained 15-suite test chain in package.json: discover tracked test_*.py files like scripts.lint
 - **PR #361**: refactor: derive the oscillator stage/W/L table from gen_schematics.py SPECS
