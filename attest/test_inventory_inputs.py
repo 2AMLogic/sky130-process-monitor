@@ -56,8 +56,6 @@ import unittest
 
 REPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
-INVENTORY_GLOB = "attest/item9_*.json"
-
 # Directory names the tree walk must never descend into: VCS metadata, the Loom
 # worktree/scratch area (which contains a second full copy of this repository), virtual
 # environments, dependency trees. All hidden directories are pruned, not just `.git`.
@@ -67,14 +65,12 @@ PRUNED_DIRS = {".loom", "node_modules", "sim/build", "target", "__pycache__"}
 # file's name, resolved against the script's own directory (`here`).
 _JSON_TARGET = re.compile(r"""json\.load\(open\(os\.path\.join\(here,\s*["']([^"']+)["']\)\)\)""")
 
-# A member whose bytes can reach `check_env`: a shell script, a Makefile, or a make
-# include. Decks, requests and Python modules are excluded -- their mentioning the
-# string does not mean their cold start runs it.
-_TRIGGER_SUFFIXES = (".sh", ".mk", "Makefile")
-
 
 def _is_trigger_candidate(rel_path):
-    """True for an inventoried member whose bytes plausibly invoke check_env."""
+    """True for an inventoried member whose bytes plausibly invoke check_env: a
+    shell script, a Makefile or a make include. Decks, requests and Python
+    modules are excluded -- their mentioning the string does not mean their
+    cold start runs it."""
     base = os.path.basename(rel_path)
     return base.endswith(".sh") or base.endswith(".mk") or base == "Makefile"
 
