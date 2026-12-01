@@ -6,6 +6,10 @@ count or a device size changes in one place.  Stage counts are the ratified
 planning figures of spec/target-spec.md section 1 (31 / 31 / 31 / 15 / 31):
 changing them needs a new decision record, not an edit here.
 
+SPECS below is the single owner of every oscillator's stage count and device
+size: layout/gen/gen_osc_bank.py and layout/gen/check_connectivity.py load this
+file by path and derive from it (um -> nm), so no script restates these values.
+
 Every ring is a chain of inverting stages whose FIRST stage is a NAND2 with the
 enable on its second input, so each ring has an odd inversion count and
 `en`=0 parks it in a defined state.  Ports: en (in), out (out), vdd, vss.
@@ -159,8 +163,9 @@ def make(name, stages, title, wn, ln, wp, lp, wire=None, starve=None):
 
 
 SPECS = {
-    # name: (stages, title, kwargs)
-    "osc_hd": None,
+    # name: (stages, title, kwargs).  kwargs None: not a custom-transistor ring but the PDK
+    # standard-cell chain hd() draws, so no device sizes to state.
+    "osc_hd": (31, "hd baseline", None),
     "osc_nmos": (31, "NMOS-dominated: long-L min-W pull-down, wide fast pull-up",
                  dict(wn=0.42, ln=0.5, wp=3.0, lp=0.15)),
     "osc_pmos": (31, "PMOS-dominated: long-L min-W pull-up, wide fast pull-down",
@@ -172,7 +177,7 @@ SPECS = {
 }
 
 
-def hd(stages=31):
+def hd(stages=SPECS["osc_hd"][0]):
     sh = Sheet("hd baseline")
     sh.text(-300, -300, "osc_hd: plain sky130_fd_sc_hd chain (NAND2 enable stage + inv_1)")
     sh.text(-300, -270, "SIMULATION INTENT ONLY - stock standard cells, baseline oscillator")
@@ -195,11 +200,9 @@ def hd(stages=31):
 
 
 def main():
-    out = {"osc_hd": hd()}
-    for name, spec in SPECS.items():
-        if spec:
-            stages, title, kw = spec
-            out[name] = make(name, stages, title, **kw)
+    out = {}
+    for name, (stages, title, kw) in SPECS.items():
+        out[name] = hd(stages) if kw is None else make(name, stages, title, **kw)
     for name, sh in out.items():
         with open(os.path.join(HERE, name + ".sch"), "w") as f:
             f.write(sh.render())

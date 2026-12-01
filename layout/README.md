@@ -60,8 +60,12 @@ the envelope does record are the three `klt` stream checks (readable, non-empty 
 grid) plus the two declared commands above — none of them a DRC, LVS or PVT claim.
 
 Stage counts and device sizes follow the merged #17 schematics (`design/osc_bank/*.spice`) device
-for device. `osc_hd` places PDK `nand2_1` + 30 × `inv_1` (+ 5 `tapvpwrvgnd_1`) from the pinned PDK
-GDS; the other four are transistor-level (single finger, vertical poly, li1/met1, per-stage taps).
+for device. The owner of that table is `SPECS` in `design/osc_bank/gen_schematics.py`, the script that
+drew those schematics: `gen_osc_bank.py` and `check_connectivity.py` load it by path and derive the
+stage counts and W/L (µm → nm) from it, so no script under `layout/` restates these values — the same
+single-owner shape as the divider JSON above (#177, #359). `osc_hd` places PDK `nand2_1` + 30 × `inv_1`
+(+ 5 `tapvpwrvgnd_1`) from the pinned PDK GDS; the other four are transistor-level (single finger,
+vertical poly, li1/met1, per-stage taps).
 
 ## Not drawn (gaps against the #17 schematics — LVS #26 found these keep `osc_wire`/`osc_subth` off the item-1 netlist; see `lvs/README.md`)
 
