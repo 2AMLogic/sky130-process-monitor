@@ -5,6 +5,13 @@ role. Newest first.
 
 ## Entries
 
+### 2026-12-01
+
+- **PR #361**: refactor: derive the oscillator stage/W/L table from gen_schematics.py SPECS
+- **PR #360**: refactor: drop two dead constants from test_inventory_inputs.py
+- **Issue #359** (closed): Remove the hand-copied oscillator stage/W/L table: layout/gen/gen_osc_bank.py::stages_for and check_connectivity.py restate design/osc_bank/gen_schematics.py SPECS in nm
+- **Issue #358** (closed): Remove two dead constants in attest/test_inventory_inputs.py: INVENTORY_GLOB and _TRIGGER_SUFFIXES are defined, documented, and never read
+
 ### 2026-11-30
 
 - **PR #354**: fix: accept *(held)* and *(held: <reason>)* in plan-body guard
