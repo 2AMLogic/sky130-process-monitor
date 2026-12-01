@@ -5,7 +5,9 @@ Reproducible from source: `python3 layout/gen/gen_osc_bank.py` rewrites the stre
 byte-for-byte (GDS timestamps are not written). Needs the `klayout` Python module
 (layout/gen/requirements.txt) and the sky130A PDK pinned by sim/pdk.json.
 
-Drawn (device for device from design/osc_bank/*.spice, issue #17):
+Drawn (device for device from design/osc_bank/*.spice, issue #17).  The stage counts and
+device sizes are not restated here: stages_for() and build_hd() derive them from SPECS in
+design/osc_bank/gen_schematics.py, the table that drew those schematics (issue #359):
   osc_hd    placed row of PDK sky130_fd_sc_hd cells (nand2_1 + 30 x inv_1) + tap cells,
             routed on li1/met1. Cell geometry comes from the pinned PDK GDS, not redrawn.
   osc_nmos / osc_pmos / osc_wire / osc_subth
@@ -22,6 +24,7 @@ run through a DRC deck (that is issue #25). Nothing here is measured.
 """
 import argparse
 import hashlib
+import importlib.util
 import json
 import os
 
@@ -55,6 +58,14 @@ _divider = json.load(open(os.path.join(HERE, "osc_subth_divider.json")))
 RB_W, RB_PITCH = _divider["poly_w_nm"], _divider["pitch_nm"]
 RB = _divider["resistors"]
 SERP_GAP = 700                    # clear gap between one serpentine's last run and the next row's feed
+# Stage counts and device sizes live in SPECS in design/osc_bank/gen_schematics.py -- the table that
+# drew the item-1 schematics. stages_for() and build_hd() derive from it (um -> nm); nothing here
+# restates those values (#359). That module imports only `os`, so it is loaded by path.
+_gs = importlib.util.spec_from_file_location(
+    "gen_schematics", os.path.join(REPO, "design", "osc_bank", "gen_schematics.py"))
+_gen_schematics = importlib.util.module_from_spec(_gs)
+_gs.loader.exec_module(_gen_schematics)
+SPECS = _gen_schematics.SPECS
 
 
 class Ctx:
@@ -156,23 +167,27 @@ def nand_stage(Wn, Wp, Ln, Lp):
                 p=(0, ["vdd", ("en", Lp), "n0", ("out", Lp), "vdd"]))
 
 
-def subth_stage(Wn, Wp, Ln, Lp, Lh):
+def subth_stage(Wn, Wp, Ln, Lp, Lh, Wh):
     G = max(Ln, Lp)
-    return dict(Wn=Wn, Wp=Wp, Whdr=420, cols=["R", Lh, "R700", G, "R"], ocol=4, nand=False,
+    return dict(Wn=Wn, Wp=Wp, Whdr=Wh, cols=["R", Lh, "R700", G, "R"], ocol=4, nand=False,
                 n=(2, ["vss", ("in", Ln), "out"]),
                 p=(0, ["vdd", ("vbp", Lh, "lvt"), "float", ("in", Lp), "out"]))
 
 
 def stages_for(kind):
-    if kind == "osc_nmos":
-        return [nand_stage(840, 3000, 500, 150)] + [inv_stage(420, 3000, 500, 150) for _ in range(30)]
-    if kind == "osc_pmos":
-        return [nand_stage(6000, 420, 150, 500)] + [inv_stage(3000, 420, 150, 500) for _ in range(30)]
-    if kind == "osc_wire":
-        return [nand_stage(8000, 8000, 150, 150)] + [inv_stage(4000, 8000, 150, 150) for _ in range(30)]
-    if kind == "osc_subth":
-        return [nand_stage(840, 840, 150, 150)] + [subth_stage(420, 840, 150, 150, 500) for _ in range(14)]
-    raise SystemExit("unknown oscillator " + kind)
+    """Stages of one custom-transistor ring, derived from SPECS (um -> nm)."""
+    if kind not in SPECS or SPECS[kind][2] is None:
+        raise SystemExit("unknown oscillator " + kind)
+    stages, _, kw = SPECS[kind]
+    nm = lambda um: int(round(um * 1000))
+    wn, ln, wp, lp = kw["wn"], kw["ln"], kw["wp"], kw["lp"]
+    nand = nand_stage(nm(2 * wn), nm(wp), nm(ln), nm(lp))     # NAND nfets are 2x wn (gen_schematics.make)
+    if "starve" in kw:
+        wh, lh = kw["starve"]
+        inv = lambda: subth_stage(nm(wn), nm(wp), nm(ln), nm(lp), nm(lh), nm(wh))
+    else:
+        inv = lambda: inv_stage(nm(wn), nm(wp), nm(ln), nm(lp))
+    return [nand] + [inv() for _ in range(stages - 1)]
 
 
 def draw_divider(ctx, cell, xmax, YRV, vbp_pad):
@@ -402,7 +417,7 @@ def build_hd(ctx):
         x += 460 if p == "tap" else 1380
     xend = x
     cells = [(p, x0) for p, x0 in xs if p != "tap"]
-    assert len(cells) == 31 and cells[0][0] == "nand"
+    assert len(cells) == SPECS["osc_hd"][0] and cells[0][0] == "nand"
     M = 260
     xn = cells[0][1]
     # enable at nand B, feedback to nand A, nand Y -> first inverter

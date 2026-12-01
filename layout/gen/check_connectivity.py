@@ -7,16 +7,22 @@ S/D region and gate of a stage reaches the nets the #17 schematic says it should
   * the number of distinct nets that touch gate poly equals the stage count + (vbp);
   * `out` touches a gate (feedback) and a drain; `en` touches a gate;
   * vdd/vss each touch n-tap/p-tap.
-Prints a summary and exits non-zero on any failure.
+The stage count per oscillator is read from SPECS in design/osc_bank/gen_schematics.py, the
+single owner of that table (issue #359).  Prints a summary and exits non-zero on any failure.
 """
+import importlib.util
+import os
 import sys
 import klayout.db as db
 
 gds = sys.argv[1]
 ly = db.Layout(); ly.read(gds)
+_s = importlib.util.spec_from_file_location("gen_schematics", os.path.join(
+    os.path.dirname(os.path.abspath(__file__)), "..", "..", "design", "osc_bank", "gen_schematics.py"))
+_gs = importlib.util.module_from_spec(_s); _s.loader.exec_module(_gs)
 L = lambda a, b: ly.layer(a, b)
 fail = 0
-for name, nstage in (("osc_hd", 31), ("osc_nmos", 31), ("osc_pmos", 31), ("osc_wire", 31), ("osc_subth", 15)):
+for name, nstage in [(name, spec[0]) for name, spec in _gs.SPECS.items()]:
     top = ly.cell(name)
     l2n = db.LayoutToNetlist(db.RecursiveShapeIterator(ly, top, []))
     mk = lambda a, b: l2n.make_layer(L(a, b), f"{a}_{b}")
