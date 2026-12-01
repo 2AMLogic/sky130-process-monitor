@@ -7,7 +7,9 @@ role. Newest first.
 
 ### 2026-11-30
 
+- **PR #354**: fix: accept *(held)* and *(held: <reason>)* in plan-body guard
 - **PR #349**: chore: resync installed Loom surfaces
+- **Issue #352** (closed): attest/test_work_plan_region.py rejects *(held)* and *(held: …)* suffixes emitted by resynced Guide render_plan_body()
 
 ### 2026-11-26
 
