@@ -5,6 +5,13 @@ role. Newest first.
 
 ## Entries
 
+### 2026-12-02
+
+- **PR #375**: refactor(osc_bank): drop unread NFET/PFET constants and Sheet.title from gen_schematics
+- **PR #372**: refactor(power): derive active-power candidate benches from SPECS, gen_requests and the committed decks
+- **Issue #374** (closed): Remove dead symbol constants NFET/PFET and unread Sheet.title in design/osc_bank/gen_schematics.py
+- **Issue #371** (closed): Simplify sim/power/gen_candidates.py: derive decks, request envelopes, and base ring geometry from their upstream owners
+
 ### 2026-12-01
 
 - **PR #356**: chore(loom): resync installed Loom to v0.20.59
