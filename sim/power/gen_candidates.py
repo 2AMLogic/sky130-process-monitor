@@ -9,7 +9,7 @@ record. This generator writes bench-side EXPERIMENT VARIANTS so the levers can b
 
   tb/cand/<name>.spice           variant `.subckt` (one lever moved from the committed design point;
                                  the base parameters reproduce the committed netlist -- asserted)
-  tb/active_cand_<name>.spice    deck body for a variant (same bench shape as tb/active_osc_*.spice)
+  tb/active_cand_<name>.spice    the committed tb/active_<osc>.spice with its .include and Xdut lines swapped
   requests/probe_<osc>.json      single-corner decomposition probe at the oscillator's binding cell
                                  (supply energy, frequency, stage-node swing, and for the wire ring
                                  driver-output vs post-RC crossings)
@@ -18,10 +18,14 @@ record. This generator writes bench-side EXPERIMENT VARIANTS so the levers can b
   requests/gap_*.json            fresh single-cell runs for the six ungraded active cells
 
 Bench conventions (window, enable, rshunt, request envelope) come from gen_requests.py, which stays
-the owner of the committed 2026-11-05 bench; nothing it writes is rewritten here.
+the owner of the committed 2026-11-05 bench; nothing it writes is rewritten here. Stage counts and
+device sizes come from SPECS in design/osc_bank/gen_schematics.py (#359): the variant generators are
+seeded from it, and assert_parity() proves they reproduce the committed design netlists.
 Grid and gap requests go to the batch fleet via `klt sim --batch-set --wait-for-capacity 600`;
 single-corner probes/screens run locally (`klt sim <req> --backend local`).
 """
+import importlib.util
+import itertools
 import json
 import os
 import sys
@@ -34,9 +38,14 @@ import _siblings  # noqa: E402
 
 _POWER = _siblings.load("power", "gen_requests")
 WINDOWS = _POWER.WINDOWS  # osc -> (tstop_ns, step)
-PROCESS, VDD, TEMP = _POWER.PROCESS, _POWER.VDD, _POWER.TEMP
-RSHUNT = _POWER.RSHUNT
+PROCESS = _POWER.PROCESS
 _UNIT_NS = _POWER._UNIT_NS
+
+# Loaded by path (that module imports only `os`), as layout/gen/ does.
+_gs = importlib.util.spec_from_file_location("gen_schematics", os.path.join(DESIGN, "gen_schematics.py"))
+_gen_schematics = importlib.util.module_from_spec(_gs)
+_gs.loader.exec_module(_gen_schematics)
+SPECS = _gen_schematics.SPECS
 
 # Binding cell per oscillator: the worst graded active cell in the committed table
 # sim/power/records/2026-11-05-power-table-complete.json (re-verified by analyze_iteration.py).
@@ -66,14 +75,6 @@ def fet(inst, nodes, model, w, l):
             % (inst, " ".join(nodes), model, _g(l), _g(w), _g(ad), _g(ad), _g(pd), _g(pd), _g(nrd), _g(nrd)))
 
 
-def pfet(inst, nodes, w, l=0.15):
-    return fet(inst, nodes, "pfet_01v8", w, l)
-
-
-def nfet(inst, nodes, w, l=0.15):
-    return fet(inst, nodes, "nfet_01v8", w, l)
-
-
 # ---------------------------------------------------------------------------
 # Variant netlists, mirroring the committed topology stage for stage:
 #   osc_wire  NAND(en,out)->s0, then per stage R into a node with a shunt C; the LAST stage's RC node
@@ -83,51 +84,48 @@ def nfet(inst, nodes, w, l=0.15):
 # The enable NAND (stage 0) keeps its committed geometry in every variant; the levers move only the
 # n-1 identical inverter stages (and their R/C), so one lever at a time changes exactly one thing.
 
-def wire_variant(name, wp=8.0, wn=4.0, r_l=1000, c_f=100.0, n=31):
+def custom_ring_variant(name, osc, wp=None, wn=None, weak_l=None, strong_w=None, r_l=None, c_f=None, n=None):
+    """The custom-transistor rings, seeded from SPECS[osc]: the base lever reproduces the committed
+    netlist. weak_l / strong_w move the inverter pair's weak long-L device and strong wide one -- the
+    nfet pull-down under a wide pfet pull-up for osc_nmos, the mirror for osc_pmos; osc_wire has
+    neither, and its levers name wp / wn directly."""
+    n0, _, kw = SPECS[osc]
+    wire = kw.get("wire")
+    # Inverter sizes at the SPECS[osc] point, then the levers; the enable NAND keeps its committed
+    # geometry (SPECS' nand_custom: pfet pull-ups at wp/lp, nfet pull-downs at 2*wn/ln).
+    iwp, ilp, iwn, iln = kw["wp"], kw["lp"], kw["wn"], kw["ln"]
+    if osc == "osc_nmos":
+        iwp, iln = (iwp if strong_w is None else strong_w), (iln if weak_l is None else weak_l)
+    elif osc == "osc_pmos":
+        iwn, ilp = (iwn if strong_w is None else strong_w), (ilp if weak_l is None else weak_l)
+    iwp, iwn = (iwp if wp is None else wp), (iwn if wn is None else wn)
+    n = n0 if n is None else n
+    if wire:
+        r_l = wire[0] if r_l is None else r_l
+        c_f = wire[1] if c_f is None else c_f
+    first = "s0" if wire else "n0"
     out = [".subckt %s en out vdd vss" % name,
-           pfet("XMp1", ["s0", "out", "vdd", "vdd"], 8.0),
-           pfet("XMp6", ["s0", "en", "vdd", "vdd"], 8.0),
-           nfet("XMn11", ["s0", "out", "mid", "vss"], 8.0),
-           nfet("XMn16", ["mid", "en", "vss", "vss"], 8.0),
-           "R21 s0 n0 sky130_fd_pr__res_generic_m1 W=0.14 L=%s m=1" % _g(r_l),
-           "C24 n0 vss %sf m=1" % _g(c_f)]
+           fet("XMp1", [first, "out", "vdd", "vdd"], "pfet_01v8", kw["wp"], kw["lp"]),
+           fet("XMp6", [first, "en", "vdd", "vdd"], "pfet_01v8", kw["wp"], kw["lp"]),
+           fet("XMn11", [first, "out", "mid", "vss"], "nfet_01v8", 2 * kw["wn"], kw["ln"]),
+           fet("XMn16", ["mid", "en", "vss", "vss"], "nfet_01v8", 2 * kw["wn"], kw["ln"])]
+    if wire:
+        out += ["R21 %s n0 sky130_fd_pr__res_generic_m1 W=0.14 L=%s m=1" % (first, _g(r_l)),
+                "C24 n0 vss %sf m=1" % _g(c_f)]
     for k in range(1, n):
-        drv, nxt = "s%d" % k, ("n%d" % k if k < n - 1 else "out")
-        out += [pfet("XMp%d" % (100 + 4 * k), [drv, "n%d" % (k - 1), "vdd", "vdd"], wp),
-                nfet("XMn%d" % (110 + 4 * k), [drv, "n%d" % (k - 1), "vss", "vss"], wn),
-                "R%d %s %s sky130_fd_pr__res_generic_m1 W=0.14 L=%s m=1" % (200 + 4 * k, drv, nxt, _g(r_l)),
-                "C%d %s vss %sf m=1" % (300 + 4 * k, nxt, _g(c_f))]
+        nxt = "n%d" % k if k < n - 1 else "out"  # the next stage's input net; the last stage drives out
+        drv = "s%d" % k if wire else nxt           # the inverter drains s_k; the wire R takes it to nxt
+        base = 100 + (4 if wire else 2) * k
+        out += [fet("XMp%d" % base, [drv, "n%d" % (k - 1), "vdd", "vdd"], "pfet_01v8", iwp, ilp),
+                fet("XMn%d" % (base + 10), [drv, "n%d" % (k - 1), "vss", "vss"], "nfet_01v8", iwn, iln)]
+        if wire:
+            out += ["R%d %s %s sky130_fd_pr__res_generic_m1 W=0.14 L=%s m=1" % (base + 100, drv, nxt, _g(r_l)),
+                    "C%d %s vss %sf m=1" % (base + 200, nxt, _g(c_f))]
     out.append(".ends")
     return out
 
 
-def fet_ring_variant(name, kind, weak_w=0.42, weak_l=0.5, strong_w=3.0, n=31):
-    """osc_nmos (kind='nmos'): strong pfet pull-up (strong_w, L=0.15) over a weak long nfet pull-down
-    (weak_w, weak_l); committed point 3.0 / 0.42 / 0.5. osc_pmos is the mirror."""
-    out = [".subckt %s en out vdd vss" % name]
-    if kind == "nmos":
-        out += [pfet("XMp1", ["n0", "out", "vdd", "vdd"], 3.0),
-                pfet("XMp6", ["n0", "en", "vdd", "vdd"], 3.0),
-                nfet("XMn11", ["n0", "out", "mid", "vss"], 0.84, 0.5),
-                nfet("XMn16", ["mid", "en", "vss", "vss"], 0.84, 0.5)]
-    else:
-        out += [pfet("XMp1", ["n0", "out", "vdd", "vdd"], 0.42, 0.5),
-                pfet("XMp6", ["n0", "en", "vdd", "vdd"], 0.42, 0.5),
-                nfet("XMn11", ["n0", "out", "mid", "vss"], 6.0),
-                nfet("XMn16", ["mid", "en", "vss", "vss"], 6.0)]
-    for k in range(1, n):
-        drv = "n%d" % k if k < n - 1 else "out"
-        if kind == "nmos":
-            out += [pfet("XMp%d" % (100 + 2 * k), [drv, "n%d" % (k - 1), "vdd", "vdd"], strong_w),
-                    nfet("XMn%d" % (110 + 2 * k), [drv, "n%d" % (k - 1), "vss", "vss"], weak_w, weak_l)]
-        else:
-            out += [pfet("XMp%d" % (100 + 2 * k), [drv, "n%d" % (k - 1), "vdd", "vdd"], weak_w, weak_l),
-                    nfet("XMn%d" % (110 + 2 * k), [drv, "n%d" % (k - 1), "vss", "vss"], strong_w)]
-    out.append(".ends")
-    return out
-
-
-def hd_variant(name, n=31):
+def hd_variant(name, n=SPECS["osc_hd"][0]):
     out = [".subckt %s en out vdd vss" % name,
            "x0 out en vss vss vdd vdd n0 sky130_fd_sc_hd__nand2_1"]
     for k in range(1, n):
@@ -148,16 +146,16 @@ CANDIDATES = {
                         "r004": {"r_l": 4000},
                         "r002w02": {"r_l": 2000, "wp": 2.0, "wn": 1.0},
                         "r004w02": {"r_l": 4000, "wp": 2.0, "wn": 1.0}},
-             "make": wire_variant},
+             "make": lambda name, **kw: custom_ring_variant(name, "osc_wire", **kw)},
     "nmos": {"osc": "osc_nmos",
              "levers": {"base": {}, "l10": {"weak_l": 1.0}, "l20": {"weak_l": 2.0},
                         "l30": {"weak_l": 3.0},
                         "wp015": {"strong_w": 1.5}, "n021": {"n": 21}},
-             "make": lambda name, **kw: fet_ring_variant(name, "nmos", **kw)},
+             "make": lambda name, **kw: custom_ring_variant(name, "osc_nmos", **kw)},
     "pmos": {"osc": "osc_pmos",
              "levers": {"base": {}, "l10": {"weak_l": 1.0}, "l20": {"weak_l": 2.0},
                         "wn015": {"strong_w": 1.5}, "n021": {"n": 21}},
-             "make": lambda name, **kw: fet_ring_variant(name, "pmos", **kw)},
+             "make": lambda name, **kw: custom_ring_variant(name, "osc_pmos", **kw)},
     "hd": {"osc": "osc_hd",
            "levers": {"base": {}, "n021": {"n": 21}, "n061": {"n": 61}},
            "make": hd_variant},
@@ -253,66 +251,60 @@ def _meas_common(osc, half_ns):
     return m
 
 
-def _grid_meas(osc, half_ns):
-    """Grid requests keep the committed active measurements (i_avg + t_rise crossings) and add the
-    wire driver/post-RC crossings and driver swing so the RC fraction stays visible per cell."""
-    frm, to = "%dn" % half_ns, "%dn" % (2 * half_ns)
-    m = [_i_avg(frm, to), _crossings("t_rise", "v(out)")]
-    if osc == "osc_wire":
-        m += [_crossings("t_s1", "v(xdut.s1)"), _crossings("t_n1", "v(xdut.n1)"), *_swing("s1", frm, to)]
-    return m
-
-
-def _request(netlist, tran, corners, meas, timeout_s=3000):
-    return {"netlist": netlist, "engine": "ngspice",
-            "models": {"pdk": "sky130A", "lib": "libs.tech/ngspice/sky130.lib.spice"},
-            "options": {"timeout_s": timeout_s, "retry_on_convergence_error": True},
-            "batch": {"job_ceiling_check": "warn"}, "backend": "batch",
-            "corners": corners,
-            "analysis": {"kind": "tran", "args": tran},
-            "measurements": meas}
-
-
 def _units(cells):
     return {"units": [{"process": p, "temperature_c": t, "supply_v": {"vdd": v}} for p, v, t in cells]}
 
 
-def _box():
-    return {"process": PROCESS, "supply_v": {"vdd": VDD}, "temperature_c": TEMP}
+def _active_request(osc, netlist, corners=None, meas=None, tran=None, timeout_s=None):
+    """gen_requests.request(osc, active) -- the committed envelope, timeout, corner box and
+    [i_avg, t_rise] pair -- with only the named fields overridden."""
+    r = _POWER.request(osc, False)
+    r["netlist"] = netlist
+    if corners is not None:
+        r["corners"] = corners
+    if meas is not None:
+        r["measurements"] = meas
+    if tran is not None:
+        r["analysis"]["args"] = tran
+    if timeout_s is not None:
+        r["options"]["timeout_s"] = timeout_s
+    return r
 
 
 def all_requests():
     """name -> request for the probes, screens and gap cells (grids are added by write_all)."""
     out = {}
     for osc, (p, v, t) in BINDING.items():
-        tstop_ns, step = WINDOWS[osc]
-        out["probe_%s.json" % osc] = _request(
-            "../tb/active_%s.spice" % osc, "%s %dn" % (step, tstop_ns),
-            _units([(p, v, t)]), _meas_common(osc, tstop_ns // 2))
+        out["probe_%s.json" % osc] = _active_request(
+            osc, "../tb/active_%s.spice" % osc, _units([(p, v, t)]),
+            _meas_common(osc, WINDOWS[osc][0] // 2))
     for fam, spec in CANDIDATES.items():
         osc = spec["osc"]
         p, v, t = BINDING[osc]
-        tstop_ns, step = WINDOWS[osc]
         for tag in spec["levers"]:
             if tag == "base":
                 continue
             name = "%s_%s" % (fam, tag)
-            out["cand_%s.json" % name] = _request(
-                "../tb/active_cand_%s.spice" % name, "%s %dn" % (step, tstop_ns),
-                _units([(p, v, t)]), _meas_common(osc, tstop_ns // 2))
+            out["cand_%s.json" % name] = _active_request(
+                osc, "../tb/active_cand_%s.spice" % name, _units([(p, v, t)]),
+                _meas_common(osc, WINDOWS[osc][0] // 2))
     out.update(gap_requests())
     return out
 
 
 def grid_requests(carried):
+    """The 45-cell box of a carried candidate on the committed active measurements (i_avg + t_rise),
+    plus for the wire ring the driver-output / post-RC crossings and driver swing per cell."""
     out = {}
     for name in carried:
         fam = name.split("_", 1)[0]
         osc = CANDIDATES[fam]["osc"]
-        tstop_ns, step = WINDOWS[osc]
-        out["candgrid_%s.json" % name] = _request(
-            "../tb/active_cand_%s.spice" % name, "%s %dn" % (step, tstop_ns),
-            _box(), _grid_meas(osc, tstop_ns // 2))
+        r = _active_request(osc, "../tb/active_cand_%s.spice" % name)
+        if osc == "osc_wire":
+            half_ns = WINDOWS[osc][0] // 2
+            r["measurements"] += [_crossings("t_s1", "v(xdut.s1)"), _crossings("t_n1", "v(xdut.n1)"),
+                                  *_swing("s1", "%dn" % half_ns, "%dn" % (2 * half_ns))]
+        out["candgrid_%s.json" % name] = r
     return out
 
 
@@ -325,19 +317,19 @@ def grid_requests(carried):
 # (COLD_SF_WIRE_TRAN), then -- when that still aborts -- the committed relaxed probe bench
 # tb_osc_wire_probe.spice's option line (reltol/gmin/gear) on a power-side copy of the same body.
 GAPS = {
-    "gap_osc_wire_sf_1.62V_-40C.json": ("../tb/active_osc_wire.spice", "50p 2500n 0 20p",
-                                        [("sf", 1.62, -40)], 3000),
-    "gap_osc_wire_sf_1.62V_-40C_relaxed.json": ("../tb/active_osc_wire_probe.spice", "50p 2500n 0 20p",
-                                                [("sf", 1.62, -40)], 3000),
-    "gap_osc_subth_ss_1.62V_-40C.json": ("../tb/active_osc_subth.spice", "10u 20m",
+    "gap_osc_wire_sf_1.62V_-40C.json": ("osc_wire", "../tb/active_osc_wire.spice", "50p 2500n 0 20p",
+                                        [("sf", 1.62, -40)], None),
+    "gap_osc_wire_sf_1.62V_-40C_relaxed.json": ("osc_wire", "../tb/active_osc_wire_probe.spice",
+                                                "50p 2500n 0 20p", [("sf", 1.62, -40)], None),
+    "gap_osc_subth_ss_1.62V_-40C.json": ("osc_subth", "../tb/active_osc_subth.spice", "10u 20m",
                                          [("ss", 1.62, -40)], 3480),
-    "gap_osc_subth_ss_1.80V_-40C.json": ("../tb/active_osc_subth.spice", "10u 10m",
+    "gap_osc_subth_ss_1.80V_-40C.json": ("osc_subth", "../tb/active_osc_subth.spice", "10u 10m",
                                          [("ss", 1.80, -40)], 3480),
-    "gap_osc_subth_sf_1.62V_-40C.json": ("../tb/active_osc_subth.spice", "20u 100m",
+    "gap_osc_subth_sf_1.62V_-40C.json": ("osc_subth", "../tb/active_osc_subth.spice", "20u 100m",
                                          [("sf", 1.62, -40)], 3480),
-    "gap_osc_subth_sf_1.80V_-40C.json": ("../tb/active_osc_subth.spice", "10u 40m",
+    "gap_osc_subth_sf_1.80V_-40C.json": ("osc_subth", "../tb/active_osc_subth.spice", "10u 40m",
                                          [("sf", 1.80, -40)], 3480),
-    "gap_osc_subth_sf_1.98V_-40C.json": ("../tb/active_osc_subth.spice", "10u 20m",
+    "gap_osc_subth_sf_1.98V_-40C.json": ("osc_subth", "../tb/active_osc_subth.spice", "10u 20m",
                                          [("sf", 1.98, -40)], 3480),
 }
 
@@ -354,30 +346,30 @@ def _half(tok):
 
 def gap_requests():
     out = {}
-    for name, (netlist, tran, cells, tmo) in GAPS.items():
+    for name, (osc, netlist, tran, cells, tmo) in GAPS.items():
         tstop_tok = tran.split()[1]
-        out[name] = _request(
-            netlist, tran, _units(cells),
+        out[name] = _active_request(
+            osc, netlist, _units(cells),
             [_i_avg(_half(tstop_tok), tstop_tok), _crossings("t_rise", "v(out)")],
-            timeout_s=tmo)
+            tran=tran, timeout_s=tmo)
     return out
 
 
 def deck_text(name, osc):
-    subckt = "osc_%s" % name
-    body = ["* ACTIVE-power candidate bench: %s (EXPERIMENT VARIANT, not the committed design)." % name,
+    """The committed active oscillator deck tb/active_<osc>.spice minus its comment header, with
+    exactly two lines swapped -- the design .include for the variant subckt's, the Xdut subcircuit
+    name -- so the bench conventions (rshunt, standard-cell include, supplies, enable) are its own."""
+    with open(os.path.join(HERE, "tb", "active_%s.spice" % osc)) as f:
+        lines = f.read().splitlines()
+    body = list(itertools.dropwhile(lambda l: l.startswith("*"), lines))
+    for want, repl in {'.include "../../../design/osc_bank/%s.spice"' % osc: '.include "cand/%s.spice"' % name,
+                       "Xdut en out vdd vss %s" % osc: "Xdut en out vdd vss osc_%s" % name}.items():
+        assert body.count(want) == 1, "expected exactly one %r line in tb/active_%s.spice" % (want, osc)
+        body[body.index(want)] = repl
+    head = ["* ACTIVE-power candidate bench: %s (EXPERIMENT VARIANT, not the committed design)." % name,
             "* Same bench shape as tb/active_%s.spice; the variant subckt differs from" % osc,
             "* design/osc_bank/%s.spice by exactly the lever recorded in the iteration record." % osc]
-    if osc == "osc_hd":
-        body.append('.include "$PDK_ROOT/sky130A/libs.ref/sky130_fd_sc_hd/spice/sky130_fd_sc_hd.spice"')
-    if osc in RSHUNT:
-        body.append(".options rshunt=1e12")
-    body += ['.include "cand/%s.spice"' % name,
-             "Vdd vdd 0 1.8",
-             "Vss vss 0 0",
-             "Ben en 0 V='v(vdd)*min(max((time-1n)/100p,0),1)'",
-             "Xdut en out vdd vss %s" % subckt]
-    return "\n".join(body) + "\n"
+    return "\n".join(head + body) + "\n"
 
 
 def probe_deck_text():
