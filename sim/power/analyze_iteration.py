@@ -47,8 +47,8 @@ _load, _osc_of, SKIP_EDGES = _SENS._load, _SENS._osc_of, _SENS.SKIP_EDGES
 MIN_EDGES = _POWER.MIN_EDGES
 # decision 0003: setup-limited counter fmax at the liberty corner nearest each grid cell
 STA_LIMITS_MHZ = {(("ss", 1.62, 125)): 171.1, (("tt", 1.80, 27)): 358.9, (("ff", 1.98, -40)): 586.8}
-# committed wire geometry (design/osc_bank/osc_wire.spice), for the explicit-switching term
-WIRE_N, WIRE_C_F = 31, 100.0e-15
+# committed wire geometry (SPECS["osc_wire"]: stage count, wire R/C), for the explicit-switching term
+WIRE_N, WIRE_C_F = _GEN.SPECS["osc_wire"][0], _GEN.SPECS["osc_wire"][2]["wire"][1] * 1e-15
 
 
 def _meas(corner):
@@ -153,7 +153,7 @@ def screens(paths):
         fam, tag = name.split("_", 1)
         lever = _GEN.CANDIDATES[fam]["levers"][tag]
         osc = _GEN.CANDIDATES[fam]["osc"]
-        base, _, _ = _single_corner_row(rep, osc, nstages=lever.get("n", 31))
+        base, _, _ = _single_corner_row(rep, osc, nstages=lever.get("n", _GEN.SPECS[osc][0]))
         out.append(dict(base, candidate=name, lever=lever))
     return {"kind": "SIMULATED", "screens": out}
 

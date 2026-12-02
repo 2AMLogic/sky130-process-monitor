@@ -102,7 +102,8 @@ class Requests(unittest.TestCase):
         committed = Path(HERE)
         with tempfile.TemporaryDirectory() as tmp:
             generated = Path(tmp) / "power"
-            for rel in ("tb/active_osc_wire.spice", "../sensitivity/osc/tb_osc_wire_probe.spice"):
+            for rel in ("tb/active_osc_hd.spice", "tb/active_osc_nmos.spice", "tb/active_osc_pmos.spice",
+                        "tb/active_osc_wire.spice", "../sensitivity/osc/tb_osc_wire_probe.spice"):
                 (generated / rel).parent.mkdir(parents=True, exist_ok=True)
                 shutil.copyfile(committed / rel, generated / rel)
             with patch.object(G, "HERE", generated), warnings.catch_warnings(record=True) as caught:
@@ -154,6 +155,18 @@ class Requests(unittest.TestCase):
         idx = probe_non_comment.index(".options rshunt=1e12")
         self.assertEqual(probe_non_comment[idx - 1], opt)
         self.assertEqual(probe_non_comment[:idx - 1] + probe_non_comment[idx:], base_non_comment)
+
+    def test_candidate_deck_refuses_a_deck_missing_the_swapped_lines(self):
+        with open(os.path.join(HERE, "tb", "active_osc_wire.spice")) as f:
+            committed = f.read().splitlines()
+        for victim in ('.include "../../../design/osc_bank/osc_wire.spice"', "Xdut en out vdd vss osc_wire"):
+            with self.subTest(missing=victim), tempfile.TemporaryDirectory() as tmp:
+                staged = Path(tmp) / "power" / "tb"
+                staged.mkdir(parents=True)
+                (staged / "active_osc_wire.spice").write_text(
+                    "\n".join(l for l in committed if l != victim) + "\n")
+                with patch.object(G, "HERE", staged.parent), self.assertRaises(AssertionError):
+                    G.deck_text("wire_c050", "osc_wire")
 
 
 def probe_report(osc="osc_wire", e_j=2.0e-9, win_s=1.25e-6, i_a=-1.0e-3, n_edges=100,
