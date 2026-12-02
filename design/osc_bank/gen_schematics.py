@@ -24,16 +24,14 @@ import os
 HERE = os.path.dirname(os.path.abspath(__file__))
 PITCH = 200
 
-NFET, PFET = "sky130_fd_pr/nfet_01v8.sym", "sky130_fd_pr/pfet_01v8.sym"
 RES, CAP = "sky130_fd_pr/res_generic_m1.sym", "devices/capa.sym"
 INV, NAND2 = "sky130_stdcells/inv_1.sym", "sky130_stdcells/nand2_1.sym"
 
 
 class Sheet:
-    def __init__(self, title):
+    def __init__(self):
         self.items = []
         self.n = 0
-        self.title = title
 
     def uid(self, p):
         self.n += 1
@@ -89,7 +87,7 @@ def nand_custom(sh, x, nin, en, nout, wn, ln, wp, lp):
 
 
 def ring(name, stages, stage_fn, first_fn, title, extra=None):
-    sh = Sheet(title)
+    sh = Sheet()
     sh.text(-300, -300, f"{name}: {title}")
     sh.text(-300, -270, "SIMULATION INTENT ONLY - planning-level sizes, not a layout; see design/osc_bank/README.md")
     ports(sh, 0)
@@ -178,7 +176,7 @@ SPECS = {
 
 
 def hd(stages=SPECS["osc_hd"][0]):
-    sh = Sheet("hd baseline")
+    sh = Sheet()
     sh.text(-300, -300, "osc_hd: plain sky130_fd_sc_hd chain (NAND2 enable stage + inv_1)")
     sh.text(-300, -270, "SIMULATION INTENT ONLY - stock standard cells, baseline oscillator")
     ports(sh, 0)
