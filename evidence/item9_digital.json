@@ -66,7 +66,7 @@
         "role": "testbench",
         "path": "verification/readout/test_readout.py",
         "passed": true,
-        "content_hash": "sha256:79a36714f072414444145c68f57301374912b7e739f705cb125a93834199940b"
+        "content_hash": "sha256:359d3bbcba90c1a14b9280ee6aebe4749478cbf45c5f85ef97c83409726eb1b6"
       },
       {
         "check": "command",
