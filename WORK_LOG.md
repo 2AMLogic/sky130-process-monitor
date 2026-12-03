@@ -5,6 +5,11 @@ role. Newest first.
 
 ## Entries
 
+### 2026-12-03
+
+- **PR #386**: test(readout): fold four DONE polling loops into one bounded wait
+- **Issue #384** (closed): Share bounded DONE polling in the readout bench so the second transfer cannot stall the sequencing test
+
 ### 2026-12-02
 
 - **PR #375**: refactor(osc_bank): drop unread NFET/PFET constants and Sheet.title from gen_schematics
