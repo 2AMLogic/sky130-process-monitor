@@ -20,8 +20,9 @@ Everything printed is SIMULATED, schematic-level, oscillator bank only (no count
   screens    one row per single-corner candidate screen: supply power, frequency, and for the wire
              family the RC-delay fraction of stage delay (post-RC minus driver-output crossings
              against the period/2N stage delay).
-  gaps       the six previously-ungraded active cells: n_edges, frequency, power; gradable iff the
-             #8 rule yields a frequency (analyze_power.MIN_EDGES).
+  gaps       the six previously-ungraded active cells: n_edges, frequency, power; gradable per
+             analyze_power.active_gradable (passing unit, >= MIN_EDGES rising crossings per #8,
+             and mean current).
   candgrid   the 45-cell box of a carried candidate: per-cell power and frequency, worst cell,
              frequency range vs the counter's decision-0003 rates at the three nearest STA cells,
              and the candidate's scaled sensitivity row (V, T, Pn, Pp) against the committed
@@ -171,7 +172,7 @@ def gaps(paths):
             out.append({"osc": osc, "cell": [c["process"], v, c["temperature_c"]],
                         "unit_status": c["status"], "n_edges": n, "f_hz": f,
                         "P_uW": v * abs(i) * 1e6 if i is not None else None,
-                        "gradable": bool(f) and i is not None,
+                        "gradable": _POWER.active_gradable(c),
                         "rule": ">= %d rising crossings (the #8 rule via analyze_power.MIN_EDGES)" % MIN_EDGES})
     return {"kind": "SIMULATED", "gaps": out}
 

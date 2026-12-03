@@ -38,6 +38,27 @@ BOUNDS_UW = {"active": (100.0, 500.0, 20.0), "idle": (1.0, 10.0, 0.1)}
 MIN_EDGES = _SENS.SKIP_EDGES + _SENS.MIN_CYCLES + 1
 
 
+def active_current(corner):
+    """Mean supply current |i_avg| (A) for a gradable active corner, else None.
+
+    A corner is gradable iff the unit passed, t_rise has at least MIN_EDGES rising
+    crossings (the #8 oscillation rule), and i_avg is present.
+    """
+    if corner["status"] != "pass":
+        return None
+    m = {x["name"]: x for x in corner["measurements"]}
+    cr = ((m.get("t_rise") or {}).get("crossings") or {}).get("times") or []
+    v_i = (m.get("i_avg") or {}).get("value")
+    if len(cr) >= MIN_EDGES and v_i is not None:
+        return abs(v_i)
+    return None
+
+
+def active_gradable(corner):
+    """Whether an active-power corner meets the row-7 gradability rule."""
+    return active_current(corner) is not None
+
+
 def extract(paths):
     rows, envs = [], []
     for p in paths:
@@ -49,17 +70,15 @@ def extract(paths):
         envs.append({"report": p, "kind": kind, "oscillator": osc, "job_id": rem.get("job_id"),
                      "job_ids": rem.get("job_ids"), "runner_pdk": runner_pdk})
         for c in rep["corners"]:
-            m = {x["name"]: x for x in c["measurements"]}
             v = c["supply_v"]["vdd"]
-            cur, ok = None, c["status"] == "pass"
-            if ok and kind == "active":
-                cr = ((m.get("t_rise") or {}).get("crossings") or {}).get("times") or []
-                v_i = (m.get("i_avg") or {}).get("value")
-                if len(cr) >= MIN_EDGES and v_i is not None:
-                    cur = abs(v_i)
-            elif ok and kind == "idle":
+            if kind == "active":
+                cur = active_current(c)
+            elif c["status"] == "pass":
+                m = {x["name"]: x for x in c["measurements"]}
                 v_i = (m.get("i_vdd") or {}).get("value")
                 cur = abs(v_i) if v_i is not None else None
+            else:
+                cur = None
             rows.append({"kind": kind, "osc": osc, "process": c["process"], "vdd": round(v, 2), "temp_c": c["temperature_c"],
                          "i_a": cur, "unit_status": c["status"]})
     return {"kind": "SIMULATED", "rows": rows, "environment": envs}

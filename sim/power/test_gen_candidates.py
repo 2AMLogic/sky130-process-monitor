@@ -226,11 +226,11 @@ class AnalyzeDecompose(unittest.TestCase):
 
 
 class AnalyzeGaps(unittest.TestCase):
-    def _gap(self, n_edges, i_a=1e-7):
+    def _gap(self, n_edges, i_a=1e-7, status="pass"):
         times = [(k + 1) * 1e-3 for k in range(n_edges)]
         return {"netlist": {"path": "sim/power/tb/active_osc_subth.spice"},
                 "corners": [{"process": "sf", "supply_v": {"vdd": 1.62}, "temperature_c": -40,
-                             "status": "pass",
+                             "status": status,
                              "measurements": [{"name": "i_avg", "value": i_a, "status": "pass"},
                                               {"name": "t_rise", "value": n_edges, "status": "pass",
                                                "crossings": {"times": times}}]}],
@@ -245,6 +245,41 @@ class AnalyzeGaps(unittest.TestCase):
                 rows = I.gaps([p])["gaps"]
                 self.assertEqual(rows[0]["gradable"], gradable, "n=%d" % n)
                 self.assertEqual(rows[0]["n_edges"], n)
+
+    def test_gaps_and_extract_share_active_gradability_rule(self):
+        # Both row-7 paths must agree on unit status, the 8/9-edge boundary, and missing current,
+        # while gaps() keeps raw measurements available for diagnosing failed runs.
+        self.assertEqual(I.MIN_EDGES, 9)
+        cases = [
+            ("pass_sufficient", 45, -1.05073e-6, "pass", True),
+            ("error_status", 45, -1.05073e-6, "error", False),
+            ("fail_status", 45, -1.05073e-6, "fail", False),
+            ("eight_edges", 8, -1.05073e-6, "pass", False),
+            ("nine_edges", 9, -1.05073e-6, "pass", True),
+            ("missing_current", 45, None, "pass", False),
+        ]
+        with tempfile.TemporaryDirectory() as d:
+            p = os.path.join(d, "g.json")
+            for label, n_edges, i_a, status, want_gradable in cases:
+                with self.subTest(case=label):
+                    with open(p, "w") as f:
+                        json.dump(self._gap(n_edges, i_a=i_a, status=status), f)
+                    ext_row = I._POWER.extract([p])["rows"][0]
+                    gap_row = I.gaps([p])["gaps"][0]
+                    self.assertEqual(ext_row["i_a"] is not None, want_gradable)
+                    self.assertEqual(gap_row["gradable"], want_gradable)
+                    self.assertEqual(gap_row["unit_status"], status)
+                    self.assertEqual(gap_row["n_edges"], n_edges)
+                    if n_edges >= I.MIN_EDGES:
+                        self.assertIsNotNone(gap_row["f_hz"])
+                    else:
+                        self.assertIsNone(gap_row["f_hz"])
+                    if i_a is not None:
+                        self.assertAlmostEqual(gap_row["P_uW"], 1.62 * abs(i_a) * 1e6)
+                    else:
+                        self.assertIsNone(gap_row["P_uW"])
+                    if want_gradable:
+                        self.assertAlmostEqual(ext_row["i_a"], abs(i_a))
 
 
 # Pinned (explicit, no glob): open PRs add reports to these directories, so a glob would drift.
