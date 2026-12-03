@@ -7,6 +7,8 @@ role. Newest first.
 
 ### 2026-12-03
 
+- **PR #392**: fix(power): share active-cell gradability rule in extract and gaps
+- **Issue #390** (closed): Share the active-power grading rule so failed gap runs are excluded
 - **PR #386**: test(readout): fold four DONE polling loops into one bounded wait
 - **Issue #384** (closed): Share bounded DONE polling in the readout bench so the second transfer cannot stall the sequencing test
 
