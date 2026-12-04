@@ -7,6 +7,7 @@ role. Newest first.
 
 ### 2026-12-03
 
+- **PR #395**: chore(loom): resync installed Loom to v0.20.84
 - **PR #392**: fix(power): share active-cell gradability rule in extract and gaps
 - **Issue #390** (closed): Share the active-power grading rule so failed gap runs are excluded
 - **PR #386**: test(readout): fold four DONE polling loops into one bounded wait
