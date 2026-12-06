@@ -57,8 +57,8 @@
    }
   ],
   "6.analog": {
-   "file": "sim/solve/mc/yield-sized-bank.json",
-   "content_hash": "sha256:71fa2e5127fbd248b88465c25366f70ca55101e95d6a062df67cd01e552bcb78"
+   "file": "sim/solve/mc/yield-sized-bank-topup-2026-12-06.json",
+   "content_hash": "sha256:ecbbaa3eb3e63c611bbf23b34d7e9a8af2a2dcc1edc28c14b8d07ec898c8b14e"
   },
   "6.digital": {
    "not_applicable": {
@@ -102,7 +102,7 @@
   },
   "9.analog": {
    "file": "evidence/item9_analog.json",
-   "content_hash": "sha256:ee9b7b8c097b568af50f04d694ab5692bad106386bc5101734927276d243e8b3"
+   "content_hash": "sha256:ec335e7a7635a15bbe95ee501c0828dbf10a193586ee5f37f275ed9578ce55a8"
   },
   "9.digital": {
    "file": "evidence/item9_digital.json",

@@ -48,6 +48,7 @@ supplies it). Their nominal arms and their rows 2/3 control arms are byte-identi
 `sim/solve/mc/RECORD-2026-11-23-row4-negative-control.md` records that measured identity.
 """
 import filecmp
+import json
 import os
 import re
 import subprocess
@@ -115,6 +116,19 @@ def _sized(oscs):
 MCSIZED_SUBTH_24 = _sized(("subth",))                                  # at 0930916
 MCSIZED_ALL_120 = _sized(("hd", "nmos", "pmos", "subth", "wire"))      # at 6d7a431
 
+# `sim/solve/mc/reports-topup/*.json.gz`: the operator-funded row-2 ss/sf top-up of 2026-12-06 (issue #31),
+# 4 chunks of n=50 per oscillator at each of the two cells, fresh seeds, pooled after the 120 sized chunks.
+X = "sim/solve/mc/reports-topup"
+_TOPUP_CELLS = [("sf", "1.98V", "27C"), ("ss", "1.98V", "27C")]
+
+
+def _topup(oscs):
+    return ["%s/mc_topup_osc_%s_%s_%s_%s_c%d.json.gz" % (X, o, p, v, t, c)
+            for o in oscs for (p, v, t) in _TOPUP_CELLS for c in range(4)]
+
+
+MCTOPUP_40 = _topup(("hd", "nmos", "pmos", "subth", "wire"))
+
 # ---------------------------------------------------------------- pinned outputs
 #
 # Each committed output maps to the exact command steps that regenerate it. A "@name" token is a
@@ -143,6 +157,9 @@ _SIZED = _SIZED_COMMON + [
 ]
 _SIZED_BANK = _SIZED_COMMON + [
     (ANALYZE, ["extract-mc"] + MCBIND_18 + MCSIZED_ALL_120 + ["-o", "@mcbind_sized_bank.json"]),
+]
+_SIZED_BANK_TOPUP = _SIZED_COMMON + [
+    (ANALYZE, ["extract-mc"] + MCBIND_18 + MCSIZED_ALL_120 + MCTOPUP_40 + ["-o", "@mcbind_sized_bank_topup.json"]),
 ]
 
 PINNED = {
@@ -195,6 +212,23 @@ PINNED = {
             (YIELD_SAMPLES, ["build", "@freq_8.json", "@mcnom_6.json", "@mcbind_sized_bank.json",
                              "--defect", "0.3", "--defect-osc", "osc_hd",
                              "-o", "@samples-sized-bank-negctl-2026-11-23.json"]),
+        ],
+    },
+    # The funded row-2 ss/sf top-up (RECORD-2026-12-06-item6-ss-sf-topup.md): the 152 paths above
+    # followed by the 40 top-up reports, so only the two funded cells' arms grow.
+    "sim/solve/mc/samples-sized-bank-topup-2026-12-06.json": {
+        "record": "sim/solve/mc/RECORD-2026-12-06-item6-ss-sf-topup.md",
+        "steps": _SIZED_BANK_TOPUP + [
+            (YIELD_SAMPLES, ["build", "@freq_8.json", "@mcnom_6.json", "@mcbind_sized_bank_topup.json",
+                             "-o", "@samples-sized-bank-topup-2026-12-06.json"]),
+        ],
+    },
+    "sim/solve/mc/samples-sized-bank-topup-negctl-hd0.3-2026-12-06.json": {
+        "record": "sim/solve/mc/RECORD-2026-12-06-item6-ss-sf-topup.md",
+        "steps": _SIZED_BANK_TOPUP + [
+            (YIELD_SAMPLES, ["build", "@freq_8.json", "@mcnom_6.json", "@mcbind_sized_bank_topup.json",
+                             "--defect", "0.3", "--defect-osc", "osc_hd",
+                             "-o", "@samples-sized-bank-topup-negctl-hd0.3-2026-12-06.json"]),
         ],
     },
 }
@@ -289,6 +323,32 @@ class ReproducePinnedRecords(unittest.TestCase):
     def test_samples_sized_bank_negative_control(self):
         self._check("sim/solve/mc/samples-sized-bank-negctl-hd0.3-2026-11-23.json")
 
+    def test_samples_sized_bank_topup(self):
+        self._check("sim/solve/mc/samples-sized-bank-topup-2026-12-06.json")
+
+    def test_samples_sized_bank_topup_negative_control(self):
+        self._check("sim/solve/mc/samples-sized-bank-topup-negctl-hd0.3-2026-12-06.json")
+
+    @staticmethod
+    def _measurements(committed):
+        with open(os.path.join(REPO, committed)) as f:
+            return {m["name"]: m for m in json.load(f)["measurements"]}
+
+    def test_topup_reaches_368_valid_pairs_at_the_two_funded_cells_only(self):
+        """The funded top-up grows exactly the row-2 ss/sf arms, each to >= 368 valid (non-null) paired
+        draws -- the count `klt yield` asks for at yield 1.0 -- and leaves every other arm intact: the
+        tt/ff/fs, row-3 and row-4 arms are the bank file's, unchanged, so no unfunded cell moved."""
+        old = self._measurements("sim/solve/mc/samples-sized-bank-2026-11-23.json")
+        new = self._measurements("sim/solve/mc/samples-sized-bank-topup-2026-12-06.json")
+        self.assertEqual(sorted(new), sorted(old))
+        for name, m in new.items():
+            if name in ("row2_margin_ss", "row2_margin_sf"):
+                valid = sum(s is not None for s in m["samples"])
+                self.assertGreaterEqual(valid, 368, name)
+                self.assertGreater(len(m["samples"]), len(old[name]["samples"]), name)
+            else:
+                self.assertEqual(m, old[name], name)
+
 
 class PinnedListsAreLiteral(unittest.TestCase):
     """The pinned lists are explicit files: a report landing in a reports directory cannot move them."""
@@ -347,7 +407,7 @@ class PinnedListsAreLiteral(unittest.TestCase):
         self.assertEqual((len(GRID_5), len(MCNOM_5)), (5, 5))
         self.assertEqual((len(GRID_6), len(MCNOM_6), len(GRID_8)), (6, 6, 8))
         self.assertEqual(len(MCBIND_18), 18)
-        self.assertEqual((len(MCSIZED_SUBTH_24), len(MCSIZED_ALL_120)), (24, 120))
+        self.assertEqual((len(MCSIZED_SUBTH_24), len(MCSIZED_ALL_120), len(MCTOPUP_40)), (24, 120, 40))
 
 
 if __name__ == "__main__":

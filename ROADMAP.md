@@ -63,9 +63,12 @@ What sits behind the unmet rows, each from a committed record:
   ([`sim/pex/README.md`](sim/pex/README.md)).
 - **DRC is a curated-deck result.** The PDK-native deck reports 562 violations (`ct.4` ×220, `li.5`
   ×342) on the analog stream ([`drc/README.md`](drc/README.md); tool gap 2AMLogic/klayout-tools#5233).
-- **Monte Carlo.** Row 2 ff and row 4 are `sufficient` at n ≈ 210; row 2 tt/fs/ss/sf and row 3 are short
-  of the sample counts `klt yield` asks for
-  ([`RECORD-2026-11-06-item6-sized-bank.md`](sim/solve/mc/RECORD-2026-11-06-item6-sized-bank.md)).
+- **Monte Carlo.** Row 2 ff, ss and sf and row 4 are `sufficient` (ss and sf at n = 406 / 410 after
+  the operator-funded top-up of 2026-12-06); row 2 tt, fs and row 3 are short of the sample counts
+  `klt yield` asks for and stay `insufficient`
+  ([`RECORD-2026-12-06-item6-ss-sf-topup.md`](sim/solve/mc/RECORD-2026-12-06-item6-ss-sf-topup.md),
+  which supersedes the ss/sf arms of
+  [`RECORD-2026-11-06-item6-sized-bank.md`](sim/solve/mc/RECORD-2026-11-06-item6-sized-bank.md)).
 
 ## Now
 
@@ -110,8 +113,10 @@ which await promotion.
 
 - **#26, 4.analog LVS** — decision needed: draw the `osc_wire` capacitors and wire resistors and close
   against the item-1 netlists, ratify a schematic change, or leave unmet. Blocks #33 (analog).
-- **#31, 6.analog Monte Carlo** — decision needed on how many further draws to run for rows 2 and 3. A
-  further gap: no released `klt` runs `klt yield` (2AMLogic/klayout-tools#5018).
+- **6.analog Monte Carlo (#31)** — the 2026-12-06 ruling funded row 2 ss/sf only, and that top-up is
+  recorded; row 2 tt (short by 1860 draws), fs (5484) and row 3 (6117) stay `insufficient` and would
+  need a further spend decision. A further gap: no released `klt` runs `klt yield`
+  (2AMLogic/klayout-tools#5018).
 - **#32** — `7.analog` and `7.digital` both grade `met` ([decision 0006](spec/decisions/0006-item7-cold-cells.md), #264),
   and the `klayout-tools` 0.9.2 reporter verification for #5311 is recorded
   ([`sim/pex/records/2026-11-20-osc_subth-lvs-probe-0.9.2.json`](sim/pex/records/2026-11-20-osc_subth-lvs-probe-0.9.2.json));
