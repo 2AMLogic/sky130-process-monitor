@@ -5,6 +5,11 @@ role. Newest first.
 
 ## Entries
 
+### 2026-12-05
+
+- **PR #402**: chore(loom): resync installed Loom to v0.20.92
+- **PR #399**: chore(loom): resync installed Loom to v0.20.87
+
 ### 2026-12-03
 
 - **PR #395**: chore(loom): resync installed Loom to v0.20.84
