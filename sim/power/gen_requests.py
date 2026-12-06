@@ -272,9 +272,8 @@ def gated_subth_text():
     return "\n".join(out) + "\n"
 
 
-GATED_IDLE_BODY = """* Power bench (IDLE, candidate): osc_subth_gated with the enable tied to vss; supply leakage current.
-* op + rshunt=1e12 (with the divider gated off, vbp has no DC path); tran cross-checked in
-* requests/gated_subth_idle_tran_xcheck.json. SIMULATION, schematic-level, candidate netlist.
+GATED_IDLE_BODY = """* Power bench ({mode}): osc_subth_gated with the enable tied to vss; supply leakage current.
+* {analysis} SIMULATION, schematic-level, candidate netlist.
 .options rshunt=1e12
 .include "../cand/osc_subth_gated.spice"
 Vdd vdd 0 1.8
@@ -345,14 +344,16 @@ if __name__ == "__main__":
         json.dump(probe_request(), f, indent=2)
         f.write("\n")
     with open(os.path.join(HERE, "tb", "gated_subth_idle.spice"), "w") as f:
-        f.write(GATED_IDLE_BODY)
+        f.write(GATED_IDLE_BODY.format(
+            mode="IDLE, candidate",
+            analysis="op with rshunt=1e12. The switch opens the return to vss. Rb0 connects vbp to vdd through 300 kOhm.\n"
+                     "* Transient cross-check in requests/gated_subth_idle_tran_xcheck.json."))
     with open(os.path.join(HERE, "tb", "gated_subth_active.spice"), "w") as f:
         f.write(GATED_ACTIVE_BODY)
     with open(os.path.join(HERE, "tb", "gated_subth_idle_tran.spice"), "w") as f:
-        f.write(GATED_IDLE_BODY.replace("op + rshunt=1e12 (with the divider gated off, vbp has no DC path); tran cross-checked in\n"
-                                        "* requests/gated_subth_idle_tran_xcheck.json.",
-                                        "transient settle form (rshunt=1e12 kept): en held at vss from t=0; final-half mean.")
-                 .replace("(IDLE, candidate)", "(IDLE, candidate, tran settle)"))
+        f.write(GATED_IDLE_BODY.format(
+            mode="IDLE, candidate, tran settle",
+            analysis="transient settle form (rshunt=1e12 kept): en held at vss from t=0; final-half mean."))
     # gated idle: 45-cell op grid + a 16-cell tran cross-check (nominal + 5 corners x cold/room/hot)
     r = request("osc_subth", True)
     r["netlist"] = "../tb/gated_subth_idle.spice"

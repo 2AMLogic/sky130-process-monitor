@@ -36,7 +36,8 @@ four significant figures — they were real leakage all along).
 | osc_wire | ss / 1.62 V / -40 C | 18.79 uA | 0.701 nA | 0.432 nA | FAIL (timestep) | 0.602 nA | 26 790x |
 | osc_wire | sf / 1.80 V / -40 C | 17.77 uA | 0.782 nA | 0.463 nA | 0.422 nA | 0.651 nA | 22 739x |
 
-Cross-checks (`requests/xcheck_settle_*.json`, fleet-run; reports in `records/reports/`): the **norshunt** variants drop
+The fleet ran the cross-checks in `requests/xcheck_settle_*.json`. Git contains the zero-start and shunt-sweep reports.
+Use the fleet command in **Reproduce** for the high-start and no-shunt reports. The **norshunt** variants drop
 `.options rshunt` — they agree with the settle bench at the nA scale everywhere they converge, and fail with
 `timestep too small` on the two ss/-40 osc_wire cells. The **`.ic`** variants start every ring node at 1.8 V (a
 deliberately wrong defined state). The **zero-start** runs (added in the PR #295 review follow-up,
@@ -80,9 +81,10 @@ idle decks stay committed (pinned history) but no longer feed a graded table.
 
 `cand/osc_subth_gated.spice` is the design netlist with exactly one edit: the divider return `Rb1` goes to vss through
 en-gated nfet `XMsw1` (W=1.0/L=0.15; on-resistance ~1-2 kOhm against the 1.8 MOhm string). `design/osc_bank/` is
-untouched. Idle grid `requests/gated_subth_idle.json` (op + rshunt=1e12 — with the divider cut, vbp has no DC path),
-**45/45 cells, committed per cell** in `2026-11-23-cand-idle.json` (the grid re-run in the PR #295 review follow-up;
-raw report `records/reports/gated_subth_idle.json.gz`), with the ungated `osc_subth` current at each cell taken from
+untouched. When the switch opens the return to vss, `Rb0` still connects vbp to vdd through 300 kOhm.
+The idle grid (`requests/gated_subth_idle.json`, op with rshunt=1e12) covers **45/45 cells, committed per cell** in
+`2026-11-23-cand-idle.json` (raw report `records/reports/gated_subth_idle.json.gz`), with the ungated `osc_subth`
+current at each cell taken from
 `2026-11-21-power-table.json` and the reduction derived per cell (`analyze_power.py cand-idle`). The op is
 tran-cross-checked on **15 cells** (`requests/gated_subth_idle_tran_xcheck.json`: nominal, plus each of the five corners at
 1.62 V/-40 C, 1.80 V/27 C and 1.98 V/125 C, with tt/1.80/27 counted once; report
@@ -201,8 +203,10 @@ recorded above with their candidate fixes (un-adopted).
 
 ## Reproduce
 
-Everything below is a `klt sim` request or a single-corner local run; nothing is hand-edited. Raw reports are committed
-gzipped in `records/reports/`; derived JSON files are named by the command that wrote them.
+For this study, `records/reports/` contains the gzipped candidate idle and transient reports, both active A/B reports,
+the zero-start and shunt-sweep reports, and the device and DC probes. The five graded idle reports and the four
+original high-start and no-shunt reports must be regenerated with the fleet command below. The committed power
+table alone is sufficient to reproduce the grade.
 
     python3 -I sim/power/gen_requests.py     # writes every deck and request named in this record (idempotent)
     klt sim --batch-set sim/power/requests/{idle_osc_hd,idle_osc_pmos,idle_osc_subth,idle_osc_nmos_settle,idle_osc_wire_settle,gated_subth_idle,gated_subth_idle_tran_xcheck,gated_subth_active_cells,active_osc_subth_cells,xcheck_settle_osc_nmos_norshunt,xcheck_settle_osc_nmos_ic,xcheck_settle_osc_nmos_zero,xcheck_settle_osc_wire_norshunt,xcheck_settle_osc_wire_ic,xcheck_settle_osc_wire_zero,xcheck_settle_osc_wire_shunt13,xcheck_settle_osc_wire_shunt14,probe_off_devices}.json --wait-for-capacity 600 -o <dir>
@@ -214,9 +218,10 @@ gzipped in `records/reports/`; derived JSON files are named by the command that 
     klt sim sim/power/requests/probe_op_osc_nmos_sf162_a.json --backend local -o <dir>/probe_a
     klt sim sim/power/requests/probe_op_osc_nmos_sf162_b.json --backend local -o <dir>/probe_b
 
-Note on the `extract` line: it is given only the five graded reports. A cross-check or candidate report passed to it is
-recorded as environment and yields no row (`analyze_power.classify_bench`; regression-tested in
-`test_analyze_power.py`), so it can never displace a graded cell.
+The `extract` command uses the five graded idle reports and carries the historical active rows. Dedicated
+cross-check and candidate decks yield only environment entries. The two DC probes and the ungated A/B reference
+reuse graded decks, so extraction also yields rows for those reports. If any oscillator has two rows of the same
+kind at one process, voltage and temperature, `grade` stops and identifies the duplicate cell.
 
 The 2026-11-21 idle-half reports (`idle_osc_*`, the first nine cross-check cells) and the 2026-11-23 reports were fleet
 runs of the requests above; the 2026-11-21 table was graded from the first set and is unchanged by the 2026-11-23 re-runs

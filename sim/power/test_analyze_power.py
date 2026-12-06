@@ -1,4 +1,4 @@
-"""Unit tests with synthetic reports (no simulator). Run: python3 -I sim/power/test_analyze_power.py
+"""Unit tests with synthetic and archived reports (no simulator). Run: python3 -I sim/power/test_analyze_power.py
 
 The subject is the ONE thing the power grader decides on its own data: which active cells are gradable.
 That must be the #8 rule and nothing else — a cell the #8 frequency surface records as MISSING must not
@@ -186,6 +186,19 @@ class Issue279IdleRebench(unittest.TestCase):
         self.assertEqual([(r["kind"], r["osc"], r["i_a"]) for r in tab["rows"]], [("active", "osc_wire", 1.5e-4)])
         grade_get = {(r["kind"], r["osc"], r["process"], r["vdd"], r["temp_c"]): r["i_a"] for r in tab["rows"]}
         self.assertEqual(grade_get[("active", "osc_wire", "tt", 1.8, 27)], 1.5e-4)
+
+    def test_archived_diagnostics_on_graded_decks_cannot_override_table(self):
+        records = os.path.join(HERE, "records")
+        with open(os.path.join(records, "2026-11-21-power-table.json")) as f:
+            table_rows = json.load(f)["rows"]
+        for name, kind, osc in (("probe_op_osc_nmos_sf162_a", "idle", "osc_nmos"),
+                                ("probe_op_osc_nmos_sf162_b", "idle", "osc_nmos"),
+                                ("active_osc_subth_cells", "active", "osc_subth")):
+            diagnostic = P.extract([os.path.join(records, "reports", name + ".json.gz")])["rows"]
+            for first, rows in (("table", table_rows + diagnostic), ("diagnostic", diagnostic + table_rows)):
+                with self.subTest(report=name, first=first):
+                    with self.assertRaisesRegex(ValueError, f"duplicate power cell: {kind} {osc}"):
+                        P.grade({"rows": rows})
 
     def test_carry_active_appends_prior_active_rows_verbatim(self):
         rep = report(cells={("tt", 1.80, 27): 20})

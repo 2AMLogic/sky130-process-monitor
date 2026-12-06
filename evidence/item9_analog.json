@@ -1067,7 +1067,7 @@
         "role": "testbench",
         "path": "sim/power/tb/gated_subth_idle.spice",
         "passed": true,
-        "content_hash": "sha256:4c80fe5ed36a0de9f44a132ca6fc77e38db25bb2bfd89460d259726cf31fc7e9"
+        "content_hash": "sha256:1ac2caf9c8a4c9796a1b8bb08e0941258fe81def130ab62f4f1cdade0194645b"
       },
       {
         "check": "present",

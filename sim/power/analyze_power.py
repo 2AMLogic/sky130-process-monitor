@@ -177,15 +177,22 @@ def cand_ab(active_path, gated_path):
 
 def grade(tab):
     out = {"scope": "oscillator bank only; counter power NOT covered", "kind": "SIMULATED"}
-    cells = {(p, v, t) for r in tab["rows"] for p, v, t in [(r["process"], r["vdd"], r["temp_c"])]}
-    get = {(r["kind"], r["osc"], r["process"], r["vdd"], r["temp_c"]): r["i_a"] for r in tab["rows"]}
+    currents = {}
+    cells = set()
+    for row in tab["rows"]:
+        cell = (row["process"], row["vdd"], row["temp_c"])
+        key = (row["kind"], row["osc"], *cell)
+        if key in currents:
+            raise ValueError("duplicate power cell: %s %s at %s / %.2f V / %g C" % key)
+        currents[key] = row["i_a"]
+        cells.add(cell)
     act, idle = {}, {}
     for (p, v, t) in sorted(cells):
         for o in OSCS:
-            i = get.get(("active", o, p, v, t))
+            i = currents.get(("active", o, p, v, t))
             if i is not None:
                 act["%s|%s|%.2f|%d" % (o, p, v, t)] = v * i * 1e6
-        parts = [get.get(("idle", o, p, v, t)) for o in OSCS]
+        parts = [currents.get(("idle", o, p, v, t)) for o in OSCS]
         s = sum(x for x in parts if x is not None) * v * 1e6
         idle["%s|%.2f|%d" % (p, v, t)] = {"uW": s, "oscillators_present": sum(x is not None for x in parts),
                                          "complete": all(x is not None for x in parts)}
@@ -224,7 +231,13 @@ def main(a):
         json.dump(cand_ab(a[2], a[3]), open(a[a.index("-o") + 1], "w"), indent=1, sort_keys=True)
         return 0
     if len(a) >= 3 and a[1] == "grade":
-        r = grade(json.load(open(a[2])))
+        with open(a[2]) as f:
+            table = json.load(f)
+        try:
+            r = grade(table)
+        except ValueError as exc:
+            print(exc, file=sys.stderr)
+            return 1
         if "--json" in a:
             json.dump(r, open(a[a.index("--json") + 1], "w"), indent=1, sort_keys=True)
         for k in ("active", "idle"):
