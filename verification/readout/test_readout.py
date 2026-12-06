@@ -43,18 +43,12 @@ class Host:
 
     def __init__(self, dut):
         self.dut = dut
-        self.cycles = 0
-        cocotb.start_soon(self._count())
-
-    async def _count(self):
-        while True:
-            await RisingEdge(self.dut.clk_ref)
-            self.cycles += 1
 
     async def write(self, addr, data):
         d = self.dut
         d.we.value, d.addr.value, d.wdata.value = 1, addr, data
         await RisingEdge(d.clk_ref)
+        self.write_edge = get_sim_time()
         await Timer(1, unit="ns")
         d.we.value = 0
 
@@ -66,15 +60,18 @@ class Host:
         await Timer(1, unit="ns")
         return d.rdata.value.to_unsigned()
 
+    async def wait_done(self, polls, what):
+        """Poll STATUS up to `polls` times; return the first status word with done set."""
+        for _ in range(polls):
+            st = await self.read(STATUS)
+            if st & DONE:
+                return st
+        raise AssertionError(f"timeout waiting for done ({what}) after {polls} STATUS polls")
+
     async def read_one(self, sel, k, timeout=None):
         """Host-sequenced read of oscillator `sel`: start, poll STATUS.done, read COUNT[sel]."""
         await self.write(CTRL, ctrl(sel, k))
-        for _ in range(timeout or (2 ** k + 200)):
-            st = await self.read(STATUS)
-            if st & DONE:
-                break
-        else:
-            raise AssertionError(f"timeout waiting for done (sel={sel}, k={k})")
+        st = await self.wait_done(timeout or (2 ** k + 200), f"sel={sel}, k={k}")
         return await self.read(COUNT + sel), st
 
 
@@ -153,10 +150,7 @@ async def busy_done_sequencing(dut):
     assert dut.busy.value == 1 and dut.done.value == 0
     # start while busy (different oscillator) is ignored
     await h.write(CTRL, ctrl(1, k))
-    polls = 0
-    while not (await h.read(STATUS)) & DONE:
-        polls += 1
-        assert polls < 400, "done never set"
+    await h.wait_done(400, f"osc[0], k={k}")
     assert await h.read(STATUS) == DONE, "busy clear, done set, no overflow"
     c0 = await h.read(COUNT + 0)
     check(c0, expected(40_000, k), "osc[0] after ignored start")
@@ -164,8 +158,7 @@ async def busy_done_sequencing(dut):
     # done is cleared by the next accepted start
     await h.write(CTRL, ctrl(1, k))
     assert await h.read(STATUS) == BUSY
-    while not (await h.read(STATUS)) & DONE:
-        pass
+    await h.wait_done(400, f"osc[1], k={k}")
     check(await h.read(COUNT + 1), expected(20_000, k), "osc[1]")
     assert await h.read(COUNT + 0) == c0, "COUNT[0] must be held"
     # sel out of range: not started
@@ -224,12 +217,7 @@ async def saturation_overflow(dut):
         await RisingEdge(dut.clk_ref)
     assert dut.u_cnt.running.value == 1, "gate must be open before the preload"
     dut.u_cnt.count.value = 0xFFFFF0
-    for _ in range(2 ** 10 + 200):
-        st = await h.read(STATUS)
-        if st & DONE:
-            break
-    else:
-        raise AssertionError("timeout waiting for done")
+    st = await h.wait_done(2 ** 10 + 200, "osc[0], k=10, preloaded counter")
     cnt = await h.read(COUNT + 0)
     assert cnt == 0xFFFFFF, f"saturated count {cnt:#x}"
     assert st & OVF, "overflow must be set"
@@ -247,14 +235,12 @@ async def full_read_cycle_count(dut):
     periods = [40_000, 25_000, 20_000, 12_500, 8_000]
     h = await setup(dut, periods)
     k = 10
-    start = h.cycles
     gates = []
     for i in range(5):
-        c0 = h.cycles
         cnt, _ = await h.read_one(i, k)
         check(cnt, expected(periods[i], k), f"osc[{i}]")
-        gates.append(h.cycles - c0)
-    total = h.cycles - start
+        gates.append(_ref_cycles(h.write_edge, h.read_edge) + 1)
+    total = sum(gates)
     gate_cycles = 5 * 2 ** k
     overhead = total - gate_cycles
     dut._log.info(

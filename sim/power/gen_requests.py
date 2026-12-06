@@ -11,8 +11,7 @@ The testbench bodies are derived from the committed sensitivity benches (same os
 same enable convention) so no second copy of the circuit exists. Multi-unit => batch fleet via `klt sim`.
 
 Issue #279 adds the idle re-bench and the gated-divider candidate (records/2026-11-21-idle-settle.md):
-  requests/idle_<osc>_settle.json        osc_nmos/osc_wire idle via transient settle (the op-form bench has
-                                         a non-unique DC solve on the gated-off ring; see the record)
+  requests/idle_<osc>_settle.json        osc_nmos/osc_wire idle via transient settle from the DC operating point
   requests/xcheck_settle_<osc>_*.json    norshunt / .ic cross-checks on the nine flagged op cells
   cand/osc_subth_gated.spice             en-gated bias-divider candidate, derived from the design netlist
   requests/gated_subth_idle.json         its 45-cell idle grid (op + rshunt), with a tran cross-check set
@@ -94,13 +93,10 @@ def request(osc, idle):
 
 # --- issue #279: idle re-bench (transient settle) -------------------------------------------
 #
-# The op-form idle bench on the gated-off osc_nmos / osc_wire rings has a non-unique DC solve: after
-# "Dynamic gmin stepping failed" ngspice may accept a spurious high-current solution that is not the
-# state the circuit reaches from any defined initial state (nine 2026-11-05 cells; see
-# records/2026-11-21-idle-settle.md). The settle benches hold `en` at vss for a transient from t=0
-# (caps at 0: the ring is powered up gated off, a fully defined initial state) and average i(Vdd)
-# over the final half-window. rshunt=1e12 is kept for robustness; the norshunt and .ic cross-check
-# requests below agree with it at the nA scale on every flagged cell.
+# At nine flagged cells the DC operating point gives much higher supply current than the
+# transient. The graded requests start from that operating point, hold en at vss and measure
+# i(Vdd) over the final half-window. The zero-start cross-checks set the ring nodes to 0 V
+# and skip the operating-point solve with uic. See records/2026-11-21-idle-settle.md.
 SETTLE = {"osc_nmos": 1000, "osc_wire": 5000}  # tstop ns; flat by ~100 ns (nmos) / ~2 us (wire)
 # The nine 2026-11-05 op cells the power record flagged SUSPECT (issue #279 table 1); the cross-check
 # requests run only on these.
@@ -110,7 +106,7 @@ SUSPECT = {
     "osc_wire": [("ss", 1.98, -40), ("ss", 1.80, -40), ("ss", 1.62, -40), ("sf", 1.80, -40)],
 }
 # Every ring node of each bench's DUT, for the .ic cross-check deck (a deliberately "wrong" start:
-# all nodes charged to 1.8 V whatever the corner's supply, to show the settled current is the same).
+# all nodes charged to 1.8 V whatever the corner's supply, to compare the settled current with the graded bench).
 IC_NODES = {
     "osc_nmos": ["n%d" % k for k in range(30)] + ["out"],
     "osc_wire": (["s%d" % k for k in range(31)] + ["n%d" % k for k in range(30)] + ["out"]),
@@ -120,10 +116,10 @@ IC_NODES = {
 def settle_tb_text(osc):
     """Idle settle deck: the idle deck with the settle header (the measurement lives in the request)."""
     body = open(os.path.join(HERE, "tb", "idle_%s.spice" % osc)).read()
-    head = ("* Power bench (IDLE, settle): %s with the enable held at vss for the whole window; transient\n"
-            "* from t=0 (caps at 0, a defined powered-up-gated-off state); mean supply current over the final\n"
-            "* half-window (request .meas). Replaces the op-form idle bench, whose DC solve on the gated-off\n"
-            "* ring is non-unique (issue #279; records/2026-11-21-idle-settle.md). SIMULATION, schematic-level.\n") % osc
+    head = ("* Idle settle bench for %s. Enable stays at vss throughout the transient.\n"
+            "* The graded request starts from the DC operating point and averages i(Vdd) over the final half-window.\n"
+            "* See the cross-check decks and requests for their initial conditions and shunt settings.\n"
+            "* SIMULATED, schematic-level. See records/2026-11-21-idle-settle.md.\n") % osc
     return head + body[len("* Power bench (IDLE): %s with the enable tied to vss; supply leakage current. "
                            "SIMULATION, schematic-level.\n" % osc):]
 
@@ -162,8 +158,8 @@ def xcheck_request(osc, variant):
 
 # Review follow-up (PR #295, findings 2 and 6): a defined ZERO start (`uic`, every ring node 0 V) at the nine
 # suspect cells, and a converged shunt-sensitivity check at the two ss / -40 C osc_wire cells whose norshunt
-# cross-check failed. The plain settle bench starts from the DC operating point, which is exactly the
-# non-unique solve under suspicion, so it cannot establish a zero start; `uic` skips the DC solve.
+# cross-check failed. The plain settle bench starts from the DC operating point. The zero-start request skips
+# that solve with `uic`.
 SHUNT_CELLS = {"osc_wire": [("ss", 1.62, -40), ("ss", 1.80, -40)]}
 SHUNT_VARIANTS = {"shunt13": "1e13", "shunt14": "1e14"}
 

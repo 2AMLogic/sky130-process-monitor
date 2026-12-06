@@ -77,13 +77,13 @@
     "file": "sim/pex/records/2026-11-10-osc_hd.pex.report.json"
    },
    {
-    "file": "sim/pex/records/2026-11-10-osc_nmos.pex.report.json"
+    "file": "sim/pex/records/2026-11-11-osc_nmos-coldcell-relaxed.pex.report.json"
    },
    {
     "file": "sim/pex/records/2026-11-10-osc_pmos.pex.report.json"
    },
    {
-    "file": "sim/pex/records/2026-11-10-osc_wire.pex.report.json"
+    "file": "sim/pex/records/2026-11-11-osc_wire-coldcell-relaxed.pex.report.json"
    },
    {
     "file": "sim/pex/records/2026-11-20-osc_subth-dev2493.pex.report.json"
@@ -102,7 +102,7 @@
   },
   "9.analog": {
    "file": "evidence/item9_analog.json",
-   "content_hash": "sha256:bad7ec19fae89f4a300417b3781c95cb4f4cee974405bc4a15fef0b87e3356ed"
+   "content_hash": "sha256:ee9b7b8c097b568af50f04d694ab5692bad106386bc5101734927276d243e8b3"
   },
   "9.digital": {
    "file": "evidence/item9_digital.json",

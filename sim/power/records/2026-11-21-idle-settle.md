@@ -44,7 +44,8 @@ deliberately wrong defined state). The **zero-start** runs (added in the PR #295
 nine cells. Reading the columns: every start (op-derived settle, 1.8 V `.ic`, 0 V `uic`, no shunt) lands at nA-scale
 leakage, 3-6 orders of magnitude below the op values, so the high-current op points are not the settled state from any
 start tried. They do **not** agree to digits in the cold sf/ss cells: there the zero-start current is 0.42-0.54 nA against
-0.72-0.88 nA for the graded settle bench (1.2-1.7x lower; ff and the 27 C cell agree within 4%). The graded settle values
+0.70-0.88 nA for the graded settle bench (graded/zero ratio 1.62-1.70). The zero-start values are within 2% of
+the graded values at ff and about 10% higher at sf / 1.62 V / 27 C. The graded settle values
 are therefore the upper of the defined-start results in those cells, and the spread is of the order of the rshunt floor
 (~0.3-0.4 nA at 1e12 ohm), not a different state. None of these cells binds any verdict (the binding cell is the 125 C
 uA-scale fs/1.98 V cell).
@@ -68,9 +69,8 @@ the 2026-11-05 deck and recovers via true gmin stepping to a high-current point.
 (`requests/probe_op_osc_nmos_sf162_{a,b}.json`, reports in `records/reports/`): at sf/1.62 V/27 C the op-form deck gives
 **301.8 uA** with both the i(Vdd)-only measurement set (a) and an i(Vdd)+node-voltage set (b), with that warning and a
 logic-consistent state (v(out)=v(n0)=1.62 V, v(n1)=8 nV). **The earlier statement that a different measurement set flips
-this cell to 0.36 nA was not reproduced** with these two sets and is withdrawn; what is established is that the op value
-is 3 orders above the value reached by every transient start, not why ngspice lands on it (non-uniqueness of the DC
-solution is the working explanation, not shown here). The transient from the defined initial states tried (0 V `uic`,
+this cell to 0.36 nA was not reproduced** with these two sets and is withdrawn; the op current at this cell is about 770 000 to 865 000 times the
+transient values in the table. Non-uniqueness of the DC solution remains a possible explanation. The transient from the defined initial states tried (0 V `uic`,
 all-1.8 V `.ic`, op-derived) reaches nA-scale leakage in every cell, so the high-current `op` points are **not shown to be
 stable states of the gated-off ring** — no enable-scheme defect follows from them (the real hot-cell leakage below is a
 different mechanism, in the 30 un-gated stages). The bench change that fixes it is the settle bench itself; the op-form
@@ -97,10 +97,9 @@ All numbers below are currents in the units shown (the ungated column is the `os
 | ss / 1.62 V / -40 C (lowest gated) | 0.900 uA (900 nA) | 0.234 nA | ~3 850x |
 | fs / 1.98 V / 125 C (hottest, highest gated) | 5.034 uA | 643 nA (0.643 uA) | ~7.8x |
 
-Across the 45 cells the gated current spans 0.234 nA (ss/1.62/-40) to 643 nA (fs/1.98/125); the reduction spans 6x
-(fs/1.62/125) to 3 846x (ss/1.62/-40) (the earlier versions of this table gave "~4x" and "~7800x" for the two extreme
-rows; both were unit slips and are corrected here). The reduction is at least 39x in every cell; by group: fs at 125 C 6-8x, ff at 125 C 10-14x, fs at 27 C 39-51x,
-tt at 125 C 51-62x, and 170x or more in the remaining 27 cells (ff at 27 C is 171-201x).
+Across the 45 cells the gated current spans 0.234 nA (ss/1.62/-40) to 643 nA (fs/1.98/125); the reduction spans 5.58x
+(fs/1.62/125) to 3 846x (ss/1.62/-40). At 125 C the reduction is 5.58-7.83x for fs,
+10-14x for ff and 51-62x for tt. At fs / 27 C it is 39-51x. In the remaining 33 cells it exceeds 170x.
 
 **Non-divider term.** With the divider cut, the gated current is everything else. Bound on the switch itself
 (isolated-device probe `requests/probe_off_devices.json`, W=1.0/L=0.15 nfet at Vgs=0, Vds=1.98 V): **4.3 pA at fs/125 C,
@@ -132,12 +131,11 @@ Frequency and start-up come from output-edge timestamps, not from edge counts (t
   is not a start-up measurement) and **10 ns for the gated one** in all 16 cells (samples at 2/5/10/20/50/100 ns/1 us).
   vbp overshoots rather than creeping in: the gated vbp is ~0.19 V above its final value at 2 ns (tt/1.80/27: 1.690 V
   against 1.5001 V), 30-40 mV above at 5 ns and 1-6 mV above at 10 ns. *First output edge after enable*: the first rising
-  crossing of v(out)/2 comes 0.13 us to 130 us after the enable midpoint in the 11 resolved cells (tt/1.80/27: 494 ns
+  crossing of v(out) through vdd/2 comes 0.13 us to 130 us after the enable midpoint in the 11 resolved cells (tt/1.80/27: 494 ns
   ungated, 413 ns gated; fs/1.98/-40: 131 ns / 174 ns; tt/1.62/-40: 17.9 us / 16.1 us; ss/1.98/-40: 130 us) and 0.3-1.9
   ms in the four slow sf/ss cells that show 2-6 edges (sf/1.62/-40 shows none). Bias settling (<=10 ns) is therefore at
   least ~13x faster than the first output edge in every cell that has one (closest: fs/1.98/-40, 10 ns against 131 / 174 ns),
-  so the first edge is set by the ring, not the divider; whether the first edge itself is
-  identical between variants was not tested (the two differ by tens of percent in several cells).
+  and the first-edge times differ by tens of percent between variants in several cells.
 - **Mean supply current when enabled** (`i_avg`, second half of the window): within 1% at 12 of 16 cells; the gated
   bench is lower by 17% at fs/1.62/-40 (1.45 -> 1.20 uA), 9% at fs/1.80/-40 (2.00 -> 1.82), 16% at sf/1.98/-40 (2.64 ->
   2.23, a cell that does not resolve in either variant) and 2.6% at tt/1.98/-40 — recorded, not interpreted; this issue does not adopt the variant.

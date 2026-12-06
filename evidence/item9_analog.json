@@ -3,14 +3,14 @@
   "kind": "generic",
   "status": "pass",
   "t1_item": 9,
-  "summary": "T1 item 9 (Testbenches shipped): 612/612 attestation checks passed (klt signoff --attest)",
+  "summary": "T1 item 9 (Testbenches shipped): 662/662 attestation checks passed (klt signoff --attest)",
   "source": "attest/item9_analog.json",
   "attestation": {
     "producer": "klt signoff --attest",
     "inventory_schema_version": 1,
     "hash_algorithm": "sha256-raw-bytes",
-    "check_count": 612,
-    "passed_count": 612,
+    "check_count": 662,
+    "passed_count": 662,
     "checks": [
       {
         "check": "present",
@@ -87,7 +87,14 @@
         "role": "testbench",
         "path": "sim/pex/grade_pex.py",
         "passed": true,
-        "content_hash": "sha256:934164d572e3357c495e48c8a57c45fe0184664d0ece12d635ff75cc8f290d55"
+        "content_hash": "sha256:fd77e46e0b606a416a5f8e672417a01b18dbb4d466f757a05a716f3dae8b0fef"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/pex/measure_frequency.py",
+        "passed": true,
+        "content_hash": "sha256:fb69e3a304344628d6be3d1b034aa9e05a30a0afe34796744fc514be6c12f9f7"
       },
       {
         "check": "present",
@@ -211,6 +218,13 @@
       {
         "check": "present",
         "role": "testbench",
+        "path": "sim/power/cand/osc_subth_gated.spice",
+        "passed": true,
+        "content_hash": "sha256:4f7abcc7632b0050121079f311c6b8bcc800b2e6151073216979e6e6c59ec417"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
         "path": "sim/power/requests/active_osc_hd.json",
         "passed": true,
         "content_hash": "sha256:0b8390a95b66ed9cd00eddb0701c319e74cf9e31b723ab764004e7e92e8c1572"
@@ -235,6 +249,13 @@
         "path": "sim/power/requests/active_osc_subth.json",
         "passed": true,
         "content_hash": "sha256:3152acdaf1c53d4b9aec04afbfc3fcd388757e6a1e917cf854a4be63bd79248b"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/power/requests/active_osc_subth_cells.json",
+        "passed": true,
+        "content_hash": "sha256:9ea04c7b58f2c4720ea82e435546a23d61a223415f51c0ba6dcbdf43a156b979"
       },
       {
         "check": "present",
@@ -477,6 +498,27 @@
       {
         "check": "present",
         "role": "testbench",
+        "path": "sim/power/requests/gated_subth_active_cells.json",
+        "passed": true,
+        "content_hash": "sha256:3a9ae6df9d693a4047437e0cd9d7d4d8926ba26bde88a8111340753be26219d0"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/power/requests/gated_subth_idle.json",
+        "passed": true,
+        "content_hash": "sha256:80c1fd3ce2efc266e166a3d082275c61d85146070b15822e84fbe7cc5f819817"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/power/requests/gated_subth_idle_tran_xcheck.json",
+        "passed": true,
+        "content_hash": "sha256:3ac081b906fa997142350bb5800b3b4bdf43cebfb57d017b1dd5f667b143a3b2"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
         "path": "sim/power/requests/idle_osc_hd.json",
         "passed": true,
         "content_hash": "sha256:069f9aff7c0b90e2a03ec96a9802bbca164f295561bca80389127dd31c12a249"
@@ -487,6 +529,13 @@
         "path": "sim/power/requests/idle_osc_nmos.json",
         "passed": true,
         "content_hash": "sha256:d1b0c81d9c5e9784a1c6217369da01eea0b6226eb304fd1c42d3e5504bdbaba9"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/power/requests/idle_osc_nmos_settle.json",
+        "passed": true,
+        "content_hash": "sha256:9599f72716a2d7a6e30b61661351eb86a6024191741bb7cd6b836ef63676a96d"
       },
       {
         "check": "present",
@@ -508,6 +557,34 @@
         "path": "sim/power/requests/idle_osc_wire.json",
         "passed": true,
         "content_hash": "sha256:35f447b1f21c27de153ac7a521e11e4f5c02613aa6d8090ba78cc2f303c17d93"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/power/requests/idle_osc_wire_settle.json",
+        "passed": true,
+        "content_hash": "sha256:4ff9b90ea53043f4793926be250c3d0512e8428af65f62be365932925266bae9"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/power/requests/probe_off_devices.json",
+        "passed": true,
+        "content_hash": "sha256:5cf6da157fea40e25b15c7743e1d489011961016a0f5689036d609799590ca42"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/power/requests/probe_op_osc_nmos_sf162_a.json",
+        "passed": true,
+        "content_hash": "sha256:bb5dfa9fb1a16b85f50f6b40dfb2f75276cc36d52c41454b72f06f4079ec5096"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/power/requests/probe_op_osc_nmos_sf162_b.json",
+        "passed": true,
+        "content_hash": "sha256:b4d261eeac5e032a624616acf0198ea6974767c4118d60bb94007f64a586caef"
       },
       {
         "check": "present",
@@ -543,6 +620,62 @@
         "path": "sim/power/requests/probe_osc_wire.json",
         "passed": true,
         "content_hash": "sha256:1bbd5f42032bcd52007947abf68116d2f01f0719b8f477d91cd2cbff4fd0cd55"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/power/requests/xcheck_settle_osc_nmos_ic.json",
+        "passed": true,
+        "content_hash": "sha256:3d2e23c2319f0c2a3bc8b9de3342ef60ec27fdcf746121a29f2d4ed6466f41bd"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/power/requests/xcheck_settle_osc_nmos_norshunt.json",
+        "passed": true,
+        "content_hash": "sha256:259338a45395695121070109ea01c9ea67dc09fdd37ee07f6743d0d271579fbc"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/power/requests/xcheck_settle_osc_nmos_zero.json",
+        "passed": true,
+        "content_hash": "sha256:788f1238755c9942655aefe997d014effdf23a61910c2081d83dacc3cf37fd13"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/power/requests/xcheck_settle_osc_wire_ic.json",
+        "passed": true,
+        "content_hash": "sha256:b25b515795531b87038e3e73e64f026ed98f8980fc504fc314a7c2a07b9000a7"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/power/requests/xcheck_settle_osc_wire_norshunt.json",
+        "passed": true,
+        "content_hash": "sha256:a15ff359024b42daa35ce1e474fcc3b6018e29e32bf43805b4f264dec5248388"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/power/requests/xcheck_settle_osc_wire_shunt13.json",
+        "passed": true,
+        "content_hash": "sha256:7d00f6a4b594baecde166144fb6615de5127d9683102a1e5adab459dac2c42f0"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/power/requests/xcheck_settle_osc_wire_shunt14.json",
+        "passed": true,
+        "content_hash": "sha256:adad5800d7763e6e4d129614bb374216e0d5dccd5c557210f9a9257f558fbf65"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/power/requests/xcheck_settle_osc_wire_zero.json",
+        "passed": true,
+        "content_hash": "sha256:cc32ff15a3cf8fd180d1ceeb1fc6a94ece18263e592d5be4b58de897571f1023"
       },
       {
         "check": "present",
@@ -925,6 +1058,27 @@
       {
         "check": "present",
         "role": "testbench",
+        "path": "sim/power/tb/gated_subth_active.spice",
+        "passed": true,
+        "content_hash": "sha256:1a728e68873332783a11f3bdcc1d33b677aea8bf188e2a30465e734d68521024"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/power/tb/gated_subth_idle.spice",
+        "passed": true,
+        "content_hash": "sha256:4c80fe5ed36a0de9f44a132ca6fc77e38db25bb2bfd89460d259726cf31fc7e9"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/power/tb/gated_subth_idle_tran.spice",
+        "passed": true,
+        "content_hash": "sha256:31f792f3d0d106fbd358767d8d486ec4565bafa4b4543ffb537398fe6abd854f"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
         "path": "sim/power/tb/idle_osc_hd.spice",
         "passed": true,
         "content_hash": "sha256:df284bf7212b20d4d2c1609c835a240daee11cee634f9f46e953b2c4deec9558"
@@ -935,6 +1089,13 @@
         "path": "sim/power/tb/idle_osc_nmos.spice",
         "passed": true,
         "content_hash": "sha256:c2468183e529e4060715add43d018af2335d96d07545f6afdd37c64f5069092f"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/power/tb/idle_osc_nmos_settle.spice",
+        "passed": true,
+        "content_hash": "sha256:b35da5501dd82aab0510f25cd99360fbdcb1addda26f223fce62bd770d0f173f"
       },
       {
         "check": "present",
@@ -956,6 +1117,76 @@
         "path": "sim/power/tb/idle_osc_wire.spice",
         "passed": true,
         "content_hash": "sha256:08eb104afe78530fb132794fa9ae0d216ed01f25b6001e7d3c31732d03ee97d6"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/power/tb/idle_osc_wire_settle.spice",
+        "passed": true,
+        "content_hash": "sha256:765ca0df158ace89e7f99f214fe9f2f6414f08d8eeecffa2928437ea2128cbbe"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/power/tb/probe_off_devices.spice",
+        "passed": true,
+        "content_hash": "sha256:be0da23579471b491adc5fe2d1a5c10c567de50e5f2f6056a4fddf8c16fc8eca"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/power/tb/xcheck_settle_osc_nmos_ic.spice",
+        "passed": true,
+        "content_hash": "sha256:e658e8fb3d1c6b7f02b7858332797239ca8163db6a00dc45a1bcf31d232c71bc"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/power/tb/xcheck_settle_osc_nmos_norshunt.spice",
+        "passed": true,
+        "content_hash": "sha256:37dbc51cf70ea7b3db91c414d8803c680b215495056d4283c37a463583822927"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/power/tb/xcheck_settle_osc_nmos_zero.spice",
+        "passed": true,
+        "content_hash": "sha256:d10e9c4b53db1c65e3f6a9c4ac24b9eaaa932b3fe3ee61f9ba38437f1df3c461"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/power/tb/xcheck_settle_osc_wire_ic.spice",
+        "passed": true,
+        "content_hash": "sha256:36d1be8dc22ca96f5d254ea33d7ec1e798ed0828f56be26b5cc2629f8371b635"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/power/tb/xcheck_settle_osc_wire_norshunt.spice",
+        "passed": true,
+        "content_hash": "sha256:cbc1ccb912694307acd4bd33947fc19d4d8ece4c87e89af64ea750ae684e9856"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/power/tb/xcheck_settle_osc_wire_shunt13.spice",
+        "passed": true,
+        "content_hash": "sha256:b1ea62ba39bec0a87a07ec7c1e1219008781a1dfd848a7f38634d8520b093310"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/power/tb/xcheck_settle_osc_wire_shunt14.spice",
+        "passed": true,
+        "content_hash": "sha256:eff64712de48a4d5f617fe7f953f9da8673768385e7d658cd1bca7209a29d2b7"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/power/tb/xcheck_settle_osc_wire_zero.spice",
+        "passed": true,
+        "content_hash": "sha256:1ac058e183039e82bc2cc2b2c4cd3a2ade5539f4a365d2139ba32c9d560d70e0"
       },
       {
         "check": "present",
@@ -1214,7 +1445,7 @@
         "role": "testbench",
         "path": "sim/solve/make_envelope.py",
         "passed": true,
-        "content_hash": "sha256:f36d97679e258886317e3e9f89877d01484960f939c6bebc3eb6217c65f560bc"
+        "content_hash": "sha256:c2c4da5985af73014dc666a95e5839749b21834c926582377a90fe89d2af91a3"
       },
       {
         "check": "present",
@@ -2341,14 +2572,14 @@
         "role": "testbench",
         "path": "sim/solve/test_solve.py",
         "passed": true,
-        "content_hash": "sha256:c541448083fc80c6b1c1746f135964ffe8983ac46d5ab0846e19e30ac7a567fa"
+        "content_hash": "sha256:3b3938e49da4e832f1c4b17f1df3379999f207b7f810df4311d0a145a337b331"
       },
       {
         "check": "present",
         "role": "testbench",
         "path": "sim/solve/yield_samples.py",
         "passed": true,
-        "content_hash": "sha256:b67c9756fc142d2643d52a49dc46df2629947ecb341edd171ba494b65b00b690"
+        "content_hash": "sha256:9e212276d6777de07d386a9b703f34d2c5797d0d7a9f0568b3fd2f9636649a3a"
       },
       {
         "check": "present",
@@ -2701,6 +2932,21 @@
           "klt",
           "sim",
           "active_osc_subth.json",
+          "--dry-run"
+        ],
+        "cwd": "sim/power/requests",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "sim/power/requests/active_osc_subth_cells.json",
+        "argv": [
+          "klt",
+          "sim",
+          "active_osc_subth_cells.json",
           "--dry-run"
         ],
         "cwd": "sim/power/requests",
@@ -3221,6 +3467,51 @@
       {
         "check": "command",
         "role": "cold_start",
+        "testbench": "sim/power/requests/gated_subth_active_cells.json",
+        "argv": [
+          "klt",
+          "sim",
+          "gated_subth_active_cells.json",
+          "--dry-run"
+        ],
+        "cwd": "sim/power/requests",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "sim/power/requests/gated_subth_idle.json",
+        "argv": [
+          "klt",
+          "sim",
+          "gated_subth_idle.json",
+          "--dry-run"
+        ],
+        "cwd": "sim/power/requests",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "sim/power/requests/gated_subth_idle_tran_xcheck.json",
+        "argv": [
+          "klt",
+          "sim",
+          "gated_subth_idle_tran_xcheck.json",
+          "--dry-run"
+        ],
+        "cwd": "sim/power/requests",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
         "testbench": "sim/power/requests/idle_osc_hd.json",
         "argv": [
           "klt",
@@ -3241,6 +3532,21 @@
           "klt",
           "sim",
           "idle_osc_nmos.json",
+          "--dry-run"
+        ],
+        "cwd": "sim/power/requests",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "sim/power/requests/idle_osc_nmos_settle.json",
+        "argv": [
+          "klt",
+          "sim",
+          "idle_osc_nmos_settle.json",
           "--dry-run"
         ],
         "cwd": "sim/power/requests",
@@ -3286,6 +3592,66 @@
           "klt",
           "sim",
           "idle_osc_wire.json",
+          "--dry-run"
+        ],
+        "cwd": "sim/power/requests",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "sim/power/requests/idle_osc_wire_settle.json",
+        "argv": [
+          "klt",
+          "sim",
+          "idle_osc_wire_settle.json",
+          "--dry-run"
+        ],
+        "cwd": "sim/power/requests",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "sim/power/requests/probe_off_devices.json",
+        "argv": [
+          "klt",
+          "sim",
+          "probe_off_devices.json",
+          "--dry-run"
+        ],
+        "cwd": "sim/power/requests",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "sim/power/requests/probe_op_osc_nmos_sf162_a.json",
+        "argv": [
+          "klt",
+          "sim",
+          "probe_op_osc_nmos_sf162_a.json",
+          "--dry-run"
+        ],
+        "cwd": "sim/power/requests",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "sim/power/requests/probe_op_osc_nmos_sf162_b.json",
+        "argv": [
+          "klt",
+          "sim",
+          "probe_op_osc_nmos_sf162_b.json",
           "--dry-run"
         ],
         "cwd": "sim/power/requests",
@@ -3361,6 +3727,126 @@
           "klt",
           "sim",
           "probe_osc_wire.json",
+          "--dry-run"
+        ],
+        "cwd": "sim/power/requests",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "sim/power/requests/xcheck_settle_osc_nmos_ic.json",
+        "argv": [
+          "klt",
+          "sim",
+          "xcheck_settle_osc_nmos_ic.json",
+          "--dry-run"
+        ],
+        "cwd": "sim/power/requests",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "sim/power/requests/xcheck_settle_osc_nmos_norshunt.json",
+        "argv": [
+          "klt",
+          "sim",
+          "xcheck_settle_osc_nmos_norshunt.json",
+          "--dry-run"
+        ],
+        "cwd": "sim/power/requests",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "sim/power/requests/xcheck_settle_osc_nmos_zero.json",
+        "argv": [
+          "klt",
+          "sim",
+          "xcheck_settle_osc_nmos_zero.json",
+          "--dry-run"
+        ],
+        "cwd": "sim/power/requests",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "sim/power/requests/xcheck_settle_osc_wire_ic.json",
+        "argv": [
+          "klt",
+          "sim",
+          "xcheck_settle_osc_wire_ic.json",
+          "--dry-run"
+        ],
+        "cwd": "sim/power/requests",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "sim/power/requests/xcheck_settle_osc_wire_norshunt.json",
+        "argv": [
+          "klt",
+          "sim",
+          "xcheck_settle_osc_wire_norshunt.json",
+          "--dry-run"
+        ],
+        "cwd": "sim/power/requests",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "sim/power/requests/xcheck_settle_osc_wire_shunt13.json",
+        "argv": [
+          "klt",
+          "sim",
+          "xcheck_settle_osc_wire_shunt13.json",
+          "--dry-run"
+        ],
+        "cwd": "sim/power/requests",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "sim/power/requests/xcheck_settle_osc_wire_shunt14.json",
+        "argv": [
+          "klt",
+          "sim",
+          "xcheck_settle_osc_wire_shunt14.json",
+          "--dry-run"
+        ],
+        "cwd": "sim/power/requests",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "sim/power/requests/xcheck_settle_osc_wire_zero.json",
+        "argv": [
+          "klt",
+          "sim",
+          "xcheck_settle_osc_wire_zero.json",
           "--dry-run"
         ],
         "cwd": "sim/power/requests",
@@ -6378,7 +6864,7 @@
         "path": "attest/item9_analog.json",
         "scope": "repo"
       },
-      "content_hash": "sha256:bad7ec19fae89f4a300417b3781c95cb4f4cee974405bc4a15fef0b87e3356ed"
+      "content_hash": "sha256:ee9b7b8c097b568af50f04d694ab5692bad106386bc5101734927276d243e8b3"
     }
   }
 }

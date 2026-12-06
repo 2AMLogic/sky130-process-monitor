@@ -19,12 +19,15 @@ human notices the diff noise.
 What it checks
 --------------
 Every bullet line inside the marker region that ends in an italic parenthesised
-tag `*(word)*` must use a word `render_plan_body()` actually emits:
-`curated`, `architect`, or `hermit` (allowlist, not a `held` grep -- the next
-invented token is caught too). Suffixes outside the region are prose, not
-generated output, and are ignored; a missing marker is a clear failure rather
-than a silent pass, since a moved or deleted marker would otherwise disable the
-whole guard.
+tag `*(word)*` must be one `render_plan_body()` actually emits: `curated`,
+`architect`, `hermit` or `held`, or a held PR's `held: <reason>` (allowlist,
+not a grep for one known-bad token -- the next invented token is caught too).
+The reason is PR-body free text flattened to one line, so it may itself hold
+parentheses, e.g. `*(held: blocked by #12 (see #9))*`; only its shape is
+checked (non-empty), never its content. Suffixes outside the region are prose,
+not generated output, and are ignored; a missing marker is a clear failure
+rather than a silent pass, since a moved or deleted marker would otherwise
+disable the whole guard.
 """
 import os
 import re
@@ -39,17 +42,31 @@ END_MARKER = "<!-- guide:plan-body:end -->"
 
 # The only italic bullet suffixes `render_plan_body()` (.loom/roles/guide.md)
 # emits; anything else in the generated region is a hand-edit that will churn
-# the next Guide pass.
-ALLOWED_SUFFIXES = {"curated", "architect", "hermit"}
+# the next Guide pass. A held Approved / Operator Attention PR row instead
+# carries a reason, ` *(held: <reason>)*` from approved_hold_suffix(); that
+# form is matched by HELD_REASON rather than the word set.
+ALLOWED_SUFFIXES = {"curated", "architect", "hermit", "held"}
+
+# The `held: <reason>` tag: a non-empty, single-line reason.
+# approved_hold_suffix() never emits `held:` with nothing after it -- an empty
+# reason degrades to the bare ` *(held)*` instead.
+HELD_REASON = re.compile(r"held: \S.*")
 
 # A bullet line whose trailing text is an italic parenthesised tag, e.g.
-# `- **#12**: title *(held)*`. Trailing whitespace tolerated; the tag must sit
-# at end of line -- `*(held)*` mid-sentence is prose, not the generated format.
-_BULLET_SUFFIX = re.compile(r"^- .*\*\(([^()]+)\)\*\s*$")
+# `- **#12**: title *(curated)*`. Trailing whitespace tolerated; the tag must
+# sit at end of line -- `*(curated)*` mid-sentence is prose, not the generated
+# format. The captured text is greedy and may hold parentheses, because a held
+# reason can (`*(held: blocked by #12 (see #9))*`); the greedy `.*` anchors on
+# the last `*(`, so `*(curated)* *(held)*` captures `held`.
+_BULLET_SUFFIX = re.compile(r"^- .*\*\((.+)\)\*\s*$")
 
 
 class MissingMarkerError(ValueError):
     """One of the two plan-body markers is absent from WORK_PLAN.md."""
+
+
+def _is_emitted_suffix(tag):
+    return tag in ALLOWED_SUFFIXES or HELD_REASON.fullmatch(tag) is not None
 
 
 def check_file(text):
@@ -76,13 +93,14 @@ def check_file(text):
     violations = []
     for offset, line in enumerate(region.splitlines()):
         match = _BULLET_SUFFIX.match(line)
-        if match and match.group(1) not in ALLOWED_SUFFIXES:
+        if match and not _is_emitted_suffix(match.group(1)):
             violations.append(
-                "WORK_PLAN.md:%d: bullet suffix *(%s)* is not allowlisted %s -- %s"
+                "WORK_PLAN.md:%d: bullet suffix *(%s)* is not allowlisted; "
+                "accepted grammar: %s, held: <non-empty reason> -- %s"
                 % (
                     first_line + offset,
                     match.group(1),
-                    sorted(ALLOWED_SUFFIXES),
+                    ", ".join(sorted(ALLOWED_SUFFIXES)),
                     line.strip(),
                 )
             )
@@ -110,7 +128,7 @@ class TestRegionExtraction(unittest.TestCase):
     def test_violation_reports_whole_file_line_number(self):
         # Header (1) + blank (2) + intro (3) + blank (4) + start marker (5):
         # the offending bullet is line 6 of the document.
-        text = _fixture("- **#1**: x *(held)*")
+        text = _fixture("- **#1**: x *(urgent)*")
         violations = check_file(text)
         self.assertEqual(1, len(violations))
         self.assertTrue(violations[0].startswith("WORK_PLAN.md:6:"), violations[0])
@@ -136,11 +154,41 @@ class TestSuffixGuard(unittest.TestCase):
         self.assertIn(END_MARKER, text)
         self.assertEqual([], check_file(text))
 
-    def test_held_suffix_fails(self):
+    def test_held_suffix_passes(self):
         text = _fixture("- **#1**: x *(held)*")
+        self.assertEqual([], check_file(text))
+
+    def test_held_with_reason_passes(self):
+        text = _fixture("- **#1**: y *(held: champion merge-risk hold)*")
+        self.assertEqual([], check_file(text))
+
+    def test_held_with_parenthesised_reason_passes(self):
+        text = _fixture("- **#2**: z *(held: blocked by #12 (see #9))*")
+        self.assertEqual([], check_file(text))
+
+    def test_unknown_suffix_with_parentheses_fails(self):
+        # The discriminator for the test above: a parenthesised tag is now
+        # matched and judged, not silently skipped.
+        text = _fixture("- **#2**: z *(urgent (see #9))*")
         violations = check_file(text)
         self.assertEqual(1, len(violations))
-        self.assertIn("*(held)*", violations[0])
+        self.assertIn("*(urgent (see #9))*", violations[0])
+
+    def test_held_after_role_tag_passes(self):
+        text = _fixture(
+            "- **#1**: a *(curated)* *(held)*\n"
+            "- **#2**: b *(hermit)* *(held)*\n"
+            "- **#3**: c *(curated)* *(held: champion merge-risk hold)*"
+        )
+        self.assertEqual([], check_file(text))
+
+    def test_held_with_empty_reason_fails(self):
+        for tag in ("*(held:)*", "*(held: )*"):
+            with self.subTest(tag=tag):
+                violations = check_file(_fixture("- **#1**: x " + tag))
+                self.assertEqual(1, len(violations))
+                self.assertIn(tag, violations[0])
+                self.assertIn("held: <non-empty reason>", violations[0])
 
     def test_any_unknown_suffix_fails(self):
         text = _fixture("- **#2**: y *(urgent)*")
@@ -152,7 +200,8 @@ class TestSuffixGuard(unittest.TestCase):
         text = _fixture(
             "- **#1**: a *(curated)*\n"
             "- **#2**: b *(architect)*\n"
-            "- **#3**: c *(hermit)*"
+            "- **#3**: c *(hermit)*\n"
+            "- **#4**: d *(held)*"
         )
         self.assertEqual([], check_file(text))
 
@@ -164,14 +213,14 @@ class TestSuffixGuard(unittest.TestCase):
             + END_MARKER
             + "\n"
             "## Notes\n\n"
-            "- **#9**: hand-written note *(held)*\n"
+            "- **#9**: hand-written note *(urgent)*\n"
         )
         self.assertEqual([], check_file(text))
 
     def test_prose_held_mention_inside_region_is_not_flagged(self):
         text = _fixture(
             "- **#4**: merge risk (held) for operator decision\n"
-            "- **#5**: status *(held)* until a human reviews it"
+            "- **#5**: status *(urgent)* until a human reviews it"
         )
         self.assertEqual([], check_file(text))
 

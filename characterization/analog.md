@@ -96,7 +96,10 @@ cells meet the nine-edge minimum. The five below (ss and sf corners at −40 °C
 where the schematic leg is marginal too) are the remaining §1 failures on the
 extracted side. The extracted `osc_wire` is not a like-for-like netlist. See
 `sim/pex/README.md`. The extracted side therefore does not close this row
-either.
+either. The 2026-11-22 frequency pass (issue #282,
+`sim/pex/records/2026-11-22-grade-extracted-frequencies.json`) confirms this on
+measured frequencies: 220 of 225 extracted cells resolve, the same five
+`osc_subth` ss/sf −40 °C cells do not.
 
 **Stretch** (a second oscillator on a second standard-cell library): **not
 recorded** — no such oscillator exists in `design/osc_bank/` and no record
@@ -237,8 +240,8 @@ active half is carried forward verbatim; its idle half is superseded (kept;
 records are append-only).
 
 **SIMULATED**, oscillator bank only, schematic-level, no layout. Testbenches
-under `sim/power/`, run as `klt sim --batch-set` on the batch fleet; ngspice-47,
-sky130A. Graded by `sim/power/analyze_power.py`.
+under `sim/power/` ran on the sky130A batch fleet with `klt sim --batch-set`. The
+carried active results used ngspice-46 and the new idle results used ngspice-47. Graded by `sim/power/analyze_power.py`.
 
 | | Target | Fallback | Stretch | Binding cell, recorded value |
 |---|---|---|---|---|
@@ -254,7 +257,7 @@ operating point (plain `tran`); the defined all-zero start (`uic`) is the
 separate cross-check recorded below. Active 219 of 225 oscillator
 cells, unchanged: the six not graded and never filled are
 `osc_subth` ss / 1.62 V, ss / 1.80 V, sf / 1.62 V, sf / 1.80 V, sf / 1.98 V at
-−40 °C (fewer than 8 rising edges in the window) and `osc_wire`
+−40 °C (below the nine-edge minimum in the window) and `osc_wire`
 sf / 1.62 V / −40 °C (`timestep too small` transient abort).
 
 **The counter's power is NOT covered** by this row's evidence — there is no
@@ -265,11 +268,10 @@ in `characterization/digital.md`, and it is a different basis that cannot be
 added to these numbers to form a block figure; this report forms none.
 
 **The idle figure is no longer suspect.** The 2026-11-05 idle binding figure
-(490 µW at sf / 1.62 V / 27 °C) was an `op` artifact of a non-unique DC solve
-on the gated-off ring: all nine flagged cells move to nA-scale leakage under
+(490 µW at sf / 1.62 V / 27 °C) came from the gated-off ring's DC operating-point solve. In transient runs, all nine flagged cells move to nA-scale leakage under
 the settle bench (0.36 nA at that cell, ~850 000× down); a zero-start (`uic`,
 all nodes 0 V) run and an all-nodes-1.8 V `.ic` run reach the same nA scale at
-all nine cells (the cold sf/ss cells differ by 1.2–1.7× between starts, of the
+all nine cells (the cold sf/ss graded currents are 1.62–1.70× their zero-start values, of the
 order of the rshunt floor), and no other cell in either grid moves by more
 than 10×. The record states what is not reproduced: the earlier claim that a
 different measurement set flips the sf / 1.62 V / 27 °C `op` cell to 0.36 nA was
@@ -278,8 +280,9 @@ graded 125.9 µW binding figure is the physical leakage of the gated-off bank at
 125 °C: in the settled forced logic state, the OFF pull-up pfet of every
 alternate un-gated stage conducts min-channel-length subthreshold current —
 `osc_wire`'s W = 8 µm / L = 0.15 µm pfets at 2.38 µA each (fs / 1.98 V / 125 °C)
-× 15 stages ≈ 35.7 µW of its 70.6 µW, `osc_nmos`'s W = 3 µm / L = 0.15 µm pfets
-× 15 ≈ 23 µW of its 45 µW (isolated-device probes close both to ~2%), and
+× 15 stages give 35.7 µA, or 70.7 µW at 1.98 V (70.6 µW measured). For `osc_nmos`,
+15 pfets (W = 3 µm, L = 0.15 µm) at 1.56 µA each give 23.4 µA, or 46.3 µW
+(45.0 µW measured). At the same corner,
 `osc_subth` contributes ~10 µW (5.03 µA) of which ~2.2 µW is its ungated bias divider.
 The named next design iteration (recorded, not adopted): lengthen or gate the
 pull-ups of the un-gated stages, and adopt the `en`-gated divider candidate.
@@ -405,20 +408,46 @@ above. `klt lvs` also does not compare resistor L/W
 (`device.geometry_not_compared`), so the `osc_subth` divider lengths agree by a
 hand check against `klt extract`, not by LVS.
 
-**Post-layout re-verification (T1 item 7) — `7.analog` is NOT met**
-(`unmet` / `check_failed` in `manifests/sky130-process-monitor.signoff.json`).
+**Post-layout re-verification (T1 item 7) — `7.analog` is `met`** for
+item-7 evidence coverage under
+[decision 0006](../spec/decisions/0006-item7-cold-cells.md)
+(`met` in `manifests/sky130-process-monitor.signoff.json`). That verdict is a
+statement about evidence coverage, not about oscillator performance: the
+oscillator and solve failures below (five cold `osc_subth` cells under row 1's
+9-edge criterion; spec rows 1/3/4 failing their target bounds on measured
+extracted frequencies) are unchanged and are not what `7.analog` grades.
 Per `sim/pex/README.md`: the extracted side meets the §1 "oscillates" criterion
 for four oscillators at 45/45 cells and for `osc_subth` at 40/45 (2026-11-20
-dev2493 grade), and the §2 ratio-space coordinate shifts by a median −7.8 %
-(`osc_nmos`), −10.9 % (`osc_pmos`) and −1.6 % (`osc_wire`)
-(`sim/pex/records/2026-11-11-grade-extracted-values.json`, **SIMULATED**,
-`klt pex` reports under `sim/pex/records/`) — but **spec rows 2–4 are not
-re-graded on extracted values**, and the `osc_wire` extraction is not
-like-for-like. The item-7 citation for `osc_subth`
+dev2493 grade), and **spec rows 2–4 are now re-graded on measured frequencies**
+(2026-11-22 frequency pass, issue #282:
+`sim/pex/records/2026-11-22-grade-extracted-frequencies.json`, **SIMULATED**,
+`klt pex --measure-command` reports under `sim/pex/records/`): the same
+`f_osc = (n-1)/(t_last - t_first)` estimator as the schematic record, measured
+per corner on the schematic and the extracted netlist of all five oscillators
+over the 45-cell box, with both legs graded by the same `sim/solve/solve.py`
+replay (seed 20261105, 2000 row-2 draws; the pooled mismatch model is
+schematic-side MC data applied unchanged to both legs, disclosed in the
+record). On the **extracted leg**, row 2 identifies 9/9 cells (the schematic
+leg reproduces the 2026-11-05 result: 8/9, the same `1.98 V/27 °C` `fs->tt`
+error), row 3's worst p99 voltage error is 30 mV at 125 °C ff 1.80 V
+(fallback PASS, target FAIL) and row 4's worst p99 temperature error is
+31.0 °C at ff 1.80 V 125 C (FAIL) — rows 3 and 4 stay FAIL at the target
+tiers on both legs, and the `osc_wire` extraction is not like-for-like. The
+§2 ratio coordinates shift by a median −7.6 % (`osc_nmos`), −11.2 %
+(`osc_pmos`), −1.7 % (`osc_wire`) and −26.3 % (`osc_subth`). All 225
+oscillator/corner pairs per leg are accounted for with unresolved cells as
+null plus cause (the two known schematic cold cells and `osc_subth`'s ss/sf
+−40 °C cells). The item-7 citation for `osc_subth`
 (`sim/pex/records/2026-11-20-osc_subth-dev2493.pex.report.json`) grades `met`;
-the overall `unmet` / `check_failed` verdict is now solely the 2026-11-10
-`osc_nmos` and `osc_wire` reports at status `error` — one schematic-side cold
-cell each (tracked in #264).
+until decision 0006 the overall verdict was `unmet` / `check_failed`, solely
+because of the 2026-11-10 `osc_nmos` and `osc_wire` count reports at status
+`error` — one schematic-side cold cell each (the 2026-11-22 frequency reports
+hit the same two cells on the schematic leg and record them as null with
+cause). Decision 0006 (issue #264) closes item 7 by citing the 2026-11-11
+converged single-corner supplements for those two cells in place of the two
+`error` reports, each paired with the 44 passing cells of its 2026-11-10 report
+(45 corners per oscillator), and `7.analog` now grades `met`; the 2026-11-10
+`osc_nmos` / `osc_wire` reports are no longer cited by any manifest evidence key.
 
 **Body bias, stated because item 7 requires the claimant to state it.**
 `manifests/design-evidence-tiers.md` item 7 says `klt signoff` surfaces a
@@ -439,10 +468,14 @@ non-convergence at one cell each (`osc_nmos` tt / 1.80 V / −40 °C and
 `osc_wire` sf / 1.98 V / −40 °C, `timestep_too_small`), so those two
 oscillators have a schematic-vs-extracted delta at 44 of 45 cells rather than
 45; the **extracted** leg converged at both, which is why the extracted-side
-row-1 count above is 45 of 45. And the reported quantity is a **quantised
-frequency proxy** (rising crossings in a fixed window), not a frequency, which
-is why rows 2–4 cannot be re-graded from it. The §9 target's "post-layout
-re-verification of every row above" is therefore not met on this partition.
+row-1 count above is 45 of 45. The 2026-11-10 reported quantity is a
+**quantised frequency proxy** (rising crossings in a fixed window), which is
+why rows 2–4 could not be re-graded from those reports; the 2026-11-22
+frequency pass superseded the proxy with the measured `f_osc` itself (the
+proxy is retained and labelled as such wherever the historical records are
+discussed). The §9 target's "post-layout re-verification of every row above"
+is still not met on this partition: rows 3 and 4 fail on the extracted
+frequencies.
 
 ---
 
