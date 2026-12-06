@@ -5,6 +5,12 @@ role. Newest first.
 
 ## Entries
 
+### 2026-12-06
+
+- **PR #404**: chore(loom): resync installed Loom to v0.20.95
+- **PR #295**: fix: settle row 7 idle power with transient-settle benches; add en-gated osc_subth divider candidate
+- **Issue #279** (closed): Spec row 7 idle power: settle the nine suspect gated-off operating points (osc_nmos, osc_wire) and study an en-gated osc_subth bias divider
+
 ### 2026-12-05
 
 - **PR #402**: chore(loom): resync installed Loom to v0.20.92
