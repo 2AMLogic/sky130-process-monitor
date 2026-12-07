@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Row 7 (active and idle power) grading from `klt sim` reports (issue #29). Pure stdlib. SIMULATED.
 
-    analyze_power.py extract REPORT.json[.gz]... [-o power_table.json] [--carry-active PRIOR_TABLE.json]
+    analyze_power.py extract REPORT.json[.gz]... -o power_table.json [--carry-active PRIOR_TABLE.json]
     analyze_power.py grade power_table.json [--json OUT]
     analyze_power.py cand-idle CAND_IDLE_REPORT.json UNGATED_POWER_TABLE.json -o cand_idle.json   (issue #279 candidate)
     analyze_power.py cand-ab ACTIVE_REPORT.json GATED_REPORT.json -o cand_ab.json                 (issue #279 candidate)
@@ -20,6 +20,7 @@ and no counter number is folded into any pass/fail here.
   * Spec row 7: active target < 100 uW, fallback < 500 uW, stretch < 20 uW; idle < 1 uW, < 10 uW, < 100 nW.
     Cells not gradable make the row INCOMPLETE; the row is never reported PASS with ungraded cells.
 """
+import argparse
 import json
 import os
 import sys
@@ -215,37 +216,79 @@ def grade(tab):
     return out
 
 
-def main(a):
-    if len(a) >= 3 and a[1] == "extract" and "-o" in a:
-        i = a.index("-o")
-        carry = a[a.index("--carry-active") + 1] if "--carry-active" in a else None
-        paths = [x for x in a[2:i] if x != "--carry-active" and x != carry]
-        json.dump(extract(paths, carry), open(a[i + 1], "w"), indent=1, sort_keys=True)
+def _command_parsers():
+    """One argparse parser per subcommand, keyed by name (issue #408).
+
+    Standalone parsers rather than add_subparsers on purpose: `extract` must take reports on BOTH sides
+    of `-o OUT` with `--carry-active` anywhere among them, and an argparse subparser cannot intermix a
+    nargs='+' positional with optionals -- a report after `-o OUT` comes back as "unrecognized
+    arguments", and parse_intermixed_args() refuses subparsers outright. Standalone parsers
+    parse_intermixed_args() handles fine (the #285 construction in sensitivity/analyze.py), so every
+    supplied report reaches the extraction in the order it was named.
+    """
+    ps = {}
+    p = argparse.ArgumentParser(prog="analyze_power.py extract", allow_abbrev=False,
+                                description="extract: klt sim reports -> power table (oscillator bank only).")
+    p.add_argument("reports", nargs="+", metavar="REPORT.json[.gz]", help="klt sim report(s), in order")
+    p.add_argument("-o", dest="out", metavar="power_table.json", required=True, help="output table (JSON)")
+    p.add_argument("--carry-active", metavar="PRIOR_TABLE.json", default=None,
+                   help="carry this prior table's active rows verbatim (issue #279 idle-only re-run)")
+    ps["extract"] = p
+    g = argparse.ArgumentParser(prog="analyze_power.py grade", allow_abbrev=False,
+                                description="grade: row-7 verdicts from a power table.")
+    g.add_argument("table", metavar="power_table.json", help="analyze_power.py extract output")
+    g.add_argument("--json", metavar="OUT.json", default=None, help="also write the verdict to this file")
+    ps["grade"] = g
+    c = argparse.ArgumentParser(prog="analyze_power.py cand-idle", allow_abbrev=False,
+                                description="cand-idle: the gated candidate's idle grid beside the ungated design (issue #279).")
+    c.add_argument("report", metavar="CAND_IDLE_REPORT.json")
+    c.add_argument("table", metavar="UNGATED_POWER_TABLE.json", help="analyze_power.py extract output")
+    c.add_argument("-o", dest="out", metavar="cand_idle.json", required=True, help="output (JSON)")
+    ps["cand-idle"] = c
+    b = argparse.ArgumentParser(prog="analyze_power.py cand-ab", allow_abbrev=False,
+                                description="cand-ab: A/B of the ungated and gated osc_subth (issue #279).")
+    b.add_argument("active", metavar="ACTIVE_REPORT.json", help="the ungated (unchanged) design")
+    b.add_argument("gated", metavar="GATED_REPORT.json", help="the gated candidate")
+    b.add_argument("-o", dest="out", metavar="cand_ab.json", required=True, help="output (JSON)")
+    ps["cand-ab"] = b
+    return ps
+
+
+def main(argv):
+    parsers = _command_parsers()
+    command = argv[1] if len(argv) > 1 else None
+    if command in ("-h", "--help"):
+        print(__doc__)
         return 0
-    if len(a) >= 5 and a[1] == "cand-idle" and "-o" in a:
-        with open(a[3]) as f:
-            r = cand_idle(a[2], json.load(f))
-        json.dump(r, open(a[a.index("-o") + 1], "w"), indent=1, sort_keys=True)
-        return 0
-    if len(a) >= 5 and a[1] == "cand-ab" and "-o" in a:
-        json.dump(cand_ab(a[2], a[3]), open(a[a.index("-o") + 1], "w"), indent=1, sort_keys=True)
-        return 0
-    if len(a) >= 3 and a[1] == "grade":
-        with open(a[2]) as f:
+    if command not in parsers:
+        sys.exit(__doc__)
+    args = parsers[command].parse_intermixed_args(argv[2:])
+    if command == "grade":
+        with open(args.table) as f:
             table = json.load(f)
         try:
             r = grade(table)
         except ValueError as exc:
             print(exc, file=sys.stderr)
             return 1
-        if "--json" in a:
-            json.dump(r, open(a[a.index("--json") + 1], "w"), indent=1, sort_keys=True)
+        if args.json is not None:
+            with open(args.json, "w") as f:
+                json.dump(r, f, indent=1, sort_keys=True)
         for k in ("active", "idle"):
             d = r[k]
             print(k, "cells %d/%d" % (d["cells_graded"], d["cells_expected"]), "worst uW", d.get("worst_uW"), "at", d.get("binding_cell"),
                   "| target", d["target"], "| fallback", d["fallback"], "| stretch", d["stretch"])
         return 0
-    sys.exit(__doc__)
+    if command == "extract":
+        data = extract(args.reports, args.carry_active)
+    elif command == "cand-idle":
+        with open(args.table) as f:
+            data = cand_idle(args.report, json.load(f))
+    else:
+        data = cand_ab(args.active, args.gated)
+    with open(args.out, "w") as f:
+        json.dump(data, f, indent=1, sort_keys=True)
+    return 0
 
 
 if __name__ == "__main__":

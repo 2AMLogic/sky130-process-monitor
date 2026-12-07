@@ -4,10 +4,12 @@ The subject is the ONE thing the power grader decides on its own data: which act
 That must be the #8 rule and nothing else — a cell the #8 frequency surface records as MISSING must not
 have its mean supply current folded into the row-7 "worst oscillator, worst cell" binding figure.
 """
+import filecmp
 import importlib.util
 import json
 import os
 import shutil
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -258,6 +260,170 @@ class Issue295CandidateAnalysis(unittest.TestCase):
         self.assertEqual(nom["gated"]["vbp_settled_by"], "5n")  # 0.995 is within 1%, 0.5 is not
         self.assertTrue(r["sf|1.80|-40"]["pair"].startswith("MISSING"))
         self.assertIsNone(r["sf|1.80|-40"]["f_ratio_gated_over_ungated"])
+
+
+# The CLI layer is exercised end-to-end, exactly as documented (`python3 -I
+# sim/power/analyze_power.py ...` from the repo root), because the bug these tests regress lived in the
+# option parsing itself: the hand-written dispatcher took `paths = a[2:i]` up to the first `-o`, so a
+# report named after `-o OUT` was silently dropped while the command exited 0 -- and next to
+# `--carry-active` the 225 carried rows made the truncated extraction look complete (issue #408).
+
+REPO = os.path.dirname(os.path.dirname(HERE))
+
+
+def _run_cli(*args):
+    """Run analyze_power.py the documented way (python3 -I, repo root); return (exit status, output)."""
+    p = subprocess.run([sys.executable, "-I", os.path.join(HERE, "analyze_power.py")] + list(args),
+                       cwd=REPO, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, universal_newlines=True)
+    return p.returncode, p.stdout
+
+
+def _prior_table(path, process="ff"):
+    """A prior power table carrying ONE active row at `process`, to be carried by --carry-active."""
+    with open(path, "w") as f:
+        json.dump({"kind": "SIMULATED",
+                   "rows": [{"kind": "active", "osc": "osc_hd", "process": process, "vdd": 1.98,
+                             "temp_c": -40, "i_a": 8.8e-4, "unit_status": "pass"}],
+                   "environment": []}, f)
+    return path
+
+
+class CommandLineTests(unittest.TestCase):
+    """Regression tests for the command-line layer (issue #408)."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls._tmp = tempfile.TemporaryDirectory(prefix="analyze-power-cli-")
+
+    @classmethod
+    def tearDownClass(cls):
+        cls._tmp.cleanup()
+
+    def _out(self, name):
+        return os.path.join(self._tmp.name, name)
+
+    def _reports(self, specs):
+        """Synthetic active reports, one oscillator and process each; specs = [(osc, process), ...]."""
+        paths = []
+        for n, (osc, proc) in enumerate(specs):
+            path = self._out("r%d.json" % n)
+            with open(path, "w") as f:
+                json.dump(report(cells={(proc, 1.80, 27): 20}, osc=osc), f)
+            paths.append(path)
+        return paths
+
+    def _table(self, path):
+        with open(path) as f:
+            return json.load(f)
+
+    def _assert_usage_error(self, argv, out_path):
+        """A usage error: non-zero exit, `usage:` on the output, no traceback, nothing written."""
+        rc, out = _run_cli(*argv)
+        self.assertNotEqual(rc, 0, "%r exited 0" % (argv,))
+        self.assertIn("usage:", out)
+        self.assertNotIn("Traceback", out)
+        self.assertFalse(os.path.exists(out_path), "%r wrote a file despite failing" % (argv,))
+
+    def test_report_after_the_output_option_contributes(self):
+        a, b = self._reports([("osc_hd", "tt"), ("osc_wire", "ss")])
+        rc, out = _run_cli("extract", a, "-o", self._out("after.json"), b)
+        self.assertEqual(rc, 0, out)
+        rc, out = _run_cli("extract", a, b, "-o", self._out("before.json"))
+        self.assertEqual(rc, 0, out)
+        self.assertTrue(filecmp.cmp(self._out("after.json"), self._out("before.json"), shallow=False),
+                        "the output must not depend on where -o sits among the reports")
+        after = self._table(self._out("after.json"))
+        self.assertEqual([e["report"] for e in after["environment"]], [a, b],
+                         "every supplied report must contribute, in the order supplied")
+        self.assertEqual([(r["osc"], r["process"]) for r in after["rows"]],
+                         [("osc_hd", "tt"), ("osc_wire", "ss")])
+
+    def test_carry_active_on_either_side_of_the_reports(self):
+        a, b = self._reports([("osc_hd", "tt"), ("osc_wire", "ss")])
+        prior = _prior_table(self._out("prior.json"))
+        for name, argv in (("carry_first.json", ("extract", "--carry-active", prior, a, b, "-o", self._out("carry_first.json"))),
+                           ("carry_last.json", ("extract", a, b, "--carry-active", prior, "-o", self._out("carry_last.json"))),
+                           ("carry_mid.json", ("extract", a, "--carry-active", prior, "-o", self._out("carry_mid.json"), b))):
+            with self.subTest(argv=argv):
+                rc, out = _run_cli(*argv)
+                self.assertEqual(rc, 0, out)
+                self.assertTrue(filecmp.cmp(self._out("carry_first.json"), self._out(name), shallow=False),
+                                "%s differs: the --carry-active position or a report after -o changed the table" % name)
+        tab = self._table(self._out("carry_first.json"))
+        self.assertEqual([e["report"] for e in tab["environment"]], [a, b],
+                         "the reports named after -o never reached extract()")
+        self.assertEqual([(r["kind"], r["osc"], r["process"]) for r in tab["rows"]],
+                         [("active", "osc_hd", "tt"), ("active", "osc_wire", "ss"), ("active", "osc_hd", "ff")],
+                         "both reports' cells, then the prior table's active rows carried verbatim")
+
+    def test_extract_requires_at_least_one_report(self):
+        # The old dispatcher exited 0 with a table of carried rows only (no report at all).
+        prior = _prior_table(self._out("prior.json"))
+        self._assert_usage_error(("extract", "--carry-active", prior, "-o", self._out("empty.json")),
+                                 self._out("empty.json"))
+        self._assert_usage_error(("extract", "-o", self._out("bare.json")), self._out("bare.json"))
+
+    def test_unknown_flag_is_a_usage_error(self):
+        # `grade TABLE --jsonn OUT` used to exit 0, print the verdict and write nothing.
+        table = os.path.join(HERE, "records", "2026-11-21-power-table.json")
+        self._assert_usage_error(("grade", table, "--jsonn", self._out("typo.json")), self._out("typo.json"))
+        a, _ = self._reports([("osc_hd", "tt"), ("osc_wire", "ss")])
+        # allow_abbrev=False: a prefix of --carry-active is not accepted either
+        self._assert_usage_error(("extract", a, "--carry", self._out("x.json"), "-o", self._out("abbrev.json")),
+                                 self._out("abbrev.json"))
+
+    def test_a_missing_option_value_is_a_usage_error(self):
+        # `extract REPORT -o` used to die with an IndexError traceback.
+        a, _ = self._reports([("osc_hd", "tt"), ("osc_wire", "ss")])
+        self._assert_usage_error(("extract", a, "-o"), self._out("none.json"))
+        self._assert_usage_error(("extract", a, "--carry-active"), self._out("none.json"))
+        table = os.path.join(HERE, "records", "2026-11-21-power-table.json")
+        self._assert_usage_error(("grade", table, "--json"), self._out("none.json"))
+
+    def test_help_prints_usage_and_exits_zero(self):
+        # `--help` used to exit 1 with the docstring as the error text.
+        for argv in (("--help",), ("-h",), ("extract", "--help"), ("grade", "-h"),
+                     ("cand-idle", "--help"), ("cand-ab", "--help")):
+            with self.subTest(argv=argv):
+                rc, out = _run_cli(*argv)
+                self.assertEqual(rc, 0, out)
+                self.assertIn("analyze_power.py", out)
+                self.assertNotIn("Traceback", out)
+        rc, out = _run_cli("extract", "--help")
+        self.assertIn("usage: analyze_power.py extract", out)
+        self.assertIn("--carry-active PRIOR_TABLE.json", out)
+        rc, out = _run_cli("cand-idle", "--help")
+        self.assertIn("usage: analyze_power.py cand-idle", out)
+        self.assertIn("CAND_IDLE_REPORT.json", out)
+        self.assertIn("UNGATED_POWER_TABLE.json", out)
+
+    def test_an_unknown_command_exits_nonzero(self):
+        for argv in ((), ("grades", self._out("x.json")), ("extract--", self._out("x.json"))):
+            with self.subTest(argv=argv):
+                rc, out = _run_cli(*argv)
+                self.assertNotEqual(rc, 0)
+                self.assertNotIn("Traceback", out)
+
+    def test_documented_invocations_reproduce_the_committed_records(self):
+        # records/2026-11-21-idle-settle.md:214-216 on the committed gz reports. Each record ends in `}`
+        # with no trailing newline (json.dump, indent=1, sort_keys=True), so this pins the exact bytes.
+        rec = os.path.join(HERE, "records")
+        rep = os.path.join(rec, "reports")
+        for argv, name in ((("cand-idle", os.path.join(rep, "gated_subth_idle.json.gz"),
+                            os.path.join(rec, "2026-11-21-power-table.json"), "-o", self._out("ci.json")),
+                            "2026-11-23-cand-idle.json"),
+                           (("cand-ab", os.path.join(rep, "active_osc_subth_cells.json.gz"),
+                             os.path.join(rep, "gated_subth_active_cells.json.gz"), "-o", self._out("ca.json")),
+                            "2026-11-23-cand-ab.json"),
+                           (("grade", os.path.join(rec, "2026-11-21-power-table.json"),
+                             "--json", self._out("g21.json")), "2026-11-21-power-grade.json"),
+                           (("grade", os.path.join(rec, "2026-11-05-power-table-complete.json"),
+                             "--json", self._out("g05.json")), "2026-11-05-power-grade-complete.json")):
+            with self.subTest(record=name):
+                rc, out = _run_cli(*argv)
+                self.assertEqual(rc, 0, out)
+                self.assertTrue(filecmp.cmp(argv[-1], os.path.join(rec, name), shallow=False),
+                                "%s is no longer reproduced byte for byte" % name)
 
 
 if __name__ == "__main__":
