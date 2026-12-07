@@ -3,7 +3,6 @@
   "description": "Loom-managed workspace with AI development orchestration",
   "private": true,
   "scripts": {
-    "worktree:return": "./.loom/scripts/worktree-return.sh",
     "check:ci": "npm run test && npm run lint",
     "check:all": "npm run test && npm run lint",
     "test": "set -efu; files=$(git ls-files '*.py' | grep -E '(^|/)test_[^/]+\\.py$' | grep -vE '^(\\.loom|\\.claude|\\.agents|verification/readout)/'); for f in $files; do echo \"+ python3 -I $f\" >&2; python3 -I \"$f\"; done",
