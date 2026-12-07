@@ -253,13 +253,13 @@
         "command": null,
         "kind": "generic",
         "check_status": "pass",
-        "content_hash": "sha256:e5b608489b28dacf2e6353ab07567192ce84419603773710a66d7da2cfadc4b9",
+        "content_hash": "sha256:f365ff8f5094b547fc6e1751dec8077e5b8faa263a4be9406ed91dd147ede593",
         "input_verified": true,
         "exit_status": 0,
         "artifact_binding": {
           "t1_item": 2,
           "path": null,
-          "content_hash": "sha256:e5b608489b28dacf2e6353ab07567192ce84419603773710a66d7da2cfadc4b9",
+          "content_hash": "sha256:f365ff8f5094b547fc6e1751dec8077e5b8faa263a4be9406ed91dd147ede593",
           "input_verified": true,
           "members": [
             {
@@ -275,7 +275,7 @@
                 "path": "layout/gen/check_connectivity.py",
                 "scope": "repo"
               },
-              "content_hash": "sha256:5fe180dbc6ac476303ca638d697d3c13067c7aed705b340505a29a7bfbe78316",
+              "content_hash": "sha256:8c4092a3776a73c8d5df2567fff5e3de17856d3299635355311aedb3e8868f42",
               "status": "verified"
             },
             {
@@ -283,7 +283,15 @@
                 "path": "layout/gen/gen_osc_bank.py",
                 "scope": "repo"
               },
-              "content_hash": "sha256:b14e2ad656074401c41e6775d36da0499db8ada016cc8e265e37d15e465a1f79",
+              "content_hash": "sha256:4247a4aa5c8e03f652d7a7bcaab6cd7e978648c409239b5885b3cb370a2de07a",
+              "status": "verified"
+            },
+            {
+              "path": {
+                "path": "layout/gen/mim_cap.py",
+                "scope": "repo"
+              },
+              "content_hash": "sha256:45edd8689cd46e25cd4cf56125528dd222e2520dff8b0060e237be237704e2f1",
               "status": "verified"
             },
             {
@@ -292,6 +300,14 @@
                 "scope": "repo"
               },
               "content_hash": "sha256:f2e0c463cb6f3b1756c9305cd6480b021965d4d96339db3cd1eb6c6d3c347ef6",
+              "status": "verified"
+            },
+            {
+              "path": {
+                "path": "layout/gen/osc_wire_load_model.json",
+                "scope": "repo"
+              },
+              "content_hash": "sha256:35b9265159ab8bb419b9a91ac0a734f79c55d5655902130d8400920caad3fed7",
               "status": "verified"
             },
             {
@@ -307,7 +323,7 @@
                 "path": "layout/osc_bank.gds",
                 "scope": "repo"
               },
-              "content_hash": "sha256:625c8ff90f34c6fac7a88339d2c10ad5925da02e118eb6a15a6539c11e05bf29",
+              "content_hash": "sha256:838d0a8ccde14d5162b24050e96718e14e57c8c7a6f206d72eb6ce117c3f2d5a",
               "status": "verified"
             },
             {
@@ -319,18 +335,18 @@
               "status": "verified"
             }
           ],
-          "summary": "T1 item 2 (Layout): 11/11 attestation checks passed (klt signoff --attest)",
+          "summary": "T1 item 2 (Layout): 13/13 attestation checks passed (klt signoff --attest)",
           "source": "layout/osc_bank.gds",
           "attestation": {
             "producer": "klt signoff --attest",
             "inventory_schema_version": 1,
-            "check_count": 11,
-            "passed_count": 11,
+            "check_count": 13,
+            "passed_count": 13,
             "description": "Analog partition layout: the two checks that back layout/osc_bank.gds beyond klt's own stream checks -- byte-identical regeneration from layout/gen/gen_osc_bank.py, and the net-connectivity sanity check (not LVS; that is issue #26)."
           },
           "regeneration": {
             "generator": "python3 layout/gen/gen_osc_bank.py -o <scratch>/osc_bank.gds",
-            "regenerated_hash": "sha256:e5b608489b28dacf2e6353ab07567192ce84419603773710a66d7da2cfadc4b9",
+            "regenerated_hash": "sha256:f365ff8f5094b547fc6e1751dec8077e5b8faa263a4be9406ed91dd147ede593",
             "executed_by_klt": false
           }
         }
@@ -390,7 +406,7 @@
         "command": null,
         "kind": "drc",
         "check_status": "clean",
-        "content_hash": "sha256:625c8ff90f34c6fac7a88339d2c10ad5925da02e118eb6a15a6539c11e05bf29",
+        "content_hash": "sha256:838d0a8ccde14d5162b24050e96718e14e57c8c7a6f206d72eb6ce117c3f2d5a",
         "input_verified": true,
         "exit_status": 0,
         "coverage": {
@@ -402,6 +418,7 @@
             "67/5",
             "67/16",
             "68/5",
+            "68/13",
             "68/16",
             "81/4",
             "83/44",
@@ -411,10 +428,6 @@
           ],
           "rules_skipped": [
             "areaid_re.ongrid.1",
-            "capm.enclosing.via3.1",
-            "capm.separation.via3.1",
-            "capm.space.1",
-            "capm.width.1",
             "capm2.enclosing.via4.1",
             "capm2.separation.via4.1",
             "capm2.space.1",
@@ -427,27 +440,8 @@
             "hvntm.ongrid.1",
             "hvtr.angle.1",
             "hvtr.ongrid.1",
-            "met2.enclosing.via2.1",
-            "met2.enclosing_adjacent.via2.1",
-            "met3.angle.1",
-            "met3.area.1",
-            "met3.enclosing.capm.1",
-            "met3.enclosing.via2.1",
-            "met3.enclosing.via3.1",
-            "met3.enclosing_adjacent.via3.1",
-            "met3.holes_area.1",
-            "met3.ongrid.1",
-            "met3.space.1",
-            "met3.width.1",
-            "met4.angle.1",
-            "met4.area.1",
             "met4.enclosing.capm2.1",
-            "met4.enclosing.via3.1",
             "met4.enclosing.via4.1",
-            "met4.holes_area.1",
-            "met4.ongrid.1",
-            "met4.space.1",
-            "met4.width.1",
             "met5.angle.1",
             "met5.area.1",
             "met5.enclosing.via4.1",
@@ -477,14 +471,6 @@
             "urpm.width.1",
             "vhvi.angle.1",
             "vhvi.ongrid.1",
-            "via2.angle.1",
-            "via2.ongrid.1",
-            "via2.space.1",
-            "via2.width.1",
-            "via3.angle.1",
-            "via3.ongrid.1",
-            "via3.space.1",
-            "via3.width.1",
             "via4.angle.1",
             "via4.ongrid.1",
             "via4.space.1",
@@ -951,7 +937,7 @@
           "status": "met",
           "reason": null,
           "content_hash": "sha256:625c8ff90f34c6fac7a88339d2c10ad5925da02e118eb6a15a6539c11e05bf29",
-          "input_verified": true
+          "input_verified": false
         }
       ],
       "citations": [
@@ -1121,7 +1107,7 @@
           "kind": "pex",
           "check_status": "pass",
           "content_hash": "sha256:625c8ff90f34c6fac7a88339d2c10ad5925da02e118eb6a15a6539c11e05bf29",
-          "input_verified": true,
+          "input_verified": false,
           "exit_status": 0,
           "pex_inputs": [
             {

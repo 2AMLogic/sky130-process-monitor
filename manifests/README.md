@@ -62,6 +62,15 @@ checklist: the `klt signoff` input and its committed output.
   multi-member item-11 citation shape, 2AMLogic/klayout-tools#5597).
   The T2-T4 tier rows read `unmet` / `tier_not_supported` (the grader does
   not grade those tiers). Never hand-edit it.
+  **`7.analog`'s five citations all read `input_verified: false`** since issue #26
+  replaced the oscillator-bank stream: the grader compares each PEX report's
+  `provenance.input.content_hash` — the layout it was extracted from — with the
+  committed `layout/osc_bank.gds`, and none of the five was extracted from it. Four
+  already described earlier streams; the fifth (`2026-11-20-osc_subth-dev2493`) was
+  bound to the stream #26 replaced. The row stays `met` on the reports' own recorded
+  status, which the grader does not tie to the current layout. A `klt pex` re-run on
+  the current stream is tracked in #282. The same applies
+  to the five `erc/osc_*.report.json` (uncited, `erc/README.md`).
 
 ## Regenerate
 
@@ -159,11 +168,11 @@ any change.
   `layout/gen/requirements.txt` and, for the regeneration, the sky130A PDK); CI re-hashes the
   stream and the inventory, re-hashes every `inputs` member, re-runs klt's own three stream
   checks, re-compares the recorded regeneration claim and carries the committed outcome of the
-  commands. `inputs` (issue #362, needs `klayout-tools>=0.10.0`) pins the two scripts and the four
-  repo files they read, so a generator-only edit reports `drifted` (exit 3) instead of passing
+  commands. `inputs` (issue #362, needs `klayout-tools>=0.10.0`) pins both entrypoints and their
+  repository dependencies, including the MiM sizing module and model, so a generator-only edit reports `drifted` (exit 3) instead of passing
   green. The envelope binds an input *set*, so both the manifest's `2.analog` `content_hash` and
   the workflow's `--regenerated-hash` literal are the envelope's `provenance.input.content_hash`
-  (the set digest over the stream and the six inputs, printed by the attestation as its `manifest
+  (the set digest over the stream and the inventoried inputs, printed by the attestation as its `manifest
   entry`) — not the bare stream hash, which grades `unmet` / `stale_artifact`. Re-pin both after
   every item-2 re-attest, not only after a new stream. `--generator` / `--regenerated-hash` are
   echoed, never run, and `provenance.regeneration` is part of what `--check` compares, so CI's
