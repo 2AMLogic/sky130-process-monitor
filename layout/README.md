@@ -101,7 +101,7 @@ not measurements.
   the model gives **100.039 fF** (ngspice, tt, nominal geometry; the neighbouring grid points give
   99.898 and 100.181 fF). `klt extract` writes each as a fixed-value card of **100.748 fF**: the deck's
   law has no `m3_dw` term, so it evaluates the drawn 6.910 µm as the effective side. The two differ by
-  0.7 %. One load per stage, on the node its wire resistor drives — the next stage's gate, `out` for
+  0.7 % (filed: 2AMLogic/klayout-tools#9295). One load per stage, on the node its wire resistor drives — the next stage's gate, `out` for
   the last one — in two staggered columns left of the feed column.
 - `osc_subth` bias divider (issue #109): `Rb0` (vbp–vdd) and `Rb1` (vss–vbp) are two
   `sky130_fd_pr__res_high_po_0p35` poly serpentines (W 0.35 µm; 8 runs / L 270 µm and 34 runs / L 1360 µm), stacked

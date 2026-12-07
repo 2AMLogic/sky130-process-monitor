@@ -50,7 +50,7 @@ A `clean` status does **not** mean these are checked. `klt signoff` grades on `s
   either.
 - **The native deck does not check the MiM caps.** `sky130A.lydrc` keeps its `capm.*` rules in the FEOL section, which
   the deck hard-wires off (`FEOL = false`; a patched copy with it on aborts), so `klt drc --engine klayout` cannot run
-  them. As a one-off cross-check the eight `capm.*` rules of `sky130A_mr.drc` (`capm.1`, `2a`, `2b`, `2b_a`, `3`, `4`,
+  them (filed: 2AMLogic/klayout-tools#9294). As a one-off cross-check the eight `capm.*` rules of `sky130A_mr.drc` (`capm.1`, `2a`, `2b`, `2b_a`, `3`, `4`,
   `5`, `11`) were transcribed by hand onto `klayout.db` region operations and run on the `osc_wire` cell of this
   stream: all clean at the drawn 8 µm column pitch, 0.90 µm column gap and 0.14 µm enclosures. That script is not
   committed and the result is not cited.

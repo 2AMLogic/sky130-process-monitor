@@ -125,7 +125,7 @@ subcircuit); that form is not committed.
   > `reference.form: "subckt-call"` together with `reference.deck`, which rewrites it for the deck's resistor classes)
 
   The hint's remedy is what the request already carries, so this is the ingestion gap the curator recorded, not a
-  request error. Closing `4.analog` for this cell needs that gap resolved (or a sanctioned reference form for the
+  request error (filed: 2AMLogic/klayout-tools#9293). Closing `4.analog` for this cell needs that gap resolved (or a sanctioned reference form for the
   model-only `R` cards) and a check of how the comparer treats the drawn MiM loads against the ideal `C` cards
   (0.7 % apart at tt by the two laws above); `osc_subth` needs its own comparison. The item-1 netlists and the
   ratified criteria remain the comparison authority; nothing here is cited as `4.analog`.
