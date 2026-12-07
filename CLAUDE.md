@@ -69,7 +69,8 @@ path with a counter readout — designed and verified by AI agents.
 - **Item 2 (analog) hash-pins the layout generator's inputs.** The `inputs` of
   `attest/item2_analog.json` — `layout/gen/gen_osc_bank.py`,
   `layout/gen/check_connectivity.py`, `layout/gen/osc_subth_divider.json`,
-  `layout/gen/pdk_cells.json`, `sim/pdk.json` and `design/osc_bank/gen_schematics.py`
+  `layout/gen/mim_cap.py`, `layout/gen/osc_wire_load_model.json`, `layout/gen/pdk_cells.json`,
+  `sim/pdk.json` and `design/osc_bank/gen_schematics.py`
   — are hashed into `evidence/item2_analog.json`'s input-set digest (issue
   #362), so an edit to any of them turns T1 item 2 `drifted` even when the
   GDS stays byte-identical. Follow the two-pass recipe in

@@ -1,0 +1,15 @@
+{
+  "schema": "klt.lvs.request/1",
+  "portable_paths": true,
+  "layout": {
+    "netlist": "osc_wire.layout.spice",
+    "deck": "sky130",
+    "top": "osc_wire"
+  },
+  "reference": {
+    "netlist": "../design/osc_bank/osc_wire.spice",
+    "top": "osc_wire",
+    "form": "subckt-call",
+    "deck": "sky130"
+  }
+}

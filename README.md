@@ -102,11 +102,10 @@ verdict — every one of them *simulated*:
   FAIL; only the row-2 slow/fast *fallback* passes
   ([`sim/solve/records/2026-11-05-rows1-4.md`](sim/solve/records/2026-11-05-rows1-4.md)).
 - *layout DRC/LVS-clean* — **partial.** Both streams are DRC-clean under the
-  curated `sky130` deck, but the PDK-native deck reports 562 violations on the
+  curated `sky130` deck, but the PDK-native deck reports 566 violations on the
   analog stream ([`drc/README.md`](drc/README.md)), and LVS closes on the
-  digital partition only — `4.analog` stays unmet because `osc_wire` and
-  `osc_subth` match reduced references, not the item-1 netlists
-  ([`lvs/README.md`](lvs/README.md)).
+  digital partition only — `4.analog` stays unmet because neither `osc_wire`
+  nor `osc_subth` matches its item-1 netlist yet ([`lvs/README.md`](lvs/README.md)).
 - *post-layout re-verification* — **T1 item 7 met on both partitions; analog
   spec targets failing on extracted netlists.** The SDF re-run above covers
   `7.digital`. On the analog partition, `klt signoff` grades `7.analog` `met`
@@ -279,7 +278,7 @@ done
 Add `--rerun` to re-run the engine instead of re-hashing. A `match` means the
 committed report still describes the committed input; it is **not** a clean
 verdict. What the verdicts do and do not cover — the curated deck versus the
-PDK-native deck's 562 analog violations, and why `4.analog` stays unmet — is in
+PDK-native deck's 566 analog violations, and why `4.analog` stays unmet — is in
 [`drc/README.md`](drc/README.md) and [`lvs/README.md`](lvs/README.md).
 
 **7 — tier verdict and repo-hygiene attestation** (needs only `uv`; the pin is

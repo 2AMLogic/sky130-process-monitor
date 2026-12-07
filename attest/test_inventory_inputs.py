@@ -72,8 +72,8 @@ is picked up without touching this test.
 
 For item 2 no list is hardcoded either: the test parses each entrypoint with `ast` and
 follows the two read shapes these scripts use -- `open(os.path.join(<anchor>, ...))`
-not in a write mode, and `importlib.util.spec_from_file_location(..., os.path.join(<anchor>,
-...))` -- where `<anchor>` is a name the module builds from `__file__` through
+in read mode (including `open(path or os.path.join(...))`), and
+`importlib.util.spec_from_file_location(..., os.path.join(<anchor>, ...))` -- where `<anchor>` is a name the module builds from `__file__` through
 `os.path.dirname` / `os.path.abspath` (`HERE`, `REPO`) or such an expression inline. A
 join on any other base (the external PDK root the generator resolves from `sim/pdk.json`,
 an argv path) is not a repository file and is skipped; a module loaded by path is walked
@@ -309,9 +309,13 @@ def _script_reads(script_rel):
         if kind is None:
             continue
         for arg in node.args:
-            path = _joined_repo_path(arg, anchors)
-            if path and path != script_rel:
-                if kind == "import" or path not in reads:
+            # A caller-supplied path can fall back to a repository input.
+            candidates = [arg]
+            if isinstance(arg, ast.BoolOp) and isinstance(arg.op, ast.Or):
+                candidates = arg.values
+            for candidate in candidates:
+                path = _joined_repo_path(candidate, anchors)
+                if path and path != script_rel and (kind == "import" or path not in reads):
                     reads[path] = kind
     return reads
 
@@ -479,6 +483,8 @@ class TestItem2AnalogInputsPinWhatTheGeneratorReads(unittest.TestCase):
                 "layout/gen/gen_osc_bank.py",
                 "layout/gen/check_connectivity.py",
                 "layout/gen/osc_subth_divider.json",
+                "layout/gen/mim_cap.py",
+                "layout/gen/osc_wire_load_model.json",
                 "layout/gen/pdk_cells.json",
                 "sim/pdk.json",
                 "design/osc_bank/gen_schematics.py",

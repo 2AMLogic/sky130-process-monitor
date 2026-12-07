@@ -7,6 +7,8 @@
     "layout/gen/gen_osc_bank.py",
     "layout/gen/check_connectivity.py",
     "layout/gen/osc_subth_divider.json",
+    "layout/gen/mim_cap.py",
+    "layout/gen/osc_wire_load_model.json",
     "layout/gen/pdk_cells.json",
     "sim/pdk.json",
     "design/osc_bank/gen_schematics.py"

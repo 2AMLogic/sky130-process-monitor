@@ -3,19 +3,19 @@
   "kind": "generic",
   "status": "pass",
   "t1_item": 2,
-  "summary": "T1 item 2 (Layout): 11/11 attestation checks passed (klt signoff --attest)",
+  "summary": "T1 item 2 (Layout): 13/13 attestation checks passed (klt signoff --attest)",
   "source": "layout/osc_bank.gds",
   "attestation": {
     "producer": "klt signoff --attest",
     "hash_algorithm": "sha256-raw-bytes",
-    "check_count": 11,
-    "passed_count": 11,
+    "check_count": 13,
+    "passed_count": 13,
     "checks": [
       {
         "check": "stream_readable",
         "role": "layout",
         "passed": true,
-        "content_hash": "sha256:625c8ff90f34c6fac7a88339d2c10ad5925da02e118eb6a15a6539c11e05bf29"
+        "content_hash": "sha256:838d0a8ccde14d5162b24050e96718e14e57c8c7a6f206d72eb6ce117c3f2d5a"
       },
       {
         "check": "top_cell_non_empty",
@@ -43,14 +43,21 @@
         "role": "input",
         "path": "layout/gen/check_connectivity.py",
         "passed": true,
-        "content_hash": "sha256:5fe180dbc6ac476303ca638d697d3c13067c7aed705b340505a29a7bfbe78316"
+        "content_hash": "sha256:8c4092a3776a73c8d5df2567fff5e3de17856d3299635355311aedb3e8868f42"
       },
       {
         "check": "present",
         "role": "input",
         "path": "layout/gen/gen_osc_bank.py",
         "passed": true,
-        "content_hash": "sha256:b14e2ad656074401c41e6775d36da0499db8ada016cc8e265e37d15e465a1f79"
+        "content_hash": "sha256:4247a4aa5c8e03f652d7a7bcaab6cd7e978648c409239b5885b3cb370a2de07a"
+      },
+      {
+        "check": "present",
+        "role": "input",
+        "path": "layout/gen/mim_cap.py",
+        "passed": true,
+        "content_hash": "sha256:45edd8689cd46e25cd4cf56125528dd222e2520dff8b0060e237be237704e2f1"
       },
       {
         "check": "present",
@@ -58,6 +65,13 @@
         "path": "layout/gen/osc_subth_divider.json",
         "passed": true,
         "content_hash": "sha256:f2e0c463cb6f3b1756c9305cd6480b021965d4d96339db3cd1eb6c6d3c347ef6"
+      },
+      {
+        "check": "present",
+        "role": "input",
+        "path": "layout/gen/osc_wire_load_model.json",
+        "passed": true,
+        "content_hash": "sha256:35b9265159ab8bb419b9a91ac0a734f79c55d5655902130d8400920caad3fed7"
       },
       {
         "check": "present",
@@ -108,7 +122,7 @@
         "path": "attest/item2_analog.json",
         "scope": "repo"
       },
-      "content_hash": "sha256:e89d8a8ec7f2597bcade841144d59252fc5a58cef05ae4b158e3230c3eded72d",
+      "content_hash": "sha256:9251556697d715b89f6355ddec363528ce3dded51458c08410533363b17172bc",
       "schema_version": 1
     }
   },
@@ -134,7 +148,7 @@
             "path": "layout/gen/check_connectivity.py",
             "scope": "repo"
           },
-          "content_hash": "sha256:5fe180dbc6ac476303ca638d697d3c13067c7aed705b340505a29a7bfbe78316",
+          "content_hash": "sha256:8c4092a3776a73c8d5df2567fff5e3de17856d3299635355311aedb3e8868f42",
           "role": "input"
         },
         {
@@ -142,7 +156,15 @@
             "path": "layout/gen/gen_osc_bank.py",
             "scope": "repo"
           },
-          "content_hash": "sha256:b14e2ad656074401c41e6775d36da0499db8ada016cc8e265e37d15e465a1f79",
+          "content_hash": "sha256:4247a4aa5c8e03f652d7a7bcaab6cd7e978648c409239b5885b3cb370a2de07a",
+          "role": "input"
+        },
+        {
+          "path": {
+            "path": "layout/gen/mim_cap.py",
+            "scope": "repo"
+          },
+          "content_hash": "sha256:45edd8689cd46e25cd4cf56125528dd222e2520dff8b0060e237be237704e2f1",
           "role": "input"
         },
         {
@@ -151,6 +173,14 @@
             "scope": "repo"
           },
           "content_hash": "sha256:f2e0c463cb6f3b1756c9305cd6480b021965d4d96339db3cd1eb6c6d3c347ef6",
+          "role": "input"
+        },
+        {
+          "path": {
+            "path": "layout/gen/osc_wire_load_model.json",
+            "scope": "repo"
+          },
+          "content_hash": "sha256:35b9265159ab8bb419b9a91ac0a734f79c55d5655902130d8400920caad3fed7",
           "role": "input"
         },
         {
@@ -166,7 +196,7 @@
             "path": "layout/osc_bank.gds",
             "scope": "repo"
           },
-          "content_hash": "sha256:625c8ff90f34c6fac7a88339d2c10ad5925da02e118eb6a15a6539c11e05bf29",
+          "content_hash": "sha256:838d0a8ccde14d5162b24050e96718e14e57c8c7a6f206d72eb6ce117c3f2d5a",
           "role": "stream"
         },
         {
@@ -178,11 +208,11 @@
           "role": "input"
         }
       ],
-      "content_hash": "sha256:e5b608489b28dacf2e6353ab07567192ce84419603773710a66d7da2cfadc4b9"
+      "content_hash": "sha256:f365ff8f5094b547fc6e1751dec8077e5b8faa263a4be9406ed91dd147ede593"
     },
     "regeneration": {
       "generator": "python3 layout/gen/gen_osc_bank.py -o <scratch>/osc_bank.gds",
-      "regenerated_hash": "sha256:e5b608489b28dacf2e6353ab07567192ce84419603773710a66d7da2cfadc4b9"
+      "regenerated_hash": "sha256:f365ff8f5094b547fc6e1751dec8077e5b8faa263a4be9406ed91dd147ede593"
     }
   }
 }
