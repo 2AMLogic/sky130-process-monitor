@@ -107,6 +107,7 @@ def extract(paths):
 
 def extract_mc(paths):
     samples = {}
+    seeds = {}
     envs = []
     for p in paths:
         rep = _load(p)
@@ -117,7 +118,9 @@ def extract_mc(paths):
             f = freq_from_crossings((m.get("crossings") or {}).get("times") or [])
             key = "%s|%s|%.2f|%d" % (osc, c["process"], c["supply_v"]["vdd"], c["temperature_c"])
             samples.setdefault(key, []).append(f)
-    return {"kind": "SIMULATED", "samples": samples, "environment": envs}
+            # The draw's identity: the report's per-point mismatch seed, parallel to `samples`.
+            seeds.setdefault(key, []).append((c.get("monte_carlo") or {}).get("mismatch_seed"))
+    return {"kind": "SIMULATED", "samples": samples, "mismatch_seeds": seeds, "environment": envs}
 
 
 # ---------------------------------------------------------------- linear algebra (stdlib)

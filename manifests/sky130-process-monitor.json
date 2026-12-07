@@ -58,7 +58,7 @@
   ],
   "6.analog": {
    "file": "sim/solve/mc/yield-sized-bank-topup-2026-12-06.json",
-   "content_hash": "sha256:ecbbaa3eb3e63c611bbf23b34d7e9a8af2a2dcc1edc28c14b8d07ec898c8b14e"
+   "content_hash": "sha256:4b4b6010a07b798d59d7e65114e1c12482cd24f3c049a1aaa93407855fc368f8"
   },
   "6.digital": {
    "not_applicable": {

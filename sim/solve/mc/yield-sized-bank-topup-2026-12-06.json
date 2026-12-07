@@ -7,14 +7,15 @@
     "monte_carlo": null,
     "provenance": {
       "seed": 20261105,
-      "rng": "ngspice-46 mismatch MC via klt sim (fleet); python random for reading noise",
+      "rng": "ngspice-46 and ngspice-47 mismatch MC via klt sim (fleet); python random for reading noise",
       "corner_matrix": [
         "tt",
         "ff",
         "ss",
         "sf",
         "fs"
-      ]
+      ],
+      "pairing": "per-draw join on environment mismatch_seed at: sf 1.98 V / 27 C, ss 1.98 V / 27 C"
     },
     "sample_count": 1686
   },
@@ -290,16 +291,16 @@
       "source_corners": [],
       "distribution": {
         "model": "normal",
-        "mean": 2199.4701429950724,
-        "stddev": 107.03869259494031,
-        "min": 1956.169308,
-        "max": 2446.596275,
-        "median": 2199.868339,
-        "skewness": 0.034341251888170145,
-        "excess_kurtosis": -0.8062827092299014,
+        "mean": 2199.6988884704424,
+        "stddev": 106.76524000460375,
+        "min": 1961.794966,
+        "max": 2440.240452,
+        "median": 2202.7694300000003,
+        "skewness": 0.033891066562536605,
+        "excess_kurtosis": -0.8147790538398816,
         "normality": {
           "test": "anderson-darling",
-          "statistic": 1.5148120022503377,
+          "statistic": 1.375534947795191,
           "critical_value": 0.787,
           "significance": 0.05,
           "verdict": "rejected"
@@ -330,15 +331,15 @@
       },
       "capability": {
         "cp": null,
-        "cpk": 6.849455057398065,
+        "cpk": 6.86771240145073,
         "cpk_confidence_interval": {
-          "low": 6.376646626045238,
-          "high": 7.322263488750892
+          "low": 6.393649609840287,
+          "high": 7.3417751930611725
         },
-        "sigma_to_spec": 20.548365172194195,
+        "sigma_to_spec": 20.603137204352187,
         "sigma_to_spec_confidence_interval": {
-          "low": 19.129939878135716,
-          "high": 21.966790466252675
+          "low": 19.180948829520858,
+          "high": 22.025325579183516
         },
         "limiting_side": "lower"
       },
@@ -374,7 +375,7 @@
             "estimate": 0.9999999999999998,
             "confidence": 0.95,
             "confidence_interval": {
-              "low": 0.9999999999999988,
+              "low": 0.999999999999999,
               "high": 1.0
             },
             "n": 406
@@ -393,7 +394,7 @@
       },
       "status": "pass",
       "warnings": [
-        "measurement 'row2_margin_ss': the sample set is not consistent with a normal distribution (Anderson-Darling A2* = 1.5148 > 0.787); treat the parametric yield estimate and Cpk as indicative only and prefer the empirical estimate",
+        "measurement 'row2_margin_ss': the sample set is not consistent with a normal distribution (Anderson-Darling A2* = 1.3755 > 0.787); treat the parametric yield estimate and Cpk as indicative only and prefer the empirical estimate",
         "measurement 'row2_margin_ss': no sample fell outside the limits, so the empirical yield is bounded only from below -- \"at least 99.0955% at 95% confidence, N = 406\" is the honest statement, not \"100% yield\"",
         "measurement 'row2_margin_ss': 4 sample(s) produced no usable value and were excluded from every statistic below",
         "measurement 'row2_margin_ss': 4 of the 410 sample(s) drawn (1.0%) produced no usable value, so the empirical yield reported here is conditional on the 406 sample(s) that produced one -- it is not the fraction of the whole draw that met spec. If a missing value is itself a failure for this measurement (an extraction only defined in-regime, a search that reports no operating point in range, a `.meas` that does not trigger), then counting every errored sample as a failure puts the yield over the whole draw at 0.990244, and the estimate reported here is an upper bound; see docs/cli/yield.md#errored-samples-and-conditional-yield",
@@ -417,19 +418,19 @@
       "source_corners": [],
       "distribution": {
         "model": "normal",
-        "mean": 625.1557865146343,
-        "stddev": 43.680715037344534,
-        "min": 512.342872,
-        "max": 792.404662,
-        "median": 624.3180689999999,
-        "skewness": 0.37172451806022583,
-        "excess_kurtosis": 0.33919147703139707,
+        "mean": 625.179842104878,
+        "stddev": 43.49014782857228,
+        "min": 514.378678,
+        "max": 772.046462,
+        "median": 624.3376725,
+        "skewness": 0.33600468927563265,
+        "excess_kurtosis": 0.5122846056817374,
         "normality": {
           "test": "anderson-darling",
-          "statistic": 0.7756452674580825,
+          "statistic": 1.002964040607659,
           "critical_value": 0.787,
           "significance": 0.05,
-          "verdict": "consistent"
+          "verdict": "rejected"
         }
       },
       "yield": {
@@ -457,15 +458,15 @@
       },
       "capability": {
         "cp": null,
-        "cpk": 4.770646771541793,
+        "cpk": 4.791735395406386,
         "cpk_confidence_interval": {
-          "low": 4.442133025744001,
-          "high": 5.099160517339586
+          "low": 4.461783433814459,
+          "high": 5.121687356998313
         },
-        "sigma_to_spec": 14.31194031462538,
+        "sigma_to_spec": 14.375206186219158,
         "sigma_to_spec_confidence_interval": {
-          "low": 13.326399077232002,
-          "high": 15.297481552018757
+          "low": 13.385350301443376,
+          "high": 15.36506207099494
         },
         "limiting_side": "lower"
       },
@@ -498,10 +499,10 @@
           },
           "normal": {
             "method": "normal-delta",
-            "estimate": 0.9999999733748918,
+            "estimate": 0.9999999878207981,
             "confidence": 0.95,
             "confidence_interval": {
-              "low": 0.9999999158772639,
+              "low": 0.9999999602532825,
               "high": 1.0
             },
             "n": 410
@@ -520,6 +521,7 @@
       },
       "status": "pass",
       "warnings": [
+        "measurement 'row2_margin_sf': the sample set is not consistent with a normal distribution (Anderson-Darling A2* = 1.0030 > 0.787); treat the parametric yield estimate and Cpk as indicative only and prefer the empirical estimate",
         "measurement 'row2_margin_sf': no sample fell outside the limits, so the empirical yield is bounded only from below -- \"at least 99.1043% at 95% confidence, N = 410\" is the honest statement, not \"100% yield\"",
         "measurement 'row2_margin_sf': the negative_control's empirical yield (1.000000, CI [0.991043, 1.000000]) is not statistically distinguishable from the nominal draw's (1.000000, CI [0.991043, 1.000000]) -- the deliberate defect did not show up as the degradation the statistics claim to detect"
       ],

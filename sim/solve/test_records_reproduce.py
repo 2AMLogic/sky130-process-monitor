@@ -128,6 +128,8 @@ def _topup(oscs):
 
 
 MCTOPUP_40 = _topup(("hd", "nmos", "pmos", "subth", "wire"))
+# The two funded cells' bank draws are joined on the per-draw mismatch seed, not by pooled position.
+_PAIR_FUNDED = "sf:1.98:27,ss:1.98:27"
 
 # ---------------------------------------------------------------- pinned outputs
 #
@@ -220,14 +222,14 @@ PINNED = {
         "record": "sim/solve/mc/RECORD-2026-12-06-item6-ss-sf-topup.md",
         "steps": _SIZED_BANK_TOPUP + [
             (YIELD_SAMPLES, ["build", "@freq_8.json", "@mcnom_6.json", "@mcbind_sized_bank_topup.json",
-                             "-o", "@samples-sized-bank-topup-2026-12-06.json"]),
+                             "--pair-by-seed", _PAIR_FUNDED, "-o", "@samples-sized-bank-topup-2026-12-06.json"]),
         ],
     },
     "sim/solve/mc/samples-sized-bank-topup-negctl-hd0.3-2026-12-06.json": {
         "record": "sim/solve/mc/RECORD-2026-12-06-item6-ss-sf-topup.md",
         "steps": _SIZED_BANK_TOPUP + [
             (YIELD_SAMPLES, ["build", "@freq_8.json", "@mcnom_6.json", "@mcbind_sized_bank_topup.json",
-                             "--defect", "0.3", "--defect-osc", "osc_hd",
+                             "--defect", "0.3", "--defect-osc", "osc_hd", "--pair-by-seed", _PAIR_FUNDED,
                              "-o", "@samples-sized-bank-topup-negctl-hd0.3-2026-12-06.json"]),
         ],
     },
@@ -348,6 +350,44 @@ class ReproducePinnedRecords(unittest.TestCase):
                 self.assertGreater(len(m["samples"]), len(old[name]["samples"]), name)
             else:
                 self.assertEqual(m, old[name], name)
+
+
+    def test_funded_cells_use_one_mismatch_seed_per_trial(self):
+        """Each bank trial at ss / sf is five readings of ONE draw (PR #406 review): the pooled
+        oscillators have unequal counts (the binding run gave osc_subth 10 draws and the others 30), so
+        a positional pairing mixes seeds. Recomputed here from the extracted reports, independently of
+        yield_samples: the trials are the seeds common to all five oscillators, in the first
+        oscillator's order, and the committed row-2 arm is null exactly where a draw errored."""
+        steps = PINNED["sim/solve/mc/samples-sized-bank-topup-2026-12-06.json"]["steps"]
+        with open(self.pipelines.run(steps[:-1])) as f:
+            mc = json.load(f)
+        oscs = ["osc_hd", "osc_nmos", "osc_pmos", "osc_subth", "osc_wire"]
+        meas = self._measurements("sim/solve/mc/samples-sized-bank-topup-2026-12-06.json")
+        for proc in ("ss", "sf"):
+            keys = ["%s|%s|1.98|27" % (o, proc) for o in oscs]
+            seeds = {k: mc["mismatch_seeds"][k] for k in keys}
+            freqs = {k: dict(zip(seeds[k], mc["samples"][k])) for k in keys}
+            for k in keys:
+                self.assertEqual(len(set(seeds[k])), len(seeds[k]), "repeated seed in " + k)
+                self.assertTrue(all(isinstance(x, int) for x in seeds[k]), k)
+            common = set.intersection(*(set(seeds[k]) for k in keys))
+            trials = [x for x in seeds[keys[0]] if x in common]
+            self.assertEqual(len(trials), 410, proc)
+            self.assertEqual(
+                [i for i, x in enumerate(trials) if any(not freqs[k][x] for k in keys)],
+                [i for i, x in enumerate(meas["row2_margin_" + proc]["samples"]) if x is None], proc)
+            self.assertEqual(len(meas["row2_margin_" + proc]["samples"]), len(trials), proc)
+
+    def test_provenance_engine_label_follows_the_input_reports(self):
+        """The 2026-11-23 files' inputs are all ngspice-46; the top-up files add 40 ngspice-47 reports."""
+        def rng(path):
+            with open(os.path.join(REPO, path)) as f:
+                return json.load(f)["provenance"]["rng"]
+        self.assertTrue(rng("sim/solve/mc/samples-sized-bank-2026-11-23.json").startswith("ngspice-46 mismatch MC"))
+        for name in ("samples-sized-bank-topup-2026-12-06", "samples-sized-bank-topup-negctl-hd0.3-2026-12-06"):
+            self.assertTrue(rng("sim/solve/mc/%s.json" % name).startswith("ngspice-46 and ngspice-47 mismatch MC"))
+            with open(os.path.join(REPO, "sim/solve/mc/yield-%s.json" % name.replace("samples-", "", 1))) as f:
+                self.assertEqual(json.load(f)["source"]["provenance"]["rng"], rng("sim/solve/mc/%s.json" % name))
 
 
 class PinnedListsAreLiteral(unittest.TestCase):

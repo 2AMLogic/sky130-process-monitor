@@ -156,8 +156,12 @@ Recorded in `sim/solve/mc/yield-sized-bank-topup-2026-12-06.json`
 (`status = fail`, the `6.analog` citation), narrated in
 `sim/solve/mc/RECORD-2026-12-06-item6-ss-sf-topup.md`. For the row-2 ss and sf
 arms it supersedes the 2026-11-06 bank record (`sim/solve/mc/yield-sized-bank.json`
-with `sim/solve/mc/RECORD-2026-11-06-item6-sized-bank.md`, kept unedited);
-every other arm is that record's, unchanged. **SIMULATED**,
+with `sim/solve/mc/RECORD-2026-11-06-item6-sized-bank.md`, kept unedited). Every
+other arm's samples are those of the 2026-11-23 regeneration
+(`sim/solve/mc/samples-sized-bank-2026-11-23.json`,
+`sim/solve/mc/RECORD-2026-11-23-row4-negative-control.md`), unchanged; that is
+the baseline for the row-4 negative control, which differs from the 2026-11-06
+yield report's (the pre-0005 control). **SIMULATED**,
 `mismatch_scale = 1` (`mc_mm_switch=1`), ngspice-46 on the batch fleet for the
 binding and sized draws and ngspice-47 for the 2026-12-06 top-up draws,
 testbenches `sim/sensitivity/osc/`; graded with `klt yield` 0.9.1; 95 %
