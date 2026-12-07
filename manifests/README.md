@@ -62,6 +62,15 @@ checklist: the `klt signoff` input and its committed output.
   multi-member item-11 citation shape, 2AMLogic/klayout-tools#5597).
   The T2-T4 tier rows read `unmet` / `tier_not_supported` (the grader does
   not grade those tiers). Never hand-edit it.
+  **`7.analog`'s five citations all read `input_verified: false`** since issue #26
+  replaced the oscillator-bank stream: the grader compares each PEX report's
+  `provenance.input.content_hash` — the layout it was extracted from — with the
+  committed `layout/osc_bank.gds`, and none of the five was extracted from it. Four
+  already described earlier streams; the fifth (`2026-11-20-osc_subth-dev2493`) was
+  bound to the stream #26 replaced. The row stays `met` on the reports' own recorded
+  status, which the grader does not tie to the current layout. A `klt pex` re-run on
+  the current stream is #32's; #26 disclosed this and did not do it. The same applies
+  to the five `erc/osc_*.report.json` (uncited, `erc/README.md`).
 
 ## Regenerate
 

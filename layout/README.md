@@ -9,6 +9,8 @@ here is measured; every area below is a **simulated/derived** figure from the co
 
 - `osc_bank.gds` — committed stream. Top cell `osc_bank`; cells `osc_hd`, `osc_nmos`, `osc_pmos`,
   `osc_wire`, `osc_subth` (ports labelled `en`, `out`, `vdd`, `vss`, plus `vbp` on `osc_subth`).
+  `osc_wire` routes li1/met1/met2 like the other cells and adds the MiM stack of its loads
+  (`via2`, `met3`, `via3`, `met4`, `capm`).
 - `gen/gen_osc_bank.py` — the generator. `python3 layout/gen/gen_osc_bank.py` rewrites the stream
   byte-for-byte (verified: two runs give the same sha256). Needs `klayout` (`gen/requirements.txt`,
   tested 0.30.10) and the sky130A PDK of `sim/pdk.json`; `gen/pdk_cells.json` pins the sha256 of the
@@ -18,9 +20,17 @@ here is measured; every area below is a **simulated/derived** figure from the co
   `gen_osc_bank.py` and `lvs/make_reduced_refs.py`; no script restates these values. Retuning the
   divider means editing this file and regenerating the stream and LVS reference, not editing a
   constant in a script.
+- `gen/osc_wire_load_model.json` — the single owner of the sizing law of the `osc_wire` shunt loads: the
+  tt-corner two-term law of the pinned PDK's `sky130_fd_pr__cap_mim_m3_1` model (`camimc`, `cpmimc`,
+  `m3_dw`, `tol_m3`), transcribed from the `sim/pdk.json` PDK with the files it came from.
+- `gen/mim_cap.py` — turns that law and the #17 load value (the fF half of `SPECS["osc_wire"]`'s wire
+  pair) into the drawn plate side: the law's root on the 5 nm grid, 6.910 µm. `gen/test_osc_wire_load.py`
+  pins the arithmetic and re-reads the PDK files when the PDK is installed (run by `npm test`).
 - `gen/check_connectivity.py` — net-connectivity sanity check (not LVS): labelled nets distinct,
-  and the number of S/D-driven gate nets equals the #17 stage count (31 / 31 / 31 / 31 / 15), i.e.
-  every stage output reaches the next stage's gate and the last output feeds back to the NAND.
+  and the number of driven gate nets equals the #17 stage count (31 / 31 / 31 / 31 / 15), i.e.
+  every stage output reaches the next stage's gate and the last output feeds back to the NAND. In
+  `osc_wire` each gate net is driven through one marked met1 wire resistor and carries exactly one MiM
+  load to `vss`; the other cells must show neither.
 - `attest/item2_analog.json` — the item-2 attestation inventory: the two checks above, declared as
   commands so `klt signoff --attest 2` runs them and records their exit status. Both are
   `local_only` (they need `klayout==0.30.10` from `gen/requirements.txt` and, for the regeneration,
@@ -67,18 +77,38 @@ single-owner shape as the divider JSON above (#177, #359). `osc_hd` places PDK `
 (+ 5 `tapvpwrvgnd_1`) from the pinned PDK GDS; the other four are transistor-level (single finger,
 vertical poly, li1/met1, per-stage taps).
 
-## Not drawn (gaps against the #17 schematics — LVS #26 found these keep `osc_wire`/`osc_subth` off the item-1 netlist; see `lvs/README.md`)
+## Passives against the #17 schematics (what is drawn, and what the drawing is worth)
 
-- `osc_wire`: the 31 × 100 fF shunt capacitors (`C` in the schematic) are ideal placeholders and
-  are **not drawn**. The `res_generic_m1` (W 0.14 µm, L 1000 µm) *is* drawn: met1 serpentine, 8
-  runs, centreline 1000.020 µm (feed stubs excluded; run length rounded to the 5 nm grid).
-- (`osc_subth` bias divider: **now drawn**, issue #109.) `Rb0` (vbp–vdd) and `Rb1` (vss–vbp) are two
+Every element of the five #17 schematics now has drawn geometry. The three passive groups are PDK
+devices, not the schematics' ideal elements, so a cell simulated with them is a different netlist from
+its item-1 schematic (see `lvs/README.md`); the values below are the model's for the drawn geometry,
+not measurements.
+
+- `osc_wire` wire resistors (issue #26): the 31 `res_generic_m1` (W 0.14 µm, L 1000 µm) are met1
+  serpentines, 12 runs, centreline 1000.020 µm (run length rounded to the 5 nm grid). The body —
+  runs and jogs, both terminal stubs excluded — carries the `met1.res` marker (68/13) run for run, so
+  `klt extract` reads a two-terminal `res_generic_m1` per stage, W = 0.14 µm and L = 1000.02 µm
+  (+0.002 %), r = 857.16 Ω by the deck's 0.120 Ω/sq. Before the marker the plain metal read as one
+  net across each wire. The marker must follow the metal exactly: the PDK-native DRC deck sweeps every
+  layer-68 datatype but 5 and 44 into `met1`, so a marker drawn as the serpentine's bounding box reads
+  there as a 3 µm-wide sheet and fails its `m1.3ab` (found by that cross-check, fixed before commit).
+- `osc_wire` shunt loads (issue #26): the 31 × 100 fF `C` are `sky130_fd_pr__cap_mim_m3_1` plates —
+  a met3 bottom plate (capm + 0.14 µm enclosure) with the load node landed by a via2, and a capm top
+  plate (89/44) landed by a via3 on a met4 `vss` bus. Plate side 6.910 µm is derived, not chosen:
+  `gen/mim_cap.py` solves the pinned model's two-term law, `czero = camimc·wc·lc + cpmimc·(wc + lc)·2`
+  with `wc = w + m3_dw + tol_m3`, for the schematic's 100 fF at tt (`camimc` 2.00 fF/µm²,
+  `cpmimc` 0.19 fF/µm, `m3_dw` −0.025 µm, `tol_m3` 0) and snaps the root to the 5 nm grid. At that side
+  the model gives **100.039 fF** (ngspice, tt, nominal geometry; the neighbouring grid points give
+  99.898 and 100.181 fF). `klt extract` writes each as a fixed-value card of **100.748 fF**: the deck's
+  law has no `m3_dw` term, so it evaluates the drawn 6.910 µm as the effective side. The two differ by
+  0.7 %. One load per stage, on the node its wire resistor drives — the next stage's gate, `out` for
+  the last one — in two staggered columns left of the feed column.
+- `osc_subth` bias divider (issue #109): `Rb0` (vbp–vdd) and `Rb1` (vss–vbp) are two
   `sky130_fd_pr__res_high_po_0p35` poly serpentines (W 0.35 µm; 8 runs / L 270 µm and 34 runs / L 1360 µm), stacked
   right of the stages and tied to the `vdd`/`vss` rails and the `vbp` bus. `klt extract` reports L = 269.99 and
   1359.92 µm, both W = 0.35 µm. Lengths were set against the PDK model (tt, 27 °C, 1.8 V across the divider): ≈ 299 kΩ /
   ≈ 1.50 MΩ, `vbp` ≈ 1.500 V (ideal 1.5 V). That is the model's value for the ideal 300k/1500k, not a measurement; the
-  model's resistance has a voltage and temperature dependence the ideal R does not, so `osc_subth` simulated with these
-  devices is a different netlist from the item-1 schematic (see `lvs/README.md`).
+  model's resistance has a voltage and temperature dependence the ideal R does not.
 - LVT header pFETs use `lvtn` (125/44), which the sky130A tech file defines for LVT devices.
 
 ## Area (derived from the stream; `klt stats --top <cell>`)
@@ -90,31 +120,35 @@ Footprint = bounding box of the cell (includes port stubs and, for `osc_wire`, t
 | `osc_hd` | 45.5 × 3.2 | 145 |
 | `osc_nmos` | 84.8 × 8.8 | 742 |
 | `osc_pmos` | 84.8 × 11.3 | 961 |
-| `osc_wire` | 83.9 × 146.1 | 12 257 |
+| `osc_wire` | 99.4 × 149.5 | 14 863 |
 | `osc_subth` | 96.4 × 27.1 | 2 613 |
-| **Sum of footprints** | | **16 720 µm² = 0.0167 mm²** |
+| **Sum of footprints** | | **19 324 µm² = 0.0193 mm²** |
 
 Against spec §8 (≤ 0.02 mm² for the **whole** block, fallback ≤ 0.05 mm²): the oscillators alone,
-as laid out here, are 84 % of the target budget and 33 % of the fallback, before any readout
+as laid out here, are 97 % of the target budget and 39 % of the fallback, before any readout
 (#24). **This issue does not pass/fail §8**; it records the oscillator share. `osc_wire` was
-23 212 µm² before the repack (202.3 × 114.8 µm); it is now 12 257 µm², 47 % smaller. All figures
-are derived from the committed stream (`klt stats --top <cell> layout/osc_bank.gds`, summed by
-hand); none is measured, and none is DRC- or LVS-checked.
+23 212 µm² before the repack (202.3 × 114.8 µm) and 12 257 µm² after it (83.9 × 146.1 µm); the 31 MiM
+loads of issue #26 add 2 606 µm² (+21 %). All figures are derived from the committed stream
+(`klt stats --top <cell> layout/osc_bank.gds`, summed by hand); none is measured.
 
 **What limits `osc_wire` now.** The met1 floor is 31 × 1000 µm × 0.28 µm pitch ≈ 8 680 µm²
-(0.0087 mm²); the cell is 1.41× that, 3 580 µm² over. Rough split (derived by arithmetic from the
-generator constants and the 83.9 µm width, not separately measured): the 0.70 µm clear gap between
-serpentine rows costs ≈ 1 800 µm²; the stage column plus the 2 µm lead-in above the band costs
-≈ 1 900 µm² (the band sits below the stage devices, so their height adds to the box instead of
-overlapping it); the 0.30 µm run pitch, chosen to leave 0.16 µm of met1 space against the
-0.14 µm rule, costs ≈ 600 µm² against a 0.28 µm pitch. Feed stubs are a narrow met1/met2 column at the
-band's left edge and add little. Each serpentine's two ends go out on met2 to that column, so no
-feed crosses a run. Closing the gap would mean pitch exactly at the rule, a tighter row gap, or
-interleaving serpentines; each gives up margin that DRC (#25) should judge first. The 1000 µm
-wire length is unchanged.
+(0.0087 mm²); the cell is 1.71× that, 6 183 µm² over. Rough split (derived by arithmetic from the
+generator constants and the 99.4 µm width, not separately measured): the MiM loads cost ≈ 2 600 µm² —
+two columns 15.5 µm wide beside the band (15.5 × 146.1 ≈ 2 260 µm²) plus the 3.4 µm the last plate
+overhangs the band (× 99.4 ≈ 340 µm²) — of which the capm plates themselves are 1 480 µm²; the rest is
+spacing, the stub to each near-column plate and the met4 bus. The serpentine band costs as before
+(#23): the 0.70 µm clear gap between rows ≈ 1 800 µm²; the stage column plus the 2 µm lead-in above
+the band ≈ 1 900 µm² (the band sits below the stage devices, so their height adds to the box instead
+of overlapping it); the 0.30 µm run pitch, chosen to leave 0.16 µm of met1 space against the 0.14 µm
+rule, ≈ 600 µm² against a 0.28 µm pitch. Each serpentine's two ends go out on met2 to the feed column
+at the band's left edge, so no feed crosses a run. A denser load array would need a finer pitch than
+one plate per two 4 µm rows (capm space is 1.09 µm in a column and 0.90 µm between columns, against
+the 0.84 µm rule) or loads below the band with 31 longer routes; neither was tried. The 1000 µm wire
+length is unchanged.
 
-The five-corner/PVT behaviour of this layout is untested: no parasitics are extracted (#32), so
-the #17 frequencies do not apply to this layout.
+The five-corner/PVT behaviour of this layout is untested: the parasitic-extraction records under
+`sim/pex/` were all taken from earlier streams (none carries this stream's hash), so the #17
+frequencies do not apply to this layout.
 
 ## Digital readout (`readout/`, T1 item 2 digital; issue #24)
 

@@ -1,0 +1,2897 @@
+{
+  "schema_version": 4,
+  "file": {
+    "path": "layout/osc_bank.gds",
+    "scope": "repo"
+  },
+  "deck": "sky130",
+  "top": "osc_wire",
+  "dbu_um": 0.001,
+  "netlist_path": "lvs/osc_wire.layout.spice",
+  "netlist_sha256": "56484ff86e7b6000d551aa1609296d039ac669e2e2b2c38acc55a1f3de7d1e60",
+  "netlist_normalized_sha256": "ac1459fae020d3e37b1b8ce6a2b112ffbfe6ffe51fa5a30854e6620ffa25adf8",
+  "status": "extracted",
+  "device_count": 126,
+  "net_count": 66,
+  "pin_count": 4,
+  "device_counts": {
+    "nfet": 32,
+    "pfet": 32,
+    "res_generic_m1": 31,
+    "sky130_fd_pr__model__cap_mim": 31
+  },
+  "dummy_devices_dropped": 0,
+  "ignored_layers": [
+    {
+      "layer": 64,
+      "datatype": 16,
+      "shapes": 3
+    },
+    {
+      "layer": 64,
+      "datatype": 59,
+      "shapes": 2
+    },
+    {
+      "layer": 67,
+      "datatype": 16,
+      "shapes": 8
+    },
+    {
+      "layer": 68,
+      "datatype": 16,
+      "shapes": 29
+    },
+    {
+      "layer": 81,
+      "datatype": 4,
+      "shapes": 3
+    },
+    {
+      "layer": 83,
+      "datatype": 44,
+      "shapes": 3
+    },
+    {
+      "layer": 94,
+      "datatype": 44,
+      "shapes": 216
+    },
+    {
+      "layer": 95,
+      "datatype": 20,
+      "shapes": 132
+    },
+    {
+      "layer": 122,
+      "datatype": 16,
+      "shapes": 3
+    },
+    {
+      "layer": 236,
+      "datatype": 0,
+      "shapes": 2
+    }
+  ],
+  "device_recognition_only_layers": [
+    {
+      "layer": 66,
+      "datatype": 13,
+      "shapes": 2
+    },
+    {
+      "layer": 68,
+      "datatype": 13,
+      "shapes": 713
+    },
+    {
+      "layer": 78,
+      "datatype": 44,
+      "shapes": 3
+    },
+    {
+      "layer": 86,
+      "datatype": 20,
+      "shapes": 2
+    },
+    {
+      "layer": 89,
+      "datatype": 44,
+      "shapes": 31
+    },
+    {
+      "layer": 93,
+      "datatype": 44,
+      "shapes": 220
+    },
+    {
+      "layer": 94,
+      "datatype": 20,
+      "shapes": 6
+    },
+    {
+      "layer": 125,
+      "datatype": 44,
+      "shapes": 14
+    }
+  ],
+  "device_classes": [
+    "nfet",
+    "pfet",
+    "pnp",
+    "sky130_fd_pr__model__cap_mim",
+    "sky130_fd_pr__model__cap_mim_m4",
+    "resistor",
+    "diode_pw2nd_05v5",
+    "diode_pw2nd_05v5_lvt",
+    "diode_pw2nd_05v5_nvt",
+    "diode_pw2nd_11v0",
+    "diode_pd2nw_05v5",
+    "diode_pd2nw_05v5_lvt",
+    "diode_pd2nw_05v5_hvt",
+    "diode_pd2nw_11v0"
+  ],
+  "devices": [
+    {
+      "name": "$1",
+      "class": "nfet",
+      "nets": {
+        "s": "vss",
+        "g": "\\$30",
+        "d": "\\$33",
+        "b": "vss"
+      },
+      "params": {
+        "l_um": 0.15,
+        "w_um": 4.0,
+        "as_um2": 1.16,
+        "ad_um2": 1.16,
+        "ps_um": 8.58,
+        "pd_um": 8.58
+      },
+      "instance_path": []
+    },
+    {
+      "name": "$10",
+      "class": "nfet",
+      "nets": {
+        "s": "vss",
+        "g": "\\$23",
+        "d": "\\$42",
+        "b": "vss"
+      },
+      "params": {
+        "l_um": 0.15,
+        "w_um": 4.0,
+        "as_um2": 1.16,
+        "ad_um2": 1.16,
+        "ps_um": 8.58,
+        "pd_um": 8.58
+      },
+      "instance_path": []
+    },
+    {
+      "name": "$100",
+      "class": "res_generic_m1",
+      "nets": {
+        "a": "\\$5",
+        "b": "\\$58"
+      },
+      "params": {
+        "r_ohm": 857.16,
+        "l_um": 1000.02,
+        "w_um": 0.14,
+        "area_um2": 140.0028,
+        "perimeter_um": 2000.32
+      },
+      "instance_path": []
+    },
+    {
+      "name": "$101",
+      "class": "res_generic_m1",
+      "nets": {
+        "a": "\\$6",
+        "b": "\\$57"
+      },
+      "params": {
+        "r_ohm": 857.16,
+        "l_um": 1000.02,
+        "w_um": 0.14,
+        "area_um2": 140.0028,
+        "perimeter_um": 2000.32
+      },
+      "instance_path": []
+    },
+    {
+      "name": "$102",
+      "class": "res_generic_m1",
+      "nets": {
+        "a": "\\$7",
+        "b": "\\$56"
+      },
+      "params": {
+        "r_ohm": 857.16,
+        "l_um": 1000.02,
+        "w_um": 0.14,
+        "area_um2": 140.0028,
+        "perimeter_um": 2000.32
+      },
+      "instance_path": []
+    },
+    {
+      "name": "$103",
+      "class": "res_generic_m1",
+      "nets": {
+        "a": "\\$8",
+        "b": "\\$55"
+      },
+      "params": {
+        "r_ohm": 857.16,
+        "l_um": 1000.02,
+        "w_um": 0.14,
+        "area_um2": 140.0028,
+        "perimeter_um": 2000.32
+      },
+      "instance_path": []
+    },
+    {
+      "name": "$104",
+      "class": "res_generic_m1",
+      "nets": {
+        "a": "\\$9",
+        "b": "\\$54"
+      },
+      "params": {
+        "r_ohm": 857.16,
+        "l_um": 1000.02,
+        "w_um": 0.14,
+        "area_um2": 140.0028,
+        "perimeter_um": 2000.32
+      },
+      "instance_path": []
+    },
+    {
+      "name": "$105",
+      "class": "res_generic_m1",
+      "nets": {
+        "a": "\\$10",
+        "b": "\\$53"
+      },
+      "params": {
+        "r_ohm": 857.16,
+        "l_um": 1000.02,
+        "w_um": 0.14,
+        "area_um2": 140.0028,
+        "perimeter_um": 2000.32
+      },
+      "instance_path": []
+    },
+    {
+      "name": "$106",
+      "class": "res_generic_m1",
+      "nets": {
+        "a": "\\$11",
+        "b": "\\$52"
+      },
+      "params": {
+        "r_ohm": 857.16,
+        "l_um": 1000.02,
+        "w_um": 0.14,
+        "area_um2": 140.0028,
+        "perimeter_um": 2000.32
+      },
+      "instance_path": []
+    },
+    {
+      "name": "$107",
+      "class": "res_generic_m1",
+      "nets": {
+        "a": "\\$12",
+        "b": "\\$51"
+      },
+      "params": {
+        "r_ohm": 857.16,
+        "l_um": 1000.02,
+        "w_um": 0.14,
+        "area_um2": 140.0028,
+        "perimeter_um": 2000.32
+      },
+      "instance_path": []
+    },
+    {
+      "name": "$108",
+      "class": "res_generic_m1",
+      "nets": {
+        "a": "\\$14",
+        "b": "\\$50"
+      },
+      "params": {
+        "r_ohm": 857.16,
+        "l_um": 1000.02,
+        "w_um": 0.14,
+        "area_um2": 140.0028,
+        "perimeter_um": 2000.32
+      },
+      "instance_path": []
+    },
+    {
+      "name": "$109",
+      "class": "res_generic_m1",
+      "nets": {
+        "a": "\\$13",
+        "b": "\\$49"
+      },
+      "params": {
+        "r_ohm": 857.16,
+        "l_um": 1000.02,
+        "w_um": 0.14,
+        "area_um2": 140.0028,
+        "perimeter_um": 2000.32
+      },
+      "instance_path": []
+    },
+    {
+      "name": "$11",
+      "class": "nfet",
+      "nets": {
+        "s": "vss",
+        "g": "\\$21",
+        "d": "\\$43",
+        "b": "vss"
+      },
+      "params": {
+        "l_um": 0.15,
+        "w_um": 4.0,
+        "as_um2": 1.16,
+        "ad_um2": 1.16,
+        "ps_um": 8.58,
+        "pd_um": 8.58
+      },
+      "instance_path": []
+    },
+    {
+      "name": "$110",
+      "class": "res_generic_m1",
+      "nets": {
+        "a": "\\$16",
+        "b": "\\$48"
+      },
+      "params": {
+        "r_ohm": 857.16,
+        "l_um": 1000.02,
+        "w_um": 0.14,
+        "area_um2": 140.0028,
+        "perimeter_um": 2000.32
+      },
+      "instance_path": []
+    },
+    {
+      "name": "$111",
+      "class": "res_generic_m1",
+      "nets": {
+        "a": "\\$15",
+        "b": "\\$47"
+      },
+      "params": {
+        "r_ohm": 857.16,
+        "l_um": 1000.02,
+        "w_um": 0.14,
+        "area_um2": 140.0028,
+        "perimeter_um": 2000.32
+      },
+      "instance_path": []
+    },
+    {
+      "name": "$112",
+      "class": "res_generic_m1",
+      "nets": {
+        "a": "\\$18",
+        "b": "\\$46"
+      },
+      "params": {
+        "r_ohm": 857.16,
+        "l_um": 1000.02,
+        "w_um": 0.14,
+        "area_um2": 140.0028,
+        "perimeter_um": 2000.32
+      },
+      "instance_path": []
+    },
+    {
+      "name": "$113",
+      "class": "res_generic_m1",
+      "nets": {
+        "a": "\\$17",
+        "b": "\\$45"
+      },
+      "params": {
+        "r_ohm": 857.16,
+        "l_um": 1000.02,
+        "w_um": 0.14,
+        "area_um2": 140.0028,
+        "perimeter_um": 2000.32
+      },
+      "instance_path": []
+    },
+    {
+      "name": "$114",
+      "class": "res_generic_m1",
+      "nets": {
+        "a": "\\$20",
+        "b": "\\$44"
+      },
+      "params": {
+        "r_ohm": 857.16,
+        "l_um": 1000.02,
+        "w_um": 0.14,
+        "area_um2": 140.0028,
+        "perimeter_um": 2000.32
+      },
+      "instance_path": []
+    },
+    {
+      "name": "$115",
+      "class": "res_generic_m1",
+      "nets": {
+        "a": "\\$19",
+        "b": "\\$43"
+      },
+      "params": {
+        "r_ohm": 857.16,
+        "l_um": 1000.02,
+        "w_um": 0.14,
+        "area_um2": 140.0028,
+        "perimeter_um": 2000.32
+      },
+      "instance_path": []
+    },
+    {
+      "name": "$116",
+      "class": "res_generic_m1",
+      "nets": {
+        "a": "\\$21",
+        "b": "\\$42"
+      },
+      "params": {
+        "r_ohm": 857.16,
+        "l_um": 1000.02,
+        "w_um": 0.14,
+        "area_um2": 140.0028,
+        "perimeter_um": 2000.32
+      },
+      "instance_path": []
+    },
+    {
+      "name": "$117",
+      "class": "res_generic_m1",
+      "nets": {
+        "a": "\\$23",
+        "b": "\\$41"
+      },
+      "params": {
+        "r_ohm": 857.16,
+        "l_um": 1000.02,
+        "w_um": 0.14,
+        "area_um2": 140.0028,
+        "perimeter_um": 2000.32
+      },
+      "instance_path": []
+    },
+    {
+      "name": "$118",
+      "class": "res_generic_m1",
+      "nets": {
+        "a": "\\$24",
+        "b": "\\$40"
+      },
+      "params": {
+        "r_ohm": 857.16,
+        "l_um": 1000.02,
+        "w_um": 0.14,
+        "area_um2": 140.0028,
+        "perimeter_um": 2000.32
+      },
+      "instance_path": []
+    },
+    {
+      "name": "$119",
+      "class": "res_generic_m1",
+      "nets": {
+        "a": "\\$22",
+        "b": "\\$39"
+      },
+      "params": {
+        "r_ohm": 857.16,
+        "l_um": 1000.02,
+        "w_um": 0.14,
+        "area_um2": 140.0028,
+        "perimeter_um": 2000.32
+      },
+      "instance_path": []
+    },
+    {
+      "name": "$12",
+      "class": "nfet",
+      "nets": {
+        "s": "vss",
+        "g": "\\$19",
+        "d": "\\$44",
+        "b": "vss"
+      },
+      "params": {
+        "l_um": 0.15,
+        "w_um": 4.0,
+        "as_um2": 1.16,
+        "ad_um2": 1.16,
+        "ps_um": 8.58,
+        "pd_um": 8.58
+      },
+      "instance_path": []
+    },
+    {
+      "name": "$120",
+      "class": "res_generic_m1",
+      "nets": {
+        "a": "\\$27",
+        "b": "\\$38"
+      },
+      "params": {
+        "r_ohm": 857.16,
+        "l_um": 1000.02,
+        "w_um": 0.14,
+        "area_um2": 140.0028,
+        "perimeter_um": 2000.32
+      },
+      "instance_path": []
+    },
+    {
+      "name": "$121",
+      "class": "res_generic_m1",
+      "nets": {
+        "a": "\\$25",
+        "b": "\\$37"
+      },
+      "params": {
+        "r_ohm": 857.16,
+        "l_um": 1000.02,
+        "w_um": 0.14,
+        "area_um2": 140.0028,
+        "perimeter_um": 2000.32
+      },
+      "instance_path": []
+    },
+    {
+      "name": "$122",
+      "class": "res_generic_m1",
+      "nets": {
+        "a": "\\$26",
+        "b": "\\$36"
+      },
+      "params": {
+        "r_ohm": 857.16,
+        "l_um": 1000.02,
+        "w_um": 0.14,
+        "area_um2": 140.0028,
+        "perimeter_um": 2000.32
+      },
+      "instance_path": []
+    },
+    {
+      "name": "$123",
+      "class": "res_generic_m1",
+      "nets": {
+        "a": "\\$28",
+        "b": "\\$35"
+      },
+      "params": {
+        "r_ohm": 857.16,
+        "l_um": 1000.02,
+        "w_um": 0.14,
+        "area_um2": 140.0028,
+        "perimeter_um": 2000.32
+      },
+      "instance_path": []
+    },
+    {
+      "name": "$124",
+      "class": "res_generic_m1",
+      "nets": {
+        "a": "\\$31",
+        "b": "\\$34"
+      },
+      "params": {
+        "r_ohm": 857.16,
+        "l_um": 1000.02,
+        "w_um": 0.14,
+        "area_um2": 140.0028,
+        "perimeter_um": 2000.32
+      },
+      "instance_path": []
+    },
+    {
+      "name": "$125",
+      "class": "res_generic_m1",
+      "nets": {
+        "a": "\\$29",
+        "b": "\\$33"
+      },
+      "params": {
+        "r_ohm": 857.16,
+        "l_um": 1000.02,
+        "w_um": 0.14,
+        "area_um2": 140.0028,
+        "perimeter_um": 2000.32
+      },
+      "instance_path": []
+    },
+    {
+      "name": "$126",
+      "class": "res_generic_m1",
+      "nets": {
+        "a": "\\$30",
+        "b": "\\$32"
+      },
+      "params": {
+        "r_ohm": 857.16,
+        "l_um": 1000.02,
+        "w_um": 0.14,
+        "area_um2": 140.0028,
+        "perimeter_um": 2000.32
+      },
+      "instance_path": []
+    },
+    {
+      "name": "$13",
+      "class": "nfet",
+      "nets": {
+        "s": "vss",
+        "g": "\\$20",
+        "d": "\\$45",
+        "b": "vss"
+      },
+      "params": {
+        "l_um": 0.15,
+        "w_um": 4.0,
+        "as_um2": 1.16,
+        "ad_um2": 1.16,
+        "ps_um": 8.58,
+        "pd_um": 8.58
+      },
+      "instance_path": []
+    },
+    {
+      "name": "$14",
+      "class": "nfet",
+      "nets": {
+        "s": "vss",
+        "g": "\\$17",
+        "d": "\\$46",
+        "b": "vss"
+      },
+      "params": {
+        "l_um": 0.15,
+        "w_um": 4.0,
+        "as_um2": 1.16,
+        "ad_um2": 1.16,
+        "ps_um": 8.58,
+        "pd_um": 8.58
+      },
+      "instance_path": []
+    },
+    {
+      "name": "$15",
+      "class": "nfet",
+      "nets": {
+        "s": "vss",
+        "g": "\\$18",
+        "d": "\\$47",
+        "b": "vss"
+      },
+      "params": {
+        "l_um": 0.15,
+        "w_um": 4.0,
+        "as_um2": 1.16,
+        "ad_um2": 1.16,
+        "ps_um": 8.58,
+        "pd_um": 8.58
+      },
+      "instance_path": []
+    },
+    {
+      "name": "$16",
+      "class": "nfet",
+      "nets": {
+        "s": "vss",
+        "g": "\\$15",
+        "d": "\\$48",
+        "b": "vss"
+      },
+      "params": {
+        "l_um": 0.15,
+        "w_um": 4.0,
+        "as_um2": 1.16,
+        "ad_um2": 1.16,
+        "ps_um": 8.58,
+        "pd_um": 8.58
+      },
+      "instance_path": []
+    },
+    {
+      "name": "$17",
+      "class": "nfet",
+      "nets": {
+        "s": "vss",
+        "g": "\\$16",
+        "d": "\\$49",
+        "b": "vss"
+      },
+      "params": {
+        "l_um": 0.15,
+        "w_um": 4.0,
+        "as_um2": 1.16,
+        "ad_um2": 1.16,
+        "ps_um": 8.58,
+        "pd_um": 8.58
+      },
+      "instance_path": []
+    },
+    {
+      "name": "$18",
+      "class": "nfet",
+      "nets": {
+        "s": "vss",
+        "g": "\\$13",
+        "d": "\\$50",
+        "b": "vss"
+      },
+      "params": {
+        "l_um": 0.15,
+        "w_um": 4.0,
+        "as_um2": 1.16,
+        "ad_um2": 1.16,
+        "ps_um": 8.58,
+        "pd_um": 8.58
+      },
+      "instance_path": []
+    },
+    {
+      "name": "$19",
+      "class": "nfet",
+      "nets": {
+        "s": "vss",
+        "g": "\\$14",
+        "d": "\\$51",
+        "b": "vss"
+      },
+      "params": {
+        "l_um": 0.15,
+        "w_um": 4.0,
+        "as_um2": 1.16,
+        "ad_um2": 1.16,
+        "ps_um": 8.58,
+        "pd_um": 8.58
+      },
+      "instance_path": []
+    },
+    {
+      "name": "$2",
+      "class": "nfet",
+      "nets": {
+        "s": "vss",
+        "g": "\\$29",
+        "d": "\\$34",
+        "b": "vss"
+      },
+      "params": {
+        "l_um": 0.15,
+        "w_um": 4.0,
+        "as_um2": 1.16,
+        "ad_um2": 1.16,
+        "ps_um": 8.58,
+        "pd_um": 8.58
+      },
+      "instance_path": []
+    },
+    {
+      "name": "$20",
+      "class": "nfet",
+      "nets": {
+        "s": "vss",
+        "g": "\\$12",
+        "d": "\\$52",
+        "b": "vss"
+      },
+      "params": {
+        "l_um": 0.15,
+        "w_um": 4.0,
+        "as_um2": 1.16,
+        "ad_um2": 1.16,
+        "ps_um": 8.58,
+        "pd_um": 8.58
+      },
+      "instance_path": []
+    },
+    {
+      "name": "$21",
+      "class": "nfet",
+      "nets": {
+        "s": "vss",
+        "g": "\\$11",
+        "d": "\\$53",
+        "b": "vss"
+      },
+      "params": {
+        "l_um": 0.15,
+        "w_um": 4.0,
+        "as_um2": 1.16,
+        "ad_um2": 1.16,
+        "ps_um": 8.58,
+        "pd_um": 8.58
+      },
+      "instance_path": []
+    },
+    {
+      "name": "$22",
+      "class": "nfet",
+      "nets": {
+        "s": "vss",
+        "g": "\\$10",
+        "d": "\\$54",
+        "b": "vss"
+      },
+      "params": {
+        "l_um": 0.15,
+        "w_um": 4.0,
+        "as_um2": 1.16,
+        "ad_um2": 1.16,
+        "ps_um": 8.58,
+        "pd_um": 8.58
+      },
+      "instance_path": []
+    },
+    {
+      "name": "$23",
+      "class": "nfet",
+      "nets": {
+        "s": "vss",
+        "g": "\\$9",
+        "d": "\\$55",
+        "b": "vss"
+      },
+      "params": {
+        "l_um": 0.15,
+        "w_um": 4.0,
+        "as_um2": 1.16,
+        "ad_um2": 1.16,
+        "ps_um": 8.58,
+        "pd_um": 8.58
+      },
+      "instance_path": []
+    },
+    {
+      "name": "$24",
+      "class": "nfet",
+      "nets": {
+        "s": "vss",
+        "g": "\\$8",
+        "d": "\\$56",
+        "b": "vss"
+      },
+      "params": {
+        "l_um": 0.15,
+        "w_um": 4.0,
+        "as_um2": 1.16,
+        "ad_um2": 1.16,
+        "ps_um": 8.58,
+        "pd_um": 8.58
+      },
+      "instance_path": []
+    },
+    {
+      "name": "$25",
+      "class": "nfet",
+      "nets": {
+        "s": "vss",
+        "g": "\\$7",
+        "d": "\\$57",
+        "b": "vss"
+      },
+      "params": {
+        "l_um": 0.15,
+        "w_um": 4.0,
+        "as_um2": 1.16,
+        "ad_um2": 1.16,
+        "ps_um": 8.58,
+        "pd_um": 8.58
+      },
+      "instance_path": []
+    },
+    {
+      "name": "$26",
+      "class": "nfet",
+      "nets": {
+        "s": "vss",
+        "g": "\\$6",
+        "d": "\\$58",
+        "b": "vss"
+      },
+      "params": {
+        "l_um": 0.15,
+        "w_um": 4.0,
+        "as_um2": 1.16,
+        "ad_um2": 1.16,
+        "ps_um": 8.58,
+        "pd_um": 8.58
+      },
+      "instance_path": []
+    },
+    {
+      "name": "$27",
+      "class": "nfet",
+      "nets": {
+        "s": "vss",
+        "g": "\\$5",
+        "d": "\\$59",
+        "b": "vss"
+      },
+      "params": {
+        "l_um": 0.15,
+        "w_um": 4.0,
+        "as_um2": 1.16,
+        "ad_um2": 1.16,
+        "ps_um": 8.58,
+        "pd_um": 8.58
+      },
+      "instance_path": []
+    },
+    {
+      "name": "$28",
+      "class": "nfet",
+      "nets": {
+        "s": "vss",
+        "g": "\\$4",
+        "d": "\\$60",
+        "b": "vss"
+      },
+      "params": {
+        "l_um": 0.15,
+        "w_um": 4.0,
+        "as_um2": 1.16,
+        "ad_um2": 1.16,
+        "ps_um": 8.58,
+        "pd_um": 8.58
+      },
+      "instance_path": []
+    },
+    {
+      "name": "$29",
+      "class": "nfet",
+      "nets": {
+        "s": "vss",
+        "g": "\\$3",
+        "d": "\\$61",
+        "b": "vss"
+      },
+      "params": {
+        "l_um": 0.15,
+        "w_um": 4.0,
+        "as_um2": 1.16,
+        "ad_um2": 1.16,
+        "ps_um": 8.58,
+        "pd_um": 8.58
+      },
+      "instance_path": []
+    },
+    {
+      "name": "$3",
+      "class": "nfet",
+      "nets": {
+        "s": "vss",
+        "g": "\\$31",
+        "d": "\\$35",
+        "b": "vss"
+      },
+      "params": {
+        "l_um": 0.15,
+        "w_um": 4.0,
+        "as_um2": 1.16,
+        "ad_um2": 1.16,
+        "ps_um": 8.58,
+        "pd_um": 8.58
+      },
+      "instance_path": []
+    },
+    {
+      "name": "$30",
+      "class": "nfet",
+      "nets": {
+        "s": "vss",
+        "g": "\\$1",
+        "d": "\\$62",
+        "b": "vss"
+      },
+      "params": {
+        "l_um": 0.15,
+        "w_um": 4.0,
+        "as_um2": 1.16,
+        "ad_um2": 1.16,
+        "ps_um": 8.58,
+        "pd_um": 8.58
+      },
+      "instance_path": []
+    },
+    {
+      "name": "$31",
+      "class": "nfet",
+      "nets": {
+        "s": "vss",
+        "g": "en",
+        "d": "\\$64",
+        "b": "vss"
+      },
+      "params": {
+        "l_um": 0.15,
+        "w_um": 8.0,
+        "as_um2": 2.32,
+        "ad_um2": 2.8,
+        "ps_um": 16.58,
+        "pd_um": 8.7
+      },
+      "instance_path": []
+    },
+    {
+      "name": "$32",
+      "class": "nfet",
+      "nets": {
+        "s": "\\$64",
+        "g": "out",
+        "d": "\\$32",
+        "b": "vss"
+      },
+      "params": {
+        "l_um": 0.15,
+        "w_um": 8.0,
+        "as_um2": 2.8,
+        "ad_um2": 2.32,
+        "ps_um": 8.7,
+        "pd_um": 16.58
+      },
+      "instance_path": []
+    },
+    {
+      "name": "$33",
+      "class": "pfet",
+      "nets": {
+        "s": "vdd",
+        "g": "en",
+        "d": "\\$32",
+        "b": "vdd"
+      },
+      "params": {
+        "l_um": 0.15,
+        "w_um": 8.0,
+        "as_um2": 2.32,
+        "ad_um2": 2.8,
+        "ps_um": 16.58,
+        "pd_um": 8.7
+      },
+      "instance_path": []
+    },
+    {
+      "name": "$34",
+      "class": "pfet",
+      "nets": {
+        "s": "\\$32",
+        "g": "out",
+        "d": "vdd",
+        "b": "vdd"
+      },
+      "params": {
+        "l_um": 0.15,
+        "w_um": 8.0,
+        "as_um2": 2.8,
+        "ad_um2": 2.32,
+        "ps_um": 8.7,
+        "pd_um": 16.58
+      },
+      "instance_path": []
+    },
+    {
+      "name": "$35",
+      "class": "pfet",
+      "nets": {
+        "s": "vdd",
+        "g": "\\$30",
+        "d": "\\$33",
+        "b": "vdd"
+      },
+      "params": {
+        "l_um": 0.15,
+        "w_um": 8.0,
+        "as_um2": 2.32,
+        "ad_um2": 2.32,
+        "ps_um": 16.58,
+        "pd_um": 16.58
+      },
+      "instance_path": []
+    },
+    {
+      "name": "$36",
+      "class": "pfet",
+      "nets": {
+        "s": "vdd",
+        "g": "\\$29",
+        "d": "\\$34",
+        "b": "vdd"
+      },
+      "params": {
+        "l_um": 0.15,
+        "w_um": 8.0,
+        "as_um2": 2.32,
+        "ad_um2": 2.32,
+        "ps_um": 16.58,
+        "pd_um": 16.58
+      },
+      "instance_path": []
+    },
+    {
+      "name": "$37",
+      "class": "pfet",
+      "nets": {
+        "s": "vdd",
+        "g": "\\$31",
+        "d": "\\$35",
+        "b": "vdd"
+      },
+      "params": {
+        "l_um": 0.15,
+        "w_um": 8.0,
+        "as_um2": 2.32,
+        "ad_um2": 2.32,
+        "ps_um": 16.58,
+        "pd_um": 16.58
+      },
+      "instance_path": []
+    },
+    {
+      "name": "$38",
+      "class": "pfet",
+      "nets": {
+        "s": "vdd",
+        "g": "\\$28",
+        "d": "\\$36",
+        "b": "vdd"
+      },
+      "params": {
+        "l_um": 0.15,
+        "w_um": 8.0,
+        "as_um2": 2.32,
+        "ad_um2": 2.32,
+        "ps_um": 16.58,
+        "pd_um": 16.58
+      },
+      "instance_path": []
+    },
+    {
+      "name": "$39",
+      "class": "pfet",
+      "nets": {
+        "s": "vdd",
+        "g": "\\$26",
+        "d": "\\$37",
+        "b": "vdd"
+      },
+      "params": {
+        "l_um": 0.15,
+        "w_um": 8.0,
+        "as_um2": 2.32,
+        "ad_um2": 2.32,
+        "ps_um": 16.58,
+        "pd_um": 16.58
+      },
+      "instance_path": []
+    },
+    {
+      "name": "$4",
+      "class": "nfet",
+      "nets": {
+        "s": "vss",
+        "g": "\\$28",
+        "d": "\\$36",
+        "b": "vss"
+      },
+      "params": {
+        "l_um": 0.15,
+        "w_um": 4.0,
+        "as_um2": 1.16,
+        "ad_um2": 1.16,
+        "ps_um": 8.58,
+        "pd_um": 8.58
+      },
+      "instance_path": []
+    },
+    {
+      "name": "$40",
+      "class": "pfet",
+      "nets": {
+        "s": "vdd",
+        "g": "\\$25",
+        "d": "\\$38",
+        "b": "vdd"
+      },
+      "params": {
+        "l_um": 0.15,
+        "w_um": 8.0,
+        "as_um2": 2.32,
+        "ad_um2": 2.32,
+        "ps_um": 16.58,
+        "pd_um": 16.58
+      },
+      "instance_path": []
+    },
+    {
+      "name": "$41",
+      "class": "pfet",
+      "nets": {
+        "s": "vdd",
+        "g": "\\$27",
+        "d": "\\$39",
+        "b": "vdd"
+      },
+      "params": {
+        "l_um": 0.15,
+        "w_um": 8.0,
+        "as_um2": 2.32,
+        "ad_um2": 2.32,
+        "ps_um": 16.58,
+        "pd_um": 16.58
+      },
+      "instance_path": []
+    },
+    {
+      "name": "$42",
+      "class": "pfet",
+      "nets": {
+        "s": "vdd",
+        "g": "\\$22",
+        "d": "\\$40",
+        "b": "vdd"
+      },
+      "params": {
+        "l_um": 0.15,
+        "w_um": 8.0,
+        "as_um2": 2.32,
+        "ad_um2": 2.32,
+        "ps_um": 16.58,
+        "pd_um": 16.58
+      },
+      "instance_path": []
+    },
+    {
+      "name": "$43",
+      "class": "pfet",
+      "nets": {
+        "s": "vdd",
+        "g": "\\$24",
+        "d": "\\$41",
+        "b": "vdd"
+      },
+      "params": {
+        "l_um": 0.15,
+        "w_um": 8.0,
+        "as_um2": 2.32,
+        "ad_um2": 2.32,
+        "ps_um": 16.58,
+        "pd_um": 16.58
+      },
+      "instance_path": []
+    },
+    {
+      "name": "$44",
+      "class": "pfet",
+      "nets": {
+        "s": "vdd",
+        "g": "\\$23",
+        "d": "\\$42",
+        "b": "vdd"
+      },
+      "params": {
+        "l_um": 0.15,
+        "w_um": 8.0,
+        "as_um2": 2.32,
+        "ad_um2": 2.32,
+        "ps_um": 16.58,
+        "pd_um": 16.58
+      },
+      "instance_path": []
+    },
+    {
+      "name": "$45",
+      "class": "pfet",
+      "nets": {
+        "s": "vdd",
+        "g": "\\$21",
+        "d": "\\$43",
+        "b": "vdd"
+      },
+      "params": {
+        "l_um": 0.15,
+        "w_um": 8.0,
+        "as_um2": 2.32,
+        "ad_um2": 2.32,
+        "ps_um": 16.58,
+        "pd_um": 16.58
+      },
+      "instance_path": []
+    },
+    {
+      "name": "$46",
+      "class": "pfet",
+      "nets": {
+        "s": "vdd",
+        "g": "\\$19",
+        "d": "\\$44",
+        "b": "vdd"
+      },
+      "params": {
+        "l_um": 0.15,
+        "w_um": 8.0,
+        "as_um2": 2.32,
+        "ad_um2": 2.32,
+        "ps_um": 16.58,
+        "pd_um": 16.58
+      },
+      "instance_path": []
+    },
+    {
+      "name": "$47",
+      "class": "pfet",
+      "nets": {
+        "s": "vdd",
+        "g": "\\$20",
+        "d": "\\$45",
+        "b": "vdd"
+      },
+      "params": {
+        "l_um": 0.15,
+        "w_um": 8.0,
+        "as_um2": 2.32,
+        "ad_um2": 2.32,
+        "ps_um": 16.58,
+        "pd_um": 16.58
+      },
+      "instance_path": []
+    },
+    {
+      "name": "$48",
+      "class": "pfet",
+      "nets": {
+        "s": "vdd",
+        "g": "\\$17",
+        "d": "\\$46",
+        "b": "vdd"
+      },
+      "params": {
+        "l_um": 0.15,
+        "w_um": 8.0,
+        "as_um2": 2.32,
+        "ad_um2": 2.32,
+        "ps_um": 16.58,
+        "pd_um": 16.58
+      },
+      "instance_path": []
+    },
+    {
+      "name": "$49",
+      "class": "pfet",
+      "nets": {
+        "s": "vdd",
+        "g": "\\$18",
+        "d": "\\$47",
+        "b": "vdd"
+      },
+      "params": {
+        "l_um": 0.15,
+        "w_um": 8.0,
+        "as_um2": 2.32,
+        "ad_um2": 2.32,
+        "ps_um": 16.58,
+        "pd_um": 16.58
+      },
+      "instance_path": []
+    },
+    {
+      "name": "$5",
+      "class": "nfet",
+      "nets": {
+        "s": "vss",
+        "g": "\\$26",
+        "d": "\\$37",
+        "b": "vss"
+      },
+      "params": {
+        "l_um": 0.15,
+        "w_um": 4.0,
+        "as_um2": 1.16,
+        "ad_um2": 1.16,
+        "ps_um": 8.58,
+        "pd_um": 8.58
+      },
+      "instance_path": []
+    },
+    {
+      "name": "$50",
+      "class": "pfet",
+      "nets": {
+        "s": "vdd",
+        "g": "\\$15",
+        "d": "\\$48",
+        "b": "vdd"
+      },
+      "params": {
+        "l_um": 0.15,
+        "w_um": 8.0,
+        "as_um2": 2.32,
+        "ad_um2": 2.32,
+        "ps_um": 16.58,
+        "pd_um": 16.58
+      },
+      "instance_path": []
+    },
+    {
+      "name": "$51",
+      "class": "pfet",
+      "nets": {
+        "s": "vdd",
+        "g": "\\$16",
+        "d": "\\$49",
+        "b": "vdd"
+      },
+      "params": {
+        "l_um": 0.15,
+        "w_um": 8.0,
+        "as_um2": 2.32,
+        "ad_um2": 2.32,
+        "ps_um": 16.58,
+        "pd_um": 16.58
+      },
+      "instance_path": []
+    },
+    {
+      "name": "$52",
+      "class": "pfet",
+      "nets": {
+        "s": "vdd",
+        "g": "\\$13",
+        "d": "\\$50",
+        "b": "vdd"
+      },
+      "params": {
+        "l_um": 0.15,
+        "w_um": 8.0,
+        "as_um2": 2.32,
+        "ad_um2": 2.32,
+        "ps_um": 16.58,
+        "pd_um": 16.58
+      },
+      "instance_path": []
+    },
+    {
+      "name": "$53",
+      "class": "pfet",
+      "nets": {
+        "s": "vdd",
+        "g": "\\$14",
+        "d": "\\$51",
+        "b": "vdd"
+      },
+      "params": {
+        "l_um": 0.15,
+        "w_um": 8.0,
+        "as_um2": 2.32,
+        "ad_um2": 2.32,
+        "ps_um": 16.58,
+        "pd_um": 16.58
+      },
+      "instance_path": []
+    },
+    {
+      "name": "$54",
+      "class": "pfet",
+      "nets": {
+        "s": "vdd",
+        "g": "\\$12",
+        "d": "\\$52",
+        "b": "vdd"
+      },
+      "params": {
+        "l_um": 0.15,
+        "w_um": 8.0,
+        "as_um2": 2.32,
+        "ad_um2": 2.32,
+        "ps_um": 16.58,
+        "pd_um": 16.58
+      },
+      "instance_path": []
+    },
+    {
+      "name": "$55",
+      "class": "pfet",
+      "nets": {
+        "s": "vdd",
+        "g": "\\$11",
+        "d": "\\$53",
+        "b": "vdd"
+      },
+      "params": {
+        "l_um": 0.15,
+        "w_um": 8.0,
+        "as_um2": 2.32,
+        "ad_um2": 2.32,
+        "ps_um": 16.58,
+        "pd_um": 16.58
+      },
+      "instance_path": []
+    },
+    {
+      "name": "$56",
+      "class": "pfet",
+      "nets": {
+        "s": "vdd",
+        "g": "\\$10",
+        "d": "\\$54",
+        "b": "vdd"
+      },
+      "params": {
+        "l_um": 0.15,
+        "w_um": 8.0,
+        "as_um2": 2.32,
+        "ad_um2": 2.32,
+        "ps_um": 16.58,
+        "pd_um": 16.58
+      },
+      "instance_path": []
+    },
+    {
+      "name": "$57",
+      "class": "pfet",
+      "nets": {
+        "s": "vdd",
+        "g": "\\$9",
+        "d": "\\$55",
+        "b": "vdd"
+      },
+      "params": {
+        "l_um": 0.15,
+        "w_um": 8.0,
+        "as_um2": 2.32,
+        "ad_um2": 2.32,
+        "ps_um": 16.58,
+        "pd_um": 16.58
+      },
+      "instance_path": []
+    },
+    {
+      "name": "$58",
+      "class": "pfet",
+      "nets": {
+        "s": "vdd",
+        "g": "\\$8",
+        "d": "\\$56",
+        "b": "vdd"
+      },
+      "params": {
+        "l_um": 0.15,
+        "w_um": 8.0,
+        "as_um2": 2.32,
+        "ad_um2": 2.32,
+        "ps_um": 16.58,
+        "pd_um": 16.58
+      },
+      "instance_path": []
+    },
+    {
+      "name": "$59",
+      "class": "pfet",
+      "nets": {
+        "s": "vdd",
+        "g": "\\$7",
+        "d": "\\$57",
+        "b": "vdd"
+      },
+      "params": {
+        "l_um": 0.15,
+        "w_um": 8.0,
+        "as_um2": 2.32,
+        "ad_um2": 2.32,
+        "ps_um": 16.58,
+        "pd_um": 16.58
+      },
+      "instance_path": []
+    },
+    {
+      "name": "$6",
+      "class": "nfet",
+      "nets": {
+        "s": "vss",
+        "g": "\\$25",
+        "d": "\\$38",
+        "b": "vss"
+      },
+      "params": {
+        "l_um": 0.15,
+        "w_um": 4.0,
+        "as_um2": 1.16,
+        "ad_um2": 1.16,
+        "ps_um": 8.58,
+        "pd_um": 8.58
+      },
+      "instance_path": []
+    },
+    {
+      "name": "$60",
+      "class": "pfet",
+      "nets": {
+        "s": "vdd",
+        "g": "\\$6",
+        "d": "\\$58",
+        "b": "vdd"
+      },
+      "params": {
+        "l_um": 0.15,
+        "w_um": 8.0,
+        "as_um2": 2.32,
+        "ad_um2": 2.32,
+        "ps_um": 16.58,
+        "pd_um": 16.58
+      },
+      "instance_path": []
+    },
+    {
+      "name": "$61",
+      "class": "pfet",
+      "nets": {
+        "s": "vdd",
+        "g": "\\$5",
+        "d": "\\$59",
+        "b": "vdd"
+      },
+      "params": {
+        "l_um": 0.15,
+        "w_um": 8.0,
+        "as_um2": 2.32,
+        "ad_um2": 2.32,
+        "ps_um": 16.58,
+        "pd_um": 16.58
+      },
+      "instance_path": []
+    },
+    {
+      "name": "$62",
+      "class": "pfet",
+      "nets": {
+        "s": "vdd",
+        "g": "\\$4",
+        "d": "\\$60",
+        "b": "vdd"
+      },
+      "params": {
+        "l_um": 0.15,
+        "w_um": 8.0,
+        "as_um2": 2.32,
+        "ad_um2": 2.32,
+        "ps_um": 16.58,
+        "pd_um": 16.58
+      },
+      "instance_path": []
+    },
+    {
+      "name": "$63",
+      "class": "pfet",
+      "nets": {
+        "s": "vdd",
+        "g": "\\$3",
+        "d": "\\$61",
+        "b": "vdd"
+      },
+      "params": {
+        "l_um": 0.15,
+        "w_um": 8.0,
+        "as_um2": 2.32,
+        "ad_um2": 2.32,
+        "ps_um": 16.58,
+        "pd_um": 16.58
+      },
+      "instance_path": []
+    },
+    {
+      "name": "$64",
+      "class": "pfet",
+      "nets": {
+        "s": "vdd",
+        "g": "\\$1",
+        "d": "\\$62",
+        "b": "vdd"
+      },
+      "params": {
+        "l_um": 0.15,
+        "w_um": 8.0,
+        "as_um2": 2.32,
+        "ad_um2": 2.32,
+        "ps_um": 16.58,
+        "pd_um": 16.58
+      },
+      "instance_path": []
+    },
+    {
+      "name": "$65",
+      "class": "sky130_fd_pr__model__cap_mim",
+      "nets": {
+        "a": "\\$30",
+        "b": "vss"
+      },
+      "params": {
+        "c_f": 1.007478e-13,
+        "area_um2": 47.7481,
+        "perimeter_um": 27.64
+      },
+      "instance_path": []
+    },
+    {
+      "name": "$66",
+      "class": "sky130_fd_pr__model__cap_mim",
+      "nets": {
+        "a": "\\$29",
+        "b": "vss"
+      },
+      "params": {
+        "c_f": 1.007478e-13,
+        "area_um2": 47.7481,
+        "perimeter_um": 27.64
+      },
+      "instance_path": []
+    },
+    {
+      "name": "$67",
+      "class": "sky130_fd_pr__model__cap_mim",
+      "nets": {
+        "a": "\\$31",
+        "b": "vss"
+      },
+      "params": {
+        "c_f": 1.007478e-13,
+        "area_um2": 47.7481,
+        "perimeter_um": 27.64
+      },
+      "instance_path": []
+    },
+    {
+      "name": "$68",
+      "class": "sky130_fd_pr__model__cap_mim",
+      "nets": {
+        "a": "\\$28",
+        "b": "vss"
+      },
+      "params": {
+        "c_f": 1.007478e-13,
+        "area_um2": 47.7481,
+        "perimeter_um": 27.64
+      },
+      "instance_path": []
+    },
+    {
+      "name": "$69",
+      "class": "sky130_fd_pr__model__cap_mim",
+      "nets": {
+        "a": "\\$26",
+        "b": "vss"
+      },
+      "params": {
+        "c_f": 1.007478e-13,
+        "area_um2": 47.7481,
+        "perimeter_um": 27.64
+      },
+      "instance_path": []
+    },
+    {
+      "name": "$7",
+      "class": "nfet",
+      "nets": {
+        "s": "vss",
+        "g": "\\$27",
+        "d": "\\$39",
+        "b": "vss"
+      },
+      "params": {
+        "l_um": 0.15,
+        "w_um": 4.0,
+        "as_um2": 1.16,
+        "ad_um2": 1.16,
+        "ps_um": 8.58,
+        "pd_um": 8.58
+      },
+      "instance_path": []
+    },
+    {
+      "name": "$70",
+      "class": "sky130_fd_pr__model__cap_mim",
+      "nets": {
+        "a": "\\$25",
+        "b": "vss"
+      },
+      "params": {
+        "c_f": 1.007478e-13,
+        "area_um2": 47.7481,
+        "perimeter_um": 27.64
+      },
+      "instance_path": []
+    },
+    {
+      "name": "$71",
+      "class": "sky130_fd_pr__model__cap_mim",
+      "nets": {
+        "a": "\\$27",
+        "b": "vss"
+      },
+      "params": {
+        "c_f": 1.007478e-13,
+        "area_um2": 47.7481,
+        "perimeter_um": 27.64
+      },
+      "instance_path": []
+    },
+    {
+      "name": "$72",
+      "class": "sky130_fd_pr__model__cap_mim",
+      "nets": {
+        "a": "\\$22",
+        "b": "vss"
+      },
+      "params": {
+        "c_f": 1.007478e-13,
+        "area_um2": 47.7481,
+        "perimeter_um": 27.64
+      },
+      "instance_path": []
+    },
+    {
+      "name": "$73",
+      "class": "sky130_fd_pr__model__cap_mim",
+      "nets": {
+        "a": "\\$24",
+        "b": "vss"
+      },
+      "params": {
+        "c_f": 1.007478e-13,
+        "area_um2": 47.7481,
+        "perimeter_um": 27.64
+      },
+      "instance_path": []
+    },
+    {
+      "name": "$74",
+      "class": "sky130_fd_pr__model__cap_mim",
+      "nets": {
+        "a": "\\$23",
+        "b": "vss"
+      },
+      "params": {
+        "c_f": 1.007478e-13,
+        "area_um2": 47.7481,
+        "perimeter_um": 27.64
+      },
+      "instance_path": []
+    },
+    {
+      "name": "$75",
+      "class": "sky130_fd_pr__model__cap_mim",
+      "nets": {
+        "a": "\\$21",
+        "b": "vss"
+      },
+      "params": {
+        "c_f": 1.007478e-13,
+        "area_um2": 47.7481,
+        "perimeter_um": 27.64
+      },
+      "instance_path": []
+    },
+    {
+      "name": "$76",
+      "class": "sky130_fd_pr__model__cap_mim",
+      "nets": {
+        "a": "\\$19",
+        "b": "vss"
+      },
+      "params": {
+        "c_f": 1.007478e-13,
+        "area_um2": 47.7481,
+        "perimeter_um": 27.64
+      },
+      "instance_path": []
+    },
+    {
+      "name": "$77",
+      "class": "sky130_fd_pr__model__cap_mim",
+      "nets": {
+        "a": "\\$20",
+        "b": "vss"
+      },
+      "params": {
+        "c_f": 1.007478e-13,
+        "area_um2": 47.7481,
+        "perimeter_um": 27.64
+      },
+      "instance_path": []
+    },
+    {
+      "name": "$78",
+      "class": "sky130_fd_pr__model__cap_mim",
+      "nets": {
+        "a": "\\$17",
+        "b": "vss"
+      },
+      "params": {
+        "c_f": 1.007478e-13,
+        "area_um2": 47.7481,
+        "perimeter_um": 27.64
+      },
+      "instance_path": []
+    },
+    {
+      "name": "$79",
+      "class": "sky130_fd_pr__model__cap_mim",
+      "nets": {
+        "a": "\\$18",
+        "b": "vss"
+      },
+      "params": {
+        "c_f": 1.007478e-13,
+        "area_um2": 47.7481,
+        "perimeter_um": 27.64
+      },
+      "instance_path": []
+    },
+    {
+      "name": "$8",
+      "class": "nfet",
+      "nets": {
+        "s": "vss",
+        "g": "\\$22",
+        "d": "\\$40",
+        "b": "vss"
+      },
+      "params": {
+        "l_um": 0.15,
+        "w_um": 4.0,
+        "as_um2": 1.16,
+        "ad_um2": 1.16,
+        "ps_um": 8.58,
+        "pd_um": 8.58
+      },
+      "instance_path": []
+    },
+    {
+      "name": "$80",
+      "class": "sky130_fd_pr__model__cap_mim",
+      "nets": {
+        "a": "\\$15",
+        "b": "vss"
+      },
+      "params": {
+        "c_f": 1.007478e-13,
+        "area_um2": 47.7481,
+        "perimeter_um": 27.64
+      },
+      "instance_path": []
+    },
+    {
+      "name": "$81",
+      "class": "sky130_fd_pr__model__cap_mim",
+      "nets": {
+        "a": "\\$16",
+        "b": "vss"
+      },
+      "params": {
+        "c_f": 1.007478e-13,
+        "area_um2": 47.7481,
+        "perimeter_um": 27.64
+      },
+      "instance_path": []
+    },
+    {
+      "name": "$82",
+      "class": "sky130_fd_pr__model__cap_mim",
+      "nets": {
+        "a": "\\$13",
+        "b": "vss"
+      },
+      "params": {
+        "c_f": 1.007478e-13,
+        "area_um2": 47.7481,
+        "perimeter_um": 27.64
+      },
+      "instance_path": []
+    },
+    {
+      "name": "$83",
+      "class": "sky130_fd_pr__model__cap_mim",
+      "nets": {
+        "a": "\\$14",
+        "b": "vss"
+      },
+      "params": {
+        "c_f": 1.007478e-13,
+        "area_um2": 47.7481,
+        "perimeter_um": 27.64
+      },
+      "instance_path": []
+    },
+    {
+      "name": "$84",
+      "class": "sky130_fd_pr__model__cap_mim",
+      "nets": {
+        "a": "\\$12",
+        "b": "vss"
+      },
+      "params": {
+        "c_f": 1.007478e-13,
+        "area_um2": 47.7481,
+        "perimeter_um": 27.64
+      },
+      "instance_path": []
+    },
+    {
+      "name": "$85",
+      "class": "sky130_fd_pr__model__cap_mim",
+      "nets": {
+        "a": "\\$11",
+        "b": "vss"
+      },
+      "params": {
+        "c_f": 1.007478e-13,
+        "area_um2": 47.7481,
+        "perimeter_um": 27.64
+      },
+      "instance_path": []
+    },
+    {
+      "name": "$86",
+      "class": "sky130_fd_pr__model__cap_mim",
+      "nets": {
+        "a": "\\$10",
+        "b": "vss"
+      },
+      "params": {
+        "c_f": 1.007478e-13,
+        "area_um2": 47.7481,
+        "perimeter_um": 27.64
+      },
+      "instance_path": []
+    },
+    {
+      "name": "$87",
+      "class": "sky130_fd_pr__model__cap_mim",
+      "nets": {
+        "a": "\\$9",
+        "b": "vss"
+      },
+      "params": {
+        "c_f": 1.007478e-13,
+        "area_um2": 47.7481,
+        "perimeter_um": 27.64
+      },
+      "instance_path": []
+    },
+    {
+      "name": "$88",
+      "class": "sky130_fd_pr__model__cap_mim",
+      "nets": {
+        "a": "\\$8",
+        "b": "vss"
+      },
+      "params": {
+        "c_f": 1.007478e-13,
+        "area_um2": 47.7481,
+        "perimeter_um": 27.64
+      },
+      "instance_path": []
+    },
+    {
+      "name": "$89",
+      "class": "sky130_fd_pr__model__cap_mim",
+      "nets": {
+        "a": "\\$7",
+        "b": "vss"
+      },
+      "params": {
+        "c_f": 1.007478e-13,
+        "area_um2": 47.7481,
+        "perimeter_um": 27.64
+      },
+      "instance_path": []
+    },
+    {
+      "name": "$9",
+      "class": "nfet",
+      "nets": {
+        "s": "vss",
+        "g": "\\$24",
+        "d": "\\$41",
+        "b": "vss"
+      },
+      "params": {
+        "l_um": 0.15,
+        "w_um": 4.0,
+        "as_um2": 1.16,
+        "ad_um2": 1.16,
+        "ps_um": 8.58,
+        "pd_um": 8.58
+      },
+      "instance_path": []
+    },
+    {
+      "name": "$90",
+      "class": "sky130_fd_pr__model__cap_mim",
+      "nets": {
+        "a": "\\$6",
+        "b": "vss"
+      },
+      "params": {
+        "c_f": 1.007478e-13,
+        "area_um2": 47.7481,
+        "perimeter_um": 27.64
+      },
+      "instance_path": []
+    },
+    {
+      "name": "$91",
+      "class": "sky130_fd_pr__model__cap_mim",
+      "nets": {
+        "a": "\\$5",
+        "b": "vss"
+      },
+      "params": {
+        "c_f": 1.007478e-13,
+        "area_um2": 47.7481,
+        "perimeter_um": 27.64
+      },
+      "instance_path": []
+    },
+    {
+      "name": "$92",
+      "class": "sky130_fd_pr__model__cap_mim",
+      "nets": {
+        "a": "\\$4",
+        "b": "vss"
+      },
+      "params": {
+        "c_f": 1.007478e-13,
+        "area_um2": 47.7481,
+        "perimeter_um": 27.64
+      },
+      "instance_path": []
+    },
+    {
+      "name": "$93",
+      "class": "sky130_fd_pr__model__cap_mim",
+      "nets": {
+        "a": "\\$3",
+        "b": "vss"
+      },
+      "params": {
+        "c_f": 1.007478e-13,
+        "area_um2": 47.7481,
+        "perimeter_um": 27.64
+      },
+      "instance_path": []
+    },
+    {
+      "name": "$94",
+      "class": "sky130_fd_pr__model__cap_mim",
+      "nets": {
+        "a": "\\$1",
+        "b": "vss"
+      },
+      "params": {
+        "c_f": 1.007478e-13,
+        "area_um2": 47.7481,
+        "perimeter_um": 27.64
+      },
+      "instance_path": []
+    },
+    {
+      "name": "$95",
+      "class": "sky130_fd_pr__model__cap_mim",
+      "nets": {
+        "a": "out",
+        "b": "vss"
+      },
+      "params": {
+        "c_f": 1.007478e-13,
+        "area_um2": 47.7481,
+        "perimeter_um": 27.64
+      },
+      "instance_path": []
+    },
+    {
+      "name": "$96",
+      "class": "res_generic_m1",
+      "nets": {
+        "a": "out",
+        "b": "\\$62"
+      },
+      "params": {
+        "r_ohm": 857.16,
+        "l_um": 1000.02,
+        "w_um": 0.14,
+        "area_um2": 140.0028,
+        "perimeter_um": 2000.32
+      },
+      "instance_path": []
+    },
+    {
+      "name": "$97",
+      "class": "res_generic_m1",
+      "nets": {
+        "a": "\\$1",
+        "b": "\\$61"
+      },
+      "params": {
+        "r_ohm": 857.16,
+        "l_um": 1000.02,
+        "w_um": 0.14,
+        "area_um2": 140.0028,
+        "perimeter_um": 2000.32
+      },
+      "instance_path": []
+    },
+    {
+      "name": "$98",
+      "class": "res_generic_m1",
+      "nets": {
+        "a": "\\$3",
+        "b": "\\$60"
+      },
+      "params": {
+        "r_ohm": 857.16,
+        "l_um": 1000.02,
+        "w_um": 0.14,
+        "area_um2": 140.0028,
+        "perimeter_um": 2000.32
+      },
+      "instance_path": []
+    },
+    {
+      "name": "$99",
+      "class": "res_generic_m1",
+      "nets": {
+        "a": "\\$4",
+        "b": "\\$59"
+      },
+      "params": {
+        "r_ohm": 857.16,
+        "l_um": 1000.02,
+        "w_um": 0.14,
+        "area_um2": 140.0028,
+        "perimeter_um": 2000.32
+      },
+      "instance_path": []
+    }
+  ],
+  "nets": [
+    {
+      "name": "\\$1",
+      "pin": false,
+      "device_count": 4,
+      "net_id": 1,
+      "pin_index": null,
+      "label_positions_um": []
+    },
+    {
+      "name": "\\$10",
+      "pin": false,
+      "device_count": 4,
+      "net_id": 10,
+      "pin_index": null,
+      "label_positions_um": []
+    },
+    {
+      "name": "\\$11",
+      "pin": false,
+      "device_count": 4,
+      "net_id": 11,
+      "pin_index": null,
+      "label_positions_um": []
+    },
+    {
+      "name": "\\$12",
+      "pin": false,
+      "device_count": 4,
+      "net_id": 12,
+      "pin_index": null,
+      "label_positions_um": []
+    },
+    {
+      "name": "\\$13",
+      "pin": false,
+      "device_count": 4,
+      "net_id": 13,
+      "pin_index": null,
+      "label_positions_um": []
+    },
+    {
+      "name": "\\$14",
+      "pin": false,
+      "device_count": 4,
+      "net_id": 14,
+      "pin_index": null,
+      "label_positions_um": []
+    },
+    {
+      "name": "\\$15",
+      "pin": false,
+      "device_count": 4,
+      "net_id": 15,
+      "pin_index": null,
+      "label_positions_um": []
+    },
+    {
+      "name": "\\$16",
+      "pin": false,
+      "device_count": 4,
+      "net_id": 16,
+      "pin_index": null,
+      "label_positions_um": []
+    },
+    {
+      "name": "\\$17",
+      "pin": false,
+      "device_count": 4,
+      "net_id": 17,
+      "pin_index": null,
+      "label_positions_um": []
+    },
+    {
+      "name": "\\$18",
+      "pin": false,
+      "device_count": 4,
+      "net_id": 18,
+      "pin_index": null,
+      "label_positions_um": []
+    },
+    {
+      "name": "\\$19",
+      "pin": false,
+      "device_count": 4,
+      "net_id": 19,
+      "pin_index": null,
+      "label_positions_um": []
+    },
+    {
+      "name": "\\$20",
+      "pin": false,
+      "device_count": 4,
+      "net_id": 20,
+      "pin_index": null,
+      "label_positions_um": []
+    },
+    {
+      "name": "\\$21",
+      "pin": false,
+      "device_count": 4,
+      "net_id": 21,
+      "pin_index": null,
+      "label_positions_um": []
+    },
+    {
+      "name": "\\$22",
+      "pin": false,
+      "device_count": 4,
+      "net_id": 22,
+      "pin_index": null,
+      "label_positions_um": []
+    },
+    {
+      "name": "\\$23",
+      "pin": false,
+      "device_count": 4,
+      "net_id": 23,
+      "pin_index": null,
+      "label_positions_um": []
+    },
+    {
+      "name": "\\$24",
+      "pin": false,
+      "device_count": 4,
+      "net_id": 24,
+      "pin_index": null,
+      "label_positions_um": []
+    },
+    {
+      "name": "\\$25",
+      "pin": false,
+      "device_count": 4,
+      "net_id": 25,
+      "pin_index": null,
+      "label_positions_um": []
+    },
+    {
+      "name": "\\$26",
+      "pin": false,
+      "device_count": 4,
+      "net_id": 26,
+      "pin_index": null,
+      "label_positions_um": []
+    },
+    {
+      "name": "\\$27",
+      "pin": false,
+      "device_count": 4,
+      "net_id": 27,
+      "pin_index": null,
+      "label_positions_um": []
+    },
+    {
+      "name": "\\$28",
+      "pin": false,
+      "device_count": 4,
+      "net_id": 28,
+      "pin_index": null,
+      "label_positions_um": []
+    },
+    {
+      "name": "\\$29",
+      "pin": false,
+      "device_count": 4,
+      "net_id": 29,
+      "pin_index": null,
+      "label_positions_um": []
+    },
+    {
+      "name": "\\$3",
+      "pin": false,
+      "device_count": 4,
+      "net_id": 3,
+      "pin_index": null,
+      "label_positions_um": []
+    },
+    {
+      "name": "\\$30",
+      "pin": false,
+      "device_count": 4,
+      "net_id": 30,
+      "pin_index": null,
+      "label_positions_um": []
+    },
+    {
+      "name": "\\$31",
+      "pin": false,
+      "device_count": 4,
+      "net_id": 31,
+      "pin_index": null,
+      "label_positions_um": []
+    },
+    {
+      "name": "\\$32",
+      "pin": false,
+      "device_count": 4,
+      "net_id": 32,
+      "pin_index": null,
+      "label_positions_um": []
+    },
+    {
+      "name": "\\$33",
+      "pin": false,
+      "device_count": 3,
+      "net_id": 33,
+      "pin_index": null,
+      "label_positions_um": []
+    },
+    {
+      "name": "\\$34",
+      "pin": false,
+      "device_count": 3,
+      "net_id": 34,
+      "pin_index": null,
+      "label_positions_um": []
+    },
+    {
+      "name": "\\$35",
+      "pin": false,
+      "device_count": 3,
+      "net_id": 35,
+      "pin_index": null,
+      "label_positions_um": []
+    },
+    {
+      "name": "\\$36",
+      "pin": false,
+      "device_count": 3,
+      "net_id": 36,
+      "pin_index": null,
+      "label_positions_um": []
+    },
+    {
+      "name": "\\$37",
+      "pin": false,
+      "device_count": 3,
+      "net_id": 37,
+      "pin_index": null,
+      "label_positions_um": []
+    },
+    {
+      "name": "\\$38",
+      "pin": false,
+      "device_count": 3,
+      "net_id": 38,
+      "pin_index": null,
+      "label_positions_um": []
+    },
+    {
+      "name": "\\$39",
+      "pin": false,
+      "device_count": 3,
+      "net_id": 39,
+      "pin_index": null,
+      "label_positions_um": []
+    },
+    {
+      "name": "\\$4",
+      "pin": false,
+      "device_count": 4,
+      "net_id": 4,
+      "pin_index": null,
+      "label_positions_um": []
+    },
+    {
+      "name": "\\$40",
+      "pin": false,
+      "device_count": 3,
+      "net_id": 40,
+      "pin_index": null,
+      "label_positions_um": []
+    },
+    {
+      "name": "\\$41",
+      "pin": false,
+      "device_count": 3,
+      "net_id": 41,
+      "pin_index": null,
+      "label_positions_um": []
+    },
+    {
+      "name": "\\$42",
+      "pin": false,
+      "device_count": 3,
+      "net_id": 42,
+      "pin_index": null,
+      "label_positions_um": []
+    },
+    {
+      "name": "\\$43",
+      "pin": false,
+      "device_count": 3,
+      "net_id": 43,
+      "pin_index": null,
+      "label_positions_um": []
+    },
+    {
+      "name": "\\$44",
+      "pin": false,
+      "device_count": 3,
+      "net_id": 44,
+      "pin_index": null,
+      "label_positions_um": []
+    },
+    {
+      "name": "\\$45",
+      "pin": false,
+      "device_count": 3,
+      "net_id": 45,
+      "pin_index": null,
+      "label_positions_um": []
+    },
+    {
+      "name": "\\$46",
+      "pin": false,
+      "device_count": 3,
+      "net_id": 46,
+      "pin_index": null,
+      "label_positions_um": []
+    },
+    {
+      "name": "\\$47",
+      "pin": false,
+      "device_count": 3,
+      "net_id": 47,
+      "pin_index": null,
+      "label_positions_um": []
+    },
+    {
+      "name": "\\$48",
+      "pin": false,
+      "device_count": 3,
+      "net_id": 48,
+      "pin_index": null,
+      "label_positions_um": []
+    },
+    {
+      "name": "\\$49",
+      "pin": false,
+      "device_count": 3,
+      "net_id": 49,
+      "pin_index": null,
+      "label_positions_um": []
+    },
+    {
+      "name": "\\$5",
+      "pin": false,
+      "device_count": 4,
+      "net_id": 5,
+      "pin_index": null,
+      "label_positions_um": []
+    },
+    {
+      "name": "\\$50",
+      "pin": false,
+      "device_count": 3,
+      "net_id": 50,
+      "pin_index": null,
+      "label_positions_um": []
+    },
+    {
+      "name": "\\$51",
+      "pin": false,
+      "device_count": 3,
+      "net_id": 51,
+      "pin_index": null,
+      "label_positions_um": []
+    },
+    {
+      "name": "\\$52",
+      "pin": false,
+      "device_count": 3,
+      "net_id": 52,
+      "pin_index": null,
+      "label_positions_um": []
+    },
+    {
+      "name": "\\$53",
+      "pin": false,
+      "device_count": 3,
+      "net_id": 53,
+      "pin_index": null,
+      "label_positions_um": []
+    },
+    {
+      "name": "\\$54",
+      "pin": false,
+      "device_count": 3,
+      "net_id": 54,
+      "pin_index": null,
+      "label_positions_um": []
+    },
+    {
+      "name": "\\$55",
+      "pin": false,
+      "device_count": 3,
+      "net_id": 55,
+      "pin_index": null,
+      "label_positions_um": []
+    },
+    {
+      "name": "\\$56",
+      "pin": false,
+      "device_count": 3,
+      "net_id": 56,
+      "pin_index": null,
+      "label_positions_um": []
+    },
+    {
+      "name": "\\$57",
+      "pin": false,
+      "device_count": 3,
+      "net_id": 57,
+      "pin_index": null,
+      "label_positions_um": []
+    },
+    {
+      "name": "\\$58",
+      "pin": false,
+      "device_count": 3,
+      "net_id": 58,
+      "pin_index": null,
+      "label_positions_um": []
+    },
+    {
+      "name": "\\$59",
+      "pin": false,
+      "device_count": 3,
+      "net_id": 59,
+      "pin_index": null,
+      "label_positions_um": []
+    },
+    {
+      "name": "\\$6",
+      "pin": false,
+      "device_count": 4,
+      "net_id": 6,
+      "pin_index": null,
+      "label_positions_um": []
+    },
+    {
+      "name": "\\$60",
+      "pin": false,
+      "device_count": 3,
+      "net_id": 60,
+      "pin_index": null,
+      "label_positions_um": []
+    },
+    {
+      "name": "\\$61",
+      "pin": false,
+      "device_count": 3,
+      "net_id": 61,
+      "pin_index": null,
+      "label_positions_um": []
+    },
+    {
+      "name": "\\$62",
+      "pin": false,
+      "device_count": 3,
+      "net_id": 62,
+      "pin_index": null,
+      "label_positions_um": []
+    },
+    {
+      "name": "\\$64",
+      "pin": false,
+      "device_count": 2,
+      "net_id": 64,
+      "pin_index": null,
+      "label_positions_um": []
+    },
+    {
+      "name": "\\$7",
+      "pin": false,
+      "device_count": 4,
+      "net_id": 7,
+      "pin_index": null,
+      "label_positions_um": []
+    },
+    {
+      "name": "\\$8",
+      "pin": false,
+      "device_count": 4,
+      "net_id": 8,
+      "pin_index": null,
+      "label_positions_um": []
+    },
+    {
+      "name": "\\$9",
+      "pin": false,
+      "device_count": 4,
+      "net_id": 9,
+      "pin_index": null,
+      "label_positions_um": []
+    },
+    {
+      "name": "en",
+      "pin": true,
+      "device_count": 2,
+      "net_id": 65,
+      "pin_index": 0,
+      "label_positions_um": [
+        {
+          "text": "en",
+          "x_um": -0.6,
+          "y_um": 10.0
+        }
+      ]
+    },
+    {
+      "name": "out",
+      "pin": true,
+      "device_count": 4,
+      "net_id": 63,
+      "pin_index": 1,
+      "label_positions_um": [
+        {
+          "text": "out",
+          "x_um": -0.6,
+          "y_um": -125.3
+        }
+      ]
+    },
+    {
+      "name": "vdd",
+      "pin": true,
+      "device_count": 64,
+      "net_id": 66,
+      "pin_index": 2,
+      "label_positions_um": [
+        {
+          "text": "vdd",
+          "x_um": 0.1,
+          "y_um": 19.1
+        }
+      ]
+    },
+    {
+      "name": "vss",
+      "pin": true,
+      "device_count": 94,
+      "net_id": 67,
+      "pin_index": 3,
+      "label_positions_um": [
+        {
+          "text": "vss",
+          "x_um": 0.1,
+          "y_um": 0.0
+        }
+      ]
+    }
+  ],
+  "warnings": [
+    "31 drawn capacitors ('sky130_fd_pr__model__cap_mim') written as a fixed-value 'C' card (the deck's nominal area+perimeter value) -- PDK process corners (e.g. mimcap_ff/mimcap_ss) do not apply to it, so schematic-vs-extracted deltas at non-typical corners include a capacitor-corner term; pass --pdk to bind the PDK capacitor subcircuit instead. See docs/cli/extract.md's 'SPICE model binding' section.",
+    "10 layers (64/16, 64/59, 67/16, 68/16, 81/4, 83/44, 94/44, 95/20, 122/16, 236/0) carrying 401 shapes are outside 'sky130' deck's connectivity graph -- this geometry is invisible to extraction, so a net routed only through it extracts as multiple disconnected nets instead of one, which will silently mismatch a downstream `klt lvs` reference netlist -- see ignored_layers[] for the full per-layer shape counts. See docs/cli/extract.md's 'ignored_layers' field documentation."
+  ],
+  "black_box_regions": [],
+  "abstracted_cells": [],
+  "unmodelled_poly": [],
+  "merged_net_labels": [],
+  "split_net_labels": [],
+  "voltage_domain_warnings": [],
+  "missing_flavour_markers": [],
+  "unsupported_devices": [],
+  "unbiased_pmos_body_nets": [],
+  "single_terminal_nets": [],
+  "dead_metal": [],
+  "matched_device_groups": [],
+  "def_pin_promotion": null,
+  "pin_renames": null,
+  "rename_declared_pins": false,
+  "declared_pins": null,
+  "def_pins": null,
+  "label_layers": null,
+  "device_models": null,
+  "probes": [],
+  "pdk": null,
+  "provenance": {
+    "klt_version": "0.9.1",
+    "klt_git_commit": "4d0d29be4fd991f499d59e783a908082d5e24c56",
+    "klt_reinstall_spec": "klayout-tools==0.9.1",
+    "klayout_version": "0.30.14",
+    "pdk": null,
+    "deck": {
+      "name": "sky130",
+      "content_hash": "sha256:029ef177c1f4e872c13cc81093f94a02a9bbfe1f51939a88194a83532d60bf7c",
+      "released": true
+    },
+    "input": {
+      "content_hash": "sha256:c50cfc681934fbe04d110d01cd8fb74730452a982d2e1be3c2ed9d8de5c84010",
+      "role": "layout"
+    }
+  },
+  "parasitics": null,
+  "spef_path": null,
+  "subcircuit": null,
+  "metrics": {
+    "extract__device__count": 126,
+    "extract__net__count": 66,
+    "extract__pin__count": 4
+  },
+  "timing": {
+    "stages": {
+      "read_layout": 0.001,
+      "device_extraction": 0.029,
+      "diagnostics": 0.0,
+      "netlist_write": 0.001,
+      "netlist_hash": 0.0,
+      "netlist_normalized_hash": 0.001
+    },
+    "total_seconds": 0.092,
+    "unattributed_seconds": 0.059
+  }
+}

@@ -13,14 +13,13 @@ design/osc_bank/gen_schematics.py, the table that drew those schematics (issue #
   osc_nmos / osc_pmos / osc_wire / osc_subth
             transistor-level: single-finger devices; a stage is a pfet over an nfet sharing a
             vertical poly gate; li1 contacts, met1 rails, a substrate/well tap per stage.
-            osc_wire draws each res_generic_m1 (W 0.14 um, L 1000 um) as a met1 serpentine.
+            osc_wire draws each res_generic_m1 (W 0.14 um, L 1000 um) as a met1 serpentine whose body carries
+            the met1.res marker, and each shunt load of the schematic's wire pair as a
+            sky130_fd_pr__cap_mim_m3_1 plate sized from the pinned PDK model (mim_cap.py; issue #26).
             osc_subth draws its Rb0/Rb1 bias divider as two res_high_po_0p35 poly serpentines (issue #109).
 
-NOT drawn (ideal placeholders in the #17 schematics; see layout/README.md):
-  the 100 fF shunt capacitors of osc_wire.
-
-Planning-level geometry: spacing/enclosure values are applied by hand and have NOT been
-run through a DRC deck (that is issue #25). Nothing here is measured.
+Planning-level geometry: spacing/enclosure values are applied by hand and are judged by the curated
+`klt drc --deck sky130` deck only (drc/, issue #25). Nothing here is measured.
 """
 import argparse
 import hashlib
@@ -38,6 +37,8 @@ LAYERS = dict(
     li1=(67, 20), mcon=(67, 44), met1=(68, 20), via=(68, 44), met2=(69, 20),
     nsdm=(93, 44), psdm=(94, 44), npc=(95, 20), lvtn=(125, 44),
     polyres=(66, 13), rpm=(86, 20), psdm_r=(94, 20),     # poly-resistor marker, resistor-protect, p+ implant (LVS deck layers)
+    met1_res=(68, 13),                                   # met1-resistor marker (LVS deck layer)
+    via2=(69, 44), met3=(70, 20), via3=(70, 44), met4=(71, 20), capm=(89, 44),   # MiM stack on met3
     met1_lbl=(68, 5), met1_pin=(68, 16),
 )
 
@@ -58,6 +59,13 @@ _divider = json.load(open(os.path.join(HERE, "osc_subth_divider.json")))
 RB_W, RB_PITCH = _divider["poly_w_nm"], _divider["pitch_nm"]
 RB = _divider["resistors"]
 SERP_GAP = 700                    # clear gap between one serpentine's last run and the next row's feed
+# osc_wire shunt loads, one per wire resistor. The met3 bottom plate is the load node and the capm top
+# plate is vss, landed through a via3 on a met4 bus. Even rows take the near column and odd rows the far
+# one, so the capm space is twice the 4 um row pitch less the plate side.
+MIM_COL_GAP = 900                 # capm-to-capm between the two columns (capm.2a: 0.84 um)
+MIM_PAD = 400                     # met2 pad under a plate's via2, met3/met4 pad around a via3: 0.1 um enclosure
+MIM_BUS = 400                     # met4 width of the per-column vss bus
+MIM_LAND = (400, 1100, 1800)      # x offsets left of xL of the via / via2 / via3 landing the buses on vss (y = 0)
 # Stage counts and device sizes live in SPECS in design/osc_bank/gen_schematics.py -- the table that
 # drew the item-1 schematics. stages_for() and build_hd() derive from it (um -> nm); nothing here
 # restates those values (#359). That module imports only `os`, so it is loaded by path.
@@ -66,6 +74,13 @@ _gs = importlib.util.spec_from_file_location(
 _gen_schematics = importlib.util.module_from_spec(_gs)
 _gs.loader.exec_module(_gen_schematics)
 SPECS = _gen_schematics.SPECS
+# The MiM plate side follows from the same table's load value and the pinned PDK model's law
+# (layout/gen/osc_wire_load_model.json); nothing here restates either.
+_mc = importlib.util.spec_from_file_location("mim_cap", os.path.join(HERE, "mim_cap.py"))
+_mim_cap = importlib.util.module_from_spec(_mc)
+_mc.loader.exec_module(_mim_cap)
+MIM_SIDE = _mim_cap.plate_side_nm(SPECS["osc_wire"][2]["wire"][1], _mim_cap.load_model())
+MIM_ENCL = 140                    # met3 enclosure of capm (capm.3)
 
 
 class Ctx:
@@ -101,6 +116,10 @@ class Ctx:
         self.cr(cell, "met1", x, y, 350)
         self.cr(cell, "via", x, y, 150)
         self.cr(cell, "met2", x, y, 350)
+
+    def via2_pad(self, cell, x, y):
+        self.cr(cell, "met2", x, y, MIM_PAD)
+        self.cr(cell, "via2", x, y, 200)
 
     def m2_v(self, cell, x, y0, y1):
         self.rect(cell, "met2", x - 115, min(y0, y1), x + 115, max(y0, y1))
@@ -214,6 +233,41 @@ def draw_divider(ctx, cell, xmax, YRV, vbp_pad):
     ctx.m1_h(cell, yb, vbp_pad[0], xb)                           # vbp bus -> vbp strip
     ctx.rect(cell, "met1", xb - 150, yb - 70, xb + 150, b1[1] + 70)
     ctx.m1_h(cell, b1[1], xb, xh)
+
+
+def draw_wire_loads(ctx, cell, xL, ytails):
+    """One MiM shunt load per osc_wire wire resistor, left of the feed column xL and centred on its row's
+    downstream (tail) level ytails[j]. The met3 bottom plate is the load node: a met2 stub from the row's
+    tail via pad lands a via2 on the plate. The capm top plate is vss: a via3 inside capm rises to a met4
+    vss bus per column, and both buses are landed on the vss rail at y = 0 by a via, a via2 and a via3
+    side by side (never stacked). Even rows take the near column, odd rows the far one; an odd row's stub
+    runs through the gap between two near-column plates."""
+    side = MIM_SIDE
+    x1, x2, x3 = (xL - d for d in MIM_LAND)
+    cols = []                                  # (plate right edge, via3 x) per column, near first
+    xr = x1
+    for _ in range(2):
+        cols.append((xr, xr - MIM_ENCL - side // 2))
+        xr -= 2 * MIM_ENCL + side + MIM_COL_GAP
+    for j, y in enumerate(ytails):
+        xr, xv3 = cols[j % 2]
+        xv2 = xr - 350                         # via2: 250 nm of plate remain to its right
+        ctx.m2_h(cell, y, xv2, xL)             # load node: the row's tail via pad
+        ctx.via2_pad(cell, xv2, y)
+        ctx.rect(cell, "met3", xr - 2 * MIM_ENCL - side, y - MIM_ENCL - side // 2, xr, y + MIM_ENCL + side // 2)
+        ctx.rect(cell, "capm", xr - MIM_ENCL - side, y - side // 2, xr - MIM_ENCL, y + side // 2)
+        ctx.cr(cell, "via3", xv3, y, 200)
+    for c, (_, xv3) in enumerate(cols):
+        ybot = min(y for j, y in enumerate(ytails) if j % 2 == c)
+        ctx.rect(cell, "met4", xv3 - MIM_BUS // 2, ybot - MIM_PAD // 2, xv3 + MIM_BUS // 2, MIM_BUS // 2)
+    ctx.rect(cell, "met4", cols[1][1] - MIM_BUS // 2, -MIM_BUS // 2, x3 + MIM_PAD // 2, MIM_BUS // 2)
+    ctx.cr(cell, "met4", x3, 0, MIM_PAD)
+    ctx.cr(cell, "via3", x3, 0, 200)
+    ctx.rect(cell, "met3", x3 - MIM_PAD // 2, -MIM_PAD // 2, x2 + MIM_PAD // 2, MIM_PAD // 2)
+    ctx.via2_pad(cell, x2, 0)
+    ctx.m2_h(cell, 0, x2, x1)
+    ctx.via_pad(cell, x1, 0)
+    ctx.rect(cell, "met1", x1 - 175, -240, 0, 240)          # vss rail extension to the landing
 
 
 def build_custom(ctx, name, sts, wire=False, vbp=False):
@@ -354,6 +408,10 @@ def build_custom(ctx, name, sts, wire=False, vbp=False):
     # so a feed never crosses a serpentine run. Rows run top to bottom in stage order.
     # Run length rounded to the 5 nm grid (met1.ongrid.1, found by klt drc, #25): 83 060 nm gives a
     # centreline of 1 000.020 um (+0.002 %), not exactly 1000 um.
+    # The body (runs and jogs, both terminal stubs excluded) carries the met1.res marker run for run,
+    # so the extractor reads a res_generic_m1 of that centreline instead of one net across the wire,
+    # and the PDK-native DRC deck, which sweeps every layer-68 datatype but 5 and 44 into met1, sees
+    # no metal beyond the serpentine itself.
     seg = -(-((1_000_000 - (SERP_N - 1) * SERP_PITCH) // SERP_N) // 5) * 5
     xout = xmax + 1500
     links = []
@@ -369,6 +427,7 @@ def build_custom(ctx, name, sts, wire=False, vbp=False):
     xs_b = [b[0] for a, b in links]
     assert xs_a == sorted(xs_a) and xs_b == sorted(xs_b) and all(p < q for p, q in zip(xs_a, xs_b))
     ROW = (SERP_N - 1) * SERP_PITCH + SERP_GAP
+    ytails = []
     for j, (a, b) in enumerate(links):
         yc0 = -2000 - j * ROW
         ctx.mcon_pad(cell, a[0], a[1])
@@ -379,10 +438,12 @@ def build_custom(ctx, name, sts, wire=False, vbp=False):
         ctx.m1_h(cell, yc0, xL, xS)
         for s in range(SERP_N):
             yy = yc0 - s * SERP_PITCH
-            ctx.rect(cell, "met1", xS, yy - 70, xS + seg, yy + 70)
+            for lay in ("met1", "met1_res"):          # the marker follows the metal run for run
+                ctx.rect(cell, lay, xS, yy - 70, xS + seg, yy + 70)
             if s < SERP_N - 1:
                 xj = xS + seg if s % 2 == 0 else xS
-                ctx.rect(cell, "met1", xj - 70, yy - SERP_PITCH - 70, xj + 70, yy + 70)
+                for lay in ("met1", "met1_res"):
+                    ctx.rect(cell, lay, xj - 70, yy - SERP_PITCH - 70, xj + 70, yy + 70)
         ybe = yc0 - (SERP_N - 1) * SERP_PITCH
         # odd run count ends on the right edge; even (SERP_N) ends back on the left edge
         assert SERP_N % 2 == 0
@@ -398,6 +459,8 @@ def build_custom(ctx, name, sts, wire=False, vbp=False):
             ctx.m2_v(cell, b[0], ybe, b[1])
             ctx.mcon_pad(cell, b[0], b[1])
             ctx.via_pad(cell, b[0], b[1])
+        ytails.append(ybe)
+    draw_wire_loads(ctx, cell, xL, ytails)
     return cell, max(xmax, xS + seg), yret
 
 

@@ -357,12 +357,13 @@ band):
 | `osc_hd` | 45.5 × 3.2 | 145 |
 | `osc_nmos` | 84.8 × 8.8 | 742 |
 | `osc_pmos` | 84.8 × 11.3 | 961 |
-| `osc_wire` | 83.9 × 146.1 | 12 257 |
+| `osc_wire` | 99.4 × 149.5 | 14 863 |
 | `osc_subth` | 96.4 × 27.1 | 2 613 |
-| **Sum of footprints** | | **16 720 µm² = 0.0167 mm²** |
+| **Sum of footprints** | | **19 324 µm² = 0.0193 mm²** |
 
-Against the spec §8 whole-block target, the oscillators alone are **84 % of the
-target budget and 33 % of the fallback**, before any readout. `layout/README.md`
+Against the spec §8 whole-block target, the oscillators alone are **97 % of the
+target budget and 39 % of the fallback**, before any readout (the `osc_wire`
+MiM loads of issue #26 took that cell from 12 257 µm² to 14 863 µm²). `layout/README.md`
 states verbatim that *"this issue does not pass/fail §8"* — it records the
 oscillator share only. None of these figures is DRC- or LVS-checked as an area
 claim, and none is measured.
@@ -381,20 +382,24 @@ recorded components are negative.
 `drc/osc_bank.report.json`: `klt drc --deck sky130` (curated engine) on
 `layout/osc_bank.gds`, `klayout-tools==0.9.1`, PDK sky130A — **clean, 0
 violations**. `drc/README.md` discloses what that does not mean: the curated
-deck leaves 13 stream layers without rules and skips a long rule list, and the
-**PDK-native deck disagrees on the same stream, reporting 562 violations**
-(`ct.4` ×220, `li.5` ×342) in the hand-drawn cells. That cross-check is not
+deck leaves 14 stream layers without rules and skips a long rule list, and the
+**PDK-native deck disagrees on the same stream, reporting 566 violations**
+(`ct.4` ×220, `li.5` ×346) in the hand-drawn cells. That cross-check is not
 cited as evidence. DRC covers drawn geometry only.
 
 **LVS (T1 item 4) — `4.analog` is NOT cited and stays `unmet`.** Per
 `lvs/README.md`: `osc_nmos`, `osc_pmos` and `osc_hd` match against their item-1
-netlists (`osc_hd` with a `topology.flattened` warning), but `osc_wire` and
-`osc_subth` match only against **reduced** references — `osc_wire`'s 31 ideal
-100 fF shunt caps are dropped and each wire resistor shorted; `osc_subth`'s
-reference swaps the item-1 ideal 300 kΩ/1.5 MΩ for PDK `res_high_po_0p35`
-devices. Against the unreduced item-1 netlists `osc_wire` cannot match, because
-no capacitor or wire resistor is drawn (`layout/README.md`). So the fallback
-("DRC + LVS clean") is **not** met for this partition.
+netlists (`osc_hd` with a `topology.flattened` warning). The two cells with
+passives do not: `osc_subth` matches only against a **reduced** reference that
+swaps the item-1 ideal 300 kΩ/1.5 MΩ for PDK `res_high_po_0p35` devices, and
+`osc_wire` has **no** `klt lvs` match since issue #26 drew its wire resistors
+and MiM loads — the reduced reference (which shorts each resistor and drops
+each load) now reports `mismatch`, and against the item-1 netlist `klt lvs`
+refuses to load the reference at all (its model-only `res_generic_m1` cards;
+`lvs/README.md`, "Wire passives drawn"). The drawn `osc_wire` passives are
+checked only by a stdlib topology test against the item-1 netlist and by the
+item-2 connectivity check, not by LVS. So the fallback ("DRC + LVS clean") is
+**not** met for this partition.
 
 Also disclosed, because `manifests/design-evidence-tiers.md` item 4 says an
 `"unchecked"` body verification "is not `verified`": each report's
@@ -415,7 +420,10 @@ item-7 evidence coverage under
 statement about evidence coverage, not about oscillator performance: the
 oscillator and solve failures below (five cold `osc_subth` cells under row 1's
 9-edge criterion; spec rows 1/3/4 failing their target bounds on measured
-extracted frequencies) are unchanged and are not what `7.analog` grades.
+extracted frequencies) are unchanged and are not what `7.analog` grades. All
+five cited PEX reports were extracted from earlier oscillator-bank streams —
+`input_verified: false` for every citation since issue #26 changed the layout
+(`manifests/README.md`); the re-extraction is #32's.
 Per `sim/pex/README.md`: the extracted side meets the §1 "oscillates" criterion
 for four oscillators at 45/45 cells and for `osc_subth` at 40/45 (2026-11-20
 dev2493 grade), and **spec rows 2–4 are now re-graded on measured frequencies**

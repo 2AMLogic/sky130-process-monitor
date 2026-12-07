@@ -104,9 +104,8 @@ verdict — every one of them *simulated*:
 - *layout DRC/LVS-clean* — **partial.** Both streams are DRC-clean under the
   curated `sky130` deck, but the PDK-native deck reports 562 violations on the
   analog stream ([`drc/README.md`](drc/README.md)), and LVS closes on the
-  digital partition only — `4.analog` stays unmet because `osc_wire` and
-  `osc_subth` match reduced references, not the item-1 netlists
-  ([`lvs/README.md`](lvs/README.md)).
+  digital partition only — `4.analog` stays unmet because neither `osc_wire`
+  nor `osc_subth` matches its item-1 netlist yet ([`lvs/README.md`](lvs/README.md)).
 - *post-layout re-verification* — **T1 item 7 met on both partitions; analog
   spec targets failing on extracted netlists.** The SDF re-run above covers
   `7.digital`. On the analog partition, `klt signoff` grades `7.analog` `met`
