@@ -20,7 +20,7 @@
   },
   "2.analog": {
    "file": "evidence/item2_analog.json",
-   "content_hash": "sha256:625c8ff90f34c6fac7a88339d2c10ad5925da02e118eb6a15a6539c11e05bf29"
+   "content_hash": "sha256:e5b608489b28dacf2e6353ab07567192ce84419603773710a66d7da2cfadc4b9"
   },
   "2.digital": {
    "file": "evidence/item2_digital.json",
@@ -102,11 +102,11 @@
   },
   "9.analog": {
    "file": "evidence/item9_analog.json",
-   "content_hash": "sha256:ee9b7b8c097b568af50f04d694ab5692bad106386bc5101734927276d243e8b3"
+   "content_hash": "sha256:050ad75557556432f03dd55b551cb0c787a9e66dc2a6bbb35bbd567b3653f61e"
   },
   "9.digital": {
    "file": "evidence/item9_digital.json",
-   "content_hash": "sha256:26212095d5e2bc1cab6af91382a0ec588ff94d4117e803a7b9a799519aa08164"
+   "content_hash": "sha256:2b4b42944a37a1e4238d3163fbb0e2cd5bf497789746978e6b498a791e2944f0"
   },
   "8.analog": {
    "file": "evidence/item8_analog.json"

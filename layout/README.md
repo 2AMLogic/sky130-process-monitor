@@ -24,10 +24,19 @@ here is measured; every area below is a **simulated/derived** figure from the co
 - `attest/item2_analog.json` — the item-2 attestation inventory: the two checks above, declared as
   commands so `klt signoff --attest 2` runs them and records their exit status. Both are
   `local_only` (they need `klayout==0.30.10` from `gen/requirements.txt` and, for the regeneration,
-  the sky130A PDK — neither of which the signoff runner installs).
+  the sky130A PDK — neither of which the signoff runner installs). Its `inputs` list pins, by
+  content hash, every repo file those two commands read (issue #362): the two scripts themselves,
+  `gen/osc_subth_divider.json`, `gen/pdk_cells.json`, `sim/pdk.json` (which names the PDK root the
+  generator resolves) and `design/osc_bank/gen_schematics.py` (the `SPECS` table both load by
+  path). `klt` 0.10.0 hashes each into the envelope's `provenance.input.paths` set digest, so an
+  edit to any of them turns the item `drifted` (exit 3) even when the stream stays byte-identical
+  — which is the whole point, since CI never re-runs a `local_only` check. `attest/test_inventory_inputs.py`
+  derives that list from the scripts' own reads and fails if one is missing.
 
-Re-attest after any change to the stream, the generator, the connectivity check or the inventory
-(`2.analog`). Both declared checks shell out to a bare `python3` that must import `klayout`, and
+Re-attest after any change to the stream, the generator, the connectivity check, any `inputs`
+member or the inventory itself (`2.analog`). A ratified `SPECS` edit in `gen_schematics.py`
+therefore restales items 1 **and** 2 together — that is the intended signal, not a surprise. Both
+declared checks shell out to a bare `python3` that must import `klayout`, and
 `klt signoff --attest` strips its own venv's `bin` from every declared command's `PATH`
 (`manifests/README.md`, "Run the producer from a different environment than the benches"), so put
 the pinned `klayout` in a venv of your own and invoke the producer through a throwaway one. Run it
@@ -36,21 +45,29 @@ from the repo root, with `PDK_ROOT_SKY130A` set if the PDK is not at `sim/pdk.js
 
 ```console
 python3 -m venv .venv && .venv/bin/pip install -r layout/gen/requirements.txt
-PATH="$PWD/.venv/bin:$PATH" uvx --from "klayout-tools==0.9.1" klt signoff --attest 2 \
+PATH="$PWD/.venv/bin:$PATH" uvx --from "klayout-tools==0.10.0" klt signoff --attest 2 \
     --input layout/osc_bank.gds --inventory attest/item2_analog.json \
     --generator "python3 layout/gen/gen_osc_bank.py -o <scratch>/osc_bank.gds" \
-    --regenerated-hash "sha256:<the hash that run produced>" \
+    --regenerated-hash "sha256:<the input-set digest, see below>" \
     -o evidence/item2_analog.json
 ```
 
 `--generator`/`--regenerated-hash` are echoed, never run: they record the regeneration claim the
-grader compares against the committed stream (it reports the item `stale_artifact` if the two
-differ, and the record shows `executed_by_klt: false`). The declared `regenerate-byte-identical`
-check is what actually re-runs the generator and byte-compares. **A new stream hash has to be
-written in four places in the same PR** — the stream's `content_hash` under `2.analog` in
+grader checks against the bound artifact (it reports the item `stale_artifact` if the two differ,
+and the record shows `executed_by_klt: false`). The declared `regenerate-byte-identical` check is
+what actually re-runs the generator and byte-compares. **The claim's hash and the manifest pin
+are the same number, the envelope's input-set digest** — `provenance.input.content_hash`, the
+set digest over the stream and the six `inputs`, printed by the attestation as its `manifest
+entry`. Because the inventory declares `inputs`, that digest is what the grader's bytes claim
+compares `regenerated_hash` against; a bare stream hash (`625c8ff9…`) in either place grades the
+row `unmet` / `stale_artifact`. Re-attest, read the `manifest entry` it prints, and write that
+value in **three places in the same PR** — `content_hash` under `2.analog` in
 `manifests/sky130-process-monitor.json`, the `--regenerated-hash` literal in
-`.github/workflows/signoff.yml`, the envelope (regenerate, above) and the signoff record
-(regenerate, `manifests/README.md`) — or CI goes red.
+`.github/workflows/signoff.yml` (which is an item-10 hygiene file: `attest/regen-item10.sh` in
+the same commit), and the signoff record (`manifests/README.md`) — or CI goes red. The digest
+moves on any edit to the stream **or to an `inputs` member**, so a generator-only edit now means
+re-attesting item 2, re-pinning `2.analog`, updating the workflow literal, re-attesting item 10
+and regenerating the record — the intended cost of the gate noticing.
 
 The envelope's `summary` is `klt`'s fixed template (`N/M attestation checks passed`) and carries no
 claimant qualifier, so the scope disclosure for this stream is the paragraph at the top of this

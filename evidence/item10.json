@@ -17,7 +17,7 @@
         "role": "hygiene",
         "path": ".github/workflows/signoff.yml",
         "passed": true,
-        "content_hash": "sha256:1946cb37fd9567a6e3706514578fc99a16789e0efbcbd060fe86bae238fc7507"
+        "content_hash": "sha256:ab310e12f4e22c441303427f991d1db56972c4dfd75982a9cfe1e566cdad9815"
       },
       {
         "check": "present",
@@ -31,7 +31,7 @@
         "role": "hygiene",
         "path": "README.md",
         "passed": true,
-        "content_hash": "sha256:3581872b301f5bf3e52d80c493ebc3e76e82859c72cb8138425886c74be9962f"
+        "content_hash": "sha256:cddf7641171278f36ace469f611ef9f5e3eaf444a27b30adf74da3fe1337a054"
       },
       {
         "check": "present",
@@ -58,11 +58,14 @@
         "exit_status": 0,
         "passed": true
       }
-    ]
+    ],
+    "description": "Repo hygiene: README (spec table, reproduce section), license, ratified spec, and the CI workflow that keeps the tier record valid."
   },
   "provenance": {
-    "klt_version": "0.9.1",
-    "klayout_version": null,
+    "klt_version": "0.10.0",
+    "klt_git_commit": "9152898a2cde84ba0ec2d95b1053ba3274053108",
+    "klt_reinstall_spec": "klayout-tools==0.10.0",
+    "klayout_version": "0.30.14",
     "pdk": null,
     "deck": null,
     "input": {
