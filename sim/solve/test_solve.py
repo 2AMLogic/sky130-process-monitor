@@ -327,5 +327,65 @@ class TY(unittest.TestCase):
         self.assertTrue(all(x is not None and abs(x) > 5 for x in fn_gross), fn_gross)
 
 
+    # ---- PR #406 review: bank draws are joined on the per-draw mismatch seed where asked to.
+    def _seeded(self, drop_first_of=None):
+        """fake_mc plus seeds. Oscillator `drop_first_of` (if any) lacks the two oldest draws of every
+        cell, so pooled positions disagree across oscillators exactly as in a pooled campaign."""
+        tab, mc = self.fake_mc(1e-4)
+        mc["mismatch_seeds"] = {}
+        for key, vals in mc["samples"].items():
+            seeds = list(range(100, 120))
+            if key.startswith(drop_first_of or "\0"):
+                seeds, vals = seeds[2:], vals[2:]
+                mc["samples"][key] = vals
+            mc["mismatch_seeds"][key] = seeds
+        return tab, mc
+
+    def test_pair_by_seed_joins_on_the_draw_not_the_position(self):
+        import yield_samples as Y
+        tab, mc = self._seeded("osc_subth|")
+        key = "%s|%s|%.2f|%d"
+        # Positional: oscillators have 20 draws except osc_subth with 18, so position k is a different
+        # draw in osc_subth than in the others. Joined: 18 trials, each one seed in every oscillator.
+        j = Y._join_on_seed(mc, list(Y.A.OSCS), "tt", 1.98, 27)
+        self.assertEqual({len(v) for v in j.values()}, {18})
+        for o in Y.A.OSCS:
+            full = dict(zip(mc["mismatch_seeds"][key % (o, "tt", 1.98, 27)], mc["samples"][key % (o, "tt", 1.98, 27)]))
+            self.assertEqual(j[o], [full[x] for x in range(102, 120)], o)
+
+    def test_pair_by_seed_keeps_an_errored_draw_as_null_and_refuses_bad_seeds(self):
+        import yield_samples as Y
+        tab, mc = self._seeded("osc_subth|")
+        mc["samples"]["osc_hd|tt|1.98|27"][5] = None          # seed 105 errored in osc_hd only
+        old = Y.PAIR_CELLS
+        Y.PAIR_CELLS = frozenset([("tt", 1.98, 27)])
+        try:
+            r2, _ = Y.row2_samples(tab, mc, 1)
+            self.assertEqual(len(r2["tt"]), 18)
+            self.assertEqual([k for k, x in enumerate(r2["tt"]) if x is None], [3])   # 105 is trial 3
+            mc["mismatch_seeds"]["osc_hd|tt|1.98|27"][4] = mc["mismatch_seeds"]["osc_hd|tt|1.98|27"][3]
+            with self.assertRaises(SystemExit):
+                Y.row2_samples(tab, mc, 1)
+            del mc["mismatch_seeds"]
+            with self.assertRaises(SystemExit):
+                Y.row2_samples(tab, mc, 1)
+        finally:
+            Y.PAIR_CELLS = old
+
+    def test_unpaired_cells_keep_the_positional_convention(self):
+        import yield_samples as Y
+        tab, mc = self._seeded("osc_subth|")
+        r2, _ = Y.row2_samples(tab, mc, 1)
+        self.assertEqual(len(r2["tt"]), 18)                   # min over oscillators, as before
+
+    def test_provenance_names_the_input_engine_versions(self):
+        import yield_samples as Y
+        tab, mc = self.fake_mc(1e-4)
+        mc["environment"] = [{"engine_version": "46"}, {"engine_version": "46"}]
+        self.assertTrue(Y.build(tab, mc, mc, 1)["provenance"]["rng"].startswith("ngspice-46 mismatch MC"))
+        mc["environment"].append({"engine_version": "47"})
+        self.assertTrue(Y.build(tab, mc, mc, 1)["provenance"]["rng"].startswith("ngspice-46 and ngspice-47 mismatch MC"))
+
+
 if __name__ == "__main__":
     unittest.main()

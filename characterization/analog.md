@@ -152,22 +152,33 @@ record (77 spot-instance interruptions), so no Q1 verdict is proposed in it.
 
 ### Mismatch-Monte-Carlo yield (T1 item 6, `6.analog`)
 
-Recorded in `sim/solve/mc/yield-sized-bank.json` (`status = fail`, the
-`6.analog` citation), narrated in
-`sim/solve/mc/RECORD-2026-11-06-item6-sized-bank.md`. **SIMULATED**,
-`mismatch_scale = 1` (`mc_mm_switch=1`), ngspice-46 on the batch fleet,
+Recorded in `sim/solve/mc/yield-sized-bank-topup-2026-12-06.json`
+(`status = fail`, the `6.analog` citation), narrated in
+`sim/solve/mc/RECORD-2026-12-06-item6-ss-sf-topup.md`. For the row-2 ss and sf
+arms it supersedes the 2026-11-06 bank record (`sim/solve/mc/yield-sized-bank.json`
+with `sim/solve/mc/RECORD-2026-11-06-item6-sized-bank.md`, kept unedited). Every
+other arm's samples are those of the 2026-11-23 regeneration
+(`sim/solve/mc/samples-sized-bank-2026-11-23.json`,
+`sim/solve/mc/RECORD-2026-11-23-row4-negative-control.md`), unchanged; that is
+the baseline for the row-4 negative control, which differs from the 2026-11-06
+yield report's (the pre-0005 control). **SIMULATED**,
+`mismatch_scale = 1` (`mc_mm_switch=1`), ngspice-46 on the batch fleet for the
+binding and sized draws and ngspice-47 for the 2026-12-06 top-up draws,
 testbenches `sim/sensitivity/osc/`; graded with `klt yield` 0.9.1; 95 %
 Clopper-Pearson intervals:
 
 | Measurement | Cell | n | Empirical yield [95 % CI] | Sample-size verdict |
 |---|---|---|---|---|
-| §2 margin, true tt | 1.98 V / 27 °C | 210 | 0.057 [0.030, 0.098] | insufficient (needs 2070) |
+| §2 margin, true tt | 1.98 V / 27 °C | 210 | 0.057 [0.030, 0.098] | insufficient (needs 2070; short by 1860) |
 | §2 margin, true ff | 1.98 V / 27 °C | 210 | 0.000 [0.000, 0.017] | sufficient (183) |
-| §2 margin, true ss | 1.98 V / 27 °C | 208 (2 errored) | 1.000 [0.982, 1.000] | insufficient (183; 368 for the target half-width) |
-| §2 margin, true sf | 1.98 V / 27 °C | 210 | 1.000 [0.983, 1.000] | insufficient (183; 368 for the target half-width) |
-| §2 margin, true fs | 1.98 V / 27 °C | 210 | 0.181 [0.131, 0.240] | insufficient (needs 5694) |
+| §2 margin, true ss | 1.98 V / 27 °C | 406 (4 errored) | 1.000 [0.991, 1.000] | sufficient (183; 368 for the target half-width) |
+| §2 margin, true sf | 1.98 V / 27 °C | 410 | 1.000 [0.991, 1.000] | sufficient (183; 368 for the target half-width) |
+| §2 margin, true fs | 1.98 V / 27 °C | 210 | 0.181 [0.131, 0.240] | insufficient (needs 5694; short by 5484) |
 
-As the record states: spec rows 2 (tt, ff, fs), 3 and 4 fail the ratified
+The ss and sf cells were topped up to n ≥ 368 under the operator ruling of
+2026-12-06 on #31; tt, fs and row 3 receive no further draws under that ruling
+and stay `insufficient`, with their shortfalls stated in the record. As the
+record states: spec rows 2 (tt, ff, fs), 3 and 4 fail the ratified
 limits; **none is a pass**. The `osc_subth` σ(ln f) = 0.27 remains
 **UNVALIDATED** and dominates every solve it enters
 (`sim/solve/records/2026-11-05-rows1-4.md`).
@@ -188,10 +199,10 @@ before the target closes.
   and MC reports by `sim/solve/solve.py`; the bank at −40 °C is reduced per §1).
   This is the failure the grader recorded against the row's limits, not a quoted
   accuracy for the block.
-- Yield half, `sim/solve/mc/yield-sized-bank.json`: at tt / 1.62 V / −40 °C,
+- Yield half, `sim/solve/mc/yield-sized-bank-topup-2026-12-06.json`: at tt / 1.62 V / −40 °C,
   n = 30, empirical yield 0.200 [0.077, 0.386], verdict **insufficient** (needs
-  6147 draws). The record states the shortfall rather than imputing it; σ is not
-  pooled across cells.
+  6147 draws; short by 6117, and no further draws are funded for it). The record states the shortfall
+  rather than imputing it; σ is not pooled across cells.
 - Disclosed, not relaxed: only the 1.80 V cells are held out — the 1.62 V and
   1.98 V cells are in-sample (noise-only). Grading is on the 3×3 (V,T) grid
   points only; no off-grid truth was simulated, so **no accuracy between grid
@@ -215,7 +226,7 @@ states the row-4 joint V+T solve was not run.
 - Coverage disclosed in the record: `osc_nmos` is excluded (missing tt cell),
   corners lacking a full four-oscillator surface are not graded, so **29 of 45
   cells are graded**; the tt die is in-sample.
-- Yield half, `sim/solve/mc/yield-sized-bank.json`: at ff / 1.62 V / 27 °C,
+- Yield half, `sim/solve/mc/yield-sized-bank-topup-2026-12-06.json`: at ff / 1.62 V / 27 °C,
   n = 210, empirical yield **0.000** [0.000, 0.017], verdict **sufficient**
   (183) — i.e. the row fails its ±5 °C limit *with confidence*, which is the
   one place in that record where the sample size is adequate to the conclusion.
