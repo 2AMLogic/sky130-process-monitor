@@ -72,10 +72,12 @@ path with a counter readout — designed and verified by AI agents.
   `layout/gen/pdk_cells.json`, `sim/pdk.json` and `design/osc_bank/gen_schematics.py`
   — are hashed into `evidence/item2_analog.json`'s input-set digest (issue
   #362), so an edit to any of them turns T1 item 2 `drifted` even when the
-  GDS stays byte-identical. There is no regen script for it: re-attest with the
-  recipe in `layout/README.md` (pinned `klayout==0.30.10` venv on `PATH`,
-  producer via `uvx` at the workflow pin), then write the envelope's new
-  input-set digest (`provenance.input.content_hash`) into `2.analog` in the
+  GDS stays byte-identical. Follow the two-pass recipe in
+  [layout/README.md](layout/README.md) to read the new digest from a temporary
+  envelope and write the final envelope with that digest in its regeneration
+  claim (pinned `klayout==0.30.10` venv on `PATH`, producer via `uvx` at the
+  workflow pin). Write the final envelope's input-set digest
+  (`provenance.input.content_hash`) into `2.analog` in the
   manifest **and** the `--regenerated-hash` literal in
   `.github/workflows/signoff.yml` (an item-10 file, so `attest/regen-item10.sh`
   too), regenerate the signoff record, and commit all of it together. A `SPECS`

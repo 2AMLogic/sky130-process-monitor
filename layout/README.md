@@ -39,42 +39,54 @@ therefore restales items 1 **and** 2 together — that is the intended signal, n
 declared checks shell out to a bare `python3` that must import `klayout`, and
 `klt signoff --attest` strips its own venv's `bin` from every declared command's `PATH`
 (`manifests/README.md`, "Run the producer from a different environment than the benches"), so put
-the pinned `klayout` in a venv of your own and invoke the producer through a throwaway one. Run it
-from the repo root, with `PDK_ROOT_SKY130A` set if the PDK is not at `sim/pdk.json`'s
-`default_root`:
+the pinned `klayout` in a venv of your own and invoke the producer through a throwaway one. Run
+both passes from the repo root with Bash and `jq`, setting `PDK_ROOT_SKY130A` if the PDK is outside
+`sim/pdk.json`'s `default_root`. The first pass writes a temporary envelope with the current
+input-set digest. The second pass records the regeneration claim with that digest in the final
+envelope.
 
-```console
-python3 -m venv .venv && .venv/bin/pip install -r layout/gen/requirements.txt
-PATH="$PWD/.venv/bin:$PATH" uvx --from "klayout-tools==0.10.0" klt signoff --attest 2 \
-    --input layout/osc_bank.gds --inventory attest/item2_analog.json \
-    --generator "python3 layout/gen/gen_osc_bank.py -o <scratch>/osc_bank.gds" \
-    --regenerated-hash "sha256:<the input-set digest, see below>" \
-    -o evidence/item2_analog.json
+```bash
+(
+    set -e
+    python3 -m venv .venv
+    .venv/bin/pip install -r layout/gen/requirements.txt
+    export PATH="$PWD/.venv/bin:$PATH"
+
+    draft=$(mktemp)
+    trap 'rm -f -- "$draft"' EXIT
+    uvx --from "klayout-tools==0.10.0" klt signoff --attest 2 \
+        --input layout/osc_bank.gds --inventory attest/item2_analog.json \
+        -o "$draft"
+    digest=$(jq -er '.provenance.input.content_hash | strings' "$draft")
+
+    uvx --from "klayout-tools==0.10.0" klt signoff --attest 2 \
+        --input layout/osc_bank.gds --inventory attest/item2_analog.json \
+        --generator "python3 layout/gen/gen_osc_bank.py -o <scratch>/osc_bank.gds" \
+        --regenerated-hash "$digest" \
+        -o evidence/item2_analog.json
+)
 ```
 
 `--generator`/`--regenerated-hash` are echoed, never run: they record the regeneration claim the
 grader checks against the bound artifact (it reports the item `stale_artifact` if the two differ,
 and the record shows `executed_by_klt: false`). The declared `regenerate-byte-identical` check is
 what actually re-runs the generator and byte-compares. **The claim's hash and the manifest pin
-are the same number, the envelope's input-set digest** — `provenance.input.content_hash`, the
-set digest over the stream and the six `inputs`, printed by the attestation as its `manifest
-entry`. Because the inventory declares `inputs`, that digest is what the grader's bytes claim
-compares `regenerated_hash` against; a bare stream hash (`625c8ff9…`) in either place grades the
-row `unmet` / `stale_artifact`. Re-attest, read the `manifest entry` it prints, and write that
-value in **three places in the same PR** — `content_hash` under `2.analog` in
-`manifests/sky130-process-monitor.json`, the `--regenerated-hash` literal in
-`.github/workflows/signoff.yml` (which is an item-10 hygiene file: `attest/regen-item10.sh` in
-the same commit), and the signoff record (`manifests/README.md`) — or CI goes red. The digest
-moves on any edit to the stream **or to an `inputs` member**, so a generator-only edit now means
-re-attesting item 2, re-pinning `2.analog`, updating the workflow literal, re-attesting item 10
-and regenerating the record — the intended cost of the gate noticing.
+are both the envelope's input-set digest** (`provenance.input.content_hash`) over the stream and
+the six `inputs`. A bare stream hash (`625c8ff9…`) in either place grades the row `unmet` /
+`stale_artifact`. After the second pass, copy the digest from the final envelope's
+`provenance.input.content_hash` into `content_hash` under `2.analog` in
+`manifests/sky130-process-monitor.json` and into the `--regenerated-hash` literal in
+`.github/workflows/signoff.yml`. If the workflow changes, run `attest/regen-item10.sh` to refresh
+its item-10 hygiene hash. Then regenerate the signoff record and commit the envelopes, pins and
+record together. An edit to any `inputs` member moves this digest even when the stream is
+byte-identical. See [manifests/README.md](../manifests/README.md#regenerate).
 
 The envelope's `summary` is `klt`'s fixed template (`N/M attestation checks passed`) and carries no
 claimant qualifier, so the scope disclosure for this stream is the paragraph at the top of this
 section and nowhere in the evidence chain: **planning-level geometry, DRC-clean against the curated
-deck only (`drc/`), LVS in `lvs/`, no extraction (#32); nothing here is measured.** The five checks
-the envelope does record are the three `klt` stream checks (readable, non-empty top cell, dbu on
-grid) plus the two declared commands above — none of them a DRC, LVS or PVT claim.
+deck only (`drc/`), LVS in `lvs/`, no extraction (#32); nothing here is measured.** The envelope
+records eleven checks: three `klt` stream checks (readable, non-empty top cell, dbu on grid), six
+input checks and two audits that run the declared commands.
 
 Stage counts and device sizes follow the merged #17 schematics (`design/osc_bank/*.spice`) device
 for device. The owner of that table is `SPECS` in `design/osc_bank/gen_schematics.py`, the script that

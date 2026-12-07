@@ -151,9 +151,9 @@ jobs:
       # and carries the committed outcome of the commands. Re-run them locally
       # (see layout/README.md).
       #
-      # The analog --generator/--regenerated-hash flags are load-bearing, not
-      # decoration: provenance.regeneration is part of what --check compares,
-      # so dropping them or changing the hash reports `drifted` (exit 3). The
+      # The explicit analog --generator/--regenerated-hash flags let --check
+      # verify the desired claim against provenance.regeneration. When both
+      # flags are omitted, klt 0.10.0 reuses the committed claim. The
       # hash is the envelope's input-set digest (provenance.input.content_hash
       # over layout/osc_bank.gds and the six `inputs`), NOT the bare stream
       # hash 625c8ff9...: since the inventory declares `inputs`, that is the

@@ -150,10 +150,10 @@ any change.
 
 ## Item 2 attestations
 
-- `2.analog`: `evidence/item2_analog.json`, `klt signoff --attest 2 --input layout/osc_bank.gds
-  --inventory attest/item2_analog.json --generator "python3 layout/gen/gen_osc_bank.py -o
-  <scratch>/osc_bank.gds" --regenerated-hash sha256:<input-set digest> -o evidence/item2_analog.json`. The
-  inventory's two declared checks — `regenerate-byte-identical` (re-run the generator into a
+- `2.analog`: follow the two-pass recipe in [layout/README.md](../layout/README.md) to read
+  the new digest from a temporary envelope, then write `evidence/item2_analog.json` with
+  that digest as `--regenerated-hash`. The inventory's two declared checks —
+  `regenerate-byte-identical` (re-run the generator into a
   scratch dir and `cmp` against the committed stream) and `connectivity-sanity`
   (`layout/gen/check_connectivity.py`) — are both `local_only` (they need `klayout==0.30.10` of
   `layout/gen/requirements.txt` and, for the regeneration, the sky130A PDK); CI re-hashes the
@@ -167,8 +167,7 @@ any change.
   entry`) — not the bare stream hash, which grades `unmet` / `stale_artifact`. Re-pin both after
   every item-2 re-attest, not only after a new stream. `--generator` / `--regenerated-hash` are
   echoed, never run, and `provenance.regeneration` is part of what `--check` compares, so CI's
-  step repeats both flags verbatim. Full recipe and the places the digest has to be written:
-  `layout/README.md`.
+  step repeats both flags verbatim.
 - `2.digital`: `evidence/item2_digital.json`, `klt signoff --attest 2 --input layout/readout/out/readout.gds
   --inventory attest/item2_digital.json -o evidence/item2_digital.json`. The inventory's one declared check,
   `klt place-and-route layout/readout/request.json --check layout/readout/report.json`, is `local_only`
