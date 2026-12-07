@@ -19,7 +19,7 @@ checklist: the `klt signoff` input and its committed output.
   | `3.analog`, `3.digital` | `drc/` | DRC report each |
   | `4.digital` | `lvs/` | LVS report |
   | `5.digital` | `sta/`, `verification/readout/` | **list** — STA report plus pre-layout functional report |
-  | `6.analog` | `sim/solve/mc/` | Monte-Carlo yield report |
+  | `6.analog` | `sim/solve/mc/` | Monte-Carlo yield report — `yield-sized-bank-2026-12-07.json`, `klt yield` 0.10.0 over the unchanged `samples-sized-bank.json` (#416) |
   | `6.digital` | `spec/`, `verification/readout/` | **`not_applicable` block** — a spec citation plus a statement, not a pass |
   | `7.analog` | `sim/pex/records/` | **list** — five `klt pex` reports: `2026-11-10-osc_{hd,pmos}.pex.report.json`, `2026-11-11-osc_{nmos,wire}-coldcell-relaxed.pex.report.json` (substituted per [decision 0006](../spec/decisions/0006-item7-cold-cells.md), which pairs each with the 44 passing cells of its 2026-11-10 report) and `2026-11-20-osc_subth-dev2493.pex.report.json` |
   | `7.digital` | `verification/readout/` | SDF-annotated functional report |
@@ -85,22 +85,34 @@ Exit `3` (some item `unmet`) and `0` (all met) are both valid runs. Any change
 that affects the verdict — new evidence, a manifest edit, a vendored-doc bump,
 a version-pin bump — regenerates and commits the record in the same PR.
 
-**Render it from a fresh checkout, not from a fleet worker (#416).** Since the
-0.10.0 pin the grader echoes, under `detail.content_hash_unresolved.searched`,
-the disk paths it tried for the `samples` document `6.analog`'s yield report
-names by a producer-absolute path (a since-removed worktree). A candidate is
-dropped from that list when a `.git` ancestor is found above it, so on a host
-whose main checkout sits at that path (`/home/ubuntu/GitHub/sky130-process-monitor`,
-every fleet worker) the command above writes `"searched": []`, while a fresh
-checkout — CI — keeps the path, and the byte-compare goes red on a
-host-dependent record. The same lookup sits behind `attest/item10.json`'s
-record audit, so `attest/regen-item10.sh` and `klt signoff --attest 10 --check`
-drift there too against a record CI accepts. Until #416 lands, render the
-record (and verify the job) from a self-contained clone in a throwaway
-container set up the way the runner is — the pinned `klt` pip-installed on the
-system interpreter, git present — e.g. `docker run --rm -v <clone>:/work -w /work
-ubuntu:24.04`, then `pip install klayout-tools==0.10.0` and the command above —
-and never patch the `searched` arrays by hand.
+**Run it from the repository root, on any host (#416).** Every path in the
+command is relative — the manifest, the tier doc, and the `samples` document that
+`6.analog`'s yield report names — so it is run from the repository root, of a
+worktree or a fresh clone alike, and since #416 both give the same bytes. Before
+that the cited report named its `samples` document by the producing worktree's
+absolute path, and the grader drops a candidate that a `.git` ancestor's index
+does not track: a fresh checkout — CI — echoed that path under
+`detail.content_hash_unresolved.searched`, while a fleet worker, whose main
+checkout is that path's ancestor, rendered `"searched": []`. The record was
+host-dependent, `attest/item10.json`'s record audit drifted with it, and it had
+to be rendered in a throwaway container. `6.analog` now cites
+`yield-sized-bank-2026-12-07.json`, whose `samples` value is repository-relative:
+the grader resolves and hashes that document inside the graded checkout
+(`content_hash_pin: verified`, no `content_hash_unresolved`), and with the pinned
+tool the committed record renders byte-identically from the repository root on a
+fleet worker and in a clean container set up the way the runner is
+(`ubuntu:24.04`, git, `pip install klayout-tools==0.10.0`) — see
+`sim/solve/mc/RECORD-2026-12-07-item6-sized-bank-portable-samples.md`. The
+container detour is no longer needed, and `attest/regen-item10.sh` and
+`klt signoff --attest 10 --check` agree with CI on a worker too. Never patch the
+record by hand.
+
+When a yield report is re-recorded, run `klt yield` from the repository root with
+the repository-relative path to the samples document, so the report never names
+an absolute path, and pin the **samples document's** hash in the manifest: a
+yield report carries no `provenance.input.content_hash`, so the grader hashes
+the `samples` document the report names, and a pin on the report file's own bytes
+grades `stale`.
 
 ## Item 10 attestation
 

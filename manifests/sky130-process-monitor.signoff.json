@@ -767,19 +767,13 @@
       "citation": null,
       "detail": {
         "cited_evidence": {
-          "file": "sim/solve/mc/yield-sized-bank.json",
+          "file": "sim/solve/mc/yield-sized-bank-2026-12-07.json",
           "command": null,
           "kind": "yield",
           "check_status": "fail",
-          "content_hash": null,
-          "input_verified": null,
+          "content_hash": "sha256:e31f98e7478b159026cf56444fdf2e20c832f516bd2c57d7a69a3649b0d74ce6",
+          "input_verified": true,
           "exit_status": 0,
-          "content_hash_unresolved": {
-            "samples": "/home/ubuntu/GitHub/sky130-process-monitor/.loom/worktrees/issue-31/sim/solve/mc/samples-sized-bank.json",
-            "searched": [
-              "/home/ubuntu/GitHub/sky130-process-monitor/.loom/worktrees/issue-31/sim/solve/mc/samples-sized-bank.json"
-            ]
-          },
           "yield_campaign": {
             "sample_size": "insufficient",
             "undersized_measurements": [
@@ -803,14 +797,7 @@
             "not_applicable_negative_controls": []
           }
         },
-        "content_hash_pin": "unverifiable",
-        "content_hash_pin_note": "yield envelopes carry no provenance.input.content_hash; the pin cannot be compared",
-        "content_hash_unresolved": {
-          "samples": "/home/ubuntu/GitHub/sky130-process-monitor/.loom/worktrees/issue-31/sim/solve/mc/samples-sized-bank.json",
-          "searched": [
-            "/home/ubuntu/GitHub/sky130-process-monitor/.loom/worktrees/issue-31/sim/solve/mc/samples-sized-bank.json"
-          ]
-        }
+        "content_hash_pin": "verified"
       }
     },
     {

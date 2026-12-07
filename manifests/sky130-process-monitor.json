@@ -57,8 +57,8 @@
    }
   ],
   "6.analog": {
-   "file": "sim/solve/mc/yield-sized-bank.json",
-   "content_hash": "sha256:71fa2e5127fbd248b88465c25366f70ca55101e95d6a062df67cd01e552bcb78"
+   "file": "sim/solve/mc/yield-sized-bank-2026-12-07.json",
+   "content_hash": "sha256:e31f98e7478b159026cf56444fdf2e20c832f516bd2c57d7a69a3649b0d74ce6"
   },
   "6.digital": {
    "not_applicable": {
