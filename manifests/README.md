@@ -76,6 +76,23 @@ Exit `3` (some item `unmet`) and `0` (all met) are both valid runs. Any change
 that affects the verdict — new evidence, a manifest edit, a vendored-doc bump,
 a version-pin bump — regenerates and commits the record in the same PR.
 
+**Render it from a fresh checkout, not from a fleet worker (#416).** Since the
+0.10.0 pin the grader echoes, under `detail.content_hash_unresolved.searched`,
+the disk paths it tried for the `samples` document `6.analog`'s yield report
+names by a producer-absolute path (a since-removed worktree). A candidate is
+dropped from that list when a `.git` ancestor is found above it, so on a host
+whose main checkout sits at that path (`/home/ubuntu/GitHub/sky130-process-monitor`,
+every fleet worker) the command above writes `"searched": []`, while a fresh
+checkout — CI — keeps the path, and the byte-compare goes red on a
+host-dependent record. The same lookup sits behind `attest/item10.json`'s
+record audit, so `attest/regen-item10.sh` and `klt signoff --attest 10 --check`
+drift there too against a record CI accepts. Until #416 lands, render the
+record (and verify the job) from a self-contained clone in a throwaway
+container set up the way the runner is — the pinned `klt` pip-installed on the
+system interpreter, git present — e.g. `docker run --rm -v <clone>:/work -w /work
+ubuntu:24.04`, then `pip install klayout-tools==0.10.0` and the command above —
+and never patch the `searched` arrays by hand.
+
 ## Item 10 attestation
 
 `attest/item10.json` lists the hygiene files (README, LICENSE, spec, CI

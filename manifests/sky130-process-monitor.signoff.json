@@ -790,7 +790,9 @@
           "exit_status": 0,
           "content_hash_unresolved": {
             "samples": "/home/ubuntu/GitHub/sky130-process-monitor/.loom/worktrees/issue-31/sim/solve/mc/samples-sized-bank.json",
-            "searched": []
+            "searched": [
+              "/home/ubuntu/GitHub/sky130-process-monitor/.loom/worktrees/issue-31/sim/solve/mc/samples-sized-bank.json"
+            ]
           },
           "yield_campaign": {
             "sample_size": "insufficient",
@@ -819,7 +821,9 @@
         "content_hash_pin_note": "yield envelopes carry no provenance.input.content_hash; the pin cannot be compared",
         "content_hash_unresolved": {
           "samples": "/home/ubuntu/GitHub/sky130-process-monitor/.loom/worktrees/issue-31/sim/solve/mc/samples-sized-bank.json",
-          "searched": []
+          "searched": [
+            "/home/ubuntu/GitHub/sky130-process-monitor/.loom/worktrees/issue-31/sim/solve/mc/samples-sized-bank.json"
+          ]
         }
       }
     },
