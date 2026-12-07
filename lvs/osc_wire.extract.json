@@ -8,8 +8,8 @@
   "top": "osc_wire",
   "dbu_um": 0.001,
   "netlist_path": "lvs/osc_wire.layout.spice",
-  "netlist_sha256": "56484ff86e7b6000d551aa1609296d039ac669e2e2b2c38acc55a1f3de7d1e60",
-  "netlist_normalized_sha256": "ac1459fae020d3e37b1b8ce6a2b112ffbfe6ffe51fa5a30854e6620ffa25adf8",
+  "netlist_sha256": "628718b26266b46af7385f6469747fcca8ac8278d1349722ac906384937ec86c",
+  "netlist_normalized_sha256": "7899c5817675cd9e12b53d4f12615bf1a5620631cd3a45f55fb20c6dd6c5f976",
   "status": "extracted",
   "device_count": 126,
   "net_count": 66,
@@ -137,7 +137,7 @@
       "class": "nfet",
       "nets": {
         "s": "vss",
-        "g": "\\$30",
+        "g": "\\$31",
         "d": "\\$33",
         "b": "vss"
       },
@@ -156,7 +156,7 @@
       "class": "nfet",
       "nets": {
         "s": "vss",
-        "g": "\\$23",
+        "g": "\\$22",
         "d": "\\$42",
         "b": "vss"
       },
@@ -465,7 +465,7 @@
       "name": "$117",
       "class": "res_generic_m1",
       "nets": {
-        "a": "\\$23",
+        "a": "\\$22",
         "b": "\\$41"
       },
       "params": {
@@ -497,7 +497,7 @@
       "name": "$119",
       "class": "res_generic_m1",
       "nets": {
-        "a": "\\$22",
+        "a": "\\$23",
         "b": "\\$39"
       },
       "params": {
@@ -596,7 +596,7 @@
       "name": "$124",
       "class": "res_generic_m1",
       "nets": {
-        "a": "\\$31",
+        "a": "\\$30",
         "b": "\\$34"
       },
       "params": {
@@ -628,7 +628,7 @@
       "name": "$126",
       "class": "res_generic_m1",
       "nets": {
-        "a": "\\$30",
+        "a": "\\$31",
         "b": "\\$32"
       },
       "params": {
@@ -987,7 +987,7 @@
       "class": "nfet",
       "nets": {
         "s": "vss",
-        "g": "\\$31",
+        "g": "\\$30",
         "d": "\\$35",
         "b": "vss"
       },
@@ -1101,7 +1101,7 @@
       "class": "pfet",
       "nets": {
         "s": "vdd",
-        "g": "\\$30",
+        "g": "\\$31",
         "d": "\\$33",
         "b": "vdd"
       },
@@ -1139,7 +1139,7 @@
       "class": "pfet",
       "nets": {
         "s": "vdd",
-        "g": "\\$31",
+        "g": "\\$30",
         "d": "\\$35",
         "b": "vdd"
       },
@@ -1253,7 +1253,7 @@
       "class": "pfet",
       "nets": {
         "s": "vdd",
-        "g": "\\$22",
+        "g": "\\$23",
         "d": "\\$40",
         "b": "vdd"
       },
@@ -1291,7 +1291,7 @@
       "class": "pfet",
       "nets": {
         "s": "vdd",
-        "g": "\\$23",
+        "g": "\\$22",
         "d": "\\$42",
         "b": "vdd"
       },
@@ -1727,7 +1727,7 @@
       "name": "$65",
       "class": "sky130_fd_pr__model__cap_mim",
       "nets": {
-        "a": "\\$30",
+        "a": "\\$31",
         "b": "vss"
       },
       "params": {
@@ -1755,7 +1755,7 @@
       "name": "$67",
       "class": "sky130_fd_pr__model__cap_mim",
       "nets": {
-        "a": "\\$31",
+        "a": "\\$30",
         "b": "vss"
       },
       "params": {
@@ -1844,7 +1844,7 @@
       "name": "$72",
       "class": "sky130_fd_pr__model__cap_mim",
       "nets": {
-        "a": "\\$22",
+        "a": "\\$23",
         "b": "vss"
       },
       "params": {
@@ -1872,7 +1872,7 @@
       "name": "$74",
       "class": "sky130_fd_pr__model__cap_mim",
       "nets": {
-        "a": "\\$23",
+        "a": "\\$22",
         "b": "vss"
       },
       "params": {
@@ -1957,7 +1957,7 @@
       "class": "nfet",
       "nets": {
         "s": "vss",
-        "g": "\\$22",
+        "g": "\\$23",
         "d": "\\$40",
         "b": "vss"
       },
@@ -2800,7 +2800,7 @@
         {
           "text": "out",
           "x_um": -0.6,
-          "y_um": -125.3
+          "y_um": -131.3
         }
       ]
     },
@@ -2870,7 +2870,7 @@
       "released": true
     },
     "input": {
-      "content_hash": "sha256:c50cfc681934fbe04d110d01cd8fb74730452a982d2e1be3c2ed9d8de5c84010",
+      "content_hash": "sha256:838d0a8ccde14d5162b24050e96718e14e57c8c7a6f206d72eb6ce117c3f2d5a",
       "role": "layout"
     }
   },
@@ -2884,14 +2884,14 @@
   },
   "timing": {
     "stages": {
-      "read_layout": 0.001,
-      "device_extraction": 0.029,
+      "read_layout": 0.399,
+      "device_extraction": 1.148,
       "diagnostics": 0.0,
-      "netlist_write": 0.001,
+      "netlist_write": 0.018,
       "netlist_hash": 0.0,
       "netlist_normalized_hash": 0.001
     },
-    "total_seconds": 0.092,
-    "unattributed_seconds": 0.059
+    "total_seconds": 40.401,
+    "unattributed_seconds": 38.835
   }
 }

@@ -63,7 +63,7 @@ the pin only; that drift is not caused by this change.
 
 ## Wire passives drawn (issue #26, first increment) — re-run with `klayout-tools==0.9.1`
 
-`layout/osc_bank.gds` (sha256 `c50cfc68…`) now carries, in `osc_wire`, the `met1.res` marker on every wire
+`layout/osc_bank.gds` (sha256 `838d0a8c…`) now carries, in `osc_wire`, the `met1.res` marker on every wire
 serpentine and one `sky130_fd_pr__cap_mim_m3_1` shunt load per stage (`layout/README.md`, "Passives against the
 #17 schematics"). The other four cells are unchanged: re-extracted from this stream, their netlists are
 byte-identical to the committed `*.layout.spice`, and `klt lvs --check` reports `match` for all five other

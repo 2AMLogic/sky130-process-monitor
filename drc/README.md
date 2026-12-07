@@ -12,7 +12,7 @@ klt drc layout/osc_bank.gds --deck sky130 --top osc_bank --pdk sky130A --check d
 
 | Cited as | Report | Input (committed GDS) | status | Input hash |
 |---|---|---|---|---|
-| `3.analog` | `drc/osc_bank.report.json` | `layout/osc_bank.gds` | **clean** (0 violations) | `sha256:c50cfc681934fbe04d110d01cd8fb74730452a982d2e1be3c2ed9d8de5c84010` |
+| `3.analog` | `drc/osc_bank.report.json` | `layout/osc_bank.gds` | **clean** (0 violations) | `sha256:838d0a8ccde14d5162b24050e96718e14e57c8c7a6f206d72eb6ce117c3f2d5a` |
 | `3.digital` | `drc/readout.report.json` | `layout/readout/out/readout.gds` | **clean** (0 violations) | `sha256:d590c9ea2cceef8e27a53d59848ab9e8e2ca7b6aa7b0cdc95c46ba5f4306f95e` |
 
 ## Coverage fields, quoted verbatim from each report's `coverage` block
@@ -50,10 +50,14 @@ A `clean` status does **not** mean these are checked. `klt signoff` grades on `s
   either.
 - **The native deck does not check the MiM caps.** `sky130A.lydrc` keeps its `capm.*` rules in the FEOL section, which
   the deck hard-wires off (`FEOL = false`; a patched copy with it on aborts), so `klt drc --engine klayout` cannot run
-  them (filed: 2AMLogic/klayout-tools#9294). As a one-off cross-check the eight `capm.*` rules of `sky130A_mr.drc` (`capm.1`, `2a`, `2b`, `2b_a`, `3`, `4`,
-  `5`, `11`) were transcribed by hand onto `klayout.db` region operations and run on the `osc_wire` cell of this
-  stream: all clean at the drawn 8 µm column pitch, 0.90 µm column gap and 0.14 µm enclosures. That script is not
-  committed and the result is not cited.
+  them (2AMLogic/klayout-tools#9294). The curated deck also lists `capm.2b`, `capm.2b_a`, `capm.5`
+  and `capm.11` as unmodeled. CI runs all eight `sky130A_mr.drc` MiM rules on the drawn cell with
+  `python drc/check_osc_wire_mim.py layout/osc_bank.gds` (the KLayout Python module comes with the pinned klt).
+  On the reviewed stream `c50cfc68…`, this check and the original CAPM rule block run in KLayout each
+  reported one `capm.2b` error region. The bottom-plate gaps were 0.810 µm along the columns and
+  0.900 µm across them. The regenerated stream has gaps of 1.210 and 1.200 µm respectively.
+  The committed check reports zero findings for all eight rules. Running the original CAPM block
+  separately on both `osc_wire` and `osc_bank` also reports zero for each rule.
 - Standard-cell instances (`sky130_fd_sc_hd__*`) are DRC-clean standalone under the curated deck; no waivers are used.
 
 ## Layout fixes this run required (`layout/gen/gen_osc_bank.py`, `layout/osc_bank.gds` regenerated)

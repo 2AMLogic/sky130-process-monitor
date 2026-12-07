@@ -15,7 +15,7 @@
         "check": "stream_readable",
         "role": "layout",
         "passed": true,
-        "content_hash": "sha256:c50cfc681934fbe04d110d01cd8fb74730452a982d2e1be3c2ed9d8de5c84010"
+        "content_hash": "sha256:838d0a8ccde14d5162b24050e96718e14e57c8c7a6f206d72eb6ce117c3f2d5a"
       },
       {
         "check": "top_cell_non_empty",
@@ -79,11 +79,11 @@
         "path": "layout/osc_bank.gds",
         "scope": "repo"
       },
-      "content_hash": "sha256:c50cfc681934fbe04d110d01cd8fb74730452a982d2e1be3c2ed9d8de5c84010"
+      "content_hash": "sha256:838d0a8ccde14d5162b24050e96718e14e57c8c7a6f206d72eb6ce117c3f2d5a"
     },
     "regeneration": {
       "generator": "python3 layout/gen/gen_osc_bank.py -o <scratch>/osc_bank.gds",
-      "regenerated_hash": "sha256:c50cfc681934fbe04d110d01cd8fb74730452a982d2e1be3c2ed9d8de5c84010"
+      "regenerated_hash": "sha256:838d0a8ccde14d5162b24050e96718e14e57c8c7a6f206d72eb6ce117c3f2d5a"
     }
   }
 }

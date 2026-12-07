@@ -120,31 +120,26 @@ Footprint = bounding box of the cell (includes port stubs and, for `osc_wire`, t
 | `osc_hd` | 45.5 × 3.2 | 145 |
 | `osc_nmos` | 84.8 × 8.8 | 742 |
 | `osc_pmos` | 84.8 × 11.3 | 961 |
-| `osc_wire` | 99.4 × 149.5 | 14 863 |
+| `osc_wire` | 99.7 × 155.5 | 15 506 |
 | `osc_subth` | 96.4 × 27.1 | 2 613 |
-| **Sum of footprints** | | **19 324 µm² = 0.0193 mm²** |
+| **Sum of footprints** | | **19 968 µm² = 0.01997 mm²** |
 
 Against spec §8 (≤ 0.02 mm² for the **whole** block, fallback ≤ 0.05 mm²): the oscillators alone,
-as laid out here, are 97 % of the target budget and 39 % of the fallback, before any readout
+as laid out here, are 99.8 % of the target budget and 39.9 % of the fallback, before any readout
 (#24). **This issue does not pass/fail §8**; it records the oscillator share. `osc_wire` was
 23 212 µm² before the repack (202.3 × 114.8 µm) and 12 257 µm² after it (83.9 × 146.1 µm); the 31 MiM
-loads of issue #26 add 2 606 µm² (+21 %). All figures are derived from the committed stream
-(`klt stats --top <cell> layout/osc_bank.gds`, summed by hand); none is measured.
+loads of issue #26 add 3 249 µm² (+26.5 %). All figures are derived from the committed stream
+(`klt stats --top <cell> layout/osc_bank.gds`, summed before rounding); none is measured.
 
 **What limits `osc_wire` now.** The met1 floor is 31 × 1000 µm × 0.28 µm pitch ≈ 8 680 µm²
-(0.0087 mm²); the cell is 1.71× that, 6 183 µm² over. Rough split (derived by arithmetic from the
-generator constants and the 99.4 µm width, not separately measured): the MiM loads cost ≈ 2 600 µm² —
-two columns 15.5 µm wide beside the band (15.5 × 146.1 ≈ 2 260 µm²) plus the 3.4 µm the last plate
-overhangs the band (× 99.4 ≈ 340 µm²) — of which the capm plates themselves are 1 480 µm²; the rest is
-spacing, the stub to each near-column plate and the met4 bus. The serpentine band costs as before
-(#23): the 0.70 µm clear gap between rows ≈ 1 800 µm²; the stage column plus the 2 µm lead-in above
-the band ≈ 1 900 µm² (the band sits below the stage devices, so their height adds to the box instead
-of overlapping it); the 0.30 µm run pitch, chosen to leave 0.16 µm of met1 space against the 0.14 µm
-rule, ≈ 600 µm² against a 0.28 µm pitch. Each serpentine's two ends go out on met2 to the feed column
-at the band's left edge, so no feed crosses a run. A denser load array would need a finer pitch than
-one plate per two 4 µm rows (capm space is 1.09 µm in a column and 0.90 µm between columns, against
-the 0.84 µm rule) or loads below the band with 31 longer routes; neither was tried. The 1000 µm wire
-length is unchanged.
+(0.0087 mm²). The cell occupies 1.79× that area. The 31 capm plates occupy 1 480 µm².
+Their two columns add 15.8 µm of width beside the serpentine band. Increasing the serpentine row pitch
+from 4.0 to 4.2 µm adds 6.0 µm over 30 intervals. The last bottom plate extends another 3.4 µm below
+the band. The serpentine run pitch stays at 0.30 µm and each wire centreline is still 1000.020 µm.
+
+The bottom plates are 7.190 µm wide, including the 0.14 µm met3 enclosure on each side of capm.
+At 8.4 µm pitch within a column, their edges are 1.210 µm apart. Across columns the gap is
+1.200 µm. Both meet the 1.2 µm minimum in `capm.2b` (see `drc/README.md`).
 
 The five-corner/PVT behaviour of this layout is untested: the parasitic-extraction records under
 `sim/pex/` were all taken from earlier streams (none carries this stream's hash), so the #17

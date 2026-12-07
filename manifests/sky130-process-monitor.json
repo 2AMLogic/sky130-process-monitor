@@ -20,7 +20,7 @@
   },
   "2.analog": {
    "file": "evidence/item2_analog.json",
-   "content_hash": "sha256:c50cfc681934fbe04d110d01cd8fb74730452a982d2e1be3c2ed9d8de5c84010"
+   "content_hash": "sha256:838d0a8ccde14d5162b24050e96718e14e57c8c7a6f206d72eb6ce117c3f2d5a"
   },
   "2.digital": {
    "file": "evidence/item2_digital.json",
@@ -94,7 +94,7 @@
   },
   "3.analog": {
    "file": "drc/osc_bank.report.json",
-   "content_hash": "sha256:c50cfc681934fbe04d110d01cd8fb74730452a982d2e1be3c2ed9d8de5c84010"
+   "content_hash": "sha256:838d0a8ccde14d5162b24050e96718e14e57c8c7a6f206d72eb6ce117c3f2d5a"
   },
   "3.digital": {
    "file": "drc/readout.report.json",

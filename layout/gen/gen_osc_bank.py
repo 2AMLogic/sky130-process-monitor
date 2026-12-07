@@ -58,11 +58,11 @@ SERP_N, SERP_PITCH = 12, 300      # runs per serpentine; centre pitch (met1 spac
 _divider = json.load(open(os.path.join(HERE, "osc_subth_divider.json")))
 RB_W, RB_PITCH = _divider["poly_w_nm"], _divider["pitch_nm"]
 RB = _divider["resistors"]
-SERP_GAP = 700                    # clear gap between one serpentine's last run and the next row's feed
+SERP_GAP = 900                    # clear gap between one serpentine's last run and the next row's feed
 # osc_wire shunt loads, one per wire resistor. The met3 bottom plate is the load node and the capm top
 # plate is vss, landed through a via3 on a met4 bus. Even rows take the near column and odd rows the far
-# one, so the capm space is twice the 4 um row pitch less the plate side.
-MIM_COL_GAP = 900                 # capm-to-capm between the two columns (capm.2a: 0.84 um)
+# one. Two 4.2 um rows leave 1.21 um between enclosed met3 plates in a column.
+MIM_COL_GAP = 1200                # met3 bottom-plate edge to edge (capm.2b)
 MIM_PAD = 400                     # met2 pad under a plate's via2, met3/met4 pad around a via3: 0.1 um enclosure
 MIM_BUS = 400                     # met4 width of the per-column vss bus
 MIM_LAND = (400, 1100, 1800)      # x offsets left of xL of the via / via2 / via3 landing the buses on vss (y = 0)

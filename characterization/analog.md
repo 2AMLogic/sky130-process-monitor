@@ -348,7 +348,7 @@ figures below would be a new figure, not a recorded one.
 
 What *is* recorded, for the analog share only, in `layout/README.md`
 (**SIMULATED-flow output**, derived from the committed stream
-`layout/osc_bank.gds` by `klt stats --top <cell>` and summed by hand; footprint
+`layout/osc_bank.gds` by `klt stats --top <cell>` and summed before rounding; footprint
 = cell bounding box, including port stubs and, for `osc_wire`, the serpentine
 band):
 
@@ -357,13 +357,13 @@ band):
 | `osc_hd` | 45.5 × 3.2 | 145 |
 | `osc_nmos` | 84.8 × 8.8 | 742 |
 | `osc_pmos` | 84.8 × 11.3 | 961 |
-| `osc_wire` | 99.4 × 149.5 | 14 863 |
+| `osc_wire` | 99.7 × 155.5 | 15 506 |
 | `osc_subth` | 96.4 × 27.1 | 2 613 |
-| **Sum of footprints** | | **19 324 µm² = 0.0193 mm²** |
+| **Sum of footprints** | | **19 968 µm² = 0.01997 mm²** |
 
-Against the spec §8 whole-block target, the oscillators alone are **97 % of the
-target budget and 39 % of the fallback**, before any readout (the `osc_wire`
-MiM loads of issue #26 took that cell from 12 257 µm² to 14 863 µm²). `layout/README.md`
+Against the spec §8 whole-block target, the oscillators alone are **99.8 % of the
+target budget and 39.9 % of the fallback**, before any readout (the `osc_wire`
+MiM loads of issue #26 took that cell from 12 257 µm² to 15 506 µm²). `layout/README.md`
 states verbatim that *"this issue does not pass/fail §8"* — it records the
 oscillator share only. None of these figures is DRC- or LVS-checked as an area
 claim, and none is measured.

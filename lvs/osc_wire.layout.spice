@@ -7,11 +7,11 @@
 * pin vss
 .SUBCKT osc_wire en out vdd vss
 * device instance $1 r0 *1 4.045,2.6 nfet
-M$1 \$33 \$30 vss vss nfet L=0.15U W=4U AS=1.16P AD=1.16P PS=8.58U PD=8.58U
+M$1 \$33 \$31 vss vss nfet L=0.15U W=4U AS=1.16P AD=1.16P PS=8.58U PD=8.58U
 * device instance $2 r0 *1 6.375,2.6 nfet
 M$2 \$34 \$29 vss vss nfet L=0.15U W=4U AS=1.16P AD=1.16P PS=8.58U PD=8.58U
 * device instance $3 r0 *1 8.705,2.6 nfet
-M$3 \$35 \$31 vss vss nfet L=0.15U W=4U AS=1.16P AD=1.16P PS=8.58U PD=8.58U
+M$3 \$35 \$30 vss vss nfet L=0.15U W=4U AS=1.16P AD=1.16P PS=8.58U PD=8.58U
 * device instance $4 r0 *1 11.035,2.6 nfet
 M$4 \$36 \$28 vss vss nfet L=0.15U W=4U AS=1.16P AD=1.16P PS=8.58U PD=8.58U
 * device instance $5 r0 *1 13.365,2.6 nfet
@@ -21,11 +21,11 @@ M$6 \$38 \$25 vss vss nfet L=0.15U W=4U AS=1.16P AD=1.16P PS=8.58U PD=8.58U
 * device instance $7 r0 *1 18.025,2.6 nfet
 M$7 \$39 \$27 vss vss nfet L=0.15U W=4U AS=1.16P AD=1.16P PS=8.58U PD=8.58U
 * device instance $8 r0 *1 20.355,2.6 nfet
-M$8 \$40 \$22 vss vss nfet L=0.15U W=4U AS=1.16P AD=1.16P PS=8.58U PD=8.58U
+M$8 \$40 \$23 vss vss nfet L=0.15U W=4U AS=1.16P AD=1.16P PS=8.58U PD=8.58U
 * device instance $9 r0 *1 22.685,2.6 nfet
 M$9 \$41 \$24 vss vss nfet L=0.15U W=4U AS=1.16P AD=1.16P PS=8.58U PD=8.58U
 * device instance $10 r0 *1 25.015,2.6 nfet
-M$10 \$42 \$23 vss vss nfet L=0.15U W=4U AS=1.16P AD=1.16P PS=8.58U PD=8.58U
+M$10 \$42 \$22 vss vss nfet L=0.15U W=4U AS=1.16P AD=1.16P PS=8.58U PD=8.58U
 * device instance $11 r0 *1 27.345,2.6 nfet
 M$11 \$43 \$21 vss vss nfet L=0.15U W=4U AS=1.16P AD=1.16P PS=8.58U PD=8.58U
 * device instance $12 r0 *1 29.675,2.6 nfet
@@ -75,11 +75,11 @@ M$33 \$32 en vdd vdd pfet L=0.15U W=8U AS=2.32P AD=2.8P PS=16.58U PD=8.7U
 * device instance $34 r0 *1 1.715,14.5 pfet
 M$34 vdd out \$32 vdd pfet L=0.15U W=8U AS=2.8P AD=2.32P PS=8.7U PD=16.58U
 * device instance $35 r0 *1 4.045,14.5 pfet
-M$35 \$33 \$30 vdd vdd pfet L=0.15U W=8U AS=2.32P AD=2.32P PS=16.58U PD=16.58U
+M$35 \$33 \$31 vdd vdd pfet L=0.15U W=8U AS=2.32P AD=2.32P PS=16.58U PD=16.58U
 * device instance $36 r0 *1 6.375,14.5 pfet
 M$36 \$34 \$29 vdd vdd pfet L=0.15U W=8U AS=2.32P AD=2.32P PS=16.58U PD=16.58U
 * device instance $37 r0 *1 8.705,14.5 pfet
-M$37 \$35 \$31 vdd vdd pfet L=0.15U W=8U AS=2.32P AD=2.32P PS=16.58U PD=16.58U
+M$37 \$35 \$30 vdd vdd pfet L=0.15U W=8U AS=2.32P AD=2.32P PS=16.58U PD=16.58U
 * device instance $38 r0 *1 11.035,14.5 pfet
 M$38 \$36 \$28 vdd vdd pfet L=0.15U W=8U AS=2.32P AD=2.32P PS=16.58U PD=16.58U
 * device instance $39 r0 *1 13.365,14.5 pfet
@@ -89,11 +89,11 @@ M$40 \$38 \$25 vdd vdd pfet L=0.15U W=8U AS=2.32P AD=2.32P PS=16.58U PD=16.58U
 * device instance $41 r0 *1 18.025,14.5 pfet
 M$41 \$39 \$27 vdd vdd pfet L=0.15U W=8U AS=2.32P AD=2.32P PS=16.58U PD=16.58U
 * device instance $42 r0 *1 20.355,14.5 pfet
-M$42 \$40 \$22 vdd vdd pfet L=0.15U W=8U AS=2.32P AD=2.32P PS=16.58U PD=16.58U
+M$42 \$40 \$23 vdd vdd pfet L=0.15U W=8U AS=2.32P AD=2.32P PS=16.58U PD=16.58U
 * device instance $43 r0 *1 22.685,14.5 pfet
 M$43 \$41 \$24 vdd vdd pfet L=0.15U W=8U AS=2.32P AD=2.32P PS=16.58U PD=16.58U
 * device instance $44 r0 *1 25.015,14.5 pfet
-M$44 \$42 \$23 vdd vdd pfet L=0.15U W=8U AS=2.32P AD=2.32P PS=16.58U PD=16.58U
+M$44 \$42 \$22 vdd vdd pfet L=0.15U W=8U AS=2.32P AD=2.32P PS=16.58U PD=16.58U
 * device instance $45 r0 *1 27.345,14.5 pfet
 M$45 \$43 \$21 vdd vdd pfet L=0.15U W=8U AS=2.32P AD=2.32P PS=16.58U PD=16.58U
 * device instance $46 r0 *1 29.675,14.5 pfet
@@ -135,127 +135,127 @@ M$63 \$61 \$3 vdd vdd pfet L=0.15U W=8U AS=2.32P AD=2.32P PS=16.58U PD=16.58U
 * device instance $64 r0 *1 71.615,14.5 pfet
 M$64 \$62 \$1 vdd vdd pfet L=0.15U W=8U AS=2.32P AD=2.32P PS=16.58U PD=16.58U
 * device instance $65 r0 *1 -4.595,-5.3 sky130_fd_pr__model__cap_mim
-C$65 \$30 vss 1.007478e-13
-* device instance $66 r0 *1 -12.685,-9.3 sky130_fd_pr__model__cap_mim
+C$65 \$31 vss 1.007478e-13
+* device instance $66 r0 *1 -12.985,-9.5 sky130_fd_pr__model__cap_mim
 C$66 \$29 vss 1.007478e-13
-* device instance $67 r0 *1 -4.595,-13.3 sky130_fd_pr__model__cap_mim
-C$67 \$31 vss 1.007478e-13
-* device instance $68 r0 *1 -12.685,-17.3 sky130_fd_pr__model__cap_mim
+* device instance $67 r0 *1 -4.595,-13.7 sky130_fd_pr__model__cap_mim
+C$67 \$30 vss 1.007478e-13
+* device instance $68 r0 *1 -12.985,-17.9 sky130_fd_pr__model__cap_mim
 C$68 \$28 vss 1.007478e-13
-* device instance $69 r0 *1 -4.595,-21.3 sky130_fd_pr__model__cap_mim
+* device instance $69 r0 *1 -4.595,-22.1 sky130_fd_pr__model__cap_mim
 C$69 \$26 vss 1.007478e-13
-* device instance $70 r0 *1 -12.685,-25.3 sky130_fd_pr__model__cap_mim
+* device instance $70 r0 *1 -12.985,-26.3 sky130_fd_pr__model__cap_mim
 C$70 \$25 vss 1.007478e-13
-* device instance $71 r0 *1 -4.595,-29.3 sky130_fd_pr__model__cap_mim
+* device instance $71 r0 *1 -4.595,-30.5 sky130_fd_pr__model__cap_mim
 C$71 \$27 vss 1.007478e-13
-* device instance $72 r0 *1 -12.685,-33.3 sky130_fd_pr__model__cap_mim
-C$72 \$22 vss 1.007478e-13
-* device instance $73 r0 *1 -4.595,-37.3 sky130_fd_pr__model__cap_mim
+* device instance $72 r0 *1 -12.985,-34.7 sky130_fd_pr__model__cap_mim
+C$72 \$23 vss 1.007478e-13
+* device instance $73 r0 *1 -4.595,-38.9 sky130_fd_pr__model__cap_mim
 C$73 \$24 vss 1.007478e-13
-* device instance $74 r0 *1 -12.685,-41.3 sky130_fd_pr__model__cap_mim
-C$74 \$23 vss 1.007478e-13
-* device instance $75 r0 *1 -4.595,-45.3 sky130_fd_pr__model__cap_mim
+* device instance $74 r0 *1 -12.985,-43.1 sky130_fd_pr__model__cap_mim
+C$74 \$22 vss 1.007478e-13
+* device instance $75 r0 *1 -4.595,-47.3 sky130_fd_pr__model__cap_mim
 C$75 \$21 vss 1.007478e-13
-* device instance $76 r0 *1 -12.685,-49.3 sky130_fd_pr__model__cap_mim
+* device instance $76 r0 *1 -12.985,-51.5 sky130_fd_pr__model__cap_mim
 C$76 \$19 vss 1.007478e-13
-* device instance $77 r0 *1 -4.595,-53.3 sky130_fd_pr__model__cap_mim
+* device instance $77 r0 *1 -4.595,-55.7 sky130_fd_pr__model__cap_mim
 C$77 \$20 vss 1.007478e-13
-* device instance $78 r0 *1 -12.685,-57.3 sky130_fd_pr__model__cap_mim
+* device instance $78 r0 *1 -12.985,-59.9 sky130_fd_pr__model__cap_mim
 C$78 \$17 vss 1.007478e-13
-* device instance $79 r0 *1 -4.595,-61.3 sky130_fd_pr__model__cap_mim
+* device instance $79 r0 *1 -4.595,-64.1 sky130_fd_pr__model__cap_mim
 C$79 \$18 vss 1.007478e-13
-* device instance $80 r0 *1 -12.685,-65.3 sky130_fd_pr__model__cap_mim
+* device instance $80 r0 *1 -12.985,-68.3 sky130_fd_pr__model__cap_mim
 C$80 \$15 vss 1.007478e-13
-* device instance $81 r0 *1 -4.595,-69.3 sky130_fd_pr__model__cap_mim
+* device instance $81 r0 *1 -4.595,-72.5 sky130_fd_pr__model__cap_mim
 C$81 \$16 vss 1.007478e-13
-* device instance $82 r0 *1 -12.685,-73.3 sky130_fd_pr__model__cap_mim
+* device instance $82 r0 *1 -12.985,-76.7 sky130_fd_pr__model__cap_mim
 C$82 \$13 vss 1.007478e-13
-* device instance $83 r0 *1 -4.595,-77.3 sky130_fd_pr__model__cap_mim
+* device instance $83 r0 *1 -4.595,-80.9 sky130_fd_pr__model__cap_mim
 C$83 \$14 vss 1.007478e-13
-* device instance $84 r0 *1 -12.685,-81.3 sky130_fd_pr__model__cap_mim
+* device instance $84 r0 *1 -12.985,-85.1 sky130_fd_pr__model__cap_mim
 C$84 \$12 vss 1.007478e-13
-* device instance $85 r0 *1 -4.595,-85.3 sky130_fd_pr__model__cap_mim
+* device instance $85 r0 *1 -4.595,-89.3 sky130_fd_pr__model__cap_mim
 C$85 \$11 vss 1.007478e-13
-* device instance $86 r0 *1 -12.685,-89.3 sky130_fd_pr__model__cap_mim
+* device instance $86 r0 *1 -12.985,-93.5 sky130_fd_pr__model__cap_mim
 C$86 \$10 vss 1.007478e-13
-* device instance $87 r0 *1 -4.595,-93.3 sky130_fd_pr__model__cap_mim
+* device instance $87 r0 *1 -4.595,-97.7 sky130_fd_pr__model__cap_mim
 C$87 \$9 vss 1.007478e-13
-* device instance $88 r0 *1 -12.685,-97.3 sky130_fd_pr__model__cap_mim
+* device instance $88 r0 *1 -12.985,-101.9 sky130_fd_pr__model__cap_mim
 C$88 \$8 vss 1.007478e-13
-* device instance $89 r0 *1 -4.595,-101.3 sky130_fd_pr__model__cap_mim
+* device instance $89 r0 *1 -4.595,-106.1 sky130_fd_pr__model__cap_mim
 C$89 \$7 vss 1.007478e-13
-* device instance $90 r0 *1 -12.685,-105.3 sky130_fd_pr__model__cap_mim
+* device instance $90 r0 *1 -12.985,-110.3 sky130_fd_pr__model__cap_mim
 C$90 \$6 vss 1.007478e-13
-* device instance $91 r0 *1 -4.595,-109.3 sky130_fd_pr__model__cap_mim
+* device instance $91 r0 *1 -4.595,-114.5 sky130_fd_pr__model__cap_mim
 C$91 \$5 vss 1.007478e-13
-* device instance $92 r0 *1 -12.685,-113.3 sky130_fd_pr__model__cap_mim
+* device instance $92 r0 *1 -12.985,-118.7 sky130_fd_pr__model__cap_mim
 C$92 \$4 vss 1.007478e-13
-* device instance $93 r0 *1 -4.595,-117.3 sky130_fd_pr__model__cap_mim
+* device instance $93 r0 *1 -4.595,-122.9 sky130_fd_pr__model__cap_mim
 C$93 \$3 vss 1.007478e-13
-* device instance $94 r0 *1 -12.685,-121.3 sky130_fd_pr__model__cap_mim
+* device instance $94 r0 *1 -12.985,-127.1 sky130_fd_pr__model__cap_mim
 C$94 \$1 vss 1.007478e-13
-* device instance $95 r0 *1 -4.595,-125.3 sky130_fd_pr__model__cap_mim
+* device instance $95 r0 *1 -4.595,-131.3 sky130_fd_pr__model__cap_mim
 C$95 out vss 1.007478e-13
-* device instance $96 r0 *1 41.53,-123.65 res_generic_m1
+* device instance $96 r0 *1 41.53,-129.65 res_generic_m1
 R$96 out \$62 857.16 res_generic_m1 L=1000.02U W=0.14U
-* device instance $97 r0 *1 41.53,-119.65 res_generic_m1
+* device instance $97 r0 *1 41.53,-125.45 res_generic_m1
 R$97 \$1 \$61 857.16 res_generic_m1 L=1000.02U W=0.14U
-* device instance $98 r0 *1 41.53,-115.65 res_generic_m1
+* device instance $98 r0 *1 41.53,-121.25 res_generic_m1
 R$98 \$3 \$60 857.16 res_generic_m1 L=1000.02U W=0.14U
-* device instance $99 r0 *1 41.53,-111.65 res_generic_m1
+* device instance $99 r0 *1 41.53,-117.05 res_generic_m1
 R$99 \$4 \$59 857.16 res_generic_m1 L=1000.02U W=0.14U
-* device instance $100 r0 *1 41.53,-107.65 res_generic_m1
+* device instance $100 r0 *1 41.53,-112.85 res_generic_m1
 R$100 \$5 \$58 857.16 res_generic_m1 L=1000.02U W=0.14U
-* device instance $101 r0 *1 41.53,-103.65 res_generic_m1
+* device instance $101 r0 *1 41.53,-108.65 res_generic_m1
 R$101 \$6 \$57 857.16 res_generic_m1 L=1000.02U W=0.14U
-* device instance $102 r0 *1 41.53,-99.65 res_generic_m1
+* device instance $102 r0 *1 41.53,-104.45 res_generic_m1
 R$102 \$7 \$56 857.16 res_generic_m1 L=1000.02U W=0.14U
-* device instance $103 r0 *1 41.53,-95.65 res_generic_m1
+* device instance $103 r0 *1 41.53,-100.25 res_generic_m1
 R$103 \$8 \$55 857.16 res_generic_m1 L=1000.02U W=0.14U
-* device instance $104 r0 *1 41.53,-91.65 res_generic_m1
+* device instance $104 r0 *1 41.53,-96.05 res_generic_m1
 R$104 \$9 \$54 857.16 res_generic_m1 L=1000.02U W=0.14U
-* device instance $105 r0 *1 41.53,-87.65 res_generic_m1
+* device instance $105 r0 *1 41.53,-91.85 res_generic_m1
 R$105 \$10 \$53 857.16 res_generic_m1 L=1000.02U W=0.14U
-* device instance $106 r0 *1 41.53,-83.65 res_generic_m1
+* device instance $106 r0 *1 41.53,-87.65 res_generic_m1
 R$106 \$11 \$52 857.16 res_generic_m1 L=1000.02U W=0.14U
-* device instance $107 r0 *1 41.53,-79.65 res_generic_m1
+* device instance $107 r0 *1 41.53,-83.45 res_generic_m1
 R$107 \$12 \$51 857.16 res_generic_m1 L=1000.02U W=0.14U
-* device instance $108 r0 *1 41.53,-75.65 res_generic_m1
+* device instance $108 r0 *1 41.53,-79.25 res_generic_m1
 R$108 \$14 \$50 857.16 res_generic_m1 L=1000.02U W=0.14U
-* device instance $109 r0 *1 41.53,-71.65 res_generic_m1
+* device instance $109 r0 *1 41.53,-75.05 res_generic_m1
 R$109 \$13 \$49 857.16 res_generic_m1 L=1000.02U W=0.14U
-* device instance $110 r0 *1 41.53,-67.65 res_generic_m1
+* device instance $110 r0 *1 41.53,-70.85 res_generic_m1
 R$110 \$16 \$48 857.16 res_generic_m1 L=1000.02U W=0.14U
-* device instance $111 r0 *1 41.53,-63.65 res_generic_m1
+* device instance $111 r0 *1 41.53,-66.65 res_generic_m1
 R$111 \$15 \$47 857.16 res_generic_m1 L=1000.02U W=0.14U
-* device instance $112 r0 *1 41.53,-59.65 res_generic_m1
+* device instance $112 r0 *1 41.53,-62.45 res_generic_m1
 R$112 \$18 \$46 857.16 res_generic_m1 L=1000.02U W=0.14U
-* device instance $113 r0 *1 41.53,-55.65 res_generic_m1
+* device instance $113 r0 *1 41.53,-58.25 res_generic_m1
 R$113 \$17 \$45 857.16 res_generic_m1 L=1000.02U W=0.14U
-* device instance $114 r0 *1 41.53,-51.65 res_generic_m1
+* device instance $114 r0 *1 41.53,-54.05 res_generic_m1
 R$114 \$20 \$44 857.16 res_generic_m1 L=1000.02U W=0.14U
-* device instance $115 r0 *1 41.53,-47.65 res_generic_m1
+* device instance $115 r0 *1 41.53,-49.85 res_generic_m1
 R$115 \$19 \$43 857.16 res_generic_m1 L=1000.02U W=0.14U
-* device instance $116 r0 *1 41.53,-43.65 res_generic_m1
+* device instance $116 r0 *1 41.53,-45.65 res_generic_m1
 R$116 \$21 \$42 857.16 res_generic_m1 L=1000.02U W=0.14U
-* device instance $117 r0 *1 41.53,-39.65 res_generic_m1
-R$117 \$23 \$41 857.16 res_generic_m1 L=1000.02U W=0.14U
-* device instance $118 r0 *1 41.53,-35.65 res_generic_m1
+* device instance $117 r0 *1 41.53,-41.45 res_generic_m1
+R$117 \$22 \$41 857.16 res_generic_m1 L=1000.02U W=0.14U
+* device instance $118 r0 *1 41.53,-37.25 res_generic_m1
 R$118 \$24 \$40 857.16 res_generic_m1 L=1000.02U W=0.14U
-* device instance $119 r0 *1 41.53,-31.65 res_generic_m1
-R$119 \$22 \$39 857.16 res_generic_m1 L=1000.02U W=0.14U
-* device instance $120 r0 *1 41.53,-27.65 res_generic_m1
+* device instance $119 r0 *1 41.53,-33.05 res_generic_m1
+R$119 \$23 \$39 857.16 res_generic_m1 L=1000.02U W=0.14U
+* device instance $120 r0 *1 41.53,-28.85 res_generic_m1
 R$120 \$27 \$38 857.16 res_generic_m1 L=1000.02U W=0.14U
-* device instance $121 r0 *1 41.53,-23.65 res_generic_m1
+* device instance $121 r0 *1 41.53,-24.65 res_generic_m1
 R$121 \$25 \$37 857.16 res_generic_m1 L=1000.02U W=0.14U
-* device instance $122 r0 *1 41.53,-19.65 res_generic_m1
+* device instance $122 r0 *1 41.53,-20.45 res_generic_m1
 R$122 \$26 \$36 857.16 res_generic_m1 L=1000.02U W=0.14U
-* device instance $123 r0 *1 41.53,-15.65 res_generic_m1
+* device instance $123 r0 *1 41.53,-16.25 res_generic_m1
 R$123 \$28 \$35 857.16 res_generic_m1 L=1000.02U W=0.14U
-* device instance $124 r0 *1 41.53,-11.65 res_generic_m1
-R$124 \$31 \$34 857.16 res_generic_m1 L=1000.02U W=0.14U
-* device instance $125 r0 *1 41.53,-7.65 res_generic_m1
+* device instance $124 r0 *1 41.53,-12.05 res_generic_m1
+R$124 \$30 \$34 857.16 res_generic_m1 L=1000.02U W=0.14U
+* device instance $125 r0 *1 41.53,-7.85 res_generic_m1
 R$125 \$29 \$33 857.16 res_generic_m1 L=1000.02U W=0.14U
 * device instance $126 r0 *1 41.53,-3.65 res_generic_m1
-R$126 \$30 \$32 857.16 res_generic_m1 L=1000.02U W=0.14U
+R$126 \$31 \$32 857.16 res_generic_m1 L=1000.02U W=0.14U
 .ENDS osc_wire
