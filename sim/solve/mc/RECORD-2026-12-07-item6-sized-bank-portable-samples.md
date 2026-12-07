@@ -107,8 +107,12 @@ The same commit, rendered from its repository root with the workflow pin
 
 The pre-fix column is the control that makes the container a stand-in for CI: at `39eed67` it
 reproduced the committed record of that commit (SHA-256 `b97fb3e6…250e5`) byte for byte while the
-worker render differed. With this record both renders equal the committed record, SHA-256
-`9380dea3493b8000e035c51a71a8fe2c15e517d9717291189e12444b51c7973a`.
+worker render differed, and the same two `searched` hunks reproduce on the worker at `04ca48f`, the
+`origin/main` this was merged over. With this record both renders equal the committed record: SHA-256
+`9380dea3493b8000e035c51a71a8fe2c15e517d9717291189e12444b51c7973a` at this record's own commit, and
+`0c6c31b6a127c4b43cc0c8f625e02712cfaeb368574febe0b80c3e3a5b1806bc` once #417's item-2/3 rows are
+merged in. Both were checked again on both hosts after that merge: against #417's record the `6.analog`
+`detail` is the only difference, and no row's `status` or `reason` moves.
 
 ## Reproduce
 
