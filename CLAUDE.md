@@ -66,6 +66,22 @@ path with a counter readout — designed and verified by AI agents.
   pass, not a batch grid; never re-attest with the host's `klt`, which writes
   a non-reproducing envelope. Dropping a file from an inventory to quiet the
   gate is a `spec/` decision record, not a CI fix.
+- **Item 2 (analog) hash-pins the layout generator's inputs.** The `inputs` of
+  `attest/item2_analog.json` — `layout/gen/gen_osc_bank.py`,
+  `layout/gen/check_connectivity.py`, `layout/gen/osc_subth_divider.json`,
+  `layout/gen/pdk_cells.json`, `sim/pdk.json` and `design/osc_bank/gen_schematics.py`
+  — are hashed into `evidence/item2_analog.json`'s input-set digest (issue
+  #362), so an edit to any of them turns T1 item 2 `drifted` even when the
+  GDS stays byte-identical. Follow the two-pass recipe in
+  [layout/README.md](layout/README.md) to read the new digest from a temporary
+  envelope and write the final envelope with that digest in its regeneration
+  claim (pinned `klayout==0.30.10` venv on `PATH`, producer via `uvx` at the
+  workflow pin). Write the final envelope's input-set digest
+  (`provenance.input.content_hash`) into `2.analog` in the
+  manifest **and** the `--regenerated-hash` literal in
+  `.github/workflows/signoff.yml` (an item-10 file, so `attest/regen-item10.sh`
+  too), regenerate the signoff record, and commit all of it together. A `SPECS`
+  edit in `gen_schematics.py` restales items 1 and 2 together.
 - Spec changes go through `spec/` with a decision record; agents do not relax
   the ratified spec to make results pass.
 - **The five-corner target is the target.** Separating slow from fast is the

@@ -3,14 +3,14 @@
   "kind": "generic",
   "status": "pass",
   "t1_item": 9,
-  "summary": "T1 item 9 (Testbenches shipped): 11/11 attestation checks passed (klt signoff --attest)",
+  "summary": "T1 item 9 (Testbenches shipped): 19/19 attestation checks passed (klt signoff --attest)",
   "source": "attest/item9_digital.json",
   "attestation": {
     "producer": "klt signoff --attest",
     "inventory_schema_version": 1,
     "hash_algorithm": "sha256-raw-bytes",
-    "check_count": 11,
-    "passed_count": 11,
+    "check_count": 19,
+    "passed_count": 19,
     "checks": [
       {
         "check": "present",
@@ -82,6 +82,62 @@
         "local_only": true
       },
       {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/check_env.sh",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/pdk.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/toolchain.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/readout/Makefile",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/readout/cocotb.mk",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/readout/functional-verification.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/readout/request-sdf.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/readout/test_readout.py",
+        "declared": 0,
+        "passed": true
+      },
+      {
         "check": "pin",
         "role": "pdk",
         "passed": true,
@@ -97,16 +153,19 @@
         "value": {
           "cocotb": "2.1.0",
           "iverilog": "13.0",
-          "klayout-tools": "0.9.1",
+          "klayout-tools": "0.10.0",
           "verilator": "5.050",
           "yosys": "0.67"
         }
       }
-    ]
+    ],
+    "description": "Digital partition testbenches: the readout cocotb bench (rtl/readout/, spec rows 5 and 6) and the two klt functional-verification requests that drive it -- the pre-layout run cited as 5.digital and the SDF-annotated post-route re-run cited as 7.digital. The cold start is the documented entry point `make -C verification/readout` (check_env, Verilator lint -Wall, then the full cocotb suite on Icarus); it reproduces the pre-layout run in full, and it does not stand alone: its first target runs `sim/check_env.sh`, which loads `sim/pdk.json` and `sim/toolchain.json` on every invocation, so those three environment files are inventoried here as inputs of the attested run rather than left unpinned (issue #218). The SDF re-run is NOT re-executed: request-sdf.json names host-absolute PDK timing-model and SDF paths (verification/README.md), so a third party adjusts them for their own install."
   },
   "provenance": {
-    "klt_version": "0.9.1",
-    "klayout_version": null,
+    "klt_version": "0.10.0",
+    "klt_git_commit": "9152898a2cde84ba0ec2d95b1053ba3274053108",
+    "klt_reinstall_spec": "klayout-tools==0.10.0",
+    "klayout_version": "0.30.14",
     "pdk": null,
     "deck": null,
     "input": {
@@ -114,7 +173,7 @@
         "path": "attest/item9_digital.json",
         "scope": "repo"
       },
-      "content_hash": "sha256:26212095d5e2bc1cab6af91382a0ec588ff94d4117e803a7b9a799519aa08164"
+      "content_hash": "sha256:2b4b42944a37a1e4238d3163fbb0e2cd5bf497789746978e6b498a791e2944f0"
     }
   }
 }

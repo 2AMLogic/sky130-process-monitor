@@ -24,40 +24,69 @@ here is measured; every area below is a **simulated/derived** figure from the co
 - `attest/item2_analog.json` — the item-2 attestation inventory: the two checks above, declared as
   commands so `klt signoff --attest 2` runs them and records their exit status. Both are
   `local_only` (they need `klayout==0.30.10` from `gen/requirements.txt` and, for the regeneration,
-  the sky130A PDK — neither of which the signoff runner installs).
+  the sky130A PDK — neither of which the signoff runner installs). Its `inputs` list pins, by
+  content hash, every repo file those two commands read (issue #362): the two scripts themselves,
+  `gen/osc_subth_divider.json`, `gen/pdk_cells.json`, `sim/pdk.json` (which names the PDK root the
+  generator resolves) and `design/osc_bank/gen_schematics.py` (the `SPECS` table both load by
+  path). `klt` 0.10.0 hashes each into the envelope's `provenance.input.paths` set digest, so an
+  edit to any of them turns the item `drifted` (exit 3) even when the stream stays byte-identical
+  — which is the whole point, since CI never re-runs a `local_only` check. `attest/test_inventory_inputs.py`
+  derives that list from the scripts' own reads and fails if one is missing.
 
-Re-attest after any change to the stream, the generator, the connectivity check or the inventory
-(`2.analog`). Both declared checks shell out to a bare `python3` that must import `klayout`, and
+Re-attest after any change to the stream, the generator, the connectivity check, any `inputs`
+member or the inventory itself (`2.analog`). A ratified `SPECS` edit in `gen_schematics.py`
+therefore restales items 1 **and** 2 together — that is the intended signal, not a surprise. Both
+declared checks shell out to a bare `python3` that must import `klayout`, and
 `klt signoff --attest` strips its own venv's `bin` from every declared command's `PATH`
 (`manifests/README.md`, "Run the producer from a different environment than the benches"), so put
-the pinned `klayout` in a venv of your own and invoke the producer through a throwaway one. Run it
-from the repo root, with `PDK_ROOT_SKY130A` set if the PDK is not at `sim/pdk.json`'s
-`default_root`:
+the pinned `klayout` in a venv of your own and invoke the producer through a throwaway one. Run
+both passes from the repo root with Bash and `jq`, setting `PDK_ROOT_SKY130A` if the PDK is outside
+`sim/pdk.json`'s `default_root`. The first pass writes a temporary envelope with the current
+input-set digest. The second pass records the regeneration claim with that digest in the final
+envelope.
 
-```console
-python3 -m venv .venv && .venv/bin/pip install -r layout/gen/requirements.txt
-PATH="$PWD/.venv/bin:$PATH" uvx --from "klayout-tools==0.9.1" klt signoff --attest 2 \
-    --input layout/osc_bank.gds --inventory attest/item2_analog.json \
-    --generator "python3 layout/gen/gen_osc_bank.py -o <scratch>/osc_bank.gds" \
-    --regenerated-hash "sha256:<the hash that run produced>" \
-    -o evidence/item2_analog.json
+```bash
+(
+    set -e
+    python3 -m venv .venv
+    .venv/bin/pip install -r layout/gen/requirements.txt
+    export PATH="$PWD/.venv/bin:$PATH"
+
+    draft=$(mktemp)
+    trap 'rm -f -- "$draft"' EXIT
+    uvx --from "klayout-tools==0.10.0" klt signoff --attest 2 \
+        --input layout/osc_bank.gds --inventory attest/item2_analog.json \
+        -o "$draft"
+    digest=$(jq -er '.provenance.input.content_hash | strings' "$draft")
+
+    uvx --from "klayout-tools==0.10.0" klt signoff --attest 2 \
+        --input layout/osc_bank.gds --inventory attest/item2_analog.json \
+        --generator "python3 layout/gen/gen_osc_bank.py -o <scratch>/osc_bank.gds" \
+        --regenerated-hash "$digest" \
+        -o evidence/item2_analog.json
+)
 ```
 
 `--generator`/`--regenerated-hash` are echoed, never run: they record the regeneration claim the
-grader compares against the committed stream (it reports the item `stale_artifact` if the two
-differ, and the record shows `executed_by_klt: false`). The declared `regenerate-byte-identical`
-check is what actually re-runs the generator and byte-compares. **A new stream hash has to be
-written in four places in the same PR** — the stream's `content_hash` under `2.analog` in
-`manifests/sky130-process-monitor.json`, the `--regenerated-hash` literal in
-`.github/workflows/signoff.yml`, the envelope (regenerate, above) and the signoff record
-(regenerate, `manifests/README.md`) — or CI goes red.
+grader checks against the bound artifact (it reports the item `stale_artifact` if the two differ,
+and the record shows `executed_by_klt: false`). The declared `regenerate-byte-identical` check is
+what actually re-runs the generator and byte-compares. **The claim's hash and the manifest pin
+are both the envelope's input-set digest** (`provenance.input.content_hash`) over the stream and
+the six `inputs`. A bare stream hash (`625c8ff9…`) in either place grades the row `unmet` /
+`stale_artifact`. After the second pass, copy the digest from the final envelope's
+`provenance.input.content_hash` into `content_hash` under `2.analog` in
+`manifests/sky130-process-monitor.json` and into the `--regenerated-hash` literal in
+`.github/workflows/signoff.yml`. If the workflow changes, run `attest/regen-item10.sh` to refresh
+its item-10 hygiene hash. Then regenerate the signoff record and commit the envelopes, pins and
+record together. An edit to any `inputs` member moves this digest even when the stream is
+byte-identical. See [manifests/README.md](../manifests/README.md#regenerate).
 
 The envelope's `summary` is `klt`'s fixed template (`N/M attestation checks passed`) and carries no
 claimant qualifier, so the scope disclosure for this stream is the paragraph at the top of this
 section and nowhere in the evidence chain: **planning-level geometry, DRC-clean against the curated
-deck only (`drc/`), LVS in `lvs/`, no extraction (#32); nothing here is measured.** The five checks
-the envelope does record are the three `klt` stream checks (readable, non-empty top cell, dbu on
-grid) plus the two declared commands above — none of them a DRC, LVS or PVT claim.
+deck only (`drc/`), LVS in `lvs/`, no extraction (#32); nothing here is measured.** The envelope
+records eleven checks: three `klt` stream checks (readable, non-empty top cell, dbu on grid), six
+input checks and two audits that run the declared commands.
 
 Stage counts and device sizes follow the merged #17 schematics (`design/osc_bank/*.spice`) device
 for device. The owner of that table is `SPECS` in `design/osc_bank/gen_schematics.py`, the script that
