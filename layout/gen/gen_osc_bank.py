@@ -62,7 +62,8 @@ SERP_GAP = 900                    # clear gap between one serpentine's last run 
 # osc_wire shunt loads, one per wire resistor. The met3 bottom plate is the load node and the capm top
 # plate is vss, landed through a via3 on a met4 bus. Even rows take the near column and odd rows the far
 # one. Two 4.2 um rows leave 1.21 um between enclosed met3 plates in a column.
-MIM_COL_GAP = 1200                # met3 bottom-plate edge to edge (capm.2b)
+# capm.2b expands capm by 140 nm, equal to MIM_ENCL, so the rule measures the met3 edge gap.
+MIM_COL_GAP = 1200                # met3 bottom-plate edge to edge
 MIM_PAD = 400                     # met2 pad under a plate's via2, met3/met4 pad around a via3: 0.1 um enclosure
 MIM_BUS = 400                     # met4 width of the per-column vss bus
 MIM_LAND = (400, 1100, 1800)      # x offsets left of xL of the via / via2 / via3 landing the buses on vss (y = 0)

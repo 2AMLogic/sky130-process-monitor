@@ -423,7 +423,7 @@ oscillator and solve failures below (five cold `osc_subth` cells under row 1's
 extracted frequencies) are unchanged and are not what `7.analog` grades. All
 five cited PEX reports were extracted from earlier oscillator-bank streams —
 `input_verified: false` for every citation since issue #26 changed the layout
-(`manifests/README.md`); the re-extraction is #32's.
+(`manifests/README.md`); #282 tracks re-extraction on the current stream.
 Per `sim/pex/README.md`: the extracted side meets the §1 "oscillates" criterion
 for four oscillators at 45/45 cells and for `osc_subth` at 40/45 (2026-11-20
 dev2493 grade), and **spec rows 2–4 are now re-graded on measured frequencies**

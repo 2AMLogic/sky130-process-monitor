@@ -1,6 +1,6 @@
 # drc — T1 item 3 (issue #25)
 
-`klt drc --deck sky130` (curated engine), `klayout-tools==0.9.1` (the CI pin), PDK `sky130A`, deck content hash
+`klt drc --deck sky130` (curated engine), `klayout-tools==0.9.1` (the version that produced these reports), PDK `sky130A`, deck content hash
 `sha256:029ef177c1f4e872c13cc81093f94a02a9bbfe1f51939a88194a83532d60bf7c`. **Tool output on drawn layout only; a
 simulated-flow result, not silicon evidence; nothing here is measured.** Reports are the `--format json -o` output of:
 

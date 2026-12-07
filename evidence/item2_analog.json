@@ -3,13 +3,13 @@
   "kind": "generic",
   "status": "pass",
   "t1_item": 2,
-  "summary": "T1 item 2 (Layout): 5/5 attestation checks passed (klt signoff --attest)",
+  "summary": "T1 item 2 (Layout): 13/13 attestation checks passed (klt signoff --attest)",
   "source": "layout/osc_bank.gds",
   "attestation": {
     "producer": "klt signoff --attest",
     "hash_algorithm": "sha256-raw-bytes",
-    "check_count": 5,
-    "passed_count": 5,
+    "check_count": 13,
+    "passed_count": 13,
     "checks": [
       {
         "check": "stream_readable",
@@ -30,6 +30,62 @@
         "role": "layout",
         "passed": true,
         "dbu": 0.001
+      },
+      {
+        "check": "present",
+        "role": "input",
+        "path": "design/osc_bank/gen_schematics.py",
+        "passed": true,
+        "content_hash": "sha256:4fd724c4051deb906f2e721dc118e0a3b324eb8a9b35487b7ccbd9cc1f6c7a52"
+      },
+      {
+        "check": "present",
+        "role": "input",
+        "path": "layout/gen/check_connectivity.py",
+        "passed": true,
+        "content_hash": "sha256:8c4092a3776a73c8d5df2567fff5e3de17856d3299635355311aedb3e8868f42"
+      },
+      {
+        "check": "present",
+        "role": "input",
+        "path": "layout/gen/gen_osc_bank.py",
+        "passed": true,
+        "content_hash": "sha256:4247a4aa5c8e03f652d7a7bcaab6cd7e978648c409239b5885b3cb370a2de07a"
+      },
+      {
+        "check": "present",
+        "role": "input",
+        "path": "layout/gen/mim_cap.py",
+        "passed": true,
+        "content_hash": "sha256:45edd8689cd46e25cd4cf56125528dd222e2520dff8b0060e237be237704e2f1"
+      },
+      {
+        "check": "present",
+        "role": "input",
+        "path": "layout/gen/osc_subth_divider.json",
+        "passed": true,
+        "content_hash": "sha256:f2e0c463cb6f3b1756c9305cd6480b021965d4d96339db3cd1eb6c6d3c347ef6"
+      },
+      {
+        "check": "present",
+        "role": "input",
+        "path": "layout/gen/osc_wire_load_model.json",
+        "passed": true,
+        "content_hash": "sha256:35b9265159ab8bb419b9a91ac0a734f79c55d5655902130d8400920caad3fed7"
+      },
+      {
+        "check": "present",
+        "role": "input",
+        "path": "layout/gen/pdk_cells.json",
+        "passed": true,
+        "content_hash": "sha256:124eee84ba8937923205d048612e2a199afb4205e29cdb0e7b21a30648d4e291"
+      },
+      {
+        "check": "present",
+        "role": "input",
+        "path": "sim/pdk.json",
+        "passed": true,
+        "content_hash": "sha256:6b228a94b9021ed8b0c004749321d1ea2e2304e85bd016844515b67e3daf53cd"
       },
       {
         "check": "command",
@@ -60,30 +116,103 @@
         "local_only": true
       }
     ],
+    "description": "Analog partition layout: the two checks that back layout/osc_bank.gds beyond klt's own stream checks -- byte-identical regeneration from layout/gen/gen_osc_bank.py, and the net-connectivity sanity check (not LVS; that is issue #26).",
     "inventory": {
       "path": {
         "path": "attest/item2_analog.json",
         "scope": "repo"
       },
-      "content_hash": "sha256:3de9dd2bdba735df618e0d60d61fbc4181c9a7433f7c2382d5744d91f4856d75",
+      "content_hash": "sha256:9251556697d715b89f6355ddec363528ce3dded51458c08410533363b17172bc",
       "schema_version": 1
     }
   },
   "provenance": {
-    "klt_version": "0.9.1",
+    "klt_version": "0.10.0",
+    "klt_git_commit": "9152898a2cde84ba0ec2d95b1053ba3274053108",
+    "klt_reinstall_spec": "klayout-tools==0.10.0",
     "klayout_version": "0.30.14",
     "pdk": null,
     "deck": null,
     "input": {
-      "path": {
-        "path": "layout/osc_bank.gds",
-        "scope": "repo"
-      },
-      "content_hash": "sha256:838d0a8ccde14d5162b24050e96718e14e57c8c7a6f206d72eb6ce117c3f2d5a"
+      "paths": [
+        {
+          "path": {
+            "path": "design/osc_bank/gen_schematics.py",
+            "scope": "repo"
+          },
+          "content_hash": "sha256:4fd724c4051deb906f2e721dc118e0a3b324eb8a9b35487b7ccbd9cc1f6c7a52",
+          "role": "input"
+        },
+        {
+          "path": {
+            "path": "layout/gen/check_connectivity.py",
+            "scope": "repo"
+          },
+          "content_hash": "sha256:8c4092a3776a73c8d5df2567fff5e3de17856d3299635355311aedb3e8868f42",
+          "role": "input"
+        },
+        {
+          "path": {
+            "path": "layout/gen/gen_osc_bank.py",
+            "scope": "repo"
+          },
+          "content_hash": "sha256:4247a4aa5c8e03f652d7a7bcaab6cd7e978648c409239b5885b3cb370a2de07a",
+          "role": "input"
+        },
+        {
+          "path": {
+            "path": "layout/gen/mim_cap.py",
+            "scope": "repo"
+          },
+          "content_hash": "sha256:45edd8689cd46e25cd4cf56125528dd222e2520dff8b0060e237be237704e2f1",
+          "role": "input"
+        },
+        {
+          "path": {
+            "path": "layout/gen/osc_subth_divider.json",
+            "scope": "repo"
+          },
+          "content_hash": "sha256:f2e0c463cb6f3b1756c9305cd6480b021965d4d96339db3cd1eb6c6d3c347ef6",
+          "role": "input"
+        },
+        {
+          "path": {
+            "path": "layout/gen/osc_wire_load_model.json",
+            "scope": "repo"
+          },
+          "content_hash": "sha256:35b9265159ab8bb419b9a91ac0a734f79c55d5655902130d8400920caad3fed7",
+          "role": "input"
+        },
+        {
+          "path": {
+            "path": "layout/gen/pdk_cells.json",
+            "scope": "repo"
+          },
+          "content_hash": "sha256:124eee84ba8937923205d048612e2a199afb4205e29cdb0e7b21a30648d4e291",
+          "role": "input"
+        },
+        {
+          "path": {
+            "path": "layout/osc_bank.gds",
+            "scope": "repo"
+          },
+          "content_hash": "sha256:838d0a8ccde14d5162b24050e96718e14e57c8c7a6f206d72eb6ce117c3f2d5a",
+          "role": "stream"
+        },
+        {
+          "path": {
+            "path": "sim/pdk.json",
+            "scope": "repo"
+          },
+          "content_hash": "sha256:6b228a94b9021ed8b0c004749321d1ea2e2304e85bd016844515b67e3daf53cd",
+          "role": "input"
+        }
+      ],
+      "content_hash": "sha256:f365ff8f5094b547fc6e1751dec8077e5b8faa263a4be9406ed91dd147ede593"
     },
     "regeneration": {
       "generator": "python3 layout/gen/gen_osc_bank.py -o <scratch>/osc_bank.gds",
-      "regenerated_hash": "sha256:838d0a8ccde14d5162b24050e96718e14e57c8c7a6f206d72eb6ce117c3f2d5a"
+      "regenerated_hash": "sha256:f365ff8f5094b547fc6e1751dec8077e5b8faa263a4be9406ed91dd147ede593"
     }
   }
 }

@@ -37,7 +37,7 @@ jobs:
           python-version: "3.12"
 
       - name: Install pinned klt
-        run: pip install klayout-tools==0.9.1
+        run: pip install klayout-tools==0.10.0
 
       - name: Check the osc_wire MiM design rules on the committed stream
         run: python drc/check_osc_wire_mim.py layout/osc_bank.gds
@@ -148,19 +148,24 @@ jobs:
       # runner lacks (digital: OpenROAD and the pinned PDK; analog: the pinned
       # klayout==0.30.10 of layout/gen/requirements.txt and the sky130A PDK),
       # so they are marked local_only: --check re-hashes the stream and the
-      # inventory, re-runs klt's own three stream checks, re-compares the
-      # recorded regeneration claim, and carries the committed outcome of the
-      # commands. Re-run them locally (see layout/README.md).
+      # inventory, re-hashes every analog `inputs` member (the generator, the
+      # connectivity check and their repository dependencies), re-runs klt's
+      # own three stream checks, re-compares the recorded regeneration claim,
+      # and carries the committed outcome of the commands. Re-run them locally
+      # (see layout/README.md).
       #
-      # The analog --generator/--regenerated-hash flags are load-bearing, not
-      # decoration: provenance.regeneration is part of what --check compares,
-      # so dropping them or changing the hash reports `drifted` (exit 3).
+      # The explicit analog --generator/--regenerated-hash flags let --check
+      # verify the desired claim against provenance.regeneration. When both
+      # flags are omitted, klt 0.10.0 reuses the committed claim. The
+      # grader compares this hash to provenance.input.content_hash, which
+      # covers layout/osc_bank.gds and every inventoried input. Editing any
+      # member changes the digest even when the GDS stays byte-identical.
       - name: Re-attest T1 item 2 (analog, digital) and compare against the committed envelopes
         run: |
           klt signoff --attest 2 --input layout/osc_bank.gds \
                       --inventory attest/item2_analog.json \
                       --generator "python3 layout/gen/gen_osc_bank.py -o <scratch>/osc_bank.gds" \
-                      --regenerated-hash "sha256:838d0a8ccde14d5162b24050e96718e14e57c8c7a6f206d72eb6ce117c3f2d5a" \
+                      --regenerated-hash "sha256:f365ff8f5094b547fc6e1751dec8077e5b8faa263a4be9406ed91dd147ede593" \
                       --check evidence/item2_analog.json
           klt signoff --attest 2 --input layout/readout/out/readout.gds \
                       --inventory attest/item2_digital.json \
