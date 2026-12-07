@@ -5,6 +5,15 @@ role. Newest first.
 
 ## Entries
 
+### 2026-12-07
+
+- **PR #413**: fix: parse the analyze_power.py CLI with argparse, not index slicing
+- **Issue #408** (closed): Replace the hand-rolled CLI dispatcher in sim/power/analyze_power.py with argparse: extract silently drops reports named after -o
+- **PR #414**: chore(loom): resync installed Loom to v0.20.103
+- **PR #411**: chore: remove the dangling worktree:return script from package.json
+- **Issue #409** (closed): Remove the dangling worktree:return npm script from package.json: its target was deleted by the Loom resync in dc5d6e1
+- **PR #410**: chore(loom): resync installed Loom to v0.20.101
+
 ### 2026-12-06
 
 - **PR #404**: chore(loom): resync installed Loom to v0.20.95
