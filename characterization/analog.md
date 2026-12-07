@@ -152,11 +152,17 @@ record (77 spot-instance interruptions), so no Q1 verdict is proposed in it.
 
 ### Mismatch-Monte-Carlo yield (T1 item 6, `6.analog`)
 
-Recorded in `sim/solve/mc/yield-sized-bank.json` (`status = fail`, the
-`6.analog` citation), narrated in
-`sim/solve/mc/RECORD-2026-11-06-item6-sized-bank.md`. **SIMULATED**,
+Recorded in `sim/solve/mc/yield-sized-bank-2026-12-07.json` (`status = fail`,
+the `6.analog` citation), narrated in
+`sim/solve/mc/RECORD-2026-12-07-item6-sized-bank-portable-samples.md`. The
+figures below were first graded on 2026-11-06 into
+`sim/solve/mc/yield-sized-bank.json` (historical and unchanged, narrated by
+`sim/solve/mc/RECORD-2026-11-06-item6-sized-bank.md`); the 2026-12-07 report
+re-grades the same samples and differs only in its `samples` path and an added
+provenance block, so every figure below is identical in both. **SIMULATED**,
 `mismatch_scale = 1` (`mc_mm_switch=1`), ngspice-46 on the batch fleet,
-testbenches `sim/sensitivity/osc/`; graded with `klt yield` 0.9.1; 95 %
+testbenches `sim/sensitivity/osc/`; graded with `klt yield` (0.9.1 on
+2026-11-06, 0.10.0 on 2026-12-07, agreeing on this input); 95 %
 Clopper-Pearson intervals:
 
 | Measurement | Cell | n | Empirical yield [95 % CI] | Sample-size verdict |
