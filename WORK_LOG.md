@@ -5,8 +5,21 @@ role. Newest first.
 
 ## Entries
 
+### 2026-12-08
+
+- **PR #424**: chore(loom): resync installed Loom to v0.20.112
+
 ### 2026-12-07
 
+- **PR #423**: chore(loom): resync installed Loom to v0.20.108
+- **PR #422**: docs(characterization): name the 2026-12-07 yield report as 6.analog
+- **Issue #420** (closed): characterization/analog.md calls yield-sized-bank.json "the 6.analog citation"; the citation moved in #419
+- **PR #419**: fix(signoff): re-record the item-6 yield report with a repository-relative samples path
+- **Issue #416** (closed): T1 tier record renders host-dependently under klt 0.10.0: yield-sized-bank.json names its samples document by a producer-absolute path
+- **PR #421**: feat(lvs): compare the extracted osc_subth with its item-1 netlist and pin the diagnostic
+- **PR #417**: feat(layout): draw osc_wire wire-resistor markers and MiM shunt loads
+- **PR #415**: fix(attest): pin the item-2 layout generator's inputs and move the klt pin to 0.10.0
+- **Issue #362** (closed): Item-2 attestation pins no generator inputs: attest/item2_analog.json attests regenerate-byte-identical without hashing the files gen_osc_bank.py reads
 - **PR #413**: fix: parse the analyze_power.py CLI with argparse, not index slicing
 - **Issue #408** (closed): Replace the hand-rolled CLI dispatcher in sim/power/analyze_power.py with argparse: extract silently drops reports named after -o
 - **PR #414**: chore(loom): resync installed Loom to v0.20.103
