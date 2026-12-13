@@ -11,7 +11,7 @@ PDK `sky130A`. **Simulated-flow results; nothing here is measured.** Each `*.rep
 | `osc_nmos` | `layout/osc_bank.gds` | `design/osc_bank/osc_nmos.spice` (item 1) | **match** | 35/35, 64/64 |
 | `osc_pmos` | same | `design/osc_bank/osc_pmos.spice` (item 1) | **match** | 35/35, 64/64 |
 | `osc_hd` | same | item-1 `osc_hd.spice` + PDK cell bodies (`make_osc_hd_ref.py`), flattened | **match** (warning `topology.flattened`) | 35/35, 64/64 |
-| `osc_wire` | same | **reduced** `osc_wire.ref.spice` (`make_reduced_refs.py`) — predates the drawn passives | **mismatch**, expected (see below) | 66/36, 126/64 |
+| `osc_wire` | same | **reduced** `osc_wire.ref.spice` — a fixed historical reference, no longer regenerated (issue #429); predates the drawn passives | **mismatch**, expected (see below) | 66/36, 126/64 |
 | `osc_subth` | same | `osc_subth.ref.spice` (`make_reduced_refs.py`): item-1 netlist with `Rb0`/`Rb1` realised as PDK `res_high_po_0p35` at the geometry owned by `layout/gen/osc_subth_divider.json` | match, *not item-1* (ideal R replaced) | 34/34, 48/48 |
 | `osc_subth` (item-1 diagnostic) | same | **original** `design/osc_bank/osc_subth.spice` (`osc_subth.item1.request.json`) | **mismatch**, expected until 2AMLogic/klayout-tools#9361 — a diagnostic, not cited | 31/34, 46/48 |
 
@@ -35,7 +35,8 @@ PDK `sky130A`. **Simulated-flow results; nothing here is measured.** Each `*.rep
     L/W** (`device.geometry_not_compared`; `R` is a placeholder 0 on the reference side), so the L agreement above is
     checked by hand from the extract, not by LVS. Topology (which net each resistor joins) is compared and matches.
     `lvs/test_make_reduced_refs.py` is the committed drift check (issue #177) that the committed `osc_subth.ref.spice`
-    bytes still equal what `make_reduced_refs.py` emits, byte-for-byte (it guards `osc_wire.ref.spice` the same way).
+    bytes still equal what `make_reduced_refs.py` emits, byte-for-byte. It no longer guards `osc_wire.ref.spice`
+    (issue #429); see "Wire passives drawn".
   Both cells' devices are drawn; what each still lacks is the comparison against item 1, and both now stop
   inside `klt lvs` itself ("Item-1 comparisons" below): `osc_wire` on the unreleased ingestion fix for its
   model-only `res_generic_m1` cards (2AMLogic/klayout-tools#9293, merged as klt#9300 after 0.10.0) and on the
@@ -118,8 +119,15 @@ subcircuit); that form is not committed.
 - Against the reduced `osc_wire.ref.spice` (`klt lvs lvs/osc_wire.request.json --format json -o
   lvs/osc_wire.report.json`): **`mismatch`**, as it must be — the reference shorts each wire resistor and drops
   each load, so the layout has 66 nets and 126 devices against 36 and 64, with 122 unmatched devices. The
-  reduced reference is kept only because `lvs/test_make_reduced_refs.py` still guards it; it is no longer
-  evidence of anything for this cell.
+  reduced reference is no longer evidence of anything for this cell.
+  - **Fixed diagnostic (issue #429).** `osc_wire.ref.spice`, `osc_wire.request.json` and `osc_wire.report.json`
+    record that historical comparison and are kept byte-for-byte, so existing citations and replay inputs stay
+    available. `make_reduced_refs.py` no longer writes the wire reference and `lvs/test_make_reduced_refs.py` no
+    longer drift-checks it, so an edit to the item-1 `design/osc_bank/osc_wire.spice` leaves these three files
+    untouched. Do not regenerate them: the reference describes the schematic as it was before the passives were
+    drawn, and its regeneration was retired by operator ruling (option `a`, #429). The drawn passives are still
+    checked by `lvs/test_osc_wire_passives.py` against the item-1 netlist ("Connectivity, verified two ways");
+    the item-1 comparison is the next bullet and stays with issue #26.
 - Against the item-1 netlist (`lvs/osc_wire.item1.request.json`: `reference.form: subckt-call`,
   `reference.deck: sky130`, `../design/osc_bank/osc_wire.spice`): `klt lvs` refuses the reference and writes no
   report, exit 1 —

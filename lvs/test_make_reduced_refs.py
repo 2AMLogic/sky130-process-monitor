@@ -1,6 +1,6 @@
-"""Drift check: the committed lvs/osc_wire.ref.spice and lvs/osc_subth.ref.spice must equal what
-`make_reduced_refs.py` regenerates (byte-for-byte). The script writes into its own directory, so the
-test copies its inputs into a temp tree and runs it there; never touches the working tree (issue #177).
+"""Drift check: the committed lvs/osc_subth.ref.spice must equal what `make_reduced_refs.py` regenerates
+(byte-for-byte). The script writes into its own directory, so the test copies its inputs into a temp tree
+and runs it there; never touches the working tree (issue #177).
 Also checks the res_high_po width-variant pairing (issue #208): the PDK device name is derived from
 the owner file's poly_w_nm, so a matching width emits its variant and an unmatched width fails
 without emitting. Run: python3 -I lvs/test_make_reduced_refs.py"""
@@ -16,8 +16,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(HERE)
 
 INPUTS = ["lvs/make_reduced_refs.py", "layout/gen/osc_subth_divider.json",
-          "design/osc_bank/osc_wire.spice", "design/osc_bank/osc_subth.spice"]
-OUTS = ["osc_wire.ref.spice", "osc_subth.ref.spice"]
+          "design/osc_bank/osc_subth.spice"]
+OUTS = ["osc_subth.ref.spice"]
 
 
 def run_generator_with(poly_w_nm):
