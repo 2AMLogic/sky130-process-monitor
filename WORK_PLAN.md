@@ -8,13 +8,12 @@ The body below is a snapshot of GitHub label state as of the last merged docs-ma
 <!-- Maintained automatically by the Guide triage agent. Manual edits are fine but may be overwritten. -->
 
 <!-- guide:plan-body:start -->
-_Generated: 2026-12-12T01:28:29Z (snapshot; compare against live labels)_
+_Generated: 2026-12-13T00:44:20Z (snapshot; compare against live labels)_
 ## Operator Attention: Merge-Risk-Hold Pileup
 
 Judge-approved PRs under a hold (`loom:blocked` or `loom:operator`) — a human merge decision, or the prerequisite shown, is missing.
 
-- **#425**: ci: remove the duplicate sized-request drift workflow *(held: champion critical-file hold)*
-- **#426**: chore(loom): resync installed Loom to v0.20.125 *(held: champion merge-risk hold)*
+_None._
 
 ## Very Important
 
@@ -49,7 +48,6 @@ _None._
 Issues currently being built (`loom:building`).
 
 - **#31**: T1 item 6 (Monte Carlo): klt yield evidence for the matching-dependent rows 2-4, and a not-applicable statement for the digital partition
-- **#146**: Remove .github/workflows/drift.yml: its only step already runs in tests.yml (npm test)
 - **#278**: osc_subth design iteration: at the slow corners and -40 C it runs at about 1-3 kHz or does not resolve, below one count in the default gate
 - **#303**: Replace the duplicated hand-rolled opt() CLI parsers in sim/solve/solve.py and sim/solve/yield_samples.py with argparse
 
@@ -63,8 +61,7 @@ _None._
 
 PRs that passed review (`loom:pr`); unmarked PRs are queued for Champion auto-merge, PRs marked `*(held …)*` are not (the hold decides).
 
-- **#425**: ci: remove the duplicate sized-request drift workflow — closes #146 *(held: champion critical-file hold)*
-- **#426**: chore(loom): resync installed Loom to v0.20.125 *(held: champion merge-risk hold)*
+- **#426**: chore(loom): resync installed Loom to v0.20.125
 
 ## Proposed
 
@@ -91,14 +88,14 @@ _None._
 
 | Bucket | Count |
 |------|-------|
-| Operator merge-risk holds | 2 |
+| Operator merge-risk holds | 0 |
 | Very important | 1 |
 | Important | 5 |
 | Ready (`loom:issue`, net of holds/building/open-linked-PRs) | 0 |
-| In Progress (`loom:building`) | 4 |
+| In Progress (`loom:building`) | 3 |
 | Held, no other bucket | 3 |
 | PRs awaiting review | 0 |
-| Approved PRs awaiting merge | 2 |
+| Approved PRs awaiting merge | 1 |
 | Curated | 8 |
 | Architect / Hermit proposals | 0 |
 | Active epics | 0 |
