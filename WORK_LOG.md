@@ -5,6 +5,22 @@ role. Newest first.
 
 ## Entries
 
+### 2026-12-16
+
+- **PR #434**: chore(loom): resync installed Loom to v0.20.144
+- **PR #431**: chore(loom): resync installed Loom to v0.20.136
+
+### 2026-12-13
+
+- **PR #430**: fix(lvs): stop regenerating the historical osc_wire reduced reference
+- **PR #426**: chore(loom): resync installed Loom to v0.20.125
+- **Issue #429** (closed): Retire live regeneration of the historical osc_wire reduced LVS reference
+
+### 2026-12-12
+
+- **PR #425**: ci: remove the duplicate sized-request drift workflow
+- **Issue #146** (closed): Remove .github/workflows/drift.yml: its only step already runs in tests.yml (npm test)
+
 ### 2026-12-08
 
 - **PR #424**: chore(loom): resync installed Loom to v0.20.112
