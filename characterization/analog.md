@@ -218,9 +218,9 @@ states the row-4 joint V+T solve was not run.
 - **Recorded worst-case graded error: p99 |ΔT| = 19.0 °C**, binding cell
   **ff / 1.62 V / 27 °C** (**SIMULATED**; one-point calibration at 27 °C /
   1.80 V, V known; tt-model and corner-agnostic; `sim/solve/solve.py`).
-- Coverage disclosed in the record: `osc_nmos` is excluded (missing tt cell),
-  corners lacking a full four-oscillator surface are not graded, so **29 of 45
-  cells are graded**; the tt die is in-sample.
+- The November 5 solve grades **27 of 45 cells**. It excludes `osc_nmos`
+  (missing tt cell) and skips corners lacking a full four-oscillator
+  surface. The tt die is in-sample. See the coverage correction below.
 - Yield half, `sim/solve/mc/yield-sized-bank.json`: at ff / 1.62 V / 27 °C,
   n = 210, empirical yield **0.000** [0.000, 0.017], verdict **sufficient**
   (183) — i.e. the row fails its ±5 °C limit *with confidence*, which is the
@@ -229,6 +229,29 @@ states the row-4 joint V+T solve was not run.
   `CLAUDE.md`, the sibling block builds a PTAT/CTAT sensor; this row is an
   oscillator-frequency-derived estimate and nothing here is copied from or
   depends on that sibling.
+
+### Row 4 coverage correction (December 16, 2026)
+
+The **SIMULATED** records count entries in `row4.cells`. Each skipped
+process corner contributes a single `{"gradable": false}` marker alongside
+the numerical voltage/temperature results. Counting only entries with
+`p99_abs_err_c` gives the following coverage. Each graded corner contributes
+nine V/T points.
+
+| Record | Graded points | Graded corners | Skipped corners | Stored `cells_graded` |
+|---|---|---|---|---|
+| November 5 solve | 27/45 | ff, fs, tt | sf, ss | 29 |
+| November 22 schematic | 18/45 | ff, tt | fs, sf, ss | 21 |
+| November 22 extracted | 27/45 | ff, fs, tt | sf, ss | 29 |
+
+Only ff and tt have numerical results on both November 22 legs. The
+oscillator sets also differ. The counts above leave the original records,
+worst errors and verdicts unchanged.
+
+Check with `python3 -I characterization/test_temperature_coverage.py`.
+The inputs are `sim/solve/records/2026-11-05-rows1-4.json`,
+`sim/pex/records/2026-11-22-grade-extracted-frequencies-rows234-schematic.json`
+and `sim/pex/records/2026-11-22-grade-extracted-frequencies-rows234-extracted.json`.
 
 **Stretch** (±2 °C): **not recorded**.
 
