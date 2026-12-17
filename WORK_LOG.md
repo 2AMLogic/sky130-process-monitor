@@ -5,6 +5,14 @@ role. Newest first.
 
 ## Entries
 
+## Archives
+
+- [2026-10](work_log/WORK_LOG_2026-10.md)
+
+### 2026-12-17
+
+- **PR #436**: Bump Repo Skills 0.26.1 -> 0.29.20
+
 ### 2026-12-16
 
 - **PR #434**: chore(loom): resync installed Loom to v0.20.144
@@ -403,9 +411,3 @@ role. Newest first.
 
 - **PR #7**: ci: add T1 block manifest, klt signoff record and CI check
 - **Issue #4** (closed): Commit a T1 block manifest and a klt signoff CI job (T1 item 10)
-
-### 2026-10-17
-
-- **PR #9**: docs(spec): ratify target spec, corner box and decision record
-- **PR #1**: chore(loom): Install Loom 0.19.1181
-- **Issue #2** (closed): Draft and ratify the target spec
