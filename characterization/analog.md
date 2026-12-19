@@ -218,9 +218,13 @@ states the row-4 joint V+T solve was not run.
 - **Recorded worst-case graded error: p99 |ΔT| = 19.0 °C**, binding cell
   **ff / 1.62 V / 27 °C** (**SIMULATED**; one-point calibration at 27 °C /
   1.80 V, V known; tt-model and corner-agnostic; `sim/solve/solve.py`).
-- Coverage disclosed in the record: `osc_nmos` is excluded (missing tt cell),
-  corners lacking a full four-oscillator surface are not graded, so **29 of 45
-  cells are graded**; the tt die is in-sample.
+- Coverage, counted from the committed record
+  `sim/solve/records/2026-11-05-rows1-4.json`: `osc_nmos` is excluded (missing
+  tt cell) and corners lacking a full four-oscillator surface are not graded,
+  so **27 of 45 cells carry a numerical result** (tt, ff and fs at 9 (V,T)
+  cells each); the tt die is in-sample. The record's stored `cells_graded` is
+  29 ("29 of 45 cells graded" in its `.md` companion); that is a stored
+  count, not the numerical coverage — see below.
 - Yield half, `sim/solve/mc/yield-sized-bank.json`: at ff / 1.62 V / 27 °C,
   n = 210, empirical yield **0.000** [0.000, 0.017], verdict **sufficient**
   (183) — i.e. the row fails its ±5 °C limit *with confidence*, which is the
@@ -229,6 +233,31 @@ states the row-4 joint V+T solve was not run.
   `CLAUDE.md`, the sibling block builds a PTAT/CTAT sensor; this row is an
   oscillator-frequency-derived estimate and nothing here is copied from or
   depends on that sibling.
+
+**Numerical coverage versus the stored `cells_graded`.** `sim/solve/solve.py`
+marks each process corner whose surface is incomplete with one
+`gradable: false` entry, keyed by the corner's name, in the same
+`row4.cells` map as the graded cells, and sets `cells_graded` to that map's
+length — so every skipped corner raises the stored count by one without
+adding a result. Numerical coverage below counts the `row4.cells` entries
+whose `p99_abs_err_c` is a number in each committed JSON record; the stored
+counts are quoted as committed, and nothing was re-solved:
+
+| Committed record | Numerical coverage | Stored `cells_graded` | Skipped-corner markers counted in it |
+|---|---:|---:|---|
+| `sim/solve/records/2026-11-05-rows1-4.json` (2026-11-05 solve) | **27 of 45** | 29 | `sf`, `ss` |
+| `sim/pex/records/2026-11-22-grade-extracted-frequencies-rows234-schematic.json` (2026-11-22 schematic replay) | **18 of 45** | 21 | `fs`, `sf`, `ss` |
+| `sim/pex/records/2026-11-22-grade-extracted-frequencies-rows234-extracted.json` (2026-11-22 extracted replay) | **27 of 45** | 29 | `sf`, `ss` |
+
+The two replays are the 2026-11-22 frequency pass of §9 (issue #282): the
+same `sim/solve/solve.py grade` run on each leg's measured frequencies,
+schematic and extracted netlist (**SIMULATED**; provenance in §9 and
+`sim/pex/README.md`). `sf` and `ss` are skipped in all three records because
+their `osc_subth` −40 °C cells do not resolve; the schematic replay also skips
+`fs`, where `osc_subth` fs / 1.62 V / 125 °C is unresolved with a solver error
+(`sim/pex/records/2026-11-22-grade-extracted-frequencies.json`). The smaller
+numerical coverage alters no recorded verdict: the worst errors and the FAIL
+verdicts quoted above and in §9 are the records' own.
 
 **Stretch** (±2 °C): **not recorded**.
 
