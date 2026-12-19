@@ -9,6 +9,11 @@ role. Newest first.
 
 - [2026-10](work_log/WORK_LOG_2026-10.md)
 
+### 2026-12-19
+
+- **PR #438**: docs(characterization): separate row-4 coverage from stored counts
+- **Issue #432** (closed): Analog characterization counts skipped process corners as graded temperature cells
+
 ### 2026-12-17
 
 - **PR #436**: Bump Repo Skills 0.26.1 -> 0.29.20
