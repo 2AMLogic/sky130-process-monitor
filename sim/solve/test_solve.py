@@ -386,6 +386,119 @@ class TY(unittest.TestCase):
         mc["environment"].append({"engine_version": "47"})
         self.assertTrue(Y.build(tab, mc, mc, 1)["provenance"]["rng"].startswith("ngspice-46 and ngspice-47 mismatch MC"))
 
+    # ---- issue #440: a --pair-by-seed selector that names no graded cell is refused -- never paired
+    # by position under a provenance that claims a seed join. None of the refusals below was raised on
+    # that code: ("tt", 1.981, 27) fell back to the positional draw and the document still said
+    # "tt 1.98 V / 27 C".
+    def _build_paired(self, tab, mc, cells):
+        """build() under PAIR_CELLS = cells (restored on exit) -> (document, cells _join_on_seed ran on)."""
+        from unittest.mock import patch
+        import yield_samples as Y
+        with patch.object(Y, "PAIR_CELLS", frozenset(cells)), \
+                patch.object(Y, "_join_on_seed", wraps=Y._join_on_seed) as spy:
+            doc = Y.build(tab, mc, mc, 1)
+        return doc, {c.args[2:] for c in spy.call_args_list}
+
+    def _refused(self, tab, mc, cells):
+        """The message of the SystemExit build() raises under PAIR_CELLS = cells (restored on exit)."""
+        from unittest.mock import patch
+        import yield_samples as Y
+        with patch.object(Y, "PAIR_CELLS", frozenset(cells)):
+            with self.assertRaises(SystemExit) as cm:
+                Y.build(tab, mc, mc, 1)
+        return str(cm.exception)
+
+    def test_build_joins_exactly_the_named_cells_and_the_provenance_lists_those_alone(self):
+        import yield_samples as Y
+        tab, mc = self._seeded("osc_subth|")
+        asked = {("ss", 1.98, 27), ("tt", 1.62, -40), ("ff", 1.62, 27)}
+        doc, joined = self._build_paired(tab, mc, asked)
+        self.assertEqual(joined, asked)   # every named cell and nothing else: not the unnamed row-2
+        #                                # corners, not the row-4 calibration read at 1.80 V / 27 C
+        self.assertEqual(doc["provenance"]["pairing"],
+                         "per-draw join on environment mismatch_seed at: ff 1.62 V / 27 C, "
+                         "ss 1.98 V / 27 C, tt 1.62 V / -40 C")
+        by = {m["name"]: m["samples"] for m in doc["measurements"]}
+        pos, _ = self._build_paired(tab, mc, set())
+        un = {m["name"]: m["samples"] for m in pos["measurements"]}
+        self.assertNotIn("pairing", pos["provenance"])
+        self.assertNotEqual(by["row2_margin_ss"], un["row2_margin_ss"])   # the named corner is a seed join
+        for p in A.PROCESS:
+            if p != "ss":
+                self.assertEqual(by["row2_margin_%s" % p], un["row2_margin_%s" % p])   # unnamed: positional
+        every = {("ff", 1.62, 27), ("tt", 1.62, -40)} | {(p, 1.98, 27) for p in A.PROCESS}
+        self.assertEqual({c for cs in Y.pair_cells().values() for c in cs}, every)
+        _, joined = self._build_paired(tab, mc, every)
+        self.assertEqual(joined, every)   # pair_cells() names exactly the cells the rows can join
+
+    def test_unsupported_pair_cell_is_refused_by_name_never_paired_by_position(self):
+        tab, mc = self._seeded("osc_subth|")
+        for cells, typo in (([("tt", 1.981, 27)], "tt:1.981:27"),                    # the issue's typo
+                            ([("tt", 1.98, 27), ("sf", 1.981, 27)], "sf:1.981:27"),  # mixed with a valid one
+                            ([("ff", 1.8, 27)], "ff:1.8:27")):                       # the calibration read
+            with self.subTest(cells=cells):
+                msg = self._refused(tab, mc, cells)
+                self.assertIn(typo, msg)                   # the selector as typed, its voltage unrounded
+
+    def test_pair_cell_of_a_row_that_graded_nothing_is_refused(self):
+        tab, mc = self._seeded("osc_subth|")
+        for o in A.OSCS:
+            if o != A.BASELINE:
+                self._keep_two(mc, "%s|ff|1.62|27" % o)   # row 4 keeps a single eligible oscillator
+        msg = self._refused(tab, mc, [("ff", 1.62, 27), ("tt", 1.98, 27)])
+        self.assertIn("ff:1.62:27", msg)
+        self.assertIn("too few eligible oscillators", msg)
+        self.assertNotIn("tt:1.98:27", msg)               # only the cell whose row is missing is named
+        doc, joined = self._build_paired(tab, mc, {("tt", 1.98, 27)})   # a graded row still pairs
+        self.assertEqual(joined, {("tt", 1.98, 27)})
+        self.assertEqual(doc["provenance"]["pairing"],
+                         "per-draw join on environment mismatch_seed at: tt 1.98 V / 27 C")
+        self.assertNotIn("row4_dT", [m["name"] for m in doc["measurements"]])
+
+    def test_cli_refuses_an_unmatched_pair_cell_and_publishes_no_samples_file(self):
+        import json
+        import subprocess
+        import tempfile
+        tab, mc = self._seeded("osc_subth|")
+        key = "osc_hd|tt|1.98|27"
+        mc["mismatch_seeds"][key] = [s + 1000 for s in mc["mismatch_seeds"][key]]
+        rows = [{"osc": o, "process": p, "vdd": v, "temp_c": t, "f_hz": f} for (o, p, v, t), f in tab.items()]
+        with tempfile.TemporaryDirectory(prefix="yield-pair-") as tmp:
+            freq, mcf, out = [os.path.join(tmp, n) for n in ("freq.json", "mc.json", "samples.json")]
+            with open(freq, "w") as f:
+                json.dump({"rows": rows}, f)
+
+            def build(selector):
+                with open(mcf, "w") as f:
+                    json.dump(mc, f)
+                return subprocess.run([sys.executable, "-I", os.path.join(HERE, "yield_samples.py"), "build",
+                                       freq, mcf, mcf, "--pair-by-seed", selector, "-o", out],
+                                      stdout=subprocess.PIPE, stderr=subprocess.STDOUT, universal_newlines=True)
+
+            p = build("ss:1.98:27,tt:1.981:27")
+            self.assertNotEqual(p.returncode, 0, p.stdout)
+            self.assertIn("tt:1.981:27", p.stdout)
+            self.assertFalse(os.path.exists(out))
+            p = build("ss:1.98:27,tt:1.98:27")
+            self.assertNotEqual(p.returncode, 0, p.stdout)
+            self.assertIn("tt:1.98:27", p.stdout)
+            self.assertIn("no shared mismatch seeds", p.stdout)
+            self.assertNotIn("ss:1.98:27", p.stdout)
+            self.assertFalse(os.path.exists(out))
+
+            # One shared seed gives tt a trial even when its reading errored.
+            mc["mismatch_seeds"][key][0] = 105
+            mc["samples"][key][0] = None
+            p = build("ss:1.98:27,tt:1.98:27")
+            self.assertEqual(p.returncode, 0, p.stdout)
+            with open(out) as f:
+                doc = json.load(f)
+            samples = {m["name"]: m["samples"] for m in doc["measurements"]}
+            self.assertEqual(samples["row2_margin_tt"], [None])
+            self.assertEqual(len(samples["row2_margin_ss"]), 18)
+            self.assertEqual(doc["provenance"]["pairing"],
+                             "per-draw join on environment mismatch_seed at: ss 1.98 V / 27 C, tt 1.98 V / 27 C")
+
 
 if __name__ == "__main__":
     unittest.main()
