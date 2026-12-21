@@ -18,8 +18,8 @@ of the gap to T1: #5.
 
 `klt signoff` (`klayout-tools==0.10.0`, the CI pin) grades 15 of the 22 T1 rows `met`, one
 `not_applicable`, and six `unmet`. The former roadmap baseline (`a75f76e`) had 13 rows `met`.
-Digital power delivery (`11.digital`) brought the count to 14 on November 16 (`9eefe43`). On November 23,
-decision 0006 accepted the cold-cell supplements for `7.analog`, bringing the count to 15.
+Digital power delivery (`11.digital`) brought the count to 14 on November 14 (PR #186, `4f35fbc`).
+On November 23, decision 0006 accepted the cold-cell supplements for `7.analog`, bringing the count to 15.
 
 | T1 item | Analog (oscillator bank) | Digital (readout) |
 |---|---|---|
@@ -58,9 +58,10 @@ What sits behind the unmet rows, each from a committed record:
   and [PEX run record](sim/pex/README.md). The `7.analog` grade of `met` covers evidence completeness
   under decision 0006. All five signoff citations record `input_verified: false`. The current-layout
   frequency run is tracked in #282.
-- **Power and conversion time fail (8).** Spec §7 active and idle power grade FAIL at every bound for
-  the committed bank (`osc_wire` worst; [`characterization/analog.md`](characterization/analog.md)), and
-  spec §6 conversion time fails its target ([`characterization/digital.md`](characterization/digital.md)).
+- **Power and conversion time fail (8).** Spec §7 active and idle power fail at target, fallback and
+  stretch. The worst active result is 1740 µW for `osc_wire`. The worst idle result is 125.9 µW summed across
+  all five oscillators ([analog characterization](characterization/analog.md)). Spec §6 conversion
+  time also fails all three bounds ([digital characterization](characterization/digital.md)).
 - **The readout limits two oscillators.** At the default gate `osc_subth` gets under one count in the
   slow cold cells; gate exponent k = 14 (a 1.638 ms gate) lifts the absolute margin from 0.759 to 2.194
   ([`2026-11-14-osc-subth-gate-sizing.md`](sim/sensitivity/records/2026-11-14-osc-subth-gate-sizing.md)).
@@ -94,9 +95,9 @@ to a changed verdict or a current record:
   with the drawn wire passives and compare their frequencies with the schematic. The issue returned
   to the build queue on 2026-12-20. The 2026-12-21 attempt is waiting for batch capacity.
 
-Smaller items in flight: #303 (argparse for the solve CLIs; PR #304 has a merge conflict) and PR #433
-(count row-4 results in the analog characterization report). The tracker body of #5 is stale against the
-graded record and is itself a `loom:important` item. For what is dispatchable right now, run
+PR #304 adds argparse to the solve CLIs (#303). It is on hold with `loom:operator` and has a merge
+conflict. PR #433 counts row-4 results in the analog characterization report. The tracker body of #5
+is stale against the graded record and is itself a `loom:important` item. For what is dispatchable right now, run
 `gh issue list --label loom:issue --state open` rather than trusting any count quoted here.
 
 ## Next
