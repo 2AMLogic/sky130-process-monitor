@@ -15,6 +15,8 @@ Conventions (grading choices made here; none relaxes the spec, no limit is edite
     (analyze.py extract-mc `mismatch_seeds`) instead of by position: pooled campaigns contribute unequal
     counts per oscillator, so position no longer identifies one draw. A seed absent from any oscillator
     is not a trial; an errored draw is kept as a null. Cells not named keep the positional pairing below.
+    Every selector must name a measurement cell the build grades (`pair_cells`); one that does not is
+    refused, since it would otherwise pair by position under a provenance claiming a seed join (#440).
   * Draw k pairs the k-th MC sample of every oscillator at the cell. Oscillators are separate simulations, so
     the pairing is arbitrary but each draw is an independent die-set. n = the smallest sample count over the
     oscillators used. A draw missing any needed oscillator reading is NOT imputed: it is reported as a null
@@ -216,8 +218,27 @@ def _engines(mc):
     return " and ".join("ngspice-%s" % v for v in vs) if vs else "ngspice (version not recorded)"
 
 
+def pair_cells():
+    """{row: [measurement cell, ...]}: every cell `--pair-by-seed` may name, from CELLS and A.PROCESS.
+    Row 2 grades each process at its cell, rows 3 and 4 their single cell. The row-4 calibration read
+    (1.80 V / 27 C) is not a measurement cell and always pairs by position."""
+    v2, t2 = CELLS["row2"]
+    return {"row2": [(p, v2, t2) for p in A.PROCESS], "row3": [CELLS["row3"]], "row4": [CELLS["row4"]]}
+
+
+def _selector(cell):
+    """A cell as typed on the command line, P:V:T, its voltage unrounded: a typo must stay visible."""
+    return "%s:%s:%d" % cell
+
+
 def build(tab, mc_nom, mc_bind, seed, defect=DEFECT):
     ms, meta = [], {}
+    cells = pair_cells()
+    supported = {c for cs in cells.values() for c in cs}
+    bad = sorted(PAIR_CELLS - supported)
+    if bad:
+        raise SystemExit("--pair-by-seed: %s names no measurement cell of any row (supported: %s)"
+                         % (", ".join(map(_selector, bad)), ", ".join(map(_selector, sorted(supported)))))
 
     def add_measurement(name, row, unit, samples, control, control_description=None):
         measurement = {"name": name, "spec_row": row, "unit": unit, "samples": samples,
@@ -246,12 +267,20 @@ def build(tab, mc_nom, mc_bind, seed, defect=DEFECT):
         add_measurement("row4_dT", "4", "C", r4, control,
                         "seeded defect: +%g on ln f of %s on the measurement draw only (calibration read nominal)"
                         % (defect, DEFECT_OSC))
+    # A named cell is joined only where its row graded: one whose row produced no measurement is
+    # refused, never left paired by position (#440).
+    joined = PAIR_CELLS & {c for row, res in (("row2", r2), ("row3", r3), ("row4", r4)) if res
+                           for c in cells[row]}
+    bad = sorted(PAIR_CELLS - joined)
+    if bad:
+        raise SystemExit("--pair-by-seed: %s cannot be joined: its row is not graded with these inputs "
+                         "(too few eligible oscillators)" % ", ".join(map(_selector, bad)))
     prov = {"seed": seed, "rng": "%s mismatch MC via klt sim (fleet); python random for reading noise"
                                  % _engines(mc_bind),
             "corner_matrix": ["tt", "ff", "ss", "sf", "fs"]}
-    if PAIR_CELLS:
+    if joined:
         prov["pairing"] = ("per-draw join on environment mismatch_seed at: "
-                           + ", ".join("%s %.2f V / %d C" % c for c in sorted(PAIR_CELLS)))
+                           + ", ".join("%s %.2f V / %d C" % c for c in sorted(joined)))
     return {"kind": "SIMULATED", "measurements": ms, "provenance": prov, "cells": meta}
 
 
