@@ -267,14 +267,19 @@ def build(tab, mc_nom, mc_bind, seed, defect=DEFECT):
         add_measurement("row4_dT", "4", "C", r4, control,
                         "seeded defect: +%g on ln f of %s on the measurement draw only (calibration read nominal)"
                         % (defect, DEFECT_OSC))
-    # A named cell is joined only where its row graded: one whose row produced no measurement is
-    # refused, never left paired by position (#440).
-    joined = PAIR_CELLS & {c for row, res in (("row2", r2), ("row3", r3), ("row4", r4)) if res
-                           for c in cells[row]}
+    # None means the row lacked eligible oscillators. An empty list means the
+    # oscillators had no shared seeds. A nonempty list of nulls still counts as trials.
+    trials_by_cell = {cell: r2[cell[0]] if r2 is not None else None for cell in cells["row2"]}
+    trials_by_cell[CELLS["row3"]] = r3
+    trials_by_cell[CELLS["row4"]] = r4
+    joined = {cell for cell in PAIR_CELLS if trials_by_cell[cell]}
     bad = sorted(PAIR_CELLS - joined)
     if bad:
-        raise SystemExit("--pair-by-seed: %s cannot be joined: its row is not graded with these inputs "
-                         "(too few eligible oscillators)" % ", ".join(map(_selector, bad)))
+        reasons = []
+        for cell in bad:
+            reason = "too few eligible oscillators" if trials_by_cell[cell] is None else "no shared mismatch seeds"
+            reasons.append("%s (%s)" % (_selector(cell), reason))
+        raise SystemExit("--pair-by-seed: cannot join " + ", ".join(reasons))
     prov = {"seed": seed, "rng": "%s mismatch MC via klt sim (fleet); python random for reading noise"
                                  % _engines(mc_bind),
             "corner_matrix": ["tt", "ff", "ss", "sf", "fs"]}

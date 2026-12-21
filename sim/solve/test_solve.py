@@ -447,6 +447,7 @@ class TY(unittest.TestCase):
                 self._keep_two(mc, "%s|ff|1.62|27" % o)   # row 4 keeps a single eligible oscillator
         msg = self._refused(tab, mc, [("ff", 1.62, 27), ("tt", 1.98, 27)])
         self.assertIn("ff:1.62:27", msg)
+        self.assertIn("too few eligible oscillators", msg)
         self.assertNotIn("tt:1.98:27", msg)               # only the cell whose row is missing is named
         doc, joined = self._build_paired(tab, mc, {("tt", 1.98, 27)})   # a graded row still pairs
         self.assertEqual(joined, {("tt", 1.98, 27)})
@@ -459,15 +460,17 @@ class TY(unittest.TestCase):
         import subprocess
         import tempfile
         tab, mc = self._seeded("osc_subth|")
+        key = "osc_hd|tt|1.98|27"
+        mc["mismatch_seeds"][key] = [s + 1000 for s in mc["mismatch_seeds"][key]]
         rows = [{"osc": o, "process": p, "vdd": v, "temp_c": t, "f_hz": f} for (o, p, v, t), f in tab.items()]
         with tempfile.TemporaryDirectory(prefix="yield-pair-") as tmp:
             freq, mcf, out = [os.path.join(tmp, n) for n in ("freq.json", "mc.json", "samples.json")]
             with open(freq, "w") as f:
                 json.dump({"rows": rows}, f)
-            with open(mcf, "w") as f:
-                json.dump(mc, f)
 
             def build(selector):
+                with open(mcf, "w") as f:
+                    json.dump(mc, f)
                 return subprocess.run([sys.executable, "-I", os.path.join(HERE, "yield_samples.py"), "build",
                                        freq, mcf, mcf, "--pair-by-seed", selector, "-o", out],
                                       stdout=subprocess.PIPE, stderr=subprocess.STDOUT, universal_newlines=True)
@@ -477,10 +480,24 @@ class TY(unittest.TestCase):
             self.assertIn("tt:1.981:27", p.stdout)
             self.assertFalse(os.path.exists(out))
             p = build("ss:1.98:27,tt:1.98:27")
+            self.assertNotEqual(p.returncode, 0, p.stdout)
+            self.assertIn("tt:1.98:27", p.stdout)
+            self.assertIn("no shared mismatch seeds", p.stdout)
+            self.assertNotIn("ss:1.98:27", p.stdout)
+            self.assertFalse(os.path.exists(out))
+
+            # One shared seed gives tt a trial even when its reading errored.
+            mc["mismatch_seeds"][key][0] = 105
+            mc["samples"][key][0] = None
+            p = build("ss:1.98:27,tt:1.98:27")
             self.assertEqual(p.returncode, 0, p.stdout)
             with open(out) as f:
-                self.assertEqual(json.load(f)["provenance"]["pairing"],
-                                 "per-draw join on environment mismatch_seed at: ss 1.98 V / 27 C, tt 1.98 V / 27 C")
+                doc = json.load(f)
+            samples = {m["name"]: m["samples"] for m in doc["measurements"]}
+            self.assertEqual(samples["row2_margin_tt"], [None])
+            self.assertEqual(len(samples["row2_margin_ss"]), 18)
+            self.assertEqual(doc["provenance"]["pairing"],
+                             "per-draw join on environment mismatch_seed at: ss 1.98 V / 27 C, tt 1.98 V / 27 C")
 
 
 if __name__ == "__main__":
