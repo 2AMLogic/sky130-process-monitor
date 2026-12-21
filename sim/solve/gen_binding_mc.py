@@ -1,7 +1,9 @@
 #!/usr/bin/env python3
 """Write the `klt sim` mismatch-MC requests for the three binding cells of rows 2-4 (issue #31).
 
-    python3 -I sim/solve/gen_binding_mc.py
+    python3 -I sim/solve/gen_binding_mc.py            # binding set -> mc/requests/
+    python3 -I sim/solve/gen_binding_mc.py --sized    # sized chunks -> mc/requests-sized/
+    python3 -I sim/solve/gen_binding_mc.py --topup    # funded ss/sf top-up -> mc/requests-topup/
 
 Binding cells (sim/solve/records/2026-11-05-rows1-4.md): row 2 at 1.98 V/27 C (all 5 corners),
 row 3 at tt 1.62 V/-40 C, row 4 at ff 1.62 V/27 C. Same testbenches, mismatch_scale=1 (`mc_mm_switch=1`),
@@ -61,23 +63,24 @@ SIZED_CHUNK = 50
 SIZED_CHUNKS = 4   # 4 x 50 = 200 >= 183 (rows 2, 4 sample-size verdict at as-of 1f3e1a7)
 
 
-def sized_request(osc, cell, chunk, n=SIZED_CHUNK):
+def sized_request(osc, cell, chunk, n=SIZED_CHUNK, seed=SIZED_SEED):
     cold = cell[2] < 0
     tran = timeout = None
     if osc == "osc_subth":
         tran, timeout = SUBTH_TRAN["cold" if cold else "warm"]
     r = request(osc, [cell], tran, timeout)
     r["monte_carlo"]["n"] = n
-    r["monte_carlo"]["seed"] = SIZED_SEED + 1000 * chunk
+    r["monte_carlo"]["seed"] = seed + 1000 * chunk
     return r
 
 
-def sized_requests(oscs=None, chunks=SIZED_CHUNKS, cells=None, n=SIZED_CHUNK):
+def sized_requests(oscs=None, chunks=SIZED_CHUNKS, cells=None, n=SIZED_CHUNK,
+                   prefix="mc_sized", make=sized_request):
     out = {}
     for osc in oscs or list(G.OSCS):
         for c in cells or CELLS:
             for k in range(chunks):
-                out["mc_sized_%s_%s_%gV_%gC_c%d.json" % (osc, c[0], c[1], c[2], k)] = sized_request(osc, c, k, n)
+                out["%s_%s_%s_%gV_%gC_c%d.json" % (prefix, osc, c[0], c[1], c[2], k)] = make(osc, c, k, n)
     return out
 
 
@@ -94,6 +97,33 @@ def write_sized(d):
             f.write(serialise(req))
 
 
+# --- funded top-up (issue #31, operator ruling 2026-12-06): row 2 ss / sf only --------------------------------
+# yield_samples.py pairs the k-th sample of every oscillator at a cell, so a top-up of one cell is a
+# top-up of all five oscillators there. 4 x 50 per oscillator: with the 210 (osc_subth) / 230 (others)
+# already pooled, 410 pairs per cell before errored draws -- 42 over the 368 klt yield asks for at
+# yield 1.0. Fresh seed base (no earlier campaign's), + 1000 * chunk as in the sized set, so chunks are
+# independent draws and pool by concatenation. Requests live in sim/solve/mc/requests-topup/.
+TOPUP_SEED = 20261206
+TOPUP_CELLS = [("ss", 1.98, 27), ("sf", 1.98, 27)]
+TOPUP_CHUNKS = 4
+
+
+def topup_request(osc, cell, chunk, n=SIZED_CHUNK):
+    return sized_request(osc, cell, chunk, n, TOPUP_SEED)
+
+
+def topup_requests(oscs=None, chunks=TOPUP_CHUNKS, cells=TOPUP_CELLS, n=SIZED_CHUNK):
+    return sized_requests(oscs, chunks, cells, n, "mc_topup", topup_request)
+
+
+def write_topup(d):
+    """Write the funded top-up request set into directory `d` (created if needed)."""
+    os.makedirs(d, exist_ok=True)
+    for name, req in topup_requests().items():
+        with open(os.path.join(d, name), "w") as f:
+            f.write(serialise(req))
+
+
 def write_all(d):
     """Write the binding request set into directory `d` (created if needed)."""
     os.makedirs(d, exist_ok=True)
@@ -104,6 +134,10 @@ def write_all(d):
 
 if __name__ == "__main__" and "--sized" in sys.argv:
     write_sized(os.path.join(HERE, "mc", "requests-sized"))
+    sys.exit(0)
+
+if __name__ == "__main__" and "--topup" in sys.argv:
+    write_topup(os.path.join(HERE, "mc", "requests-topup"))
     sys.exit(0)
 
 if __name__ == "__main__":
