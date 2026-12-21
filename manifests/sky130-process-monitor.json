@@ -20,7 +20,7 @@
   },
   "2.analog": {
    "file": "evidence/item2_analog.json",
-   "content_hash": "sha256:625c8ff90f34c6fac7a88339d2c10ad5925da02e118eb6a15a6539c11e05bf29"
+   "content_hash": "sha256:f365ff8f5094b547fc6e1751dec8077e5b8faa263a4be9406ed91dd147ede593"
   },
   "2.digital": {
    "file": "evidence/item2_digital.json",
@@ -58,7 +58,7 @@
   ],
   "6.analog": {
    "file": "sim/solve/mc/yield-sized-bank-topup-2026-12-06.json",
-   "content_hash": "sha256:4b4b6010a07b798d59d7e65114e1c12482cd24f3c049a1aaa93407855fc368f8"
+   "content_hash": "sha256:4f06ad03d73ed63016bccd5ba73f0ac720adab3a057eb967c5ef1e81f8d13da6"
   },
   "6.digital": {
    "not_applicable": {
@@ -94,7 +94,7 @@
   },
   "3.analog": {
    "file": "drc/osc_bank.report.json",
-   "content_hash": "sha256:625c8ff90f34c6fac7a88339d2c10ad5925da02e118eb6a15a6539c11e05bf29"
+   "content_hash": "sha256:838d0a8ccde14d5162b24050e96718e14e57c8c7a6f206d72eb6ce117c3f2d5a"
   },
   "3.digital": {
    "file": "drc/readout.report.json",
@@ -102,11 +102,11 @@
   },
   "9.analog": {
    "file": "evidence/item9_analog.json",
-   "content_hash": "sha256:ec335e7a7635a15bbe95ee501c0828dbf10a193586ee5f37f275ed9578ce55a8"
+   "content_hash": "sha256:9d3cef6d060dcfc649982fdc1ce457c692919d9a6df95f610be4246cf928ed7f"
   },
   "9.digital": {
    "file": "evidence/item9_digital.json",
-   "content_hash": "sha256:26212095d5e2bc1cab6af91382a0ec588ff94d4117e803a7b9a799519aa08164"
+   "content_hash": "sha256:2b4b42944a37a1e4238d3163fbb0e2cd5bf497789746978e6b498a791e2944f0"
   },
   "8.analog": {
    "file": "evidence/item8_analog.json"

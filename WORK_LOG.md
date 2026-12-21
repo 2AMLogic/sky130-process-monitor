@@ -5,6 +5,57 @@ role. Newest first.
 
 ## Entries
 
+## Archives
+
+- [2026-10](work_log/WORK_LOG_2026-10.md)
+
+### 2026-12-19
+
+- **PR #438**: docs(characterization): separate row-4 coverage from stored counts
+- **Issue #432** (closed): Analog characterization counts skipped process corners as graded temperature cells
+
+### 2026-12-17
+
+- **PR #436**: Bump Repo Skills 0.26.1 -> 0.29.20
+
+### 2026-12-16
+
+- **PR #434**: chore(loom): resync installed Loom to v0.20.144
+- **PR #431**: chore(loom): resync installed Loom to v0.20.136
+
+### 2026-12-13
+
+- **PR #430**: fix(lvs): stop regenerating the historical osc_wire reduced reference
+- **PR #426**: chore(loom): resync installed Loom to v0.20.125
+- **Issue #429** (closed): Retire live regeneration of the historical osc_wire reduced LVS reference
+
+### 2026-12-12
+
+- **PR #425**: ci: remove the duplicate sized-request drift workflow
+- **Issue #146** (closed): Remove .github/workflows/drift.yml: its only step already runs in tests.yml (npm test)
+
+### 2026-12-08
+
+- **PR #424**: chore(loom): resync installed Loom to v0.20.112
+
+### 2026-12-07
+
+- **PR #423**: chore(loom): resync installed Loom to v0.20.108
+- **PR #422**: docs(characterization): name the 2026-12-07 yield report as 6.analog
+- **Issue #420** (closed): characterization/analog.md calls yield-sized-bank.json "the 6.analog citation"; the citation moved in #419
+- **PR #419**: fix(signoff): re-record the item-6 yield report with a repository-relative samples path
+- **Issue #416** (closed): T1 tier record renders host-dependently under klt 0.10.0: yield-sized-bank.json names its samples document by a producer-absolute path
+- **PR #421**: feat(lvs): compare the extracted osc_subth with its item-1 netlist and pin the diagnostic
+- **PR #417**: feat(layout): draw osc_wire wire-resistor markers and MiM shunt loads
+- **PR #415**: fix(attest): pin the item-2 layout generator's inputs and move the klt pin to 0.10.0
+- **Issue #362** (closed): Item-2 attestation pins no generator inputs: attest/item2_analog.json attests regenerate-byte-identical without hashing the files gen_osc_bank.py reads
+- **PR #413**: fix: parse the analyze_power.py CLI with argparse, not index slicing
+- **Issue #408** (closed): Replace the hand-rolled CLI dispatcher in sim/power/analyze_power.py with argparse: extract silently drops reports named after -o
+- **PR #414**: chore(loom): resync installed Loom to v0.20.103
+- **PR #411**: chore: remove the dangling worktree:return script from package.json
+- **Issue #409** (closed): Remove the dangling worktree:return npm script from package.json: its target was deleted by the Loom resync in dc5d6e1
+- **PR #410**: chore(loom): resync installed Loom to v0.20.101
+
 ### 2026-12-06
 
 - **PR #404**: chore(loom): resync installed Loom to v0.20.95
@@ -365,9 +416,3 @@ role. Newest first.
 
 - **PR #7**: ci: add T1 block manifest, klt signoff record and CI check
 - **Issue #4** (closed): Commit a T1 block manifest and a klt signoff CI job (T1 item 10)
-
-### 2026-10-17
-
-- **PR #9**: docs(spec): ratify target spec, corner box and decision record
-- **PR #1**: chore(loom): Install Loom 0.19.1181
-- **Issue #2** (closed): Draft and ratify the target spec

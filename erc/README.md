@@ -164,7 +164,10 @@ uvx --from "klayout-tools==0.9.1" klt erc --check erc/osc_hd.report.json   # che
 
 Shared: spec `erc/osc_bank.erc.json`; input `layout/osc_bank.gds`,
 `provenance.input.content_hash` `sha256:625c8ff90f34c6fac7a88339d2c10ad5925da02e118eb6a15a6539c11e05bf29`
-(the GDS input hash recorded in all five reports; manifest citation is deferred because the
+(the GDS input hash recorded in all five reports — the stream before issue #26 drew the `osc_wire`
+loads, so these reports predate the committed `layout/osc_bank.gds`, and `erc/osc_bank.erc.json`'s
+stackup below does not list the `via2`/`met3`/`via3`/`met4` that cell now draws; a re-run under #33
+has to extend the stackup first. Not re-run in #26; manifest citation is deferred because the
 released grader has no multi-member item-11 citation shape, 2AMLogic/klayout-tools#5597 — see
 "What is not claimed" below). Measured label counts (`provenance.label_layers`):
 `osc_hd` `li1` `67/5` = 95, `met1` `68/5` = 76 (the PDK cells' own labels ride along); the custom

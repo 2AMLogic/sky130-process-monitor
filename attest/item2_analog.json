@@ -3,6 +3,16 @@
   "kind": "t1-attestation-inventory",
   "t1_item": 2,
   "description": "Analog partition layout: the two checks that back layout/osc_bank.gds beyond klt's own stream checks -- byte-identical regeneration from layout/gen/gen_osc_bank.py, and the net-connectivity sanity check (not LVS; that is issue #26).",
+  "inputs": [
+    "layout/gen/gen_osc_bank.py",
+    "layout/gen/check_connectivity.py",
+    "layout/gen/osc_subth_divider.json",
+    "layout/gen/mim_cap.py",
+    "layout/gen/osc_wire_load_model.json",
+    "layout/gen/pdk_cells.json",
+    "sim/pdk.json",
+    "design/osc_bank/gen_schematics.py"
+  ],
   "checks": [
     {
       "name": "regenerate-byte-identical",

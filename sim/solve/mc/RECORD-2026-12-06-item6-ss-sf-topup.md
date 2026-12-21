@@ -218,14 +218,17 @@ cells.
 
 ## Signoff
 
-`6.analog` cites `yield-sized-bank-topup-2026-12-06.json` (manifest hash updated for the seed-joined
-report). **Pending, not done in this revision:** the item-9 analog envelope (`evidence/item9_analog.json`)
-and the signoff record (`manifests/sky130-process-monitor.signoff.json`) still describe the earlier
-revision of this PR. This revision edits `sim/sensitivity/analyze.py`, `sim/solve/yield_samples.py` and
-two test modules, all item-9 inventoried, and `attest/regen-item9.sh analog` could not run where the
-revision was made: the pinned PDK (open_pdks `c6d73a35...`) is not published in the ciel release
-manifest and is not installed there. The envelope is not regenerated against a different PDK; it, then
-the record, are to be regenerated with the pinned klt on a host that has the pinned PDK.
+`6.analog` cites `yield-sized-bank-topup-2026-12-06.json`. Its manifest hash pins
+the repository-relative samples file named in the report, which `klt signoff`
+uses to verify the citation. The row grades `unmet` / `check_failed`.
+
+To regenerate the item-9 analog envelope, run `attest/regen-item9.sh analog`
+with the complete pinned sky130A PDK (open_pdks `c6d73a35...`). The script reads
+the CI pin (`klt` 0.10.0) and runs the declared cold starts locally. Regenerate
+the signoff record from the repository root as described in `manifests/README.md`.
+
+On 2026-12-21 the regenerated envelope passed all 1165 checks. The signoff
+record reproduced with 15 of 22 T1 rows met, including `9.analog`.
 
 ## Reproduce (pinned input sets, no globs)
 

@@ -19,7 +19,7 @@ checklist: the `klt signoff` input and its committed output.
   | `3.analog`, `3.digital` | `drc/` | DRC report each |
   | `4.digital` | `lvs/` | LVS report |
   | `5.digital` | `sta/`, `verification/readout/` | **list** — STA report plus pre-layout functional report |
-  | `6.analog` | `sim/solve/mc/` | Monte-Carlo yield report |
+  | `6.analog` | `sim/solve/mc/` | Monte-Carlo yield report — `yield-sized-bank-topup-2026-12-06.json`, graded with `klt yield` 0.9.1 from the seed-paired row-2 ss/sf top-up (#31) |
   | `6.digital` | `spec/`, `verification/readout/` | **`not_applicable` block** — a spec citation plus a statement, not a pass |
   | `7.analog` | `sim/pex/records/` | **list** — five `klt pex` reports: `2026-11-10-osc_{hd,pmos}.pex.report.json`, `2026-11-11-osc_{nmos,wire}-coldcell-relaxed.pex.report.json` (substituted per [decision 0006](../spec/decisions/0006-item7-cold-cells.md), which pairs each with the 44 passing cells of its 2026-11-10 report) and `2026-11-20-osc_subth-dev2493.pex.report.json` |
   | `7.digital` | `verification/readout/` | SDF-annotated functional report |
@@ -48,7 +48,7 @@ checklist: the `klt signoff` input and its committed output.
   repo's `LICENSE` does not relicense the vendored copy. When upstream moves,
   re-vendor and regenerate the record in the same PR.
 - **`sky130-process-monitor.signoff.json`** — the **verdict of record**,
-  graded with `klayout-tools==0.9.1`. Today 15 of the 22 T1 rows read `met`
+  graded with `klayout-tools==0.10.0`. Today 15 of the 22 T1 rows read `met`
   (items 1, 2, 3, 7, 9 and 10 on both partitions, plus 4.digital, 5.digital and
   11.digital; `7.analog` closes on the five `klt pex` citations under
   [decision 0006](../spec/decisions/0006-item7-cold-cells.md), establishing post-layout
@@ -62,11 +62,20 @@ checklist: the `klt signoff` input and its committed output.
   multi-member item-11 citation shape, 2AMLogic/klayout-tools#5597).
   The T2-T4 tier rows read `unmet` / `tier_not_supported` (the grader does
   not grade those tiers). Never hand-edit it.
+  **`7.analog`'s five citations all read `input_verified: false`** since issue #26
+  replaced the oscillator-bank stream: the grader compares each PEX report's
+  `provenance.input.content_hash` — the layout it was extracted from — with the
+  committed `layout/osc_bank.gds`, and none of the five was extracted from it. Four
+  already described earlier streams; the fifth (`2026-11-20-osc_subth-dev2493`) was
+  bound to the stream #26 replaced. The row stays `met` on the reports' own recorded
+  status, which the grader does not tie to the current layout. A `klt pex` re-run on
+  the current stream is tracked in #282. The same applies
+  to the five `erc/osc_*.report.json` (uncited, `erc/README.md`).
 
 ## Regenerate
 
 ```console
-uvx --from "klayout-tools==0.9.1" klt signoff \
+uvx --from "klayout-tools==0.10.0" klt signoff \
     --manifest manifests/sky130-process-monitor.json \
     --tiers-doc manifests/design-evidence-tiers.md \
     --format json > manifests/sky130-process-monitor.signoff.json
@@ -75,6 +84,32 @@ uvx --from "klayout-tools==0.9.1" klt signoff \
 Exit `3` (some item `unmet`) and `0` (all met) are both valid runs. Any change
 that affects the verdict — new evidence, a manifest edit, a vendored-doc bump,
 a version-pin bump — regenerates and commits the record in the same PR.
+
+**Run it from the repository root, on any host (#416).** Every path in the
+command is relative — the manifest, the tier doc, and the `samples` document that
+`6.analog`'s yield report names — so it is run from the repository root, of a
+worktree or a fresh clone alike, and since #416 both give the same bytes. Before
+that the cited report named its `samples` document by the producing worktree's
+absolute path, and the grader drops a candidate that a `.git` ancestor's index
+does not track: a fresh checkout — CI — echoed that path under
+`detail.content_hash_unresolved.searched`, while a fleet worker, whose main
+checkout is that path's ancestor, rendered `"searched": []`. The record was
+host-dependent, `attest/item10.json`'s record audit drifted with it, and it had
+to be rendered in a throwaway container. #416 documented the portable-path
+fix in `sim/solve/mc/RECORD-2026-12-07-item6-sized-bank-portable-samples.md`.
+The current `6.analog` citation, `yield-sized-bank-topup-2026-12-06.json`,
+likewise names its samples by a repository-relative path. The grader resolves
+and hashes that document inside the graded checkout
+(`content_hash_pin: verified`). With the portable path, `attest/regen-item10.sh` and
+`klt signoff --attest 10 --check` agree with CI on a worker too. Never patch the
+record by hand.
+
+When a yield report is re-recorded, run `klt yield` from the repository root with
+the repository-relative path to the samples document, so the report never names
+an absolute path, and pin the **samples document's** hash in the manifest: a
+yield report carries no `provenance.input.content_hash`, so the grader hashes
+the `samples` document the report names, and a pin on the report file's own bytes
+grades `stale`.
 
 ## Item 10 attestation
 
@@ -98,7 +133,7 @@ without writing a verdict change, in the rarer case that the signoff record
 has to move too. The raw command it wraps is:
 
 ```console
-uvx --from "klayout-tools==0.9.1" klt signoff --attest 10 \
+uvx --from "klayout-tools==0.10.0" klt signoff --attest 10 \
     --inventory attest/item10.json -o evidence/item10.json
 ```
 
@@ -126,25 +161,31 @@ It also runs `klt signoff --attest 10 --check evidence/item10.json`.
 `klt synthesize --check`) and `attest/item1_analog.json` (the five `design/osc_bank/osc_*.sch` and their
 `klt netlist --check` netlists) produce `evidence/item1_{digital,analog}.json` with
 `klt signoff --attest 1 --inventory <inv> -o <envelope>`, run with `PDK=sky130A` and `PDK_ROOT` set to the pinned
-PDK and `klayout-tools==0.9.1` on `PATH`. The manifest cites them as `1.digital` / `1.analog` (hash = the
+PDK and `klayout-tools==0.10.0` on `PATH`. The manifest cites them as `1.digital` / `1.analog` (hash = the
 envelope's `provenance.input.content_hash`). Their freshness commands are `local_only` (need the PDK, xschem,
 Yosys), so CI re-checks the input hashes and carries the committed outcome; regenerate the signoff record after
 any change.
 
 ## Item 2 attestations
 
-- `2.analog`: `evidence/item2_analog.json`, `klt signoff --attest 2 --input layout/osc_bank.gds
-  --inventory attest/item2_analog.json --generator "python3 layout/gen/gen_osc_bank.py -o
-  <scratch>/osc_bank.gds" --regenerated-hash sha256:<hash> -o evidence/item2_analog.json`. The
-  inventory's two declared checks — `regenerate-byte-identical` (re-run the generator into a
+- `2.analog`: follow the two-pass recipe in [layout/README.md](../layout/README.md) to read
+  the new digest from a temporary envelope, then write `evidence/item2_analog.json` with
+  that digest as `--regenerated-hash`. The inventory's two declared checks —
+  `regenerate-byte-identical` (re-run the generator into a
   scratch dir and `cmp` against the committed stream) and `connectivity-sanity`
   (`layout/gen/check_connectivity.py`) — are both `local_only` (they need `klayout==0.30.10` of
   `layout/gen/requirements.txt` and, for the regeneration, the sky130A PDK); CI re-hashes the
-  stream and the inventory, re-runs klt's own three stream checks, re-compares the recorded
-  regeneration claim and carries the committed outcome of the commands. `--generator` /
-  `--regenerated-hash` are echoed, never run, and `provenance.regeneration` is part of what
-  `--check` compares, so CI's step repeats both flags verbatim. Full recipe and the four places a
-  new stream hash has to be written: `layout/README.md`.
+  stream and the inventory, re-hashes every `inputs` member, re-runs klt's own three stream
+  checks, re-compares the recorded regeneration claim and carries the committed outcome of the
+  commands. `inputs` (issue #362, needs `klayout-tools>=0.10.0`) pins both entrypoints and their
+  repository dependencies, including the MiM sizing module and model, so a generator-only edit reports `drifted` (exit 3) instead of passing
+  green. The envelope binds an input *set*, so both the manifest's `2.analog` `content_hash` and
+  the workflow's `--regenerated-hash` literal are the envelope's `provenance.input.content_hash`
+  (the set digest over the stream and the inventoried inputs, printed by the attestation as its `manifest
+  entry`) — not the bare stream hash, which grades `unmet` / `stale_artifact`. Re-pin both after
+  every item-2 re-attest, not only after a new stream. `--generator` / `--regenerated-hash` are
+  echoed, never run, and `provenance.regeneration` is part of what `--check` compares, so CI's
+  step repeats both flags verbatim.
 - `2.digital`: `evidence/item2_digital.json`, `klt signoff --attest 2 --input layout/readout/out/readout.gds
   --inventory attest/item2_digital.json -o evidence/item2_digital.json`. The inventory's one declared check,
   `klt place-and-route layout/readout/request.json --check layout/readout/report.json`, is `local_only`
@@ -196,8 +237,8 @@ lose that venv. Install the toolchain pins in a worktree venv, put its `bin` on 
 the producer through a throwaway environment:
 
 ```console
-python3 -m venv .venv && .venv/bin/pip install cocotb==2.1.0 klayout-tools==0.9.1
-PATH="$PWD/.venv/bin:$PATH" uvx --from "klayout-tools==0.9.1" klt signoff --attest 9 \
+python3 -m venv .venv && .venv/bin/pip install cocotb==2.1.0 klayout-tools==0.10.0
+PATH="$PWD/.venv/bin:$PATH" uvx --from "klayout-tools==0.10.0" klt signoff --attest 9 \
     --inventory attest/item9_analog.json -o evidence/item9_analog.json
 ```
 
@@ -296,7 +337,7 @@ and carries the committed outcome of the commands, exactly as it does for items 
 reference clock only) and `verification/readout/functional-verification.report.json` (`klt
 functional-verification`, 9/9). Read `sta/README.md` for what the `constrained` verdict does not cover
 (oscillator-clocked counter untimed; 125 C / 1.62 V / 1.98 V not in the liberty set). Regenerate both with
-`uvx --from "klayout-tools==0.9.1" [--with cocotb==2.1.0] klt ...`, then the record.
+`uvx --from "klayout-tools==0.10.0" [--with cocotb==2.1.0] klt ...`, then the record.
 
 ## Item 8 (characterization report)
 

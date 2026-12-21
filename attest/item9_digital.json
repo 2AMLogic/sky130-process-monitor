@@ -27,7 +27,7 @@
     "tools": {
       "cocotb": "2.1.0",
       "iverilog": "13.0",
-      "klayout-tools": "0.9.1",
+      "klayout-tools": "0.10.0",
       "verilator": "5.050",
       "yosys": "0.67"
     }

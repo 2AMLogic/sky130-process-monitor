@@ -1,0 +1,8 @@
+{
+  "note": "Sizing law of the osc_wire shunt loads, owned here and read by layout/gen/mim_cap.py (which layout/gen/gen_osc_bank.py loads to size the plate): sky130_fd_pr__cap_mim_m3_1 at the tt corner, czero = carea + cperim with carea = camimc*wc*lc, cperim = cpmimc*(wc + lc)*2 and wc = lc = w + m3_dw + tol_m3 (w, l in um). Transcribed from the pinned PDK of sim/pdk.json (open_pdks c6d73a35): libs.ref/sky130_fd_pr/spice/sky130_fd_pr__cap_mim_m3_1.model.spice (the law), libs.tech/ngspice/r+c/res_typical__cap_typical__lin.spice (camimc, cpmimc), libs.tech/ngspice/r+c/res_typical__cap_typical.spice (tol_m3, 0 at tt) and libs.tech/ngspice/sky130_fd_pr__model__r+c.model.spice (m3_dw, the met3 width bias that makes the plate 25 nm narrower than drawn). layout/gen/test_osc_wire_load.py re-reads those files and fails if this transcription drifts from the installed PDK. The target it sizes for is the fF half of the osc_wire wire pair in SPECS (design/osc_bank/gen_schematics.py); no script restates either.",
+  "subckt": "sky130_fd_pr__cap_mim_m3_1",
+  "camimc_f_per_um2": 2e-15,
+  "cpmimc_f_per_um": 0.19e-15,
+  "m3_dw_um": -0.025,
+  "tol_m3_um": 0.0
+}
