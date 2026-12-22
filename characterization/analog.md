@@ -464,7 +464,9 @@ oscillator and solve failures below (five cold `osc_subth` cells under row 1's
 extracted frequencies) are unchanged and are not what `7.analog` grades. All
 five cited PEX reports were extracted from earlier oscillator-bank streams —
 `input_verified: false` for every citation since issue #26 changed the layout
-(`manifests/README.md`); #282 tracks re-extraction on the current stream.
+(`manifests/README.md`). The 2026-12-22 re-run on the current stream `838d0a8c…`
+(issue #282, `sim/pex/records/2026-12-22-freq-osc_hd.pex.report.json` and the three
+beside it, **SIMULATED**) changes no citation.
 Per `sim/pex/README.md`: the extracted side meets the §1 "oscillates" criterion
 for four oscillators at 45/45 cells and for `osc_subth` at 40/45 (2026-11-20
 dev2493 grade), and **spec rows 2–4 are now re-graded on measured frequencies**
@@ -497,6 +499,30 @@ converged single-corner supplements for those two cells in place of the two
 `error` reports, each paired with the 44 passing cells of its 2026-11-10 report
 (45 corners per oscillator), and `7.analog` now grades `met`; the 2026-11-10
 `osc_nmos` / `osc_wire` reports are no longer cited by any manifest evidence key.
+
+**2026-12-22 re-run on the current layout `838d0a8c…` (issue #282, partial —
+`osc_subth` not yet recorded).** Four of the five oscillators were re-extracted
+and re-measured with the same estimator
+(`sim/pex/records/2026-12-22-freq-osc_hd.pex.report.json`,
+`sim/pex/records/2026-12-22-freq-osc_nmos.pex.report.json`,
+`sim/pex/records/2026-12-22-freq-osc_pmos.pex.report.json`,
+`sim/pex/records/2026-12-22-freq-osc_wire.pex.report.json`, **SIMULATED**;
+`sim/pex/README.md` § "Re-run 2026-12-22"). All 178 common resolved schematic
+frequencies match November exactly. Across the 134 common resolved extracted
+cells of `osc_hd`, `osc_nmos` and `osc_pmos`, the largest frequency change
+from November rounds to +0.71 %. The drawn
+`osc_wire` passives are now in the extraction, but its extracted netlist does
+not load in ngspice — the klt sky130 deck writes the met1 resistor under a model
+name the PDK library does not define (klayout-tools#10380) — so all 45
+`osc_wire` extracted cells are unresolved with that cause, recorded in
+`sim/pex/records/2026-12-22-osc_wire-res-generic-m1-diagnosis.json`, and the
+`osc_wire` post-layout comparison is open. And the extracted `osc_nmos`
+sf / 1.98 V / −40 °C cell no longer converges (it ran to 171 edges on
+2026-11-22). `osc_subth` has no 2026-12-22 record yet (its fleet launches were
+refused by the shared batch budget), so the rows 2–4 grade, which needs all five
+oscillators, is still the 2026-11-22 record cited above. `klt signoff` with the
+CI pin reproduces the committed record byte-identically: `7.analog` stays `met`
+with every citation `input_verified: false`.
 
 **Body bias, stated because item 7 requires the claimant to state it.**
 `manifests/design-evidence-tiers.md` item 7 says `klt signoff` surfaces a

@@ -1,0 +1,67 @@
+{
+ "conclusion": "the card geometry and parameters are accepted by the PDK model; only the written model name is not resolvable. No layout, bench or request change was made; the extracted osc_wire frequencies stay unresolved until the deck writes a name the PDK library defines",
+ "date": "2026-12-22",
+ "failing_invocation": {
+  "affected_cells": "all 45 on the extracted leg (ngspice_fatal on every unit; the schematic leg resolved 44 of 45)",
+  "deck": {
+   "content_hash": "sha256:293a797ec83ffe99843aefb706a2af006bb4a99ebb918687cc7f4ada0c7fa257",
+   "name": "sky130",
+   "options": {
+    "parasitic_corner": "nominal"
+   },
+   "options_explicit": {
+    "parasitic_corner": false
+   },
+   "options_hash": "sha256:a433e944a4ca6fd4ae89a3d0239b2c0eb35742dd4ccc3b013da947e9d8c0913d",
+   "released": false
+  },
+  "engine": "47",
+  "engine_message_fleet": "Error on line 271 or its substitute: [cause: r.xdut.r$96 xdut.out__t1 xdut.\\$62__t0 857.16 res_generic_m1 l=1000.02u w=0.14u | unknown parameter (res_generic_m1)]; no analysis started (the run's runtime_s is wall-clock before the failure, not simulation time)",
+  "extracted_netlist": "sim/pex/extracted/osc_wire.dev254.spice",
+  "extracted_netlist_sha256": "sha256:a8e7e2c2f5519ccebbfa042453919418a63c231d96639b3c38c0bffa0ee73e6d",
+  "failing_card": "R$96 out__t1 \\\\$62__t0 857.16 res_generic_m1 L=1000.02U W=0.14U",
+  "klt": "0.10.11.dev254+gbac42b3ebdb9",
+  "layout": "sha256:838d0a8ccde14d5162b24050e96718e14e57c8c7a6f206d72eb6ce117c3f2d5a",
+  "nested_extracted_report": "sim/pex/records/2026-12-22-freq-osc_wire-extracted.sim.report.json.gz",
+  "pdk": "open_pdks f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7",
+  "pex_report": "sim/pex/records/2026-12-22-freq-osc_wire.pex.report.json",
+  "res_generic_m1_cards_in_extracted_netlist": 31
+ },
+ "issue": "2AMLogic/sky130-process-monitor#282",
+ "kind": "SIMULATED",
+ "local_single_corner_probes": {
+  "backend": "local (klt sim --backend local, one ngspice unit per probe, as the host rules allow)",
+  "bench": "sim/pex/osc/tb_osc_wire.spice with its DUT include re-pointed, derived by sim/pex/measure_frequency.py::bench_text exactly as the fleet leg was",
+  "control_unmodified_extraction": {
+   "diagnostics": [
+    {
+     "code": "ngspice_fatal",
+     "message": "Error on line 271 or its substitute: [cause: r.xdut.r$96 xdut.out__t1 xdut.\\$62__t0 857.16 res_generic_m1 l=1000.02u w=0.14u | unknown parameter (res_generic_m1)]; no analysis started (the run's runtime_s is wall-clock before the failure, not simulation time)",
+     "severity": "error"
+    }
+   ],
+   "engine_exit_code": 1,
+   "f_hz": null,
+   "netlist_sha256": "sha256:a8e7e2c2f5519ccebbfa042453919418a63c231d96639b3c38c0bffa0ee73e6d",
+   "rising_edges": 0,
+   "runtime_s": 11.192,
+   "status": "error"
+  },
+  "corner": "tt/1.800V/27C",
+  "f_hz_note": "diagnostic only: one corner of a scratch-edited netlist, not a grid, not a record of the extraction",
+  "scratch_copy_model_name_prefixed": {
+   "diagnostics": [],
+   "edit": "only the model token res_generic_m1 -> sky130_fd_pr__res_generic_m1 on the 31 R cards; a diagnosis of the cause, NOT a record of the extraction and not used by any grade",
+   "engine_exit_code": 0,
+   "f_hz": 45094467.65458422,
+   "f_hz_estimator": "sim/sensitivity/analyze.py::freq_from_crossings (SKIP_EDGES=3, MIN_CYCLES=5), the same estimator as the pass",
+   "netlist_sha256": "sha256:bba258bd0c15c0804a3b1d15d4e635fecf12f72fd6e2f99a1add57b3154448a9",
+   "rising_edges": 112,
+   "runtime_s": 23.472,
+   "status": "pass"
+  }
+ },
+ "related_closed_upstream": "2AMLogic/klayout-tools#9293 (LVS reader side of a model-only res_generic_m1 card)",
+ "upstream": "https://github.com/2AMLogic/klayout-tools/issues/10380",
+ "what": "why the extracted osc_wire leg of the 2026-12-22 frequency pass has no frequency: the klt sky130 deck writes the 31 drawn met1 resistors as R cards with model name res_generic_m1, which the sky130A ngspice library does not define (it defines sky130_fd_pr__res_generic_m1), so ngspice stops at netlist load on every corner (ngspice_fatal, no analysis started)"
+}
