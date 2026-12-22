@@ -9,6 +9,19 @@ role. Newest first.
 
 - [2026-10](work_log/WORK_LOG_2026-10.md)
 
+### 2026-12-22
+
+- **PR #443**: chore(loom): resync installed Loom to v0.20.164
+
+### 2026-12-21
+
+- **PR #442**: docs: refresh the roadmap to 2026-12-21
+- **PR #441**: fix: reject --pair-by-seed selectors naming no graded cell
+- **PR #406**: feat(sim): top up row-2 ss/sf MC to n >= 368, rerun klt yield
+- **Issue #440** (closed): Reject unmatched seed-pairing cells in yield sample generation
+- **Issue #31** (closed): T1 item 6 (Monte Carlo): klt yield evidence for the matching-dependent rows 2-4, and a not-applicable statement for the digital partition
+- **Issue #190** (closed): klt signoff gate: item 9 pins sim/ source modules, but has no CLAUDE.md warning and no regen script (the item-10 guardrails from #172 have no item-9 sibling)
+
 ### 2026-12-19
 
 - **PR #438**: docs(characterization): separate row-4 coverage from stored counts
@@ -408,11 +421,3 @@ role. Newest first.
 - **PR #34**: feat(hygiene): attest T1 item 10 and add README reproduce section
 - **Issue #28** (closed): T1 item 10 (repo hygiene): hygiene inventory and klt signoff --attest 10 envelope
 
-### 2026-10-21
-
-- **PR #13**: Bump Repo Skills 0.24.3 -> 0.24.7
-
-### 2026-10-20
-
-- **PR #7**: ci: add T1 block manifest, klt signoff record and CI check
-- **Issue #4** (closed): Commit a T1 block manifest and a klt signoff CI job (T1 item 10)
