@@ -1,49 +1,76 @@
-# lvs — T1 item 4 (issue #26)
+# Layout versus schematic — T1 item 4
 
-`klt lvs` reports, engine `klayout` (0.30.13 as resolved here; `klt 0.9.2.dev441`), deck `sky130`,
-PDK `sky130A`. **Simulated-flow results; nothing here is measured.** Each `*.report.json` is the
-`--format json -o` output of the same-named `*.request.json` (run from this directory's parent:
-`klt lvs lvs/<cell>.request.json --format json -o lvs/<cell>.report.json`; `--check` re-hashes inputs).
+The five oscillator tops extracted from `layout/osc_bank.gds` match their item-1 schematics with
+`klayout-tools==0.10.9`, KLayout 0.30.14 and the `sky130` deck. The manifest cites one report per
+top under `4.analog`. The routed readout matches its as-built gate-level reference under `4.digital`.
+Both rows grade `met`. These are tool comparisons on layout and netlists.
 
-| Cell | Layout side | Reference | status | Counts (nets/devices) |
-|---|---|---|---|---|
-| `readout` (4.digital) | `readout.gate.spice` (`klt extract --abstract-cells 'sky130_fd_sc_hd__*' --def-net-names`) | as-built `layout/readout/out/readout.v`, `gate-level-verilog` | **match**, `power_connectivity` **match** | 1290 / 0 (cells are black boxes) |
-| `osc_nmos` | `layout/osc_bank.gds` | `design/osc_bank/osc_nmos.spice` (item 1) | **match** | 35/35, 64/64 |
-| `osc_pmos` | same | `design/osc_bank/osc_pmos.spice` (item 1) | **match** | 35/35, 64/64 |
-| `osc_hd` | same | item-1 `osc_hd.spice` + PDK cell bodies (`make_osc_hd_ref.py`), flattened | **match** (warning `topology.flattened`) | 35/35, 64/64 |
-| `osc_wire` | same | **reduced** `osc_wire.ref.spice` — a fixed historical reference, no longer regenerated (issue #429); predates the drawn passives | **mismatch**, expected (see below) | 66/36, 126/64 |
-| `osc_subth` | same | `osc_subth.ref.spice` (`make_reduced_refs.py`): item-1 netlist with `Rb0`/`Rb1` realised as PDK `res_high_po_0p35` at the geometry owned by `layout/gen/osc_subth_divider.json` | match, *not item-1* (ideal R replaced) | 34/34, 48/48 |
-| `osc_subth` (item-1 diagnostic) | same | **original** `design/osc_bank/osc_subth.spice` (`osc_subth.item1.request.json`) | **mismatch**, expected until 2AMLogic/klayout-tools#9361 — a diagnostic, not cited | 31/34, 46/48 |
+| Cell | Cited report in this directory | Reference | Matched nets / devices |
+|---|---|---|---|
+| `osc_hd` | `osc_hd.report.json` | Item-1 top included by `osc_hd.ref.spice`, with the PDK inverter and NAND bodies | 35 / 64 |
+| `osc_nmos` | `osc_nmos.report.json` | Item-1 schematic | 35 / 64 |
+| `osc_pmos` | `osc_pmos.report.json` | Item-1 schematic | 35 / 64 |
+| `osc_subth` | `osc_subth.item1.report.json` | Item-1 schematic with the ideal divider | 34 / 48 |
+| `osc_wire` | `osc_wire.item1.report.json` | Item-1 schematic with 31 wire resistors and 31 ideal shunt loads | 66 / 126 |
+| `readout` | `readout.report.json` | Routed `layout/readout/out/readout.v` against `readout.gate.spice` | Signal and power connectivity both `match`. Standard cells are black boxes. |
 
-## What is and is not claimed
+The analog comparisons include supply nets in ordinary SPICE connectivity. The digital report
+also checks power pins on the abstracted standard-cell instances. Its recorded engine is KLayout
+0.30.13. For `osc_hd`, the report warns `topology.flattened` and lists 34 layout pins to four
+schematic pins. For `osc_subth`, the extractor also exposes the internal divider node `vbp` as
+a pin. It maps to the same internal schematic net. The MOS comparisons cover L and W. The
+`osc_hd` HVT and `osc_subth` LVT reference devices map to the generic PFET class.
 
-- `4.digital` is cited in the manifest and graded `met`.
-- **`4.analog` is NOT cited and stays unmet.** The three transistor-only cells match their item-1 netlists; the two
-  cells with passives do not: `osc_subth` matches only a reference with the ideal divider replaced (a
-  transistor-topology result, not LVS against item 1), and `osc_wire` has no `klt lvs` match at all since its
-  passives were drawn (below):
-  - `osc_wire` (issue #26, first increment): the 31 wire resistors and 31 MiM shunt loads are now drawn and
-    extract as devices. The reduced reference still shorts each resistor and drops each load, so it no longer
-    describes the layout and reports `mismatch`; against the item-1 netlist `klt lvs` cannot run yet. Both are
-    under "Wire passives drawn" below.
-  - `osc_subth` (issue #109): the divider is now drawn. The reference keeps `Rb0`/`Rb1` but swaps each ideal R for a
-    `sky130_fd_pr__res_high_po_0p35` at the geometry owned by `layout/gen/osc_subth_divider.json`
-    (per-resistor `L_um`/`N` and `poly_w_nm`; layout lengths: 269.99 / 1359.92 µm by `klt extract`).
-    The item-1 schematic keeps its ideal 300k / 1500k — the operator ruled that the missing devices be drawn in
-    layout, the netlists unchanged (#26) — so a match against this reference is still not LVS against item 1.
-    **`klt lvs` does not compare resistor
-    L/W** (`device.geometry_not_compared`; `R` is a placeholder 0 on the reference side), so the L agreement above is
-    checked by hand from the extract, not by LVS. Topology (which net each resistor joins) is compared and matches.
-    `lvs/test_make_reduced_refs.py` is the committed drift check (issue #177) that the committed `osc_subth.ref.spice`
-    bytes still equal what `make_reduced_refs.py` emits, byte-for-byte. It no longer guards `osc_wire.ref.spice`
-    (issue #429); see "Wire passives drawn".
-  Both cells' devices are drawn; what each still lacks is the comparison against item 1, and both now stop
-  inside `klt lvs` itself ("Item-1 comparisons" below): `osc_wire` on the unreleased ingestion fix for its
-  model-only `res_generic_m1` cards (2AMLogic/klayout-tools#9293, merged as klt#9300 after 0.10.0) and on the
-  deck-typed MiM load versus the ideal `C`; `osc_subth` on the deck-typed poly resistor versus the ideal `R`.
-  The two passive cases are one tool gap, 2AMLogic/klayout-tools#9361; 2AMLogic/klayout-tools#9362 is the
-  replay gap that keeps the `osc_subth` diagnostic from re-running under `--check --rerun`.
-- The pin-count line for `osc_hd` (34 layout pins vs 4) is the flattened reference; see the report.
+## Passive coverage
+
+**Wire oscillator.** The request pairs the extracted MiM class with the ideal capacitor class
+(`device.class_paired`). A 6.910 µm square plate implements the schematic's 100 fF on the
+5 nm grid. The pinned PDK model gives 100.039 fF at tt. The extraction deck omits the −0.025 µm
+width correction and gives 100.7478 fF. KLayout reports a 0.7422% relative difference.
+A 0.7% control fails on all 31 capacitances. The request uses 0.8%, the next tenth of a percent.
+This tolerance applies to all device classes in this request. Exactly 31 `device.parameter_tolerated`
+findings use it, one C value per load. The other warnings disclose secondary geometry on passive
+classes (`device.geometry_not_compared`) and the reference wire resistors' placeholder R
+(`device.placeholder_value`). Each resistor pairs by connectivity.
+[Plate sizing and model provenance](../layout/README.md#passives-against-the-17-schematics-what-is-drawn-and-what-the-drawing-is-worth)
+
+`test_osc_wire_passives.py` checks the two input hashes, the class pairing, and every tolerated
+device and value against the netlists. It also checks resistor W/L, capacitance at the drawn
+geometry and the connection of every load to its downstream node and `vss`, including `out`.
+
+**Subthreshold divider.** The item-1 request maps extracted `res_high_po` devices to `RES` and
+declares their schematic body connection to `vss` (`device.bulk_reconciled`). LVS excludes the
+converted layout's placeholder resistance and the secondary resistor geometry
+(`device.placeholder_value`, `device.geometry_not_compared`). The two resistors match by
+connectivity. The separate check in `test_osc_subth_item1.py` verifies the actual extracted body
+and both terminals, the ideal schematic values and the geometry sized with the tt/27 °C PDK model:
+
+| Item-1 resistor | Signal terminals | Ideal R | Extracted L × W |
+|---|---|---:|---:|
+| `Rb0` | `vdd` – `vbp` | 300 kΩ | 269.99 × 0.35 µm |
+| `Rb1` | `vbp` – `vss` | 1.5 MΩ | 1359.92 × 0.35 µm |
+
+## Reproduce the analog reports
+
+From the repository root, use a Python virtual environment for the CI pins. Replay checks
+include the engine version.
+
+```sh
+python3 -m pip install klayout-tools==0.10.9 klayout==0.30.14
+scratch=$(mktemp -d)
+for report in osc_hd osc_nmos osc_pmos osc_subth.item1 osc_wire.item1; do
+    top=${report%%.*}
+    klt extract layout/osc_bank.gds --deck sky130 --top "$top" -o "$scratch/$top.spice"
+    cmp "$scratch/$top.spice" "lvs/$top.layout.spice"
+    klt lvs --check "lvs/$report.report.json" --rerun
+done
+python3 -I lvs/test_osc_subth_item1.py
+python3 -I lvs/test_osc_wire_passives.py
+```
+
+To regenerate one report, run `klt lvs lvs/$report.request.json --format json -o lvs/$report.report.json`
+with `report` set to its name from the loop. The manifest pins each layout netlist hash. The following
+earlier runs document how the layout and tool comparisons reached the current result.
 
 ## Layout fixes this run required (`layout/gen/gen_osc_bank.py`, `layout/osc_bank.gds` regenerated)
 
@@ -114,7 +141,7 @@ subcircuit); that form is not committed.
   through a met3 bottom plate and a via3-landed capm top plate. Dropping one via3, one marker box, one met3
   plate, or shorting two nodes with a met2 bar each fails the check (tried by hand, not committed).
 
-**`klt lvs` — where item 4 still stops.**
+**Historical comparisons at the earlier pins.**
 
 - Against the reduced `osc_wire.ref.spice` (`klt lvs lvs/osc_wire.request.json --format json -o
   lvs/osc_wire.report.json`): **`mismatch`**, as it must be — the reference shorts each wire resistor and drops
@@ -127,67 +154,22 @@ subcircuit); that form is not committed.
     untouched. Do not regenerate them: the reference describes the schematic as it was before the passives were
     drawn, and its regeneration was retired by operator ruling (option `a`, #429). The drawn passives are still
     checked by `lvs/test_osc_wire_passives.py` against the item-1 netlist ("Connectivity, verified two ways");
-    the item-1 comparison is the next bullet and stays with issue #26.
-- Against the item-1 netlist (`lvs/osc_wire.item1.request.json`: `reference.form: subckt-call`,
-  `reference.deck: sky130`, `../design/osc_bank/osc_wire.spice`): `klt lvs` refuses the reference and writes no
-  report, exit 1 —
+    the passing item-1 comparison is documented above.
+- At 0.10.0 the item-1 wire reference stopped in the SPICE reader at the model-only
+  `res_generic_m1` cards. After klayout-tools#9300 the reference parsed and 95 of 126
+  devices paired. The remaining 31 class discrepancies were the extracted MiM devices
+  compared with ideal capacitors (klayout-tools#9361).
 
-  > could not parse reference netlist '…/design/osc_bank/osc_wire.spice': Can't find a value for a R, C or L
-  > device … line 11 (hint: a foundry-style resistor card with a model name and W/L but no value token needs
-  > `reference.form: "subckt-call"` together with `reference.deck`, which rewrites it for the deck's resistor classes)
+## Historical item-1 diagnostic (issue #26, second increment) — `klayout-tools==0.10.0`
 
-  The hint's remedy is what the request already carries, so this is the ingestion gap the curator recorded, not a
-  request error (filed: 2AMLogic/klayout-tools#9293). The item-1 netlists and the ratified criteria remain the
-  comparison authority; nothing here is cited as `4.analog`.
-  - Measured past the ingestion gap, on klt `main` @ `3f18cd0bef67` (`0.10.1.dev1006`, which carries the klt#9300
-    fix; **not a released pin, so not a committed report**): the reference parses and the compare runs —
-    126/126 devices, 95 matched. The 31 wire resistors pair (`RES_GENERIC_M1`: `R` excluded as the reference's
-    placeholder, `L`/`W` secondary); the 31 loads fail `device.class` — *layout `sky130_fd_pr__model__cap_mim`,
-    reference `CAP`*: the comparer pairs them by position and then rejects the class, and the 30 `topology`
-    "name/identity conflict" entries follow from that. This is the capacitor half of
-    2AMLogic/klayout-tools#9361; whether the 0.7 % value difference then passes is not reachable until the
-    class check does.
+At 0.10.0 the original divider comparison reported six `device.property` errors. It paired
+46 of 48 devices and 31 of 34 nets. The two poly resistors paired by position, but comparing
+their placeholder R and secondary L/W against ideal schematic resistors produced three errors
+per pair. That release also omitted `reference.device_bulk` during replay. The fixes for
+klayout-tools#9361 and #9362 shipped before 0.10.9. The current comparison and its coverage
+are recorded above.
 
-## Item-1 comparisons (issue #26, second increment) — pinned `klayout-tools==0.10.0`
+## PDK provenance of the original runs
 
-`osc_subth` now has a reproducible comparison against the **original** `design/osc_bank/osc_subth.spice`
-(`osc_subth.item1.request.json`; run like the other reports). It is a **diagnostic** — `status: mismatch`, not
-evidence for `4.analog` — that fixes what already agrees and isolates the rest. Two request declarations bring the
-schematic's ideal divider and the extracted poly resistors into one compare:
-
-- `layout.form: subckt-call` + `layout.device_map` bind each extracted `X$47|$48 … res_high_po` card to the
-  generic resistor class `RES` (`R$47 vss vbp vss 0 RES L=1359.92U W=0.35U`: the deck class and the extracted
-  `r=` are set aside, the geometry kept). The schematic's plain `R` cards read as `RES` on their own.
-- `reference.device_bulk: {"RES": "vss"}` adds the body terminal the schematic's ideal cards do not model, tied
-  to `vss` — the net both extracted resistors show. The report discloses it as `device.bulk_reconciled`: that
-  terminal's connectivity was asserted by the request, not read from the schematic.
-
-Result (`osc_subth.item1.report.json`; `lvs/test_osc_subth_item1.py` pins the shape, with negative controls):
-
-| | |
-|---|---|
-| devices | 48 / 48, **46 matched** — every MOSFET (16 NFET + 30 PFET), `L` and `W` compared |
-| nets | 34 / 34, 31 matched; the three unpaired are exactly the divider's `vbp`, `vdd`, `vss` |
-| resistor pairing | by position: `$48` (L 269.99 µm) ↔ `Rb0` (vdd–vbp, 300k), `$47` (L 1359.92 µm) ↔ `Rb1` (vbp–vss, 1500k); each joins the two nets its schematic card joins |
-| errors | six `device.property` and nothing else: per resistor `r` (layout `0` vs 300 000 / 1 500 000), `l_um` (269.99 / 1359.92 vs 0), `w_um` (0.35 vs 0) |
-| warnings | `device.bulk_reconciled`, `device.geometry_not_compared` |
-
-So the resistors' terminal connectivity — both terminals and the asserted body — is now compared against item 1
-instead of inferred, and the drawn geometry is the owner's 300 kΩ / 1.5 MΩ implementation
-(`layout/gen/osc_subth_divider.json`: L 270 / 1360 µm, W 0.35 µm; the test checks it). What is **not** compared
-is the resistors' value or geometry: the layout side carries a `0` placeholder where the schematic states the
-ideal value, and geometry where the ideal card has none. No request closes that on 0.10.0 or on klt `main`:
-`options.compare_parameters` refuses an empty list and keeps whatever it names compared,
-`options.parameter_tolerance` cannot call zero-vs-nonzero equal, and the klt#1907 placeholder exclusion applies
-only to a *reference*-side conversion (2AMLogic/klayout-tools#9361). `klt lvs --check` re-hashes the report;
-`--check --rerun` reports `drifted`, because the report does not echo `reference.device_bulk` and the replay
-drops it (2AMLogic/klayout-tools#9362).
-
-`osc_wire` against item 1 needs the same gap closed for its loads (above) *and* a released klt that ingests its
-model-only resistor cards (2AMLogic/klayout-tools#9293 / klt#9300), then a pin bump here. Neither cell reaches
-`match` before both; the manifest still does not cite `4.analog`.
-
-## PDK provenance
-
-The report records `open_pdks f6eeac7d…` found under `~/.ciel`; `sim/pdk.json` pins `c6d73a35…` (also present under
+The original run records `open_pdks f6eeac7d…` found under `~/.ciel`; `sim/pdk.json` pins `c6d73a35…` (also present under
 `~/.volare`). The sky130A decks and the cell SPICE used here come from the search roots as listed in each report.

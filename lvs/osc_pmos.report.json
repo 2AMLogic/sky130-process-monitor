@@ -20,7 +20,7 @@
   "options": {
     "combine_devices": false,
     "combine_devices_per_circuit": null,
-    "combine_devices_max_attempts": 5,
+    "combine_devices_max_attempts": 25,
     "flatten_layout": false,
     "flatten_reference": false,
     "netgen_setup": null,
@@ -30,6 +30,7 @@
     "anchor_top_level_pins": null,
     "strict_top_level_pin_count": false,
     "compare_mos_flavour": false,
+    "ignore_mos_bulk": false,
     "supply_nets": [
       "GND",
       "VCC",
@@ -38,7 +39,8 @@
       "VPWR",
       "VSS"
     ],
-    "finfet_bulk": null
+    "finfet_bulk": null,
+    "normalize_stacks": false
   },
   "hints_applied": null,
   "constant_nets_applied": null,
@@ -52,6 +54,8 @@
     "expected_nets": null,
     "unchecked_expected_pins": [],
     "excluded_pins": [],
+    "well_pin_method": null,
+    "substrate_pin_method": null,
     "findings": [],
     "finding_count": 0
   },
@@ -60,10 +64,73 @@
     "reason": "no request.layout.deck was given (the pre-extracted request.layout.netlist form), so nothing establishes this layout's substrate/well-tap convention and no synthesized body net can be told apart from a real one -- this run verified nothing about the device bodies either way",
     "device_classes": [],
     "device_count": 0,
+    "inspected_count": 0,
     "findings": [],
     "finding_count": 0
   },
-  "device_parameter_coverage": [],
+  "top_level_pin_anchoring": {
+    "enabled": false,
+    "anchored_pin_count": 0
+  },
+  "device_parameter_coverage": [
+    {
+      "class": "NFET",
+      "device_kind": "mos",
+      "layout_devices": 32,
+      "reference_devices": 32,
+      "compared": [
+        "L",
+        "W"
+      ],
+      "not_compared": [
+        {
+          "parameter": "AS",
+          "reason": "secondary"
+        },
+        {
+          "parameter": "AD",
+          "reason": "secondary"
+        },
+        {
+          "parameter": "PS",
+          "reason": "secondary"
+        },
+        {
+          "parameter": "PD",
+          "reason": "secondary"
+        }
+      ]
+    },
+    {
+      "class": "PFET",
+      "device_kind": "mos",
+      "layout_devices": 32,
+      "reference_devices": 32,
+      "compared": [
+        "L",
+        "W"
+      ],
+      "not_compared": [
+        {
+          "parameter": "AS",
+          "reason": "secondary"
+        },
+        {
+          "parameter": "AD",
+          "reason": "secondary"
+        },
+        {
+          "parameter": "PS",
+          "reason": "secondary"
+        },
+        {
+          "parameter": "PD",
+          "reason": "secondary"
+        }
+      ]
+    }
+  ],
+  "mismatches_omitted": false,
   "mismatch_count": 0,
   "error_count": 0,
   "category_counts": {},
@@ -85,203 +152,508 @@
       "matched": 4
     }
   },
+  "pin_set_difference": {
+    "deck_synthesized_layout_pins": [],
+    "layout_only_pins": [],
+    "layout_only_pins_count": 0,
+    "layout_only_pins_truncated": false,
+    "reference_only_pins": [],
+    "reference_only_pins_count": 0,
+    "reference_only_pins_truncated": false
+  },
+  "ignored_layers": [],
+  "warnings": [],
   "device_classes": null,
   "environment": {
     "engine": "klayout",
-    "engine_version": "0.30.13",
+    "engine_version": "0.30.14",
     "netgen_binary": null,
     "layout_sha256": "5a0916370d883ac61da6fcc975f34a3b1f6a5cb0102f48d0a9658ead10f50d45",
+    "layout_netlist_closure": [
+      {
+        "path": "lvs/osc_pmos.layout.spice",
+        "scope": "repo",
+        "sha256": "5a0916370d883ac61da6fcc975f34a3b1f6a5cb0102f48d0a9658ead10f50d45"
+      }
+    ],
     "reference_sha256": "4cc0534e39453b40ed75b60bcb4a2877fde699fcd4bc0919cefa02915f75f619",
+    "reference_netlist_closure": [
+      {
+        "path": "design/osc_bank/osc_pmos.spice",
+        "scope": "repo",
+        "sha256": "4cc0534e39453b40ed75b60bcb4a2877fde699fcd4bc0919cefa02915f75f619"
+      }
+    ],
     "extracted_netlist": null
   },
   "provenance": {
-    "klt_version": "0.9.1",
-    "klt_git_commit": "4d0d29be4fd991f499d59e783a908082d5e24c56",
-    "klt_reinstall_spec": "klayout-tools==0.9.1",
-    "klayout_version": "0.30.13",
+    "klt_version": "0.10.9",
+    "klt_git_commit": "af4268097dde4c1abbd3bc862dd3fa95b6c5e952",
+    "klt_reinstall_spec": "klayout-tools==0.10.9",
+    "klayout_version": "0.30.14",
     "pdk": null,
     "deck": null,
     "input": {
       "content_hash": "sha256:5a0916370d883ac61da6fcc975f34a3b1f6a5cb0102f48d0a9658ead10f50d45",
       "role": "netlist"
     },
-    "klayout_version_mismatch": true
+    "klayout_version_mismatch": false
   },
   "mismatches": [],
   "net_correspondence": [
     {
       "layout": "EN",
+      "layout_id": 0,
+      "layout_structural_id": "$31.g,$33.g",
+      "layout_circuit": "OSC_PMOS",
+      "layout_anchor": null,
       "reference": "EN",
+      "reference_id": 0,
+      "reference_structural_id": "N16.g,P6.g",
+      "reference_circuit": "OSC_PMOS",
+      "reference_anchor": null,
       "pin": true
     },
     {
       "layout": "\\$33",
+      "layout_id": 34,
+      "layout_structural_id": "$31.d,$32.s",
+      "layout_circuit": "OSC_PMOS",
+      "layout_anchor": null,
       "reference": "MID",
+      "reference_id": 5,
+      "reference_structural_id": "N11.s,N16.d",
+      "reference_circuit": "OSC_PMOS",
+      "reference_anchor": null,
       "pin": false
     },
     {
       "layout": "\\$2",
+      "layout_id": 5,
+      "layout_structural_id": "$1.g,$32.d,$33.d,$34.s,$35.g",
+      "layout_circuit": "OSC_PMOS",
+      "layout_anchor": null,
       "reference": "N0",
+      "reference_id": 4,
+      "reference_structural_id": "N11.d,N26.g,P1.d,P21.g,P6.d",
+      "reference_circuit": "OSC_PMOS",
+      "reference_anchor": null,
       "pin": false
     },
     {
       "layout": "\\$3",
+      "layout_id": 4,
+      "layout_structural_id": "$1.d,$2.g,$35.d,$36.g",
+      "layout_circuit": "OSC_PMOS",
+      "layout_anchor": null,
       "reference": "N1",
+      "reference_id": 6,
+      "reference_structural_id": "N26.d,N36.g,P21.d,P31.g",
+      "reference_circuit": "OSC_PMOS",
+      "reference_anchor": null,
       "pin": false
     },
     {
       "layout": "\\$12",
+      "layout_id": 14,
+      "layout_structural_id": "$10.d,$11.g,$44.d,$45.g",
+      "layout_circuit": "OSC_PMOS",
+      "layout_anchor": null,
       "reference": "N10",
+      "reference_id": 15,
+      "reference_structural_id": "N116.d,N126.g,P111.d,P121.g",
+      "reference_circuit": "OSC_PMOS",
+      "reference_anchor": null,
       "pin": false
     },
     {
       "layout": "\\$13",
+      "layout_id": 15,
+      "layout_structural_id": "$11.d,$12.g,$45.d,$46.g",
+      "layout_circuit": "OSC_PMOS",
+      "layout_anchor": null,
       "reference": "N11",
+      "reference_id": 16,
+      "reference_structural_id": "N126.d,N136.g,P121.d,P131.g",
+      "reference_circuit": "OSC_PMOS",
+      "reference_anchor": null,
       "pin": false
     },
     {
       "layout": "\\$14",
+      "layout_id": 16,
+      "layout_structural_id": "$12.d,$13.g,$46.d,$47.g",
+      "layout_circuit": "OSC_PMOS",
+      "layout_anchor": null,
       "reference": "N12",
+      "reference_id": 17,
+      "reference_structural_id": "N136.d,N146.g,P131.d,P141.g",
+      "reference_circuit": "OSC_PMOS",
+      "reference_anchor": null,
       "pin": false
     },
     {
       "layout": "\\$15",
+      "layout_id": 17,
+      "layout_structural_id": "$13.d,$14.g,$47.d,$48.g",
+      "layout_circuit": "OSC_PMOS",
+      "layout_anchor": null,
       "reference": "N13",
+      "reference_id": 18,
+      "reference_structural_id": "N146.d,N156.g,P141.d,P151.g",
+      "reference_circuit": "OSC_PMOS",
+      "reference_anchor": null,
       "pin": false
     },
     {
       "layout": "\\$16",
+      "layout_id": 18,
+      "layout_structural_id": "$14.d,$15.g,$48.d,$49.g",
+      "layout_circuit": "OSC_PMOS",
+      "layout_anchor": null,
       "reference": "N14",
+      "reference_id": 19,
+      "reference_structural_id": "N156.d,N166.g,P151.d,P161.g",
+      "reference_circuit": "OSC_PMOS",
+      "reference_anchor": null,
       "pin": false
     },
     {
       "layout": "\\$17",
+      "layout_id": 19,
+      "layout_structural_id": "$15.d,$16.g,$49.d,$50.g",
+      "layout_circuit": "OSC_PMOS",
+      "layout_anchor": null,
       "reference": "N15",
+      "reference_id": 20,
+      "reference_structural_id": "N166.d,N176.g,P161.d,P171.g",
+      "reference_circuit": "OSC_PMOS",
+      "reference_anchor": null,
       "pin": false
     },
     {
       "layout": "\\$18",
+      "layout_id": 20,
+      "layout_structural_id": "$16.d,$17.g,$50.d,$51.g",
+      "layout_circuit": "OSC_PMOS",
+      "layout_anchor": null,
       "reference": "N16",
+      "reference_id": 21,
+      "reference_structural_id": "N176.d,N186.g,P171.d,P181.g",
+      "reference_circuit": "OSC_PMOS",
+      "reference_anchor": null,
       "pin": false
     },
     {
       "layout": "\\$19",
+      "layout_id": 21,
+      "layout_structural_id": "$17.d,$18.g,$51.d,$52.g",
+      "layout_circuit": "OSC_PMOS",
+      "layout_anchor": null,
       "reference": "N17",
+      "reference_id": 22,
+      "reference_structural_id": "N186.d,N196.g,P181.d,P191.g",
+      "reference_circuit": "OSC_PMOS",
+      "reference_anchor": null,
       "pin": false
     },
     {
       "layout": "\\$20",
+      "layout_id": 22,
+      "layout_structural_id": "$18.d,$19.g,$52.d,$53.g",
+      "layout_circuit": "OSC_PMOS",
+      "layout_anchor": null,
       "reference": "N18",
+      "reference_id": 23,
+      "reference_structural_id": "N196.d,N206.g,P191.d,P201.g",
+      "reference_circuit": "OSC_PMOS",
+      "reference_anchor": null,
       "pin": false
     },
     {
       "layout": "\\$21",
+      "layout_id": 23,
+      "layout_structural_id": "$19.d,$20.g,$53.d,$54.g",
+      "layout_circuit": "OSC_PMOS",
+      "layout_anchor": null,
       "reference": "N19",
+      "reference_id": 24,
+      "reference_structural_id": "N206.d,N216.g,P201.d,P211.g",
+      "reference_circuit": "OSC_PMOS",
+      "reference_anchor": null,
       "pin": false
     },
     {
       "layout": "\\$4",
+      "layout_id": 6,
+      "layout_structural_id": "$2.d,$3.g,$36.d,$37.g",
+      "layout_circuit": "OSC_PMOS",
+      "layout_anchor": null,
       "reference": "N2",
+      "reference_id": 7,
+      "reference_structural_id": "N36.d,N46.g,P31.d,P41.g",
+      "reference_circuit": "OSC_PMOS",
+      "reference_anchor": null,
       "pin": false
     },
     {
       "layout": "\\$22",
+      "layout_id": 24,
+      "layout_structural_id": "$20.d,$21.g,$54.d,$55.g",
+      "layout_circuit": "OSC_PMOS",
+      "layout_anchor": null,
       "reference": "N20",
+      "reference_id": 25,
+      "reference_structural_id": "N216.d,N226.g,P211.d,P221.g",
+      "reference_circuit": "OSC_PMOS",
+      "reference_anchor": null,
       "pin": false
     },
     {
       "layout": "\\$23",
+      "layout_id": 25,
+      "layout_structural_id": "$21.d,$22.g,$55.d,$56.g",
+      "layout_circuit": "OSC_PMOS",
+      "layout_anchor": null,
       "reference": "N21",
+      "reference_id": 26,
+      "reference_structural_id": "N226.d,N236.g,P221.d,P231.g",
+      "reference_circuit": "OSC_PMOS",
+      "reference_anchor": null,
       "pin": false
     },
     {
       "layout": "\\$24",
+      "layout_id": 26,
+      "layout_structural_id": "$22.d,$23.g,$56.d,$57.g",
+      "layout_circuit": "OSC_PMOS",
+      "layout_anchor": null,
       "reference": "N22",
+      "reference_id": 27,
+      "reference_structural_id": "N236.d,N246.g,P231.d,P241.g",
+      "reference_circuit": "OSC_PMOS",
+      "reference_anchor": null,
       "pin": false
     },
     {
       "layout": "\\$25",
+      "layout_id": 27,
+      "layout_structural_id": "$23.d,$24.g,$57.d,$58.g",
+      "layout_circuit": "OSC_PMOS",
+      "layout_anchor": null,
       "reference": "N23",
+      "reference_id": 28,
+      "reference_structural_id": "N246.d,N256.g,P241.d,P251.g",
+      "reference_circuit": "OSC_PMOS",
+      "reference_anchor": null,
       "pin": false
     },
     {
       "layout": "\\$26",
+      "layout_id": 28,
+      "layout_structural_id": "$24.d,$25.g,$58.d,$59.g",
+      "layout_circuit": "OSC_PMOS",
+      "layout_anchor": null,
       "reference": "N24",
+      "reference_id": 29,
+      "reference_structural_id": "N256.d,N266.g,P251.d,P261.g",
+      "reference_circuit": "OSC_PMOS",
+      "reference_anchor": null,
       "pin": false
     },
     {
       "layout": "\\$27",
+      "layout_id": 29,
+      "layout_structural_id": "$25.d,$26.g,$59.d,$60.g",
+      "layout_circuit": "OSC_PMOS",
+      "layout_anchor": null,
       "reference": "N25",
+      "reference_id": 30,
+      "reference_structural_id": "N266.d,N276.g,P261.d,P271.g",
+      "reference_circuit": "OSC_PMOS",
+      "reference_anchor": null,
       "pin": false
     },
     {
       "layout": "\\$28",
+      "layout_id": 30,
+      "layout_structural_id": "$26.d,$27.g,$60.d,$61.g",
+      "layout_circuit": "OSC_PMOS",
+      "layout_anchor": null,
       "reference": "N26",
+      "reference_id": 31,
+      "reference_structural_id": "N276.d,N286.g,P271.d,P281.g",
+      "reference_circuit": "OSC_PMOS",
+      "reference_anchor": null,
       "pin": false
     },
     {
       "layout": "\\$29",
+      "layout_id": 31,
+      "layout_structural_id": "$27.d,$28.g,$61.d,$62.g",
+      "layout_circuit": "OSC_PMOS",
+      "layout_anchor": null,
       "reference": "N27",
+      "reference_id": 32,
+      "reference_structural_id": "N286.d,N296.g,P281.d,P291.g",
+      "reference_circuit": "OSC_PMOS",
+      "reference_anchor": null,
       "pin": false
     },
     {
       "layout": "\\$30",
+      "layout_id": 32,
+      "layout_structural_id": "$28.d,$29.g,$62.d,$63.g",
+      "layout_circuit": "OSC_PMOS",
+      "layout_anchor": null,
       "reference": "N28",
+      "reference_id": 33,
+      "reference_structural_id": "N296.d,N306.g,P291.d,P301.g",
+      "reference_circuit": "OSC_PMOS",
+      "reference_anchor": null,
       "pin": false
     },
     {
       "layout": "\\$31",
+      "layout_id": 33,
+      "layout_structural_id": "$29.d,$30.g,$63.d,$64.g",
+      "layout_circuit": "OSC_PMOS",
+      "layout_anchor": null,
       "reference": "N29",
+      "reference_id": 34,
+      "reference_structural_id": "N306.d,N316.g,P301.d,P311.g",
+      "reference_circuit": "OSC_PMOS",
+      "reference_anchor": null,
       "pin": false
     },
     {
       "layout": "\\$5",
+      "layout_id": 7,
+      "layout_structural_id": "$3.d,$37.d,$38.g,$4.g",
+      "layout_circuit": "OSC_PMOS",
+      "layout_anchor": null,
       "reference": "N3",
+      "reference_id": 8,
+      "reference_structural_id": "N46.d,N56.g,P41.d,P51.g",
+      "reference_circuit": "OSC_PMOS",
+      "reference_anchor": null,
       "pin": false
     },
     {
       "layout": "\\$6",
+      "layout_id": 8,
+      "layout_structural_id": "$38.d,$39.g,$4.d,$5.g",
+      "layout_circuit": "OSC_PMOS",
+      "layout_anchor": null,
       "reference": "N4",
+      "reference_id": 9,
+      "reference_structural_id": "N56.d,N66.g,P51.d,P61.g",
+      "reference_circuit": "OSC_PMOS",
+      "reference_anchor": null,
       "pin": false
     },
     {
       "layout": "\\$7",
+      "layout_id": 9,
+      "layout_structural_id": "$39.d,$40.g,$5.d,$6.g",
+      "layout_circuit": "OSC_PMOS",
+      "layout_anchor": null,
       "reference": "N5",
+      "reference_id": 10,
+      "reference_structural_id": "N66.d,N76.g,P61.d,P71.g",
+      "reference_circuit": "OSC_PMOS",
+      "reference_anchor": null,
       "pin": false
     },
     {
       "layout": "\\$8",
+      "layout_id": 10,
+      "layout_structural_id": "$40.d,$41.g,$6.d,$7.g",
+      "layout_circuit": "OSC_PMOS",
+      "layout_anchor": null,
       "reference": "N6",
+      "reference_id": 11,
+      "reference_structural_id": "N76.d,N86.g,P71.d,P81.g",
+      "reference_circuit": "OSC_PMOS",
+      "reference_anchor": null,
       "pin": false
     },
     {
       "layout": "\\$9",
+      "layout_id": 11,
+      "layout_structural_id": "$41.d,$42.g,$7.d,$8.g",
+      "layout_circuit": "OSC_PMOS",
+      "layout_anchor": null,
       "reference": "N7",
+      "reference_id": 12,
+      "reference_structural_id": "N86.d,N96.g,P81.d,P91.g",
+      "reference_circuit": "OSC_PMOS",
+      "reference_anchor": null,
       "pin": false
     },
     {
       "layout": "\\$10",
+      "layout_id": 12,
+      "layout_structural_id": "$42.d,$43.g,$8.d,$9.g",
+      "layout_circuit": "OSC_PMOS",
+      "layout_anchor": null,
       "reference": "N8",
+      "reference_id": 13,
+      "reference_structural_id": "N106.g,N96.d,P101.g,P91.d",
+      "reference_circuit": "OSC_PMOS",
+      "reference_anchor": null,
       "pin": false
     },
     {
       "layout": "\\$11",
+      "layout_id": 13,
+      "layout_structural_id": "$10.g,$43.d,$44.g,$9.d",
+      "layout_circuit": "OSC_PMOS",
+      "layout_anchor": null,
       "reference": "N9",
+      "reference_id": 14,
+      "reference_structural_id": "N106.d,N116.g,P101.d,P111.g",
+      "reference_circuit": "OSC_PMOS",
+      "reference_anchor": null,
       "pin": false
     },
     {
       "layout": "OUT",
+      "layout_id": 1,
+      "layout_structural_id": "$30.d,$32.g,$34.g,$64.d",
+      "layout_circuit": "OSC_PMOS",
+      "layout_anchor": null,
       "reference": "OUT",
+      "reference_id": 1,
+      "reference_structural_id": "N11.g,N316.d,P1.g,P311.d",
+      "reference_circuit": "OSC_PMOS",
+      "reference_anchor": null,
       "pin": true
     },
     {
       "layout": "VDD",
+      "layout_id": 2,
+      "layout_structural_id": "$33.b,$33.s,$34.b,$34.d,$35.b,$35.s,$36.b,$36.s,$37.b,$37.s,$38.b,$38.s,$39.b,$39.s,$40.b,$40.s,$41.b,$41.s,$42.b,$42.s,$43.b,$43.s,$44.b,$44.s,$45.b,$45.s,$46.b,$46.s,$47.b,$47.s,$48.b,$48.s,$49.b,$49.s,$50.b,$50.s,$51.b,$51.s,$52.b,$52.s,$53.b,$53.s,$54.b,$54.s,$55.b,$55.s,$56.b,$56.s,$57.b,$57.s,$58.b,$58.s,$59.b,$59.s,$60.b,$60.s,$61.b,$61.s,$62.b,$62.s,$63.b,$63.s,$64.b,$64.s",
+      "layout_circuit": "OSC_PMOS",
+      "layout_anchor": null,
       "reference": "VDD",
+      "reference_id": 2,
+      "reference_structural_id": "P1.b,P1.s,P101.b,P101.s,P111.b,P111.s,P121.b,P121.s,P131.b,P131.s,P141.b,P141.s,P151.b,P151.s,P161.b,P161.s,P171.b,P171.s,P181.b,P181.s,P191.b,P191.s,P201.b,P201.s,P21.b,P21.s,P211.b,P211.s,P221.b,P221.s,P231.b,P231.s,P241.b,P241.s,P251.b,P251.s,P261.b,P261.s,P271.b,P271.s,P281.b,P281.s,P291.b,P291.s,P301.b,P301.s,P31.b,P31.s,P311.b,P311.s,P41.b,P41.s,P51.b,P51.s,P6.b,P6.s,P61.b,P61.s,P71.b,P71.s,P81.b,P81.s,P91.b,P91.s",
+      "reference_circuit": "OSC_PMOS",
+      "reference_anchor": null,
       "pin": true
     },
     {
       "layout": "VSS",
+      "layout_id": 3,
+      "layout_structural_id": "$1.b,$1.s,$10.b,$10.s,$11.b,$11.s,$12.b,$12.s,$13.b,$13.s,$14.b,$14.s,$15.b,$15.s,$16.b,$16.s,$17.b,$17.s,$18.b,$18.s,$19.b,$19.s,$2.b,$2.s,$20.b,$20.s,$21.b,$21.s,$22.b,$22.s,$23.b,$23.s,$24.b,$24.s,$25.b,$25.s,$26.b,$26.s,$27.b,$27.s,$28.b,$28.s,$29.b,$29.s,$3.b,$3.s,$30.b,$30.s,$31.b,$31.s,$32.b,$4.b,$4.s,$5.b,$5.s,$6.b,$6.s,$7.b,$7.s,$8.b,$8.s,$9.b,$9.s",
+      "layout_circuit": "OSC_PMOS",
+      "layout_anchor": null,
       "reference": "VSS",
+      "reference_id": 3,
+      "reference_structural_id": "N106.b,N106.s,N11.b,N116.b,N116.s,N126.b,N126.s,N136.b,N136.s,N146.b,N146.s,N156.b,N156.s,N16.b,N16.s,N166.b,N166.s,N176.b,N176.s,N186.b,N186.s,N196.b,N196.s,N206.b,N206.s,N216.b,N216.s,N226.b,N226.s,N236.b,N236.s,N246.b,N246.s,N256.b,N256.s,N26.b,N26.s,N266.b,N266.s,N276.b,N276.s,N286.b,N286.s,N296.b,N296.s,N306.b,N306.s,N316.b,N316.s,N36.b,N36.s,N46.b,N46.s,N56.b,N56.s,N66.b,N66.s,N76.b,N76.s,N86.b,N86.s,N96.b,N96.s",
+      "reference_circuit": "OSC_PMOS",
+      "reference_anchor": null,
       "pin": true
     }
   ]

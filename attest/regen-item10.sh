@@ -28,8 +28,7 @@
 # reports drift -- or nothing at all (check error: launch_failed). Upstream
 # fixed exactly this by prepending its own run-scoped klt shim
 # (2AMLogic/klayout-tools#7283, fixed by klayout-tools PR #6140, merged
-# 2026-11-17), first released in 0.10.0 -- the release this workflow now
-# pins. This script keeps its own bridge regardless (a temporary PATH entry,
+# 2026-11-17), first released in 0.10.0. This script keeps its own bridge regardless (a temporary PATH entry,
 # installed ahead of everything the pinned tool's filter keeps, holding one
 # `klt` that execs the pinned tool; see "the nested-audit PATH shim" below),
 # so the nested audit still resolves the pinned tool if the pin is ever
