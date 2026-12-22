@@ -52,21 +52,24 @@ and both terminals, the ideal schematic values and the geometry sized with the t
 
 ## Reproduce the analog reports
 
-From the repository root, with the CI pin installed, run:
+From the repository root, use a Python virtual environment for the CI pins. Replay checks
+include the engine version.
 
 ```sh
+python3 -m pip install klayout-tools==0.10.9 klayout==0.30.14
+scratch=$(mktemp -d)
 for report in osc_hd osc_nmos osc_pmos osc_subth.item1 osc_wire.item1; do
     top=${report%%.*}
-    klt extract layout/osc_bank.gds --deck sky130 --top "$top" -o "lvs/$top.layout.spice"
-    klt lvs "lvs/$report.request.json" --format json -o "lvs/$report.report.json" >/dev/null
+    klt extract layout/osc_bank.gds --deck sky130 --top "$top" -o "$scratch/$top.spice"
+    cmp "$scratch/$top.spice" "lvs/$top.layout.spice"
     klt lvs --check "lvs/$report.report.json" --rerun
 done
 python3 -I lvs/test_osc_subth_item1.py
 python3 -I lvs/test_osc_wire_passives.py
 ```
 
-The signoff workflow extracts each top to scratch, compares those bytes to the committed netlist
-and replays the corresponding report. The manifest pins each layout netlist hash. The following
+To regenerate one report, run `klt lvs lvs/$report.request.json --format json -o lvs/$report.report.json`
+with `report` set to its name from the loop. The manifest pins each layout netlist hash. The following
 earlier runs document how the layout and tool comparisons reached the current result.
 
 ## Layout fixes this run required (`layout/gen/gen_osc_bank.py`, `layout/osc_bank.gds` regenerated)

@@ -36,8 +36,10 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install pinned klt
-        run: pip install klayout-tools==0.10.9
+      - name: Install pinned KLayout and klayout-tools
+        run: |
+          pip install klayout==0.30.14
+          pip install klayout-tools==0.10.9
 
       - name: Check the osc_wire MiM design rules on the committed stream
         run: python drc/check_osc_wire_mim.py layout/osc_bank.gds

@@ -271,14 +271,16 @@ uvx --from "klayout-tools==0.9.1" klt drc layout/osc_bank.gds --deck sky130 \
 uvx --from "klayout-tools==0.9.1" klt drc layout/readout/out/readout.gds --deck sky130 \
     --top readout --pdk sky130A --check drc/readout.report.json
 for c in osc_hd osc_nmos osc_pmos osc_wire.item1 osc_subth.item1 readout; do
-    uvx --from "klayout-tools==0.10.9" klt lvs --check "lvs/$c.report.json"
+    uvx --from "klayout-tools==0.10.9" --with "klayout==0.30.14" klt lvs --check "lvs/$c.report.json"
 done
 ```
 
-Add `--rerun` to re-run the engine instead of re-hashing. A `match` means the
-committed report still describes the committed input; it is **not** a clean
-verdict. What the verdicts do and do not cover — the curated deck versus the
-PDK-native deck's 566 analog violations, and the LVS passive comparisons — is in
+A freshness `match` confirms that the report's input hashes still match the files.
+Add `--rerun` to execute either DRC check or to replay any of the five oscillator LVS
+reports with the CI pins. The readout input hashes also match. Its full replay reports
+`drifted` because the original run used an older klayout-tools build and KLayout
+0.30.13. For the DRC verdicts, the PDK-native deck's 566 analog violations and the LVS
+passive comparisons, see
 [`drc/README.md`](drc/README.md) and [`lvs/README.md`](lvs/README.md).
 
 **7 — tier verdict and repo-hygiene attestation** (needs only `uv`; the pin is
