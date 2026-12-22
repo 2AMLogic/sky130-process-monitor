@@ -57,7 +57,8 @@ What sits behind the unmet rows, each from a committed record:
   45 cells. See the [frequency grades](sim/pex/records/2026-11-22-grade-extracted-frequencies.json)
   and [PEX run record](sim/pex/README.md). The `7.analog` grade of `met` covers evidence completeness
   under decision 0006. All five signoff citations record `input_verified: false`. The current-layout
-  frequency run is tracked in #282.
+  re-run is tracked in #282: on 2026-12-22 four of the five oscillators were re-measured on
+  `838d0a8c…` and reproduce those figures (schematic legs exactly, extracted legs within +0.71 %).
 - **Power and conversion time fail (8).** Spec §7 active and idle power fail at target, fallback and
   stretch. The worst active result is 1740 µW for `osc_wire`. The worst idle result is 125.9 µW summed across
   all five oscillators ([analog characterization](characterization/analog.md)). Spec §6 conversion
@@ -91,9 +92,11 @@ to a changed verdict or a current record:
 - **`osc_subth` cold-corner design iteration** (#278, `loom:important`) — PR #299, held `loom:operator`;
   it needs `attest/regen-item9.sh analog` run on a host with the pinned PDK before the signoff gate can
   go green.
-- **Re-grade rows 2–4 on the current layout** (#282). Re-extract all five oscillators from `838d0a8c…`
-  with the drawn wire passives and compare their frequencies with the schematic. The issue returned
-  to the build queue on 2026-12-20. The 2026-12-21 attempt is waiting for batch capacity.
+- **Re-grade rows 2–4 on the current layout** (#282). `osc_hd`, `osc_nmos`, `osc_pmos` and `osc_wire`
+  are re-extracted from `838d0a8c…` and compared with the schematic (2026-12-22). What remains:
+  an `osc_subth` run that the shared batch budget admits (about 40 min per leg), then the rows 2–4
+  grade, which needs all five oscillators. The extracted `osc_wire` leg does not load in ngspice
+  (klayout-tools#10380), so its comparison stays open whatever the grade says.
 
 PR #304 adds argparse to the solve CLIs (#303). It is on hold with `loom:operator` and has a merge
 conflict. PR #433 counts row-4 results in the analog characterization report. The tracker body of #5
@@ -139,7 +142,8 @@ is stale against the graded record and is itself a `loom:important` item. For wh
   an item-10 file, so it carries `attest/regen-item10.sh`; whether a post-0.10.0 pin installs in CI is
   unverified (2AMLogic/klayout-tools#6897, per the 2026-12-21 re-check on #26). No issue owns the bump.
 - **#277 and #278** — pull requests #297 and #299 are held for the operator; #318 waits on #297.
-  **#282** waits on batch-fleet capacity.
+  **#282** — four oscillators recorded on 2026-12-22; `osc_subth` still waits on batch-fleet
+  capacity and the extracted `osc_wire` leg on klayout-tools#10380.
 - **#316** — the SDF functional-verification report names a producer-absolute path again; upstream
   regression of 2AMLogic/klayout-tools#5784.
 - **#412** (optional partition argument for `sim/check_env.sh`) — parked on a worker-host fault recorded
