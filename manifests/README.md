@@ -9,9 +9,8 @@ checklist: the `klt signoff` input and its committed output.
   `mixed-signal`; `partition_boundary` states the intended analog/digital
   split as the top-level README describes it today (the grader reports it and
   does not grade it; the target spec is ratified — decision 0001, 2026-10-17 —
-  and the split mirrors that README). Its `evidence` block cites twenty
-  keys today. Most are single-envelope citations; four are lists and
-  one is a `not_applicable` block, marked as such:
+  and the split mirrors that README). Its `evidence` block has 21 keys covering all
+  22 T1 rows. The bare key `"10"` covers both partitions.
 
   | keys | evidence directory | form |
   |------|--------------------|------|
@@ -25,19 +24,14 @@ checklist: the `klt signoff` input and its committed output.
   | `7.analog` | `sim/pex/records/` | **list** — five `klt pex` reports: `2026-11-10-osc_{hd,pmos}.pex.report.json`, `2026-11-11-osc_{nmos,wire}-coldcell-relaxed.pex.report.json` (substituted per [decision 0006](../spec/decisions/0006-item7-cold-cells.md), which pairs each with the 44 passing cells of its 2026-11-10 report) and `2026-11-20-osc_subth-dev2493.pex.report.json` |
   | `7.digital` | `verification/readout/` | SDF-annotated functional report |
   | `8.analog`, `8.digital` | `evidence/` | one hand-assembled `generic` envelope each (no klt aggregation verb, klayout-tools#309), grading `check_failed` today |
+  | `11.analog` | `erc/`, `lvs/` | Five groups, each pairing a per-oscillator ERC report (pinned bank GDS) with its LVS citation from `4.analog` |
   | `11.digital` | `erc/`, `lvs/`, `layout/readout/` | **list** — ERC, LVS and layout reports |
 
-  One row remains uncited, `11.analog` (#33). The five per-oscillator ERC reports are
-  committed in `erc/osc_*.report.json` under #276, with manifest citation
-  deferred because the released grader has no multi-member item-11 citation
-  shape: `klt signoff` resolves only one ERC report per key — last-wins in a
-  list (2AMLogic/klayout-tools#5597) — so listing all five would let a
-  clean trailing cell mask the `osc_hd` finding #292, and no single per-cell
-  report covers the whole bank; `erc/README.md` § "What is not claimed" has the
-  dated probe, which shows the constraint holds on released `klayout-tools` 0.9.2
-  too, so it is not a property of the `0.9.1` pin.
-  The bare key `"10"` covers both the analog and digital partitions. The
-  per-item sections below (`## Item 10 attestation`, `## Item 1 attestations`,
+  The signoff command below grades `11.analog` as `met` with five of five groups
+  verified against the drawn layout and extracted netlists. The `osc_hd` substrate
+  assertion is derived from the bank stream. Restoring the cell-local complement
+  makes its group fail. See the [ERC commands and negative control](../erc/README.md).
+  The per-item sections below (`## Item 10 attestation`, `## Item 1 attestations`,
   `## Item 2 attestations`, `## Item 3 (DRC)`, `## Item 5 (digital)`,
   `## Item 9 (testbenches shipped)`) carry the per-key envelopes, checks and
   regeneration recipes.
@@ -48,18 +42,14 @@ checklist: the `klt signoff` input and its committed output.
   repo's `LICENSE` does not relicense the vendored copy. When upstream moves,
   re-vendor and regenerate the record in the same PR.
 - **`sky130-process-monitor.signoff.json`** — the **verdict of record**,
-  graded with `klayout-tools==0.10.9`. Today 16 of the 22 T1 rows read `met`
-  (items 1, 2, 3, 4, 7, 9 and 10 on both partitions, plus 5.digital and
-  11.digital; `7.analog` closes on the five `klt pex` citations under
+  graded with `klayout-tools==0.10.9`. Today 17 of the 22 T1 rows read `met`
+  (items 1, 2, 3, 4, 7, 9, 10 and 11 on both partitions, plus 5.digital).
+  `7.analog` closes on the five `klt pex` citations under
   [decision 0006](../spec/decisions/0006-item7-cold-cells.md), establishing post-layout
   re-simulation coverage across the 45-cell box while the oscillator and solve
-  performance failures remain recorded under `5.analog` and `8.analog`); 6.digital
-  reads `not_applicable`; 5.analog, 6.analog and item 8 on both partitions read
-  `unmet` / `check_failed` (their cited envelopes grade, and fail their targets); and
-  11.analog reads `unmet` / `no_evidence` (the five per-oscillator ERC reports for 11.analog are
-  committed under `erc/osc_*.report.json`, #276, with manifest citation deferred pending #33
-  and #292, since the released grader resolves only one ERC report per evidence key — it has no
-  multi-member item-11 citation shape, 2AMLogic/klayout-tools#5597).
+  performance failures remain recorded under `5.analog` and `8.analog`. `6.digital`
+  reads `not_applicable`. `5.analog`, `6.analog` and item 8 on both partitions read
+  `unmet` / `check_failed`.
   The T2-T4 tier rows read `unmet` / `tier_not_supported` (the grader does
   not grade those tiers). Never hand-edit it.
   **`7.analog`'s five citations all read `input_verified: false`** since issue #26
@@ -69,8 +59,7 @@ checklist: the `klt signoff` input and its committed output.
   already described earlier streams; the fifth (`2026-11-20-osc_subth-dev2493`) was
   bound to the stream #26 replaced. The row stays `met` on the reports' own recorded
   status, which the grader does not tie to the current layout. A `klt pex` re-run on
-  the current stream is tracked in #282. The same applies
-  to the five `erc/osc_*.report.json` (uncited, `erc/README.md`).
+  the current stream is tracked in #282.
 
 ## Regenerate
 

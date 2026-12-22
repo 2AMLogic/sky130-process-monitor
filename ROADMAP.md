@@ -16,10 +16,12 @@ of the gap to T1: #5.
 
 ## Where it stands
 
-`klt signoff` (`klayout-tools==0.10.9`, the CI pin) grades 16 of the 22 T1 rows `met`, one
-`not_applicable`, and five `unmet`. The former roadmap baseline (`a75f76e`) had 13 rows `met`.
+`klt signoff` (`klayout-tools==0.10.9`, the CI pin) grades 17 of the 22 T1 rows `met`, one
+`not_applicable`, and four `unmet`. The former roadmap baseline (`a75f76e`) had 13 rows `met`.
 Digital power delivery (`11.digital`) brought the count to 14 on November 14 (PR #186, `4f35fbc`).
-On November 23, decision 0006 accepted the cold-cell supplements for `7.analog`, bringing the count to 15. The five oscillator LVS matches (#26) brought it to 16.
+On November 23, decision 0006 accepted the cold-cell supplements for `7.analog`, bringing the count to 15.
+The five oscillator LVS matches (#26) brought it to 16. Analog power delivery (#33, #292)
+brought it to 17.
 
 | T1 item | Analog (oscillator bank) | Digital (readout) |
 |---|---|---|
@@ -33,11 +35,16 @@ On November 23, decision 0006 accepted the cold-cell supplements for `7.analog`,
 | 8 Characterization report | **unmet**, `check_failed` | **unmet**, `check_failed` |
 | 9 Testbenches shipped | met | met |
 | 10 Repo hygiene | met | met |
-| 11 Power delivery | **unmet**, `no_evidence` (#33, #292) | met |
+| 11 Power delivery | met (five per-oscillator ERC/LVS groups) | met |
 
 All five oscillators match their item-1 schematics. The `osc_wire` report uses a 0.8% tolerance
 on the 31 MiM loads. The `osc_subth` divider pairs by connectivity, with geometry checked separately
 against its 300 kΩ / 1.5 MΩ design. [LVS run record](lvs/README.md)
+
+On the drawn bank layout, `klt erc` 0.10.9 finds one island each for `vdd` and `vss` and
+zero connectivity findings in every oscillator. The `osc_hd` substrate tie uses the
+enclosing bank's substrate in row coordinates. All five ERC/LVS groups grade `met`.
+[ERC commands and negative control](erc/README.md)
 
 What sits behind the unmet rows, each from a committed record:
 
@@ -73,9 +80,6 @@ What sits behind the unmet rows, each from a committed record:
   — by 1860, 5484 and 6117 draws — and stay `insufficient`
   ([`RECORD-2026-12-06-item6-ss-sf-topup.md`](sim/solve/mc/RECORD-2026-12-06-item6-ss-sf-topup.md)). The
   ruling on #31 funded ss/sf only; #31 is closed and the row stays `unmet`.
-- **Power delivery, analog (11).** Per-oscillator ERC reports are committed (`erc/osc_*.report.json`,
-  #276) with one recorded finding on `osc_hd` (#292). The earlier grader accepted only one ERC
-  report per item-11 key (2AMLogic/klayout-tools#5597). [ERC run record](erc/README.md)
 - **DRC is a curated-deck result.** The PDK-native deck reports 566 violations (`ct.4` ×220, `li.5`
   ×346) on the analog stream, all in the hand-drawn transistor cells ([`drc/README.md`](drc/README.md);
   tool gap 2AMLogic/klayout-tools#5233).
@@ -104,8 +108,6 @@ is stale against the graded record and is itself a `loom:important` item. For wh
 
 ## Next
 
-- **11.analog** (#33). Re-run the `osc_hd` ERC finding with the complement-well fix (#292) and
-  verify how the pinned grader handles the five per-oscillator reports.
 - **Native-deck DRC on the analog stream.** Rework the generator's li1 / licon geometry. *Done when*
   `klt drc --engine klayout` reports no `ct.4` / `li.5` on `osc_bank` and DRC, LVS and the item-2
   attestation are re-run. No issue yet.

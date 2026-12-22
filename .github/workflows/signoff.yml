@@ -44,6 +44,13 @@ jobs:
       - name: Check the osc_wire MiM design rules on the committed stream
         run: python drc/check_osc_wire_mim.py layout/osc_bank.gds
 
+      - name: Check the osc_hd substrate boxes and replay each oscillator's ERC report
+        run: |
+          python erc/derive_substrate_boxes.py --check
+          for report in erc/osc_*.report.json; do
+            klt erc --check "$report" --rerun
+          done
+
       - name: Re-extract the five oscillators and replay their item-1 LVS reports
         run: |
           for report in osc_hd osc_nmos osc_pmos osc_subth.item1 osc_wire.item1; do

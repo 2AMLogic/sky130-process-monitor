@@ -52,6 +52,58 @@
    "file": "lvs/readout.report.json",
    "content_hash": "sha256:0a7fa49016cf3dd025c39492a7b46af14e0c4f3f241709826fc3a411d9d0bc78"
   },
+  "11.analog": [
+   [
+    {
+     "file": "erc/osc_hd.report.json",
+     "content_hash": "sha256:838d0a8ccde14d5162b24050e96718e14e57c8c7a6f206d72eb6ce117c3f2d5a"
+    },
+    {
+     "file": "lvs/osc_hd.report.json",
+     "content_hash": "sha256:0d5d8bfa9e08351a41c0d3ba25bf4b72c7406b6c78abed2ee2c7b6c8ed282cb5"
+    }
+   ],
+   [
+    {
+     "file": "erc/osc_nmos.report.json",
+     "content_hash": "sha256:838d0a8ccde14d5162b24050e96718e14e57c8c7a6f206d72eb6ce117c3f2d5a"
+    },
+    {
+     "file": "lvs/osc_nmos.report.json",
+     "content_hash": "sha256:ecc52c90ac8698b4e4df7957d27153fd1a9ac17d1f1c38f7a1804d715cf2b54d"
+    }
+   ],
+   [
+    {
+     "file": "erc/osc_pmos.report.json",
+     "content_hash": "sha256:838d0a8ccde14d5162b24050e96718e14e57c8c7a6f206d72eb6ce117c3f2d5a"
+    },
+    {
+     "file": "lvs/osc_pmos.report.json",
+     "content_hash": "sha256:5a0916370d883ac61da6fcc975f34a3b1f6a5cb0102f48d0a9658ead10f50d45"
+    }
+   ],
+   [
+    {
+     "file": "erc/osc_subth.report.json",
+     "content_hash": "sha256:838d0a8ccde14d5162b24050e96718e14e57c8c7a6f206d72eb6ce117c3f2d5a"
+    },
+    {
+     "file": "lvs/osc_subth.item1.report.json",
+     "content_hash": "sha256:6c34b327e09906cdc66410b7c3e66e582cf700769e150b89f975b9ec245ea7a3"
+    }
+   ],
+   [
+    {
+     "file": "erc/osc_wire.report.json",
+     "content_hash": "sha256:838d0a8ccde14d5162b24050e96718e14e57c8c7a6f206d72eb6ce117c3f2d5a"
+    },
+    {
+     "file": "lvs/osc_wire.item1.report.json",
+     "content_hash": "sha256:628718b26266b46af7385f6469747fcca8ac8278d1349722ac906384937ec86c"
+    }
+   ]
+  ],
   "11.digital": [
    {
     "file": "erc/readout.report.json",

@@ -9,11 +9,10 @@
   "tier": null,
   "t1_item_count": 22,
   "build_t1_item_count": 22,
-  "t1_met_count": 16,
+  "t1_met_count": 17,
   "t1_not_applicable_count": 1,
   "unmet_reason_counts": {
-    "check_failed": 4,
-    "no_evidence": 1
+    "check_failed": 4
   },
   "source_doc": "manifests/design-evidence-tiers.md",
   "source_doc_content_hash": "sha256:c7a1e7e10627fae396007e0ff951734f37d95028b8f49f2e21e802e9f552f318",
@@ -1573,10 +1572,488 @@
       "notes": [
         "Both columns rest on the same `klt erc` **supply spec** run (`docs/cli/erc.md`): a spec declaring every supply as a `nets[]` entry with `\"kind\": \"supply\"`, a stackup covering the layers the supply is routed on, and the `ties[]` declarations for the well/substrate taps. Every declared supply must resolve to exactly **one** electrical island \u2014 no `erc.unconnected_net` and no `erc.supply_short` naming it \u2014 and the run must report zero `erc.missing_tie`, from a tie the run actually *checked*: a `ties[]` entry `klt erc` reports as degenerate (`erc_coverage.skipped[]`, reason `degenerate_tap_declaration`, issue #2199) returns zero for a reason that has nothing to do with taps, and renders `supply_spec_incomplete` rather than a met item \u2014 the same rule that already rejects a spec declaring no `ties[]` at all. **A stream with no distinguishing implant/marker layer at all** \u2014 common for generated/full-custom analog whose implants are derived downstream, see `docs/cli/erc.md`'s #2199 section \u2014 can still declare a checked tie via `ties[].tap_boxes` (issue #2234): a caller-asserted list of tap-geometry boxes, graded under its own `erc_coverage.checked_by_assertion` classification and held to the same degenerate/falsifiability test as every other narrowing form. When a stream genuinely cannot express a tap at all, a top-level `ties_disclosure` declares that explicitly; the item still renders `supply_spec_disclosed_unexpressible` rather than a met item \u2014 a disclosure proves nothing about the tap's actual connectivity \u2014 but that reason is distinguishable from a spec that omitted `ties[]` without ever considering the question. Those are the rules this item grades, not the report's overall `status`: an antenna verdict or a floating-gate finding is a real defect, but it is not this item's subject and does not block it (#1994). IR-drop and EM (`klt power`) stay deliberately **outside** this item \u2014 see \"Power/IR-drop + EM evidence\" below. This item is the *structural* question (\"is the supply connected to what it powers\"), not the *analysis* question (\"how far does it droop, and does any segment exceed its EM limit\"). **Caveat (issue #2180)**: `erc.unconnected_net` can be a false positive for a declared supply whose real continuity in silicon runs through diffusion/well material outside the declared `stackup` \u2014 see `docs/cli/erc.md`'s \"Known false-positive: diffusion/well continuity is not modeled\" section. A grader who sees a multi-island `erc.unconnected_net` finding on a guard-ring/well-tap-strapped supply should not treat it as a confirmed power-delivery defect on its own \u2014 cross-check against an independent, device-aware LVS run first (and confirm that LVS deck's own connectivity setup does not join nets by label alone, e.g. via a bare `connect_implicit('*')` rule, before trusting a \"match\" verdict as that independent check). **Caveat (issue #2183)**: the mirror-image false positive applies to `erc.supply_short`. `klt erc` traces conductor geometry with no device recognition, so a drawn device body on a declared role \u2014 a poly resistor, a poly fuse, a MiM/MOM capacitor plate \u2014 reads as a wire. A block that deliberately spans its two supplies through such a device (a power-on-reset divider, a brown-out detector, a supply-referenced bias string) therefore reports an `erc.supply_short` that is an artifact of the declaration, not a power-delivery defect. **Declare those bodies in the spec's `devices[]` array** \u2014 see `docs/cli/erc.md`'s \"Device bodies are not wires\" section \u2014 and the item becomes gradeable for such a block. A grader seeing an `erc.supply_short` on a supply-sensing analog block should check the cited report's `provenance.devices` (empty, or missing the bodies on the conducting path) before reading the finding as a real short. **`--deck` (issue #2204) removes the need for hand-declaration for a device a curated extraction deck already knows about**: running the same supply-spec check with `--deck <name>` (e.g. `gf180mcu`/`sky130`) auto-carves out every deck-recognised `ResistorDevice`/`CapacitorDevice` body whose conducting-body layer matches a declared `stackup`/`vias` role, echoed in `provenance.devices` exactly as a hand-declared entry is (plus `source: \"deck\"`) \u2014 see `docs/cli/erc.md`'s \"Deck-driven device-marker auto-detection\". A run without `--deck`, or whose device is not yet covered by any curated deck's `resistors`/ `capacitors` tables, still needs the explicit `devices[]` declaration above; a grader should check `provenance.deck` alongside `provenance.devices` before treating a clean `erc.supply_short` read as covered by auto-detection rather than a hand-declaration that happens to be present."
       ],
-      "status": "unmet",
-      "reason": "no_evidence",
+      "status": "met",
+      "reason": null,
       "graded_by_build": true,
-      "citation": null
+      "citation": {
+        "file": "erc/osc_hd.report.json",
+        "command": null,
+        "kind": "erc",
+        "check_status": "not_checked",
+        "content_hash": "sha256:838d0a8ccde14d5162b24050e96718e14e57c8c7a6f206d72eb6ce117c3f2d5a",
+        "input_verified": true,
+        "exit_status": 0,
+        "deck_drift": {
+          "state": "current",
+          "cited_deck_content_hash": "sha256:293a797ec83ffe99843aefb706a2af006bb4a99ebb918687cc7f4ada0c7fa257",
+          "running_deck_content_hash": "sha256:293a797ec83ffe99843aefb706a2af006bb4a99ebb918687cc7f4ada0c7fa257",
+          "cited_klt_version": "0.10.9"
+        },
+        "parts": [
+          {
+            "file": "erc/osc_hd.report.json",
+            "command": null,
+            "kind": "erc",
+            "check_status": "not_checked",
+            "content_hash": "sha256:838d0a8ccde14d5162b24050e96718e14e57c8c7a6f206d72eb6ce117c3f2d5a",
+            "input_verified": true,
+            "exit_status": 0,
+            "deck_drift": {
+              "state": "current",
+              "cited_deck_content_hash": "sha256:293a797ec83ffe99843aefb706a2af006bb4a99ebb918687cc7f4ada0c7fa257",
+              "running_deck_content_hash": "sha256:293a797ec83ffe99843aefb706a2af006bb4a99ebb918687cc7f4ada0c7fa257",
+              "cited_klt_version": "0.10.9"
+            }
+          },
+          {
+            "file": "lvs/osc_hd.report.json",
+            "command": null,
+            "kind": "lvs",
+            "check_status": "match",
+            "content_hash": "sha256:0d5d8bfa9e08351a41c0d3ba25bf4b72c7406b6c78abed2ee2c7b6c8ed282cb5",
+            "input_verified": true,
+            "exit_status": 0,
+            "deck_drift": {
+              "state": "unverifiable",
+              "cited_deck_content_hash": null,
+              "running_deck_content_hash": null,
+              "cited_klt_version": "0.10.9"
+            },
+            "reference_drift": {
+              "state": "current",
+              "reference": "lvs/osc_hd.ref.spice",
+              "cited_reference_sha256": "3370fb4e3e0d24062049b6a34f40d17d1ac0228fa651dbe6ea6ea7e04ed784b0",
+              "current_reference_sha256": "3370fb4e3e0d24062049b6a34f40d17d1ac0228fa651dbe6ea6ea7e04ed784b0"
+            }
+          }
+        ],
+        "power_delivery": {
+          "partition_kind": "analog",
+          "supply_nets": [
+            "vdd",
+            "vss"
+          ],
+          "pdn": false,
+          "strap_layers": [],
+          "tapcell_master": null,
+          "power_connectivity_status": "unchecked",
+          "ties_checked_by_assertion": [],
+          "ties_checked_by_well_assertion": [
+            "erc.missing_tie:[\"psub_tap\"]"
+          ],
+          "supply_unlabelled_islands": {},
+          "substrate_continuity": {
+            "checked": true,
+            "by_assertion": false
+          }
+        }
+      },
+      "citations_graded": [
+        {
+          "citation": "erc/osc_hd.report.json",
+          "status": "met",
+          "reason": null,
+          "content_hash": "sha256:838d0a8ccde14d5162b24050e96718e14e57c8c7a6f206d72eb6ce117c3f2d5a",
+          "input_verified": true
+        },
+        {
+          "citation": "erc/osc_nmos.report.json",
+          "status": "met",
+          "reason": null,
+          "content_hash": "sha256:838d0a8ccde14d5162b24050e96718e14e57c8c7a6f206d72eb6ce117c3f2d5a",
+          "input_verified": true
+        },
+        {
+          "citation": "erc/osc_pmos.report.json",
+          "status": "met",
+          "reason": null,
+          "content_hash": "sha256:838d0a8ccde14d5162b24050e96718e14e57c8c7a6f206d72eb6ce117c3f2d5a",
+          "input_verified": true
+        },
+        {
+          "citation": "erc/osc_subth.report.json",
+          "status": "met",
+          "reason": null,
+          "content_hash": "sha256:838d0a8ccde14d5162b24050e96718e14e57c8c7a6f206d72eb6ce117c3f2d5a",
+          "input_verified": true
+        },
+        {
+          "citation": "erc/osc_wire.report.json",
+          "status": "met",
+          "reason": null,
+          "content_hash": "sha256:838d0a8ccde14d5162b24050e96718e14e57c8c7a6f206d72eb6ce117c3f2d5a",
+          "input_verified": true
+        }
+      ],
+      "citations": [
+        {
+          "file": "erc/osc_hd.report.json",
+          "command": null,
+          "kind": "erc",
+          "check_status": "not_checked",
+          "content_hash": "sha256:838d0a8ccde14d5162b24050e96718e14e57c8c7a6f206d72eb6ce117c3f2d5a",
+          "input_verified": true,
+          "exit_status": 0,
+          "deck_drift": {
+            "state": "current",
+            "cited_deck_content_hash": "sha256:293a797ec83ffe99843aefb706a2af006bb4a99ebb918687cc7f4ada0c7fa257",
+            "running_deck_content_hash": "sha256:293a797ec83ffe99843aefb706a2af006bb4a99ebb918687cc7f4ada0c7fa257",
+            "cited_klt_version": "0.10.9"
+          },
+          "parts": [
+            {
+              "file": "erc/osc_hd.report.json",
+              "command": null,
+              "kind": "erc",
+              "check_status": "not_checked",
+              "content_hash": "sha256:838d0a8ccde14d5162b24050e96718e14e57c8c7a6f206d72eb6ce117c3f2d5a",
+              "input_verified": true,
+              "exit_status": 0,
+              "deck_drift": {
+                "state": "current",
+                "cited_deck_content_hash": "sha256:293a797ec83ffe99843aefb706a2af006bb4a99ebb918687cc7f4ada0c7fa257",
+                "running_deck_content_hash": "sha256:293a797ec83ffe99843aefb706a2af006bb4a99ebb918687cc7f4ada0c7fa257",
+                "cited_klt_version": "0.10.9"
+              }
+            },
+            {
+              "file": "lvs/osc_hd.report.json",
+              "command": null,
+              "kind": "lvs",
+              "check_status": "match",
+              "content_hash": "sha256:0d5d8bfa9e08351a41c0d3ba25bf4b72c7406b6c78abed2ee2c7b6c8ed282cb5",
+              "input_verified": true,
+              "exit_status": 0,
+              "deck_drift": {
+                "state": "unverifiable",
+                "cited_deck_content_hash": null,
+                "running_deck_content_hash": null,
+                "cited_klt_version": "0.10.9"
+              },
+              "reference_drift": {
+                "state": "current",
+                "reference": "lvs/osc_hd.ref.spice",
+                "cited_reference_sha256": "3370fb4e3e0d24062049b6a34f40d17d1ac0228fa651dbe6ea6ea7e04ed784b0",
+                "current_reference_sha256": "3370fb4e3e0d24062049b6a34f40d17d1ac0228fa651dbe6ea6ea7e04ed784b0"
+              }
+            }
+          ],
+          "power_delivery": {
+            "partition_kind": "analog",
+            "supply_nets": [
+              "vdd",
+              "vss"
+            ],
+            "pdn": false,
+            "strap_layers": [],
+            "tapcell_master": null,
+            "power_connectivity_status": "unchecked",
+            "ties_checked_by_assertion": [],
+            "ties_checked_by_well_assertion": [
+              "erc.missing_tie:[\"psub_tap\"]"
+            ],
+            "supply_unlabelled_islands": {},
+            "substrate_continuity": {
+              "checked": true,
+              "by_assertion": false
+            }
+          }
+        },
+        {
+          "file": "erc/osc_nmos.report.json",
+          "command": null,
+          "kind": "erc",
+          "check_status": "not_checked",
+          "content_hash": "sha256:838d0a8ccde14d5162b24050e96718e14e57c8c7a6f206d72eb6ce117c3f2d5a",
+          "input_verified": true,
+          "exit_status": 0,
+          "deck_drift": {
+            "state": "current",
+            "cited_deck_content_hash": "sha256:293a797ec83ffe99843aefb706a2af006bb4a99ebb918687cc7f4ada0c7fa257",
+            "running_deck_content_hash": "sha256:293a797ec83ffe99843aefb706a2af006bb4a99ebb918687cc7f4ada0c7fa257",
+            "cited_klt_version": "0.10.9"
+          },
+          "parts": [
+            {
+              "file": "erc/osc_nmos.report.json",
+              "command": null,
+              "kind": "erc",
+              "check_status": "not_checked",
+              "content_hash": "sha256:838d0a8ccde14d5162b24050e96718e14e57c8c7a6f206d72eb6ce117c3f2d5a",
+              "input_verified": true,
+              "exit_status": 0,
+              "deck_drift": {
+                "state": "current",
+                "cited_deck_content_hash": "sha256:293a797ec83ffe99843aefb706a2af006bb4a99ebb918687cc7f4ada0c7fa257",
+                "running_deck_content_hash": "sha256:293a797ec83ffe99843aefb706a2af006bb4a99ebb918687cc7f4ada0c7fa257",
+                "cited_klt_version": "0.10.9"
+              }
+            },
+            {
+              "file": "lvs/osc_nmos.report.json",
+              "command": null,
+              "kind": "lvs",
+              "check_status": "match",
+              "content_hash": "sha256:ecc52c90ac8698b4e4df7957d27153fd1a9ac17d1f1c38f7a1804d715cf2b54d",
+              "input_verified": true,
+              "exit_status": 0,
+              "deck_drift": {
+                "state": "unverifiable",
+                "cited_deck_content_hash": null,
+                "running_deck_content_hash": null,
+                "cited_klt_version": "0.10.9"
+              },
+              "reference_drift": {
+                "state": "current",
+                "reference": "design/osc_bank/osc_nmos.spice",
+                "cited_reference_sha256": "d6038257bee7a1b09a8b6d6fbf2e24d43d8d62afcc31d3ac33eaf94de50cdb5c",
+                "current_reference_sha256": "d6038257bee7a1b09a8b6d6fbf2e24d43d8d62afcc31d3ac33eaf94de50cdb5c"
+              }
+            }
+          ],
+          "power_delivery": {
+            "partition_kind": "analog",
+            "supply_nets": [
+              "vdd",
+              "vss"
+            ],
+            "pdn": false,
+            "strap_layers": [],
+            "tapcell_master": null,
+            "power_connectivity_status": "unchecked",
+            "ties_checked_by_assertion": [],
+            "ties_checked_by_well_assertion": [
+              "erc.missing_tie:[\"psub_tap\"]"
+            ],
+            "supply_unlabelled_islands": {},
+            "substrate_continuity": {
+              "checked": true,
+              "by_assertion": false
+            }
+          }
+        },
+        {
+          "file": "erc/osc_pmos.report.json",
+          "command": null,
+          "kind": "erc",
+          "check_status": "not_checked",
+          "content_hash": "sha256:838d0a8ccde14d5162b24050e96718e14e57c8c7a6f206d72eb6ce117c3f2d5a",
+          "input_verified": true,
+          "exit_status": 0,
+          "deck_drift": {
+            "state": "current",
+            "cited_deck_content_hash": "sha256:293a797ec83ffe99843aefb706a2af006bb4a99ebb918687cc7f4ada0c7fa257",
+            "running_deck_content_hash": "sha256:293a797ec83ffe99843aefb706a2af006bb4a99ebb918687cc7f4ada0c7fa257",
+            "cited_klt_version": "0.10.9"
+          },
+          "parts": [
+            {
+              "file": "erc/osc_pmos.report.json",
+              "command": null,
+              "kind": "erc",
+              "check_status": "not_checked",
+              "content_hash": "sha256:838d0a8ccde14d5162b24050e96718e14e57c8c7a6f206d72eb6ce117c3f2d5a",
+              "input_verified": true,
+              "exit_status": 0,
+              "deck_drift": {
+                "state": "current",
+                "cited_deck_content_hash": "sha256:293a797ec83ffe99843aefb706a2af006bb4a99ebb918687cc7f4ada0c7fa257",
+                "running_deck_content_hash": "sha256:293a797ec83ffe99843aefb706a2af006bb4a99ebb918687cc7f4ada0c7fa257",
+                "cited_klt_version": "0.10.9"
+              }
+            },
+            {
+              "file": "lvs/osc_pmos.report.json",
+              "command": null,
+              "kind": "lvs",
+              "check_status": "match",
+              "content_hash": "sha256:5a0916370d883ac61da6fcc975f34a3b1f6a5cb0102f48d0a9658ead10f50d45",
+              "input_verified": true,
+              "exit_status": 0,
+              "deck_drift": {
+                "state": "unverifiable",
+                "cited_deck_content_hash": null,
+                "running_deck_content_hash": null,
+                "cited_klt_version": "0.10.9"
+              },
+              "reference_drift": {
+                "state": "current",
+                "reference": "design/osc_bank/osc_pmos.spice",
+                "cited_reference_sha256": "4cc0534e39453b40ed75b60bcb4a2877fde699fcd4bc0919cefa02915f75f619",
+                "current_reference_sha256": "4cc0534e39453b40ed75b60bcb4a2877fde699fcd4bc0919cefa02915f75f619"
+              }
+            }
+          ],
+          "power_delivery": {
+            "partition_kind": "analog",
+            "supply_nets": [
+              "vdd",
+              "vss"
+            ],
+            "pdn": false,
+            "strap_layers": [],
+            "tapcell_master": null,
+            "power_connectivity_status": "unchecked",
+            "ties_checked_by_assertion": [],
+            "ties_checked_by_well_assertion": [
+              "erc.missing_tie:[\"psub_tap\"]"
+            ],
+            "supply_unlabelled_islands": {},
+            "substrate_continuity": {
+              "checked": true,
+              "by_assertion": false
+            }
+          }
+        },
+        {
+          "file": "erc/osc_subth.report.json",
+          "command": null,
+          "kind": "erc",
+          "check_status": "not_checked",
+          "content_hash": "sha256:838d0a8ccde14d5162b24050e96718e14e57c8c7a6f206d72eb6ce117c3f2d5a",
+          "input_verified": true,
+          "exit_status": 0,
+          "deck_drift": {
+            "state": "current",
+            "cited_deck_content_hash": "sha256:293a797ec83ffe99843aefb706a2af006bb4a99ebb918687cc7f4ada0c7fa257",
+            "running_deck_content_hash": "sha256:293a797ec83ffe99843aefb706a2af006bb4a99ebb918687cc7f4ada0c7fa257",
+            "cited_klt_version": "0.10.9"
+          },
+          "parts": [
+            {
+              "file": "erc/osc_subth.report.json",
+              "command": null,
+              "kind": "erc",
+              "check_status": "not_checked",
+              "content_hash": "sha256:838d0a8ccde14d5162b24050e96718e14e57c8c7a6f206d72eb6ce117c3f2d5a",
+              "input_verified": true,
+              "exit_status": 0,
+              "deck_drift": {
+                "state": "current",
+                "cited_deck_content_hash": "sha256:293a797ec83ffe99843aefb706a2af006bb4a99ebb918687cc7f4ada0c7fa257",
+                "running_deck_content_hash": "sha256:293a797ec83ffe99843aefb706a2af006bb4a99ebb918687cc7f4ada0c7fa257",
+                "cited_klt_version": "0.10.9"
+              }
+            },
+            {
+              "file": "lvs/osc_subth.item1.report.json",
+              "command": null,
+              "kind": "lvs",
+              "check_status": "match",
+              "content_hash": "sha256:6c34b327e09906cdc66410b7c3e66e582cf700769e150b89f975b9ec245ea7a3",
+              "input_verified": true,
+              "exit_status": 0,
+              "deck_drift": {
+                "state": "current",
+                "cited_deck_content_hash": "sha256:293a797ec83ffe99843aefb706a2af006bb4a99ebb918687cc7f4ada0c7fa257",
+                "running_deck_content_hash": "sha256:293a797ec83ffe99843aefb706a2af006bb4a99ebb918687cc7f4ada0c7fa257",
+                "cited_klt_version": "0.10.9"
+              },
+              "reference_drift": {
+                "state": "current",
+                "reference": "design/osc_bank/osc_subth.spice",
+                "cited_reference_sha256": "b26767202fb2594d0055db35b12b1b51c1a86168d2462b1366ddb5bdbe04c00e",
+                "current_reference_sha256": "b26767202fb2594d0055db35b12b1b51c1a86168d2462b1366ddb5bdbe04c00e"
+              }
+            }
+          ],
+          "power_delivery": {
+            "partition_kind": "analog",
+            "supply_nets": [
+              "vdd",
+              "vss"
+            ],
+            "pdn": false,
+            "strap_layers": [],
+            "tapcell_master": null,
+            "power_connectivity_status": "unchecked",
+            "ties_checked_by_assertion": [],
+            "ties_checked_by_well_assertion": [
+              "erc.missing_tie:[\"psub_tap\"]"
+            ],
+            "supply_unlabelled_islands": {},
+            "substrate_continuity": {
+              "checked": true,
+              "by_assertion": false
+            }
+          }
+        },
+        {
+          "file": "erc/osc_wire.report.json",
+          "command": null,
+          "kind": "erc",
+          "check_status": "not_checked",
+          "content_hash": "sha256:838d0a8ccde14d5162b24050e96718e14e57c8c7a6f206d72eb6ce117c3f2d5a",
+          "input_verified": true,
+          "exit_status": 0,
+          "deck_drift": {
+            "state": "current",
+            "cited_deck_content_hash": "sha256:293a797ec83ffe99843aefb706a2af006bb4a99ebb918687cc7f4ada0c7fa257",
+            "running_deck_content_hash": "sha256:293a797ec83ffe99843aefb706a2af006bb4a99ebb918687cc7f4ada0c7fa257",
+            "cited_klt_version": "0.10.9"
+          },
+          "parts": [
+            {
+              "file": "erc/osc_wire.report.json",
+              "command": null,
+              "kind": "erc",
+              "check_status": "not_checked",
+              "content_hash": "sha256:838d0a8ccde14d5162b24050e96718e14e57c8c7a6f206d72eb6ce117c3f2d5a",
+              "input_verified": true,
+              "exit_status": 0,
+              "deck_drift": {
+                "state": "current",
+                "cited_deck_content_hash": "sha256:293a797ec83ffe99843aefb706a2af006bb4a99ebb918687cc7f4ada0c7fa257",
+                "running_deck_content_hash": "sha256:293a797ec83ffe99843aefb706a2af006bb4a99ebb918687cc7f4ada0c7fa257",
+                "cited_klt_version": "0.10.9"
+              }
+            },
+            {
+              "file": "lvs/osc_wire.item1.report.json",
+              "command": null,
+              "kind": "lvs",
+              "check_status": "match",
+              "content_hash": "sha256:628718b26266b46af7385f6469747fcca8ac8278d1349722ac906384937ec86c",
+              "input_verified": true,
+              "exit_status": 0,
+              "deck_drift": {
+                "state": "current",
+                "cited_deck_content_hash": "sha256:293a797ec83ffe99843aefb706a2af006bb4a99ebb918687cc7f4ada0c7fa257",
+                "running_deck_content_hash": "sha256:293a797ec83ffe99843aefb706a2af006bb4a99ebb918687cc7f4ada0c7fa257",
+                "cited_klt_version": "0.10.9"
+              },
+              "reference_drift": {
+                "state": "current",
+                "reference": "design/osc_bank/osc_wire.spice",
+                "cited_reference_sha256": "11ed4cb7fb1aac224dd0f10bc39b575ee6dec0921ba2e95c90948a27db1ed4a8",
+                "current_reference_sha256": "11ed4cb7fb1aac224dd0f10bc39b575ee6dec0921ba2e95c90948a27db1ed4a8"
+              }
+            }
+          ],
+          "power_delivery": {
+            "partition_kind": "analog",
+            "supply_nets": [
+              "vdd",
+              "vss"
+            ],
+            "pdn": false,
+            "strap_layers": [],
+            "tapcell_master": null,
+            "power_connectivity_status": "unchecked",
+            "ties_checked_by_assertion": [],
+            "ties_checked_by_well_assertion": [
+              "erc.missing_tie:[\"psub_tap\"]"
+            ],
+            "supply_unlabelled_islands": {},
+            "substrate_continuity": {
+              "checked": true,
+              "by_assertion": false
+            }
+          }
+        }
+      ],
+      "members_covered": 5,
+      "members_total": 5
     },
     {
       "tier": "T1",
