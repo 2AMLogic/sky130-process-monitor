@@ -11,7 +11,11 @@ role. Newest first.
 
 ### 2026-12-22
 
+- **PR #447**: feat: verify oscillator bank LVS against all five item-1 schematics
+- **PR #446**: feat(sim/pex): record the 2026-12-22 current-layout PEX frequency run
+- **PR #445**: chore(loom): resync installed Loom to v0.20.165
 - **PR #443**: chore(loom): resync installed Loom to v0.20.164
+- **Issue #26** (closed): T1 item 4 (LVS clean): klt lvs for the oscillator bank (vs schematics) and the readout (vs gate-level netlist)
 
 ### 2026-12-21
 
