@@ -9,14 +9,15 @@ checklist: the `klt signoff` input and its committed output.
   `mixed-signal`; `partition_boundary` states the intended analog/digital
   split as the top-level README describes it today (the grader reports it and
   does not grade it; the target spec is ratified — decision 0001, 2026-10-17 —
-  and the split mirrors that README). Its `evidence` block cites nineteen
-  keys today. Most are single-envelope citations; three are lists and
+  and the split mirrors that README). Its `evidence` block cites twenty
+  keys today. Most are single-envelope citations; four are lists and
   one is a `not_applicable` block, marked as such:
 
   | keys | evidence directory | form |
   |------|--------------------|------|
   | `1.analog`, `1.digital`, `2.analog`, `2.digital`, `5.analog`, `9.analog`, `9.digital`, `10` | `evidence/` | one `klt signoff --attest` envelope each |
   | `3.analog`, `3.digital` | `drc/` | DRC report each |
+  | `4.analog` | `lvs/` | Five reports against the item-1 schematics. Each citation pins the extracted netlist hash and grades `met`. CI re-extracts each netlist from the bank GDS. |
   | `4.digital` | `lvs/` | LVS report |
   | `5.digital` | `sta/`, `verification/readout/` | **list** — STA report plus pre-layout functional report |
   | `6.analog` | `sim/solve/mc/` | Monte-Carlo yield report — `yield-sized-bank-topup-2026-12-06.json`, graded with `klt yield` 0.9.1 from the seed-paired row-2 ss/sf top-up (#31) |
@@ -26,8 +27,7 @@ checklist: the `klt signoff` input and its committed output.
   | `8.analog`, `8.digital` | `evidence/` | one hand-assembled `generic` envelope each (no klt aggregation verb, klayout-tools#309), grading `check_failed` today |
   | `11.digital` | `erc/`, `lvs/`, `layout/readout/` | **list** — ERC, LVS and layout reports |
 
-  Two rows remain uncited, matching the record's `no_evidence` rows:
-  `4.analog` (#26) and `11.analog` (#33; the five per-oscillator ERC reports are
+  One row remains uncited, `11.analog` (#33). The five per-oscillator ERC reports are
   committed in `erc/osc_*.report.json` under #276, with manifest citation
   deferred because the released grader has no multi-member item-11 citation
   shape: `klt signoff` resolves only one ERC report per key — last-wins in a
@@ -35,7 +35,7 @@ checklist: the `klt signoff` input and its committed output.
   clean trailing cell mask the `osc_hd` finding #292, and no single per-cell
   report covers the whole bank; `erc/README.md` § "What is not claimed" has the
   dated probe, which shows the constraint holds on released `klayout-tools` 0.9.2
-  too, so it is not a property of the `0.9.1` pin).
+  too, so it is not a property of the `0.9.1` pin.
   The bare key `"10"` covers both the analog and digital partitions. The
   per-item sections below (`## Item 10 attestation`, `## Item 1 attestations`,
   `## Item 2 attestations`, `## Item 3 (DRC)`, `## Item 5 (digital)`,
@@ -48,16 +48,16 @@ checklist: the `klt signoff` input and its committed output.
   repo's `LICENSE` does not relicense the vendored copy. When upstream moves,
   re-vendor and regenerate the record in the same PR.
 - **`sky130-process-monitor.signoff.json`** — the **verdict of record**,
-  graded with `klayout-tools==0.10.0`. Today 15 of the 22 T1 rows read `met`
-  (items 1, 2, 3, 7, 9 and 10 on both partitions, plus 4.digital, 5.digital and
+  graded with `klayout-tools==0.10.9`. Today 16 of the 22 T1 rows read `met`
+  (items 1, 2, 3, 4, 7, 9 and 10 on both partitions, plus 5.digital and
   11.digital; `7.analog` closes on the five `klt pex` citations under
   [decision 0006](../spec/decisions/0006-item7-cold-cells.md), establishing post-layout
   re-simulation coverage across the 45-cell box while the oscillator and solve
   performance failures remain recorded under `5.analog` and `8.analog`); 6.digital
   reads `not_applicable`; 5.analog, 6.analog and item 8 on both partitions read
-  `unmet` / `check_failed` (their cited envelopes grade, and fail their targets); and 4.analog and
-  11.analog read `unmet` / `no_evidence` (the five per-oscillator ERC reports for 11.analog are
-  committed under `erc/osc_*.report.json`, #276, with manifest citation deferred pending #26/#33
+  `unmet` / `check_failed` (their cited envelopes grade, and fail their targets); and
+  11.analog reads `unmet` / `no_evidence` (the five per-oscillator ERC reports for 11.analog are
+  committed under `erc/osc_*.report.json`, #276, with manifest citation deferred pending #33
   and #292, since the released grader resolves only one ERC report per evidence key — it has no
   multi-member item-11 citation shape, 2AMLogic/klayout-tools#5597).
   The T2-T4 tier rows read `unmet` / `tier_not_supported` (the grader does
@@ -75,7 +75,7 @@ checklist: the `klt signoff` input and its committed output.
 ## Regenerate
 
 ```console
-uvx --from "klayout-tools==0.10.0" klt signoff \
+uvx --from "klayout-tools==0.10.9" klt signoff \
     --manifest manifests/sky130-process-monitor.json \
     --tiers-doc manifests/design-evidence-tiers.md \
     --format json > manifests/sky130-process-monitor.signoff.json
@@ -133,7 +133,7 @@ without writing a verdict change, in the rarer case that the signoff record
 has to move too. The raw command it wraps is:
 
 ```console
-uvx --from "klayout-tools==0.10.0" klt signoff --attest 10 \
+uvx --from "klayout-tools==0.10.9" klt signoff --attest 10 \
     --inventory attest/item10.json -o evidence/item10.json
 ```
 

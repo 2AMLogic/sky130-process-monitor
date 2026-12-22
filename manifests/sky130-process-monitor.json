@@ -26,6 +26,28 @@
    "file": "evidence/item2_digital.json",
    "content_hash": "sha256:d590c9ea2cceef8e27a53d59848ab9e8e2ca7b6aa7b0cdc95c46ba5f4306f95e"
   },
+  "4.analog": [
+   {
+    "file": "lvs/osc_hd.report.json",
+    "content_hash": "sha256:0d5d8bfa9e08351a41c0d3ba25bf4b72c7406b6c78abed2ee2c7b6c8ed282cb5"
+   },
+   {
+    "file": "lvs/osc_nmos.report.json",
+    "content_hash": "sha256:ecc52c90ac8698b4e4df7957d27153fd1a9ac17d1f1c38f7a1804d715cf2b54d"
+   },
+   {
+    "file": "lvs/osc_pmos.report.json",
+    "content_hash": "sha256:5a0916370d883ac61da6fcc975f34a3b1f6a5cb0102f48d0a9658ead10f50d45"
+   },
+   {
+    "file": "lvs/osc_subth.item1.report.json",
+    "content_hash": "sha256:6c34b327e09906cdc66410b7c3e66e582cf700769e150b89f975b9ec245ea7a3"
+   },
+   {
+    "file": "lvs/osc_wire.item1.report.json",
+    "content_hash": "sha256:628718b26266b46af7385f6469747fcca8ac8278d1349722ac906384937ec86c"
+   }
+  ],
   "4.digital": {
    "file": "lvs/readout.report.json",
    "content_hash": "sha256:0a7fa49016cf3dd025c39492a7b46af14e0c4f3f241709826fc3a411d9d0bc78"

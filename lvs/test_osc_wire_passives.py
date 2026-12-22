@@ -1,9 +1,8 @@
 """Topology of the extracted osc_wire wire passives against the item-1 netlist (issue #26).
 
 The committed lvs/osc_wire.layout.spice is `klt extract`'s netlist of the committed stream and
-lvs/osc_wire.extract.json is that run's report. `klt lvs` cannot yet compare the netlist with
-design/osc_bank/osc_wire.spice (lvs/README.md, "Wire passives drawn"), so this suite checks directly
-what the first item-4 increment claims:
+lvs/osc_wire.extract.json binds those bytes to the stream. The item-1 LVS report compares the
+extract to design/osc_bank/osc_wire.spice. These tests check the coverage of that comparison:
   * the report is bound to the committed bytes: it names the stream's and the netlist's sha256, and
     counts 31 res_generic_m1 and 31 sky130_fd_pr__model__cap_mim next to the schematic's MOSFETs;
   * the netlist carries one two-terminal res_generic_m1 and one MiM capacitor per schematic wire
@@ -14,6 +13,7 @@ what the first item-4 increment claims:
   * the R/C/MOS topology of the extract is isomorphic to the item-1 netlist with the four pins as
     seeds, so every load sits on the node its resistor drives (the next stage's gate, `out` for the
     last one) and every wire resistor joins the driving drain to it.
+  * only capacitor C uses the declared 0.8 % tolerance, once for each drawn load.
 Nets are matched by partition refinement -- no net names, because the extractor's anonymous $N
 numbering is not stable across environments. MOSFET geometry and the capacitor's model value are not
 compared here: that is `klt lvs`' job (#26). Run: python3 -I lvs/test_osc_wire_passives.py
@@ -46,6 +46,17 @@ def load(name, rel):
 def sha256(path):
     with open(path, "rb") as f:
         return hashlib.sha256(f.read()).hexdigest()
+
+
+def capacitor_values(path):
+    """Map each SPICE capacitor instance name (without C) to its value in farads."""
+    values = {}
+    with open(path) as f:
+        for line in f:
+            if line.startswith("C"):
+                name, _, _, value, *_ = line.split()
+                values[name[1:]] = float(value[:-1]) * 1e-15 if value.endswith("f") else float(value)
+    return values
 
 
 def wire():
@@ -184,6 +195,31 @@ class ExtractedPassives(unittest.TestCase):
         for _, p, _ in self.of_kind(self.ext, "C"):
             value = float(p.split()[0])
             self.assertAlmostEqual(value / deck_law, 1.0, places=6, msg="load %s F is not a %s um plate" % (value, side))
+
+    def test_item1_lvs_tolerance_is_used_only_for_the_drawn_loads(self):
+        with open(os.path.join(HERE, "osc_wire.item1.report.json")) as f:
+            report = json.load(f)
+        self.assertEqual(report["status"], "match")
+        self.assertEqual(report["error_count"], 0)
+        self.assertEqual(report["counts"]["devices"]["matched"], len(self.sch))
+        self.assertEqual(report["environment"]["layout_sha256"], sha256(EXTRACT))
+        self.assertEqual(report["environment"]["reference_sha256"], sha256(SCHEMATIC))
+        self.assertEqual(report["options"]["device_class_pairs"], {CAP_CLASS: "CAP"})
+        self.assertEqual(report["options"]["parameter_tolerance"], 0.008)
+
+        # SPICE device names in the report omit the leading C and escape the layout '$'.
+        drawn = capacitor_values(EXTRACT)
+        targets = capacitor_values(SCHEMATIC)
+        tolerated = [m for m in report["mismatches"] if m["category"] == "device.parameter_tolerated"]
+        self.assertEqual(len(tolerated), self.n_pairs)
+        self.assertCountEqual([m["device"]["layout"].lstrip("\\") for m in tolerated], drawn.keys())
+        self.assertCountEqual([m["device"]["reference"] for m in tolerated], targets.keys())
+        for m in tolerated:
+            device, prop = m["device"], m["property"]
+            self.assertEqual((device["class"], prop["name"]), (CAP_CLASS, "c"))
+            self.assertAlmostEqual(prop["layout"] / drawn[device["layout"].lstrip("\\")], 1.0)
+            self.assertAlmostEqual(prop["reference"] / targets[device["reference"]], 1.0)
+            self.assertLessEqual(m["details"]["relative_delta"], 0.008)
 
     def test_terminals(self):
         for kind, _, nets in self.ext:

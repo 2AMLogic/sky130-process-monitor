@@ -8,7 +8,7 @@ tracked in #5 — against the ratified target spec ([`spec/target-spec.md`](spec
 [decision 0001](spec/decisions/0001-ratify-target-spec.md)). A failing result is recorded as the
 result; the spec is not relaxed to make a row pass.
 
-**Status as of 2026-12-21, `main` @ `ebc9e3a`.** Every result named here is *simulated*; nothing is
+**Status as of 2026-12-22.** Every result named here is *simulated*; nothing is
 measured. This file states direction and order. The per-row verdict of record is
 [`manifests/sky130-process-monitor.signoff.json`](manifests/sky130-process-monitor.signoff.json); the
 label-driven queue is [`WORK_PLAN.md`](WORK_PLAN.md); history is [`WORK_LOG.md`](WORK_LOG.md). Tracker
@@ -16,17 +16,17 @@ of the gap to T1: #5.
 
 ## Where it stands
 
-`klt signoff` (`klayout-tools==0.10.0`, the CI pin) grades 15 of the 22 T1 rows `met`, one
-`not_applicable`, and six `unmet`. The former roadmap baseline (`a75f76e`) had 13 rows `met`.
+`klt signoff` (`klayout-tools==0.10.9`, the CI pin) grades 16 of the 22 T1 rows `met`, one
+`not_applicable`, and five `unmet`. The former roadmap baseline (`a75f76e`) had 13 rows `met`.
 Digital power delivery (`11.digital`) brought the count to 14 on November 14 (PR #186, `4f35fbc`).
-On November 23, decision 0006 accepted the cold-cell supplements for `7.analog`, bringing the count to 15.
+On November 23, decision 0006 accepted the cold-cell supplements for `7.analog`, bringing the count to 15. The five oscillator LVS matches (#26) brought it to 16.
 
 | T1 item | Analog (oscillator bank) | Digital (readout) |
 |---|---|---|
 | 1 Design sources | met | met |
 | 2 Layout | met | met |
 | 3 DRC clean | met (curated deck; see below) | met |
-| 4 LVS clean | **unmet**, `no_evidence` (#26) | met |
+| 4 LVS clean | met (five item-1 reports, #26) | met |
 | 5 Corner verification | **unmet**, `check_failed` (#277) | met |
 | 6 Monte Carlo | **unmet**, `check_failed` (no open issue; #31 closed) | not applicable |
 | 7 Post-layout | met ([decision 0006](spec/decisions/0006-item7-cold-cells.md)) | met |
@@ -35,15 +35,12 @@ On November 23, decision 0006 accepted the cold-cell supplements for `7.analog`,
 | 10 Repo hygiene | met | met |
 | 11 Power delivery | **unmet**, `no_evidence` (#33, #292) | met |
 
+All five oscillators match their item-1 schematics. The `osc_wire` report uses a 0.8% tolerance
+on the 31 MiM loads. The `osc_subth` divider pairs by connectivity, with geometry checked separately
+against its 300 kΩ / 1.5 MΩ design. [LVS run record](lvs/README.md)
+
 What sits behind the unmet rows, each from a committed record:
 
-- **LVS, analog (4).** The operator ruled that the missing devices be drawn and the item-1 netlists left
-  unchanged (#26). Both are now drawn: the `osc_subth` bias divider and the 31 wire resistors and 31 MiM
-  shunt loads of `osc_wire`. `osc_hd`, `osc_nmos` and `osc_pmos` match their item-1 netlists.
-  On 0.10.0, `klt lvs` compared `osc_subth` against its original item-1 netlist and reported
-  `mismatch`. It matched 46 of 48 devices and reported six property errors on the two divider
-  resistors. For `osc_wire`, the pinned reader stops at the model-only resistor cards before comparison.
-  See the [`osc_subth` diagnostic](lvs/osc_subth.item1.report.json) and the [LVS run record](lvs/README.md).
 - **Spec rows fail at schematic level (5, 8).** The record on `main` grades rows 1, 3 and 4 and the
   row-2 five-corner target FAIL; only the row-2 slow/fast fallback passes
   ([`sim/solve/records/2026-11-05-rows1-4.md`](sim/solve/records/2026-11-05-rows1-4.md)), with 7 of the
@@ -77,9 +74,8 @@ What sits behind the unmet rows, each from a committed record:
   ([`RECORD-2026-12-06-item6-ss-sf-topup.md`](sim/solve/mc/RECORD-2026-12-06-item6-ss-sf-topup.md)). The
   ruling on #31 funded ss/sf only; #31 is closed and the row stays `unmet`.
 - **Power delivery, analog (11).** Per-oscillator ERC reports are committed (`erc/osc_*.report.json`,
-  #276) with one recorded finding on `osc_hd` (#292); the manifest citation is deferred — the released
-  grader has no multi-member item-11 citation shape (2AMLogic/klayout-tools#5597) — and the row also
-  needs item 4's LVS ([`erc/README.md`](erc/README.md)).
+  #276) with one recorded finding on `osc_hd` (#292). The earlier grader accepted only one ERC
+  report per item-11 key (2AMLogic/klayout-tools#5597). [ERC run record](erc/README.md)
 - **DRC is a curated-deck result.** The PDK-native deck reports 566 violations (`ct.4` ×220, `li.5`
   ×346) on the analog stream, all in the hand-drawn transistor cells ([`drc/README.md`](drc/README.md);
   tool gap 2AMLogic/klayout-tools#5233).
@@ -108,13 +104,8 @@ is stale against the graded record and is itself a `loom:important` item. For wh
 
 ## Next
 
-- **Close 4.analog** (#26, `loom:very-important`). For `osc_subth`, rerun the item-1 diagnostic on a
-  pin with 2AMLogic/klayout-tools#9361 and check that the six resistor-property errors clear.
-  2AMLogic/klayout-tools#9362 tracks replay of the diagnostic. For `osc_wire`, use a pin that reads
-  the resistor cards (2AMLogic/klayout-tools#9300) and compares the extracted MiM loads with the ideal
-  capacitors (2AMLogic/klayout-tools#9361). Cite all five item-1 reports once every cell matches.
-- **11.analog** (#33), after 4.analog is met and the `osc_hd` `missing_tie` finding is closed by a re-run
-  on a tool release that carries the complement-well fix (#292).
+- **11.analog** (#33). Re-run the `osc_hd` ERC finding with the complement-well fix (#292) and
+  verify how the pinned grader handles the five per-oscillator reports.
 - **Native-deck DRC on the analog stream.** Rework the generator's li1 / licon geometry. *Done when*
   `klt drc --engine klayout` reports no `ct.4` / `li.5` on `osc_bank` and DRC, LVS and the item-2
   attestation are re-run. No issue yet.
@@ -140,10 +131,6 @@ is stale against the graded record and is itself a `loom:important` item. For wh
 
 ## Blocked and waiting
 
-- **#26, #292, and through them #33 — the `klayout-tools` pin.** The fixes both issues wait for are in
-  tool releases after 0.10.0, and this repo pins 0.10.0. A pin bump edits `.github/workflows/signoff.yml`,
-  an item-10 file, so it carries `attest/regen-item10.sh`; whether a post-0.10.0 pin installs in CI is
-  unverified (2AMLogic/klayout-tools#6897, per the 2026-12-21 re-check on #26). No issue owns the bump.
 - **#277 and #278** — pull requests #297 and #299 are held for the operator; #318 waits on #297.
   **#282** — four oscillators recorded on 2026-12-22; `osc_subth` still waits on batch-fleet
   capacity and the extracted `osc_wire` leg on klayout-tools#10380.
@@ -164,14 +151,12 @@ is stale against the graded record and is itself a `loom:important` item. For wh
 
 ## Open direction questions
 
-1. Should the `klayout-tools` pin move past 0.10.0 now, and to which release? #26, #292 and #33 all wait
-   on it and no issue owns the bump.
-2. PRs #297 and #299 opened on 2026-11-21 and received `loom:operator` on 2026-11-23. Should they
+1. PRs #297 and #299 opened on 2026-11-21 and received `loom:operator` on 2026-11-23. Should they
    merge, go back for changes, or close? (#299 also adds a proposed decision numbered 0004, which
    `main` has since used for the active-power proposal.)
-3. Decisions 0002 and 0003 gate the failing estimate rows and the `osc_hd` readout change: what margin
+2. Decisions 0002 and 0003 gate the failing estimate rows and the `osc_hd` readout change: what margin
    threshold is ratified, and which decision-0003 option is taken?
-4. With #31 closed and row 2 tt, fs and row 3 `insufficient`, is `6.analog` accepted as `unmet` at T1, or
+3. With #31 closed and row 2 tt, fs and row 3 `insufficient`, is `6.analog` accepted as `unmet` at T1, or
    is a further Monte Carlo spend intended? No open issue owns the row.
-5. Should the native-deck DRC rework (566 `ct.4` / `li.5` violations) be filed as an issue now, or does
+4. Should the native-deck DRC rework (566 `ct.4` / `li.5` violations) be filed as an issue now, or does
    it wait for the bank-sufficiency question, which may change the generator anyway?

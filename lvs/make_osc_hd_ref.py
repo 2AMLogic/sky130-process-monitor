@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Write lvs/osc_hd.ref.spice: design/osc_bank/osc_hd.spice plus the transistor-level
+"""Write lvs/osc_hd.ref.spice: include design/osc_bank/osc_hd.spice and append the transistor-level
 `.subckt` bodies of the PDK cells it instantiates, copied verbatim from the PDK cell SPICE
 named in sim/pdk.json. `osc_hd.spice` calls the cells by name; the layout is extracted at
 transistor level, so the reference needs their bodies for a device-level compare."""
@@ -10,7 +10,8 @@ root = os.path.expanduser(os.environ.get(pj["root_override_env"], pj["default_ro
 lib = open(os.path.join(root, pj["cell_spice"])).read()
 src = open(os.path.join(REPO, "design/osc_bank/osc_hd.spice")).read()
 need = sorted(set(re.findall(r"\b(sky130_fd_sc_hd__\w+)\s*$", src, re.M)))
-out = [src.rstrip("\n"), ""]
+out = ["* Item-1 oscillator and its transistor-level PDK cell definitions.",
+       '.include "../design/osc_bank/osc_hd.spice"', ""]
 for cell in need:
     m = re.search(r"^\.subckt %s\b.*?^\.ends\b[^\n]*\n" % cell, lib, re.M | re.S | re.I)
     if not m:

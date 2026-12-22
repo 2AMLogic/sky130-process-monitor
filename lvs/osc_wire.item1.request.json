@@ -11,5 +11,9 @@
     "top": "osc_wire",
     "form": "subckt-call",
     "deck": "sky130"
+  },
+  "options": {
+    "device_class_pairs": {"sky130_fd_pr__model__cap_mim": "CAP"},
+    "parameter_tolerance": 0.008
   }
 }

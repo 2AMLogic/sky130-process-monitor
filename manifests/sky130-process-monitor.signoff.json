@@ -9,22 +9,22 @@
   "tier": null,
   "t1_item_count": 22,
   "build_t1_item_count": 22,
-  "t1_met_count": 15,
+  "t1_met_count": 16,
   "t1_not_applicable_count": 1,
   "unmet_reason_counts": {
     "check_failed": 4,
-    "no_evidence": 2
+    "no_evidence": 1
   },
   "source_doc": "manifests/design-evidence-tiers.md",
   "source_doc_content_hash": "sha256:c7a1e7e10627fae396007e0ff951734f37d95028b8f49f2e21e802e9f552f318",
   "build": {
-    "version": "0.10.0",
-    "package_version": "0.10.0",
-    "git_commit": "9152898a2cde84ba0ec2d95b1053ba3274053108",
-    "git_tag": "v0.10.0",
+    "version": "0.10.9",
+    "package_version": "0.10.9",
+    "git_commit": "af4268097dde4c1abbd3bc862dd3fa95b6c5e952",
+    "git_tag": "v0.10.9",
     "dirty": false,
     "is_release": true,
-    "grading_ruleset_id": "sha256:7da027d144e57dd411ec5f1c9a586c175a3fdf8126aa9657d075b4a7f3d4f723"
+    "grading_ruleset_id": "sha256:839da48bb48aaddd5320c332798638827b7751e9846f904a16cdd63c39205e5c"
   },
   "items": [
     {
@@ -503,6 +503,12 @@
             "via4",
             "x"
           ]
+        },
+        "deck_drift": {
+          "state": "stale",
+          "cited_deck_content_hash": "sha256:029ef177c1f4e872c13cc81093f94a02a9bbfe1f51939a88194a83532d60bf7c",
+          "running_deck_content_hash": "sha256:293a797ec83ffe99843aefb706a2af006bb4a99ebb918687cc7f4ada0c7fa257",
+          "cited_klt_version": "0.9.1"
         }
       }
     },
@@ -621,6 +627,12 @@
             "via4",
             "x"
           ]
+        },
+        "deck_drift": {
+          "state": "stale",
+          "cited_deck_content_hash": "sha256:029ef177c1f4e872c13cc81093f94a02a9bbfe1f51939a88194a83532d60bf7c",
+          "running_deck_content_hash": "sha256:293a797ec83ffe99843aefb706a2af006bb4a99ebb918687cc7f4ada0c7fa257",
+          "cited_klt_version": "0.9.1"
         }
       }
     },
@@ -632,10 +644,176 @@
       "partition_boundary": "Ring-oscillator bank (standard-cell and custom-cell variants, including the leakage-starved subthreshold oscillator) and the subthreshold sensing path.",
       "text": "latest LVS report `status: match`, fresh, engine named, checked against the netlist from item 1 (schematic netlist for analog, synthesized/routed gate-level netlist for digital), **and that same report's `power_connectivity.status` not `\"mismatch\"`**. Those are two verdicts, not one: `klt lvs`'s top-level `status` is the *signal*- connectivity compare's own result, and since issue #1952 the power/ground half is reported beside it in its own `power_connectivity` block (`docs/cli/lvs.md` \u2192 \"Power/ground connectivity\"). `klt signoff` already grades this item on both \u2014 an `lvs`-kind check passes only on `status == \"match\"` **and** `power_connectivity.status != \"mismatch\"` (issue #1965) \u2014 so a claim resting on `status: match` alone is weaker than the tool that grades it. What the check verifies is per-standard-cell-instance *pin-to-net* correctness: on every abstracted instance, each pin the PDK library declares power/ground must reach the net the caller declared (`options.power_connectivity.expected_nets`) or, absent a declaration, the same net every other instance's same-named pin reaches; a disagreement renders `power.inconsistent_pin_net` / `power.unexpected_pin_net`, and a pin on no net at all renders `power.unconnected_pin`. **The check's reach is narrower than \"the power grid is verified\", and a claim must not say otherwise.** A `power_connectivity.status` of `\"unchecked\"` \u2014 every `reference.form` other than `gate-level-verilog`, an explicit `options.power_connectivity: false`, or a layout whose instances declare no PG pins at all \u2014 means the question was never asked; this item and `klt signoff` both read it as \"does not apply here\", never as \"verified\", so a fleet policy of \"re-run LVS, look for `match`\" is not by itself power-connectivity evidence (#1985). And even where it does run it is *not* a geometric rail/grid continuity check: whether a rail is an unbroken annulus, and whether the grid carries the current, stay `klt ring-check`, `klt power`, and the DRC deck's business \u2014 see \"Power/IR-drop + EM evidence\" below for what is and is not covered. Warnings-only mismatches must be listed with the claim. A second, independent engine's concurring verdict (#343) strengthens this from \"one toolchain agrees with itself\" to a cross-checked result.",
       "notes": [],
-      "status": "unmet",
-      "reason": "no_evidence",
+      "status": "met",
+      "reason": null,
       "graded_by_build": true,
-      "citation": null
+      "citation": {
+        "file": "lvs/osc_hd.report.json",
+        "command": null,
+        "kind": "lvs",
+        "check_status": "match",
+        "content_hash": "sha256:0d5d8bfa9e08351a41c0d3ba25bf4b72c7406b6c78abed2ee2c7b6c8ed282cb5",
+        "input_verified": true,
+        "exit_status": 0,
+        "deck_drift": {
+          "state": "unverifiable",
+          "cited_deck_content_hash": null,
+          "running_deck_content_hash": null,
+          "cited_klt_version": "0.10.9"
+        },
+        "reference_drift": {
+          "state": "current",
+          "reference": "lvs/osc_hd.ref.spice",
+          "cited_reference_sha256": "3370fb4e3e0d24062049b6a34f40d17d1ac0228fa651dbe6ea6ea7e04ed784b0",
+          "current_reference_sha256": "3370fb4e3e0d24062049b6a34f40d17d1ac0228fa651dbe6ea6ea7e04ed784b0"
+        }
+      },
+      "citations_graded": [
+        {
+          "citation": "lvs/osc_hd.report.json",
+          "status": "met",
+          "reason": null,
+          "content_hash": "sha256:0d5d8bfa9e08351a41c0d3ba25bf4b72c7406b6c78abed2ee2c7b6c8ed282cb5",
+          "input_verified": true
+        },
+        {
+          "citation": "lvs/osc_nmos.report.json",
+          "status": "met",
+          "reason": null,
+          "content_hash": "sha256:ecc52c90ac8698b4e4df7957d27153fd1a9ac17d1f1c38f7a1804d715cf2b54d",
+          "input_verified": true
+        },
+        {
+          "citation": "lvs/osc_pmos.report.json",
+          "status": "met",
+          "reason": null,
+          "content_hash": "sha256:5a0916370d883ac61da6fcc975f34a3b1f6a5cb0102f48d0a9658ead10f50d45",
+          "input_verified": true
+        },
+        {
+          "citation": "lvs/osc_subth.item1.report.json",
+          "status": "met",
+          "reason": null,
+          "content_hash": "sha256:6c34b327e09906cdc66410b7c3e66e582cf700769e150b89f975b9ec245ea7a3",
+          "input_verified": true
+        },
+        {
+          "citation": "lvs/osc_wire.item1.report.json",
+          "status": "met",
+          "reason": null,
+          "content_hash": "sha256:628718b26266b46af7385f6469747fcca8ac8278d1349722ac906384937ec86c",
+          "input_verified": true
+        }
+      ],
+      "citations": [
+        {
+          "file": "lvs/osc_hd.report.json",
+          "command": null,
+          "kind": "lvs",
+          "check_status": "match",
+          "content_hash": "sha256:0d5d8bfa9e08351a41c0d3ba25bf4b72c7406b6c78abed2ee2c7b6c8ed282cb5",
+          "input_verified": true,
+          "exit_status": 0,
+          "deck_drift": {
+            "state": "unverifiable",
+            "cited_deck_content_hash": null,
+            "running_deck_content_hash": null,
+            "cited_klt_version": "0.10.9"
+          },
+          "reference_drift": {
+            "state": "current",
+            "reference": "lvs/osc_hd.ref.spice",
+            "cited_reference_sha256": "3370fb4e3e0d24062049b6a34f40d17d1ac0228fa651dbe6ea6ea7e04ed784b0",
+            "current_reference_sha256": "3370fb4e3e0d24062049b6a34f40d17d1ac0228fa651dbe6ea6ea7e04ed784b0"
+          }
+        },
+        {
+          "file": "lvs/osc_nmos.report.json",
+          "command": null,
+          "kind": "lvs",
+          "check_status": "match",
+          "content_hash": "sha256:ecc52c90ac8698b4e4df7957d27153fd1a9ac17d1f1c38f7a1804d715cf2b54d",
+          "input_verified": true,
+          "exit_status": 0,
+          "deck_drift": {
+            "state": "unverifiable",
+            "cited_deck_content_hash": null,
+            "running_deck_content_hash": null,
+            "cited_klt_version": "0.10.9"
+          },
+          "reference_drift": {
+            "state": "current",
+            "reference": "design/osc_bank/osc_nmos.spice",
+            "cited_reference_sha256": "d6038257bee7a1b09a8b6d6fbf2e24d43d8d62afcc31d3ac33eaf94de50cdb5c",
+            "current_reference_sha256": "d6038257bee7a1b09a8b6d6fbf2e24d43d8d62afcc31d3ac33eaf94de50cdb5c"
+          }
+        },
+        {
+          "file": "lvs/osc_pmos.report.json",
+          "command": null,
+          "kind": "lvs",
+          "check_status": "match",
+          "content_hash": "sha256:5a0916370d883ac61da6fcc975f34a3b1f6a5cb0102f48d0a9658ead10f50d45",
+          "input_verified": true,
+          "exit_status": 0,
+          "deck_drift": {
+            "state": "unverifiable",
+            "cited_deck_content_hash": null,
+            "running_deck_content_hash": null,
+            "cited_klt_version": "0.10.9"
+          },
+          "reference_drift": {
+            "state": "current",
+            "reference": "design/osc_bank/osc_pmos.spice",
+            "cited_reference_sha256": "4cc0534e39453b40ed75b60bcb4a2877fde699fcd4bc0919cefa02915f75f619",
+            "current_reference_sha256": "4cc0534e39453b40ed75b60bcb4a2877fde699fcd4bc0919cefa02915f75f619"
+          }
+        },
+        {
+          "file": "lvs/osc_subth.item1.report.json",
+          "command": null,
+          "kind": "lvs",
+          "check_status": "match",
+          "content_hash": "sha256:6c34b327e09906cdc66410b7c3e66e582cf700769e150b89f975b9ec245ea7a3",
+          "input_verified": true,
+          "exit_status": 0,
+          "deck_drift": {
+            "state": "current",
+            "cited_deck_content_hash": "sha256:293a797ec83ffe99843aefb706a2af006bb4a99ebb918687cc7f4ada0c7fa257",
+            "running_deck_content_hash": "sha256:293a797ec83ffe99843aefb706a2af006bb4a99ebb918687cc7f4ada0c7fa257",
+            "cited_klt_version": "0.10.9"
+          },
+          "reference_drift": {
+            "state": "current",
+            "reference": "design/osc_bank/osc_subth.spice",
+            "cited_reference_sha256": "b26767202fb2594d0055db35b12b1b51c1a86168d2462b1366ddb5bdbe04c00e",
+            "current_reference_sha256": "b26767202fb2594d0055db35b12b1b51c1a86168d2462b1366ddb5bdbe04c00e"
+          }
+        },
+        {
+          "file": "lvs/osc_wire.item1.report.json",
+          "command": null,
+          "kind": "lvs",
+          "check_status": "match",
+          "content_hash": "sha256:628718b26266b46af7385f6469747fcca8ac8278d1349722ac906384937ec86c",
+          "input_verified": true,
+          "exit_status": 0,
+          "deck_drift": {
+            "state": "current",
+            "cited_deck_content_hash": "sha256:293a797ec83ffe99843aefb706a2af006bb4a99ebb918687cc7f4ada0c7fa257",
+            "running_deck_content_hash": "sha256:293a797ec83ffe99843aefb706a2af006bb4a99ebb918687cc7f4ada0c7fa257",
+            "cited_klt_version": "0.10.9"
+          },
+          "reference_drift": {
+            "state": "current",
+            "reference": "design/osc_bank/osc_wire.spice",
+            "cited_reference_sha256": "11ed4cb7fb1aac224dd0f10bc39b575ee6dec0921ba2e95c90948a27db1ed4a8",
+            "current_reference_sha256": "11ed4cb7fb1aac224dd0f10bc39b575ee6dec0921ba2e95c90948a27db1ed4a8"
+          }
+        }
+      ],
+      "members_covered": 5,
+      "members_total": 5
     },
     {
       "tier": "T1",
@@ -655,7 +833,19 @@
         "check_status": "match",
         "content_hash": "sha256:0a7fa49016cf3dd025c39492a7b46af14e0c4f3f241709826fc3a411d9d0bc78",
         "input_verified": true,
-        "exit_status": 0
+        "exit_status": 0,
+        "deck_drift": {
+          "state": "unverifiable",
+          "cited_deck_content_hash": null,
+          "running_deck_content_hash": null,
+          "cited_klt_version": "0.9.2.dev441+g0908e0586667"
+        },
+        "reference_drift": {
+          "state": "current",
+          "reference": "layout/readout/out/readout.v",
+          "cited_reference_sha256": "db50b86bf6d4a6a744f7fb67f950cb8f42360d1364def921d57e33c38093928f",
+          "current_reference_sha256": "db50b86bf6d4a6a744f7fb67f950cb8f42360d1364def921d57e33c38093928f"
+        }
       }
     },
     {
@@ -710,7 +900,16 @@
         "input_verified": true,
         "exit_status": 0,
         "detail": {
-          "geometry_source": "routed"
+          "geometry_source": "routed",
+          "clock_targets": {
+            "clocks": [
+              {
+                "port": "clk_ref",
+                "period_ns": 100.0
+              }
+            ],
+            "clock_groups": []
+          }
         }
       },
       "citations_graded": [
@@ -739,7 +938,16 @@
           "input_verified": true,
           "exit_status": 0,
           "detail": {
-            "geometry_source": "routed"
+            "geometry_source": "routed",
+            "clock_targets": {
+              "clocks": [
+                {
+                  "port": "clk_ref",
+                  "period_ns": 100.0
+                }
+              ],
+              "clock_groups": []
+            }
           }
         },
         {
@@ -1391,6 +1599,12 @@
         "content_hash": "sha256:d590c9ea2cceef8e27a53d59848ab9e8e2ca7b6aa7b0cdc95c46ba5f4306f95e",
         "input_verified": true,
         "exit_status": 0,
+        "deck_drift": {
+          "state": "unverifiable",
+          "cited_deck_content_hash": null,
+          "running_deck_content_hash": null,
+          "cited_klt_version": "0.9.1"
+        },
         "parts": [
           {
             "file": "erc/readout.report.json",
@@ -1399,7 +1613,13 @@
             "check_status": "not_checked",
             "content_hash": "sha256:d590c9ea2cceef8e27a53d59848ab9e8e2ca7b6aa7b0cdc95c46ba5f4306f95e",
             "input_verified": true,
-            "exit_status": 0
+            "exit_status": 0,
+            "deck_drift": {
+              "state": "unverifiable",
+              "cited_deck_content_hash": null,
+              "running_deck_content_hash": null,
+              "cited_klt_version": "0.9.1"
+            }
           },
           {
             "file": "lvs/readout.report.json",
@@ -1408,7 +1628,19 @@
             "check_status": "match",
             "content_hash": "sha256:0a7fa49016cf3dd025c39492a7b46af14e0c4f3f241709826fc3a411d9d0bc78",
             "input_verified": true,
-            "exit_status": 0
+            "exit_status": 0,
+            "deck_drift": {
+              "state": "unverifiable",
+              "cited_deck_content_hash": null,
+              "running_deck_content_hash": null,
+              "cited_klt_version": "0.9.2.dev441+g0908e0586667"
+            },
+            "reference_drift": {
+              "state": "current",
+              "reference": "layout/readout/out/readout.v",
+              "cited_reference_sha256": "db50b86bf6d4a6a744f7fb67f950cb8f42360d1364def921d57e33c38093928f",
+              "current_reference_sha256": "db50b86bf6d4a6a744f7fb67f950cb8f42360d1364def921d57e33c38093928f"
+            }
           },
           {
             "file": "layout/readout/report.json",
