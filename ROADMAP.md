@@ -56,9 +56,12 @@ What sits behind the unmet rows, each from a committed record:
   by a median 14 % to 24 % per ring, and extracted `osc_subth` met the oscillation criterion in 40 of
   45 cells. See the [frequency grades](sim/pex/records/2026-11-22-grade-extracted-frequencies.json)
   and [PEX run record](sim/pex/README.md). The `7.analog` grade of `met` covers evidence completeness
-  under decision 0006. All five signoff citations record `input_verified: false`. The current-layout
-  re-run is tracked in #282: on 2026-12-22 four of the five oscillators were re-measured on
-  `838d0a8c…` and reproduce those figures (schematic legs exactly, extracted legs within +0.71 %).
+  under decision 0006. All five signoff citations record `input_verified: false`.
+- **December 22 current-layout frequency run** (#282). Across the four oscillators recorded on
+  `838d0a8c…`, all 178 common resolved schematic frequencies match November exactly. For the 134
+  common resolved extracted cells of `osc_hd`, `osc_nmos` and `osc_pmos`, the largest frequency
+  change rounds to +0.71 %. All 45 extracted `osc_wire` frequencies are unresolved. The December
+  rows 2–4 grade awaits the fifth report, `osc_subth`.
 - **Power and conversion time fail (8).** Spec §7 active and idle power fail at target, fallback and
   stretch. The worst active result is 1740 µW for `osc_wire`. The worst idle result is 125.9 µW summed across
   all five oscillators ([analog characterization](characterization/analog.md)). Spec §6 conversion

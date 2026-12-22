@@ -139,7 +139,7 @@ touched and no local ngspice grid was run (two single-corner `klt pex` probes ra
 
 ### Grading the extracted values (`grade_pex.py`, `records/2026-11-11-grade-extracted-values.json`)
 
-    python3 -I sim/pex/grade_pex.py <out.json> records/2026-11-10-osc_{hd,nmos,pmos,wire}.pex.report.json
+    python3 -I sim/pex/grade_pex.py out.json sim/pex/records/2026-11-10-osc_{hd,nmos,pmos,wire}.pex.report.json
 
 - **#29 row 1 (oscillates), extracted side: met for `osc_hd`, `osc_nmos`, `osc_pmos`, `osc_wire` at all 45 cells.**
   The criterion needs at least 9 rising edges (3 dropped start-up edges + 5 cycles + 1); the smallest extracted
@@ -468,7 +468,7 @@ command and `--measure-timeout-s 7200`):
         --top <osc> --pins en,out,vdd,vss --backend batch --wait-for-capacity 600 \
         --measure-command 'python3 -I sim/pex/measure_frequency.py --osc <osc>' \
         --reference-netlist design/osc_bank/<osc>.spice \
-        -o <dir>/<osc>.spice --outdir <dir> --envelope-out records/2026-11-22-freq-<osc>.pex.report.json --format json
+        -o <dir>/<osc>.spice --outdir <dir> --envelope-out sim/pex/records/2026-11-22-freq-<osc>.pex.report.json --format json
 
 (`osc_hd`'s `--reference-netlist` is `sim/pex/osc/osc_hd_dut.spice`, the pin-order wrapper.) Records per
 oscillator: the `klt pex` report `records/2026-11-22-freq-<osc>.pex.report.json`, both nested leg `klt sim`
@@ -489,8 +489,9 @@ ran PDK `f6eeac7d…` with ngspice 47 (`environment.remote.worker_environment` i
 | `osc_wire` | error | 44/45 | sf/1.98 V/−40 C, schematic, solver error (the known #29 cold cell) | −26.8 / −16.4 / +6.5 | `09374950…` |
 | `osc_subth` | error | 39/45 | ss/{1.62,1.80} V/−40 C and sf/{1.62,1.80,1.98} V/−40 C, **both legs**, too few edges (the #29/#32 cold cells); fs/1.62 V/125 C, schematic, solver error (a one-off this run, not a known cold cell — the extracted leg measured 24.09 MHz there) | −81.1 / −36.5 / +72.6 | `a13f74ea…` |
 
-Every unresolved cell is a `null` `f_hz` with its cause in the report's `delta[].error.message` — nothing
-is dropped silently. The relaxed-solver cold-cell records of 2026-11-11 are NOT folded in (that is #264's
+Each unresolved frequency is `null`. The outer `delta[].error` describes one leg per corner.
+For the five cold `osc_subth` cells, the crossing counts in each nested leg report show why
+both frequencies are unresolved. The relaxed-solver cold-cell records of 2026-11-11 are NOT folded in (that is #264's
 decision); the two schematic cold cells above are the same two cells those records cover.
 
 ### Grading rows 2–4 on measured frequencies (`grade_pex.py freq`)
@@ -499,8 +500,8 @@ decision); the two schematic cold cells above are the same two cells those recor
     python3 -I sim/sensitivity/analyze.py extract-mc \
       $R/mc_osc_hd.json.gz $R/mc_osc_nmos.json.gz $R/mc_osc_pmos.json.gz $R/mc_osc_wire.json.gz \
       $R/mc_osc_subth.json.gz -o mc.json        # the 2026-11-05 record's pinned MC recipe
-    python3 -I sim/pex/grade_pex.py freq mc.json records/2026-11-22-grade-extracted-frequencies.json \
-      records/2026-11-22-freq-osc_{hd,nmos,pmos,wire,subth}.pex.report.json
+    python3 -I sim/pex/grade_pex.py freq mc.json sim/pex/records/2026-11-22-grade-extracted-frequencies.json \
+      sim/pex/records/2026-11-22-freq-osc_{hd,nmos,pmos,wire,subth}.pex.report.json
 
 The grader rebuilds each leg's `f_hz` from the committed nested leg reports (same shared estimator),
 cross-checks them against the pex delta values, writes one solve input per leg
@@ -586,13 +587,13 @@ frequency at all** — a klt sky130-deck gap, filed upstream as 2AMLogic/klayout
    31 MiM shunt loads are drawn, so its extraction is 126 devices / 66 nets with 31 `cap_mim_m3_1`
    (2026-11-22: 64 / 35) and the old finding 3 "not like-for-like" gap is gone. `osc_hd`,
    `osc_nmos` and `osc_pmos` keep 64 / 35.
-2. **Extractor.** klt 0.10.11 distributes each net's series R as a per-terminal star where dev2830
-   wrote one lumped R per net, and its deck content differs from dev2830's, so the extracted bytes
-   differ from the `dev2830` files even for unchanged cells. On the 134 cells common to both runs
-   and resolved on both extracted legs the frequency moves by +0.00 % to +0.71 % (per-oscillator
-   medians `osc_hd` +0.42 %, `osc_nmos` +0.31 %, `osc_pmos` +0.22 %); every schematic leg is
-   byte-for-byte the 2026-11-22 frequency (0.000 % on all 178 common resolved cells), as a re-run
-   of the same committed bench on ngspice-47 should be.
+2. **Extractor.** Both builds distribute series resistance across the terminals of a net in a
+   star. On `osc_nmos` net 10, `R_10_t0` through `R_10_t3` connect to the same hub in both
+   netlists. Dev2830 assigns 272.023575 Ω to each branch. In dev254 the values alternate between
+   106.498575 Ω and 437.548575 Ω. Across the 134 common resolved extracted cells of `osc_hd`,
+   `osc_nmos` and `osc_pmos`, the largest frequency change from 2026-11-22 rounds to +0.71 %.
+   The median changes are +0.42 %, +0.31 % and +0.22 %, respectively. All 178 common resolved
+   schematic frequencies match exactly.
 3. **Extraction PDK.** The repo pin (`open_pdks c6d73a35…`) is not installed on the worker, so no
    `--pdk-root` was given and host tools were not changed: klt's own search resolved `~/.ciel` to
    `open_pdks f6eeac7d…`, the deck's expected revision (no `compatibility.mismatch` this time).
@@ -646,23 +647,29 @@ extracted netlist `extracted/<osc>.dev254.spice`. Run times (UTC, both legs, onc
 | `osc_pmos` | `pass` | 45/45 | — | −26.7 / −23.7 / −21.4 | `a6c7798a…` |
 | `osc_wire` | `error` | 0/45 | all 45 (extracted, solver error, finding 7); sf / 1.98 V / −40 °C (schematic, solver error: the known cold cell) | — | `a8e7e2c2…` |
 
-Every unresolved cell is a `null` `f_hz` with its cause in the report's `delta[].error.message`.
+Each unresolved leg has a `null` frequency. For the failure on each leg, match the `corner_id`
+to `corners[].diagnostics` in its nested simulation report. At `osc_wire` sf / 1.98 V / −40 °C,
+both frequencies are null, but the outer `delta[].error` names only the schematic leg. The
+schematic diagnostic reports `timestep_too_small` and the extracted diagnostic reports `ngspice_fatal`.
 No relaxed-solver result enters any table.
 
 ### Grading rows 2–4 on measured frequencies (`grade_pex.py freq`): pending `osc_subth`
 
+Run from the repository root in Bash once all five reports for the selected date are available.
+
+    run_date=2026-12-22
     R=sim/sensitivity/records/reports
     python3 -I sim/sensitivity/analyze.py extract-mc \
       $R/mc_osc_hd.json.gz $R/mc_osc_nmos.json.gz $R/mc_osc_pmos.json.gz $R/mc_osc_wire.json.gz \
       $R/mc_osc_subth.json.gz -o mc.json        # the 2026-11-05 record's pinned MC recipe
-    python3 -I sim/pex/grade_pex.py freq mc.json records/<date>-grade-extracted-frequencies.json \
-      records/<date>-freq-osc_{hd,nmos,pmos,wire,subth}.pex.report.json
+    python3 -I sim/pex/grade_pex.py freq mc.json "sim/pex/records/${run_date}-grade-extracted-frequencies.json" \
+      "sim/pex/records/${run_date}-freq-osc_"{hd,nmos,pmos,wire,subth}.pex.report.json
 
 The grader refuses fewer than five reports ("the paired comparison needs all five"), so no grade
 record is dated 2026-12-22 yet; the 2026-11-22 grade stands. What the four recorded oscillators
 already show, per leg, is in the coverage table above: the schematic leg reproduces the 2026-11-22
-frequencies exactly, the extracted leg of the three like-for-like rings is within +0.71 % of
-2026-11-22, `osc_nmos` loses one extracted cell (finding 6) and `osc_wire` has no extracted
+frequencies exactly, the largest change on the three rings with resolved extracted frequencies
+rounds to +0.71 %, `osc_nmos` loses one extracted cell (finding 6) and `osc_wire` has no extracted
 frequencies (finding 7). The grade will therefore not be like-for-like with 2026-11-22 on the
 extracted leg: checked on a scratch copy of the 2026-11-22 inputs with the `osc_wire` extracted leg
 blanked (not a record), the grader drops `osc_wire` from the row-4 bank and runs row 2 on the
@@ -671,8 +678,9 @@ remaining ratios, where it identified 5 of 9 cells instead of 9 of 9.
 ### Extraction provenance
 
 `osc_hd` (`23dc1bf2…`), `osc_nmos` (`1aea4cd7…`), `osc_pmos` (`a6c7798a…`) and `osc_wire`
-(`a8e7e2c2…`) are all new bytes: none is one of the 2026-11-22 extractions, because klt 0.10.11
-distributes each net's series R as a per-terminal star where dev2830 wrote one lumped R per net.
+(`a8e7e2c2…`) each have a different netlist hash from 2026-11-22. The deck content also differs.
+The November and December `osc_nmos` netlists show the change from equal to alternating branch
+resistances on net 10. [Dev2830 netlist](extracted/osc_nmos.dev2830.spice) · [Dev254 netlist](extracted/osc_nmos.dev254.spice)
 `model_mismatch` stays the expected kinds (`osc_hd`: the schematic's hierarchy and standard cells
 vs. flat devices; `osc_wire`: the `cap_mim_m3_1` class is extracted-only) and is absent on the
 other two; `body_bias.status = biased` on all four; the report status is `pass` for `osc_hd` and
@@ -682,12 +690,11 @@ extracted leg).
 ### Findings
 
 6. **The extracted `osc_nmos` sf / 1.98 V / −40 °C cell no longer converges.** On 2026-11-22
-   (dev2830 extraction, one lumped series R per net) this extracted cell ran to 171 rising edges;
-   on the dev254 extraction (series R as a per-terminal star) `klt sim`'s own convergence retry
-   (`.options reltol=0.003 method=gear`) still ends in `timestep_too_small` (`Transient op failed`,
-   dynamic gmin stepping failed) 21 s in. It is recorded as null with that cause — the extracted
-   leg of `osc_nmos` now has one unresolved cell — and no relaxed-solver result is substituted
-   (#264 owns that decision).
+   this extracted cell produced 171 rising edges with dev2830. With dev254, the `klt sim`
+   convergence retry (`.options reltol=0.003 method=gear`) ended in `timestep_too_small`
+   (`Transient op failed`, dynamic gmin stepping failed) 21 s in. The net 10 branch resistances
+   changed between these runs. The cause of the convergence difference remains undetermined.
+   The extracted frequency for this cell is null.
 7. **The extracted `osc_wire` does not load in ngspice: the deck writes the met1 resistor under a
    name the PDK library does not define.** All 45 extracted-leg units stop at netlist load
    (`ngspice_fatal`, no analysis started): `Error on line 271 … r.xdut.r$96 xdut.out__t1 xdut.\$62__t0

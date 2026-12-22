@@ -507,10 +507,10 @@ and re-measured with the same estimator
 `sim/pex/records/2026-12-22-freq-osc_nmos.pex.report.json`,
 `sim/pex/records/2026-12-22-freq-osc_pmos.pex.report.json`,
 `sim/pex/records/2026-12-22-freq-osc_wire.pex.report.json`, **SIMULATED**;
-`sim/pex/README.md` § "Re-run 2026-12-22"). Every schematic-leg frequency
-reproduces 2026-11-22 to 0.000 %, and the extracted leg of the three
-like-for-like rings moves by at most +0.71 %, so the 2026-11-22 figures above
-still describe them. Two things changed on the extracted side. The drawn
+`sim/pex/README.md` § "Re-run 2026-12-22"). All 178 common resolved schematic
+frequencies match November exactly. Across the 134 common resolved extracted
+cells of `osc_hd`, `osc_nmos` and `osc_pmos`, the largest frequency change
+from November rounds to +0.71 %. The drawn
 `osc_wire` passives are now in the extraction, but its extracted netlist does
 not load in ngspice — the klt sky130 deck writes the met1 resistor under a model
 name the PDK library does not define (klayout-tools#10380) — so all 45
