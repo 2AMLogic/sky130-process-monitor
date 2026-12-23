@@ -209,7 +209,7 @@ Two inventories, one per partition (item 9 is graded per partition):
 
 Regenerate either with `attest/regen-item9.sh <partition>` (`analog`, `digital`, or `both`; issue
 #190): it reads the `klayout-tools` pin from `.github/workflows/signoff.yml`, pre-flights the
-partition's toolchain (naming what is missing and the venv recipe below), runs the declared cold
+partition's toolchain (naming what is missing, and for `digital` the venv recipe below), runs the declared cold
 starts for real, re-runs the gate's own checks, and reports whether the committed signoff record
 still reproduces -- writing neither the record nor anything else. An ordinary source edit moves only
 content hashes inside the envelope (the manifest cites the inventory's sha256, not the envelope's
@@ -219,16 +219,22 @@ then exits 3 with the record-regeneration command. By hand, the same regeneratio
 pins each envelope by its `provenance.input.content_hash` (the inventory's own sha256), so an
 inventory edit without a re-attest turns the row stale.
 
-**Run the producer from a different environment than the benches.** `klt signoff --attest` strips
-its own venv's `bin` from every declared command's `PATH` (so a bare `python3` resolves to the
-repo's interpreter). If `klt` and the pinned `cocotb`/`ngspice` share one venv, the cold starts
-lose that venv. Install the toolchain pins in a worktree venv, put its `bin` on `PATH`, and invoke
-the producer through a throwaway environment:
+**The analog partition needs no venv.** Its inventory-level cold start is `sim/check_env.sh analog` (the PDK
+revision and files, the ngspice floor and the xschem pin) and its benches run ngspice and `klt sim --dry-run` only,
+so on a worker with the pinned PDK, ngspice and xschem, `attest/regen-item9.sh analog` runs as it stands and asks
+for no cocotb (issue #412).
+
+**For the digital partition, run the producer from a different environment than the benches.** `klt signoff
+--attest` strips its own venv's `bin` from every declared command's `PATH` (so a bare `python3` resolves to the
+repo's interpreter). If `klt` and the pinned `cocotb` share one venv, the cold starts lose that venv. Install the
+toolchain pins in a worktree venv, put its `bin` on `PATH`, and invoke the producer through a throwaway
+environment. With that `PATH` prefix, `attest/regen-item9.sh digital` runs too: its preflight asks for cocotb on
+`PATH`, and its producer is the uvx `klt`, not the venv's.
 
 ```console
 python3 -m venv .venv && .venv/bin/pip install cocotb==2.1.0 klayout-tools==0.10.0
 PATH="$PWD/.venv/bin:$PATH" uvx --from "klayout-tools==0.10.0" klt signoff --attest 9 \
-    --inventory attest/item9_analog.json -o evidence/item9_analog.json
+    --inventory attest/item9_digital.json -o evidence/item9_digital.json
 ```
 
 ### What the cold starts do and do not cover (disclosure)
@@ -250,6 +256,7 @@ the command reproduces the measurement it is attached to (the tier doc says so f
 | `sim/pex/probe/osc_subth_vbp_probe.cir` | none (pinned by hash only) | **No.** One `ngspice -b`, but minutes on the extracted `osc_subth` netlist; it is a vh-split diagnosis probe (#117), not a spec-row measurement. |
 | `verification/readout/` | `make -C verification/readout` | **Yes** for the pre-layout run cited as `5.digital`: check-env, Verilator lint `-Wall`, then the full cocotb suite on Icarus (9/9). |
 | `verification/readout/request-sdf.json` | none (pinned by hash only) | **No.** The SDF-annotated re-run cited as `7.digital` names host-absolute PDK timing-model and SDF paths (`verification/README.md`); a third party adjusts them for their own install. |
+| `attest/item9_analog.json` top-level | `sim/check_env.sh analog` | **Not a reproduction.** The partition's own precondition: the PDK revision and files, the ngspice floor and the xschem pin, and no digital pin. The analog cold starts run no Icarus, Yosys, Verilator or cocotb, so the no-partition call (what this was until issue #412) refused an analog re-attestation on a worker without cocotb, for tools none of these benches runs. Those four pins stay asserted for the partition that does run them: `verification/readout/`'s `check-env` target calls `sim/check_env.sh` with no argument. |
 
 Rows the spec names that no committed bench covers, so no inventory lists one: **counter power**
 (spec §7's "one oscillator running plus counter" — the counter has no SPICE-level netlist, stated
@@ -297,13 +304,14 @@ meaning (a testbench or the request that drives one):
 - The `unittest` suites added after this inventory was attested — `sim/pex/test_gen_requests.py`
   (`4556cec`), `sim/solve/test_records_reproduce.py` (`d157a7f`),
   `sim/power/test_analyze_power.py` (`81c12d8`, found unnamed by the issue #183 invariant
-  spot-check — the row was missed when that suite landed) and
-  `sim/sensitivity/test_gen_requests.py` (issue #183). All are plain stdlib
+  spot-check — the row was missed when that suite landed),
+  `sim/sensitivity/test_gen_requests.py` (issue #183) and `sim/test_check_env.py` (issue #412:
+  `sim/check_env.sh`'s partition contract, on stub tools and a skeleton PDK). All are plain stdlib
   `unittest` files over committed inputs (no simulator, no PDK) run by `npm test` in `package.json`,
   and so by `.github/workflows/tests.yml`. They are **not** inventoried and `klt signoff --attest 9`
   does not run them: the three suites that *are* inventoried — `sim/sensitivity/test_analyze.py`,
   `sim/solve/test_solve.py` and `sim/solve/test_gen_binding_mc.py` — each carry a declared cold
-  start in `attest/item9_analog.json`, and these four carry none. Whether they belong with those
+  start in `attest/item9_analog.json`, and these five carry none. Whether they belong with those
   three is a separate question this list does not settle; it only states the omission.
 
 Of the four classes, only the extracted netlists are an input to a cited row (`7.analog`); the
@@ -316,9 +324,11 @@ added under `sim/` later belongs in one or the other.
 ### CI
 
 `.github/workflows/signoff.yml` runs `klt signoff --attest 9 --check evidence/item9_<p>.json` for
-both partitions. Every declared cold start is `local_only` (they need the pinned PDK, ngspice,
-Icarus, Verilator and cocotb, which the runner lacks), so `--check` re-hashes the inventoried files
-and carries the committed outcome of the commands, exactly as it does for items 1 and 2.
+both partitions. Every declared cold start is `local_only` (the analog ones need the pinned PDK, ngspice and xschem;
+the digital one needs the pinned PDK and every tool pin, Icarus, Verilator and cocotb included, because its
+`check-env` target calls `sim/check_env.sh` with no partition -- none of which the runner has), so `--check`
+re-hashes the inventoried files and carries the committed outcome of the commands, exactly as it does for items 1
+and 2.
 
 ## Item 5 (digital)
 
