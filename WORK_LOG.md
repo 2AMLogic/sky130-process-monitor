@@ -11,6 +11,8 @@ role. Newest first.
 
 ### 2026-12-23
 
+- **PR #453**: feat(sim): add analog|digital partition argument to check_env.sh
+- **Issue #412** (closed): Remove the analog flows' unused dependency on the digital tool pins: an optional partition argument for sim/check_env.sh so analog item-9 re-attestation needs no cocotb venv
 - **PR #451**: feat(sim/pex): record the osc_subth current-layout PEX frequency run and grade rows 2-4
 
 ### 2026-12-22
