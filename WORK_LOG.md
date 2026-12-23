@@ -9,8 +9,15 @@ role. Newest first.
 
 - [2026-10](work_log/WORK_LOG_2026-10.md)
 
+### 2026-12-23
+
+- **PR #451**: feat(sim/pex): record the osc_subth current-layout PEX frequency run and grade rows 2-4
+
 ### 2026-12-22
 
+- **PR #450**: feat(signoff): verify power delivery for all five oscillators
+- **Issue #292** (closed): osc_hd ERC missing_tie on the substrate-complement strip above the PDK n-well overhang: disposition record and what closes it
+- **Issue #33** (closed): T1 item 11 (power delivery): klt erc supply specs for both partitions plus readout PDN and power_connectivity evidence
 - **PR #447**: feat: verify oscillator bank LVS against all five item-1 schematics
 - **PR #446**: feat(sim/pex): record the 2026-12-22 current-layout PEX frequency run
 - **PR #445**: chore(loom): resync installed Loom to v0.20.165
