@@ -7,7 +7,9 @@
 #
 # SOURCING THIS FILE RUNS THE ENVIRONMENT BASELINE and exits 2 if it fails -- a control that
 # "fails" on a host whose tools or PDK do not match the pins proves nothing. The baseline is part
-# of the source, not a separate call, so it cannot be left out of a new script.
+# of the source, not a separate call, so it cannot be left out of a new script. It is the analog
+# partition of check_env.sh (ngspice and xschem): every control here runs ngspice against the PDK,
+# so an off-pin digital tool cannot abort it.
 #
 # Provides to the sourcing script:
 #   rc             initialised to 0; the helpers set it to 1. The script ends with `exit $rc`.
@@ -49,7 +51,7 @@ expect_absent() { # name, regex the output captured by the preceding expect_fail
 }
 
 # Baseline: the environment must be sound, else a control "failing" proves nothing.
-if ! _neg_env_out="$("$NEG_SIM_DIR/check_env.sh" 2>&1)"; then
+if ! _neg_env_out="$("$NEG_SIM_DIR/check_env.sh" analog 2>&1)"; then
   echo "NEG-CONTROL ABORT: environment check failed; fix it first:" >&2
   printf '%s\n' "$_neg_env_out" >&2
   exit 2

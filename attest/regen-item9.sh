@@ -23,15 +23,16 @@
 #
 # Usage: attest/regen-item9.sh [analog|digital|both]
 #
-# The declared cold starts are real and local_only (the pinned PDK, ngspice,
-# Icarus, Verilator and cocotb, none of which CI has): the analog partition
-# runs every one of them for real -- the oscillator-bank and smoke decks as
+# The declared cold starts are real and local_only, and CI has none of what they
+# need: the analog partition needs the pinned PDK, ngspice and xschem, and runs
+# every one of them for real -- the oscillator-bank and smoke decks as
 # single-corner `ngspice -b`, every request as `klt sim --dry-run`, the three
-# unittest suites -- which measured ~6 min on a normal worker (issue #193);
-# the digital partition runs `make -C verification/readout` (check_env,
-# Verilator lint, then the cocotb suite on Icarus; timeout 30 min). This is a
-# permitted local single-unit attestation pass -- NOT a batch grid; do not
-# reshape it into one, and never send it to a fleet.
+# unittest suites -- which measured ~6 min on a normal worker (issue #193); the
+# digital partition needs the pinned PDK, Icarus, Verilator and cocotb too, and
+# runs `make -C verification/readout` (check_env, Verilator lint, then the cocotb
+# suite on Icarus; timeout 30 min). This is a permitted local single-unit
+# attestation pass -- NOT a batch grid; do not reshape it into one, and never
+# send it to a fleet.
 #
 # The pin is read from .github/workflows/signoff.yml's `pip install
 # klayout-tools==X.Y.Z` line -- that is the version CI byte-compares against,
@@ -106,11 +107,14 @@ regen_require_uvx
 regen_require_pin "$REGEN_WORKFLOW"
 
 # --- pre-flight: fail before spending minutes on the cold starts --------------
-# The analog decks resolve models against the pinned PDK, and check_env -- the
-# inventory-level cold start, run again by every sim/ bench wrapper -- pins the
-# whole toolchain including cocotb, so both partitions need it resolvable. The
-# PDK root is reached the way sim/pdk.json declares: the PDK_ROOT_SKY130A
-# override, else the ~/.volare/sky130A default.
+# Both partitions resolve the pinned PDK (the analog decks resolve their models
+# against it, and check_env checks it in every mode) and run sim/check_env.sh,
+# which pins ngspice and xschem in both partitions. Only the digital partition
+# needs Icarus, Verilator and cocotb: the analog cold starts run `check_env.sh
+# analog` and then ngspice and nothing else, while the digital cold start, `make
+# -C verification/readout`, runs check_env with no partition and then the cocotb
+# suite. The PDK root is reached the way sim/pdk.json declares: the
+# PDK_ROOT_SKY130A override, else the ~/.volare/sky130A default.
 
 pdk_root() {
     python3 -I - <<'PY'
@@ -130,9 +134,9 @@ preflight() {
 
     command -v ngspice >/dev/null 2>&1 ||
         missing+=("ngspice on PATH (the decks run real single-corner ngspice -b; provisioned tools live in ~/.local/bin)")
+    command -v xschem >/dev/null 2>&1 ||
+        missing+=("xschem on PATH (check_env.sh pins its version in both partitions; provisioned tools live in ~/.local/bin)")
     command -v python3 >/dev/null 2>&1 || missing+=("python3 on PATH")
-    python3 -c 'import cocotb' >/dev/null 2>&1 ||
-        missing+=("cocotb importable by python3 -- check_env pins it for both partitions (put a venv with the cocotb pin first on PATH)")
 
     case "$p" in
         digital)
@@ -140,6 +144,8 @@ preflight() {
                 missing+=("iverilog on PATH (Icarus runs the cocotb suite)")
             command -v verilator >/dev/null 2>&1 ||
                 missing+=("verilator on PATH (the bench lints -Wall)")
+            python3 -c 'import cocotb' >/dev/null 2>&1 ||
+                missing+=("cocotb importable by python3 -- the digital cold start pins it (put a venv with the cocotb pin first on PATH)")
             ;;
     esac
 
@@ -152,15 +158,17 @@ preflight() {
         echo "regen-item9.sh: the '$p' toolchain is incomplete; attesting now would waste a run." >&2
         local m
         for m in "${missing[@]}"; do echo "  missing: $m" >&2; done
-        echo "  Fallback (documented in manifests/README.md, \"Item 9 (testbenches shipped)\"):" >&2
-        echo "  install the toolchain pins in a worktree venv and invoke the producer" >&2
-        echo "  through a throwaway environment, so klt and the pinned benches do not" >&2
-        echo "  share one venv:" >&2
-        echo >&2
-        echo "    python3 -m venv .venv && .venv/bin/pip install cocotb==2.1.0 klayout-tools==$PIN" >&2
-        echo "    PATH=\"\$PWD/.venv/bin:\$PATH\" uvx --from \"klayout-tools==$PIN\" klt signoff --attest 9 \\" >&2
-        echo "        --inventory attest/item9_<partition>.json -o evidence/item9_<partition>.json" >&2
-        echo >&2
+        if [ "$p" = digital ]; then
+            echo "  Fallback (documented in manifests/README.md, \"Item 9 (testbenches shipped)\"):" >&2
+            echo "  install the toolchain pins in a worktree venv and invoke the producer" >&2
+            echo "  through a throwaway environment, so klt and the pinned benches do not" >&2
+            echo "  share one venv:" >&2
+            echo >&2
+            echo "    python3 -m venv .venv && .venv/bin/pip install cocotb==2.1.0 klayout-tools==$PIN" >&2
+            echo "    PATH=\"\$PWD/.venv/bin:\$PATH\" uvx --from \"klayout-tools==$PIN\" klt signoff --attest 9 \\" >&2
+            echo "        --inventory attest/item9_<partition>.json -o evidence/item9_<partition>.json" >&2
+            echo >&2
+        fi
         echo "  Nothing was written." >&2
         exit 1
     fi

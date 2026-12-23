@@ -17,7 +17,7 @@
         "role": "testbench",
         "path": "sim/check_env.sh",
         "passed": true,
-        "content_hash": "sha256:8bc12e7687c81e15110e88e6f9ceca32d4b7cc5fa7e55c2eeac96a40d8018b5f"
+        "content_hash": "sha256:5b2f2db1d5110143a8789b79ac091e69c134ebe1c39b0e58b7009597595c1f01"
       },
       {
         "check": "present",
@@ -162,9 +162,9 @@
     "description": "Digital partition testbenches: the readout cocotb bench (rtl/readout/, spec rows 5 and 6) and the two klt functional-verification requests that drive it -- the pre-layout run cited as 5.digital and the SDF-annotated post-route re-run cited as 7.digital. The cold start is the documented entry point `make -C verification/readout` (check_env, Verilator lint -Wall, then the full cocotb suite on Icarus); it reproduces the pre-layout run in full, and it does not stand alone: its first target runs `sim/check_env.sh`, which loads `sim/pdk.json` and `sim/toolchain.json` on every invocation, so those three environment files are inventoried here as inputs of the attested run rather than left unpinned (issue #218). The SDF re-run is NOT re-executed: request-sdf.json names host-absolute PDK timing-model and SDF paths (verification/README.md), so a third party adjusts them for their own install."
   },
   "provenance": {
-    "klt_version": "0.10.0",
-    "klt_git_commit": "9152898a2cde84ba0ec2d95b1053ba3274053108",
-    "klt_reinstall_spec": "klayout-tools==0.10.0",
+    "klt_version": "0.10.9",
+    "klt_git_commit": "af4268097dde4c1abbd3bc862dd3fa95b6c5e952",
+    "klt_reinstall_spec": "klayout-tools==0.10.9",
     "klayout_version": "0.30.14",
     "pdk": null,
     "deck": null,

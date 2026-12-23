@@ -10,18 +10,23 @@ bring-up: nothing is a design result.
 - `toolchain.json` — ngspice (a `>=` floor), Icarus, Yosys, Verilator, cocotb and xschem (exact) versions. Every entry,
   xschem included, is checked by running its version command (hard 30 s timeout) and matching the binary actually on
   `PATH` — not the apt package; raw `xschem` is never run beyond the throwaway `-v` query, use `klt netlist`.
-- `check_env.sh` — exits non-zero on any mismatch, version below the ngspice floor, or missing path; it prints the measured ngspice version. The analog smoke (`sim/smoke/run.sh`) and the readout flow (`verification/readout/Makefile`) call it first.
+- `check_env.sh [analog|digital]` — exits non-zero on any mismatch, version below the ngspice floor, or missing path; it prints the measured ngspice version. With no
+  argument it checks every tool in `toolchain.json`; `analog` checks ngspice and xschem only, `digital` iverilog, Yosys, Verilator and cocotb only, and the PDK revision and
+  file checks run in every mode. The analog smoke (`sim/smoke/run.sh`), the oscillator bank (`sim/osc_bank/run.sh`) and the negative controls call it with `analog`; the
+  readout flow (`verification/readout/Makefile`) calls it with no argument.
 
 ## Environment
 
 ngspice is a **floor** (`>= 46`, not an exact pin: the fleet tracks the current upstream release, operator ruling 2026-10-29, 2AMLogic/2am#6391); the measured version is printed by `check_env.sh` and recorded in each result. The Icarus 13.0, Yosys 0.67 and Verilator 5.050 pins stay exact. These are the tools provisioned in `~/.local/bin` on fleet
 workers (2AMLogic/2am `infra/aws/loom-worker/`); `~/.local/bin` must come **before** `/usr/bin` on `PATH` (distro
 packages there are older: e.g. ngspice 42, below the floor). The cocotb 2.1.0 pin is **not** in that worker spec (it has no cocotb
-entry) and workers can differ: it is the version a reviewing worker reported (`cocotb-config --version`). Where cocotb
-is absent, use a venv inside the worktree (`python3 -m venv .venv && .venv/bin/pip install cocotb==2.1.0`, with
-`.venv/bin` on `PATH`) rather than touching host-wide tools; the worker-spec gap is tracked as a spec change, not a host
-change. On a shell without the pinned tools, `check_env.sh` fails and names the resolved binary. Nothing here installs
-or modifies those tools. The flows were verified from a worktree, not a fresh clone.
+entry) and workers can differ: it is the version a reviewing worker reported (`cocotb-config --version`). Only the digital
+flow needs it: the analog benches call `check_env.sh analog` and run no cocotb, Icarus, Yosys or Verilator, so they run on a
+provisioned worker with no venv. Where cocotb is absent, the readout flow needs a venv inside the worktree
+(`python3 -m venv .venv && .venv/bin/pip install cocotb==2.1.0`, with `.venv/bin` on `PATH`) rather than touching host-wide
+tools; the worker-spec gap is tracked as a spec change, not a host change. On a shell without the pinned tools, `check_env.sh`
+fails and names the resolved binary. Nothing here installs or modifies those tools. The flows were verified from a worktree, not
+a fresh clone.
 
 ## Entry point
 
@@ -39,7 +44,7 @@ model file and ngspice version). It proves the models and cell views load; it ma
     sim/negative_controls.sh
 
 Wrong model path, edited PDK pin, edited tool pin and absent PDK must each fail **with the expected diagnostic**
-(the script greps for it), after a baseline `check_env.sh` pass, so a broken environment is not read as a control
+(the script greps for it), after a baseline `check_env.sh analog` pass, so a broken environment is not read as a control
 passing. Exit 0 means all did; exit 2 means the environment itself is broken. A failed run appends no record.
 
 That pass rule is not this script's alone: `expect_fail` and the baseline live in
@@ -58,7 +63,7 @@ supply current `i_avg_ua` over a whole number of cycles. If **every** ring oscil
 appended to `measurements/osc_bank_records.jsonl` (append-only, labelled SIMULATED, with corner, testbench, netlist,
 open_pdks, model file and ngspice version); if any ring does not, `run.sh` exits non-zero, names it, and appends
 nothing. `--no-record` runs the benches and prints the same results without appending — it is the repeatable
-cold-start invocation that `attest/item9_analog.json` declares, so re-attesting does not grow the record. The PDK/ngspice pins are read via `check_env.sh`, not repeated. The PVT surfaces and Monte Carlo are #8
+cold-start invocation that `attest/item9_analog.json` declares, so re-attesting does not grow the record. The PDK, ngspice and xschem pins are read via `check_env.sh analog`, not repeated. The PVT surfaces and Monte Carlo are #8
 and go through `klt sim`. `osc_subth`'s `i_avg_ua` includes ~1 µA of bias divider (see `design/osc_bank/README.md`).
 The controls check that a tied-off enable fails and appends nothing, and that a drifted schematic is reported by
 `klt netlist --check`.
@@ -81,10 +86,11 @@ files the inventory deliberately leaves out. In short:
 | `sensitivity/analyze.py`, `gen_requests.py`, `test_analyze.py` | `python3 -I sensitivity/test_analyze.py` (the two modules are pinned by hash) | no simulation — `analyze.py` builds the frequency and MC tables `solve.py` grades and is imported by it at run time (`gen_requests.py` likewise by `gen_binding_mc.py`), so `analyze.py extract` / `extract-mc` is the first step of the `5.analog` / `6.analog` reproduce chain. The suite runs for real and covers `analyze.py`; `gen_requests.py` has no suite |
 | `solve/` drivers (`solve.py`, `gen_binding_mc.py`, `yield_samples.py`, `make_envelope.py`) and their two unittest suites | `python3 -I solve/test_solve.py`, `python3 -I solve/test_gen_binding_mc.py` | no simulation at all — this is the post-processing path behind `5.analog` and `6.analog`. Both suites run for real, covering synthetic negative controls and the request-drift check against the committed `mc/requests/` (binding set), `requests-sized/` and `requests-topup/` bytes. Regrading the recorded rows is the explicit `solve.py grade` / `yield_samples.py build` command in each `RECORD-*.md`, which the attestation does not run |
 
-From a clean checkout, the precondition is `sim/check_env.sh` (the inventory's top-level cold start):
-it fails unless the PDK revision and every tool pin match. cocotb is not provisioned on workers, so
-make a worktree venv first — see § Environment, and `manifests/README.md` for why the `klt` that
-produces the envelope must not share that venv.
+From a clean checkout, the precondition is `sim/check_env.sh analog` (the inventory's top-level cold start):
+it fails unless the PDK revision, the ngspice floor and the xschem pin match. It needs no cocotb — none of the
+analog cold starts runs a digital tool — so `attest/regen-item9.sh analog` runs on a provisioned worker with no
+venv. The digital partition's re-attestation is the one that needs a venv; see `manifests/README.md` for why the
+`klt` that produces that envelope must not share it.
 
 ## Rows 1-4 grading and power (issue #29)
 

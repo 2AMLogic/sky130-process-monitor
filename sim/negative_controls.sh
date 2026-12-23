@@ -24,9 +24,9 @@ after="$(wc -l < "$REC" 2>/dev/null || echo 0)"
 T="$(mktemp -d)"; trap 'rm -rf "$T"' EXIT
 cp "$SIM/check_env.sh" "$SIM/toolchain.json" "$T/"
 sed 's/"open_pdks": "[0-9a-f]*"/"open_pdks": "0000000000000000000000000000000000000000"/' "$SIM/pdk.json" > "$T/pdk.json"
-expect_fail "edited PDK pin" 'open_pdks revision [0-9a-f]+ != pinned 0{40}' "$T/check_env.sh"
+expect_fail "edited PDK pin" 'open_pdks revision [0-9a-f]+ != pinned 0{40}' "$T/check_env.sh" analog
 sed 's/"min": "46"/"min": "9999"/' "$SIM/toolchain.json" > "$T/toolchain.json"
 cp "$SIM/pdk.json" "$T/pdk.json"
-expect_fail "edited tool floor" 'ngspice: version [0-9.]+ < floor 9999 ' "$T/check_env.sh"
-expect_fail "pinned PDK absent" 'PDK root not found: /nonexistent' env PDK_ROOT_SKY130A=/nonexistent "$SIM/check_env.sh"
+expect_fail "edited tool floor" 'ngspice: version [0-9.]+ < floor 9999 ' "$T/check_env.sh" analog
+expect_fail "pinned PDK absent" 'PDK root not found: /nonexistent' env PDK_ROOT_SKY130A=/nonexistent "$SIM/check_env.sh" analog
 exit $rc

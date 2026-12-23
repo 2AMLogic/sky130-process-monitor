@@ -3,14 +3,30 @@
 # in sim/pdk.json and sim/toolchain.json (exact "expect" pins; ngspice uses a
 # ">= min" floor and prints the measured version). Prints the resolved PDK root on
 # stdout's last line (PDK_ROOT=...) so callers can reuse it.
+#
+# Usage: sim/check_env.sh [analog|digital]
+#   no argument  every tool in sim/toolchain.json
+#   analog       ngspice and xschem, the tools the sim/ benches run
+#   digital      iverilog, yosys, verilator and cocotb, the tools the readout bench runs
+# The PDK revision and file checks run in every mode; any other argument is refused.
 set -u
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-exec python3 -I - "$HERE" <<'PY'
+exec python3 -I - "$HERE" "$@" <<'PY'
 import json, os, re, shutil, subprocess, sys
 here = sys.argv[1]
 pdk = json.load(open(os.path.join(here, "pdk.json")))
 tc = json.load(open(os.path.join(here, "toolchain.json")))
 errs = []
+
+PARTITIONS = {
+    "analog": ("ngspice", "xschem"),
+    "digital": ("iverilog", "yosys", "verilator", "cocotb"),
+}
+args = sys.argv[2:]
+if len(args) > 1 or (args and args[0] not in PARTITIONS):
+    print(f"check_env: FAIL: usage: sim/check_env.sh [analog|digital] -- unexpected {' '.join(args)!r}", file=sys.stderr)
+    sys.exit(1)
+checked = PARTITIONS[args[0]] if args else tc["tools"]
 
 root = os.path.realpath(os.path.expanduser(
     os.environ.get(pdk["root_override_env"], pdk["default_root"])))
@@ -29,7 +45,12 @@ else:
         if not os.path.isfile(os.path.join(root, pdk[key])):
             errs.append(f"missing PDK file ({key}): {os.path.join(root, pdk[key])}")
 
+for name in checked:
+    if name not in tc["tools"]:
+        errs.append(f"{name}: named by the '{args[0]}' partition but not in sim/toolchain.json")
 for name, t in tc["tools"].items():
+    if name not in checked:
+        continue
     try:
         out = subprocess.run(t["cmd"], capture_output=True, text=True, timeout=30)
         text = out.stdout + out.stderr

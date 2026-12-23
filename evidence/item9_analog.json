@@ -24,7 +24,7 @@
         "role": "testbench",
         "path": "sim/check_env.sh",
         "passed": true,
-        "content_hash": "sha256:8bc12e7687c81e15110e88e6f9ceca32d4b7cc5fa7e55c2eeac96a40d8018b5f"
+        "content_hash": "sha256:5b2f2db1d5110143a8789b79ac091e69c134ebe1c39b0e58b7009597595c1f01"
       },
       {
         "check": "present",
@@ -73,7 +73,7 @@
         "role": "testbench",
         "path": "sim/osc_bank/run.sh",
         "passed": true,
-        "content_hash": "sha256:b5fb16d045d31037516609553965883d4734e575c4678282d6dbdc2f9ed7c3fd"
+        "content_hash": "sha256:230748cde887b2694952ebbde90c93047d279ace68c7c497f07a959ece8afbc4"
       },
       {
         "check": "present",
@@ -1431,7 +1431,7 @@
         "role": "testbench",
         "path": "sim/smoke/run.sh",
         "passed": true,
-        "content_hash": "sha256:79144d6ffdbc5d6dc1c2b154cb93c2289a00045088e15729684108a9a647870f"
+        "content_hash": "sha256:3e9aa8c090ca96611880fa8d97f2b1bdadc000ea9337fc8efe728323fed5e436"
       },
       {
         "check": "present",
@@ -2977,7 +2977,8 @@
         "check": "command",
         "role": "cold_start",
         "argv": [
-          "sim/check_env.sh"
+          "sim/check_env.sh",
+          "analog"
         ],
         "cwd": ".",
         "exit_status": 0,
@@ -10697,9 +10698,9 @@
     "description": "Analog partition testbenches: every committed SPICE deck behind a recorded analog measurement, every committed `klt sim` request that drives one, and the solve procedure's own Python bench (`sim/solve/`), which post-processes those surfaces into the rows 1-4 estimate and the item-6 yield figures without re-simulating. The solve bench does not stand alone: `sim/solve/solve.py` imports `sim/sensitivity/analyze.py` (for OSCS/BASELINE/PROCESS/VDD/TEMP and the sigma_quant quantization term) and `sim/solve/gen_binding_mc.py` imports `sim/sensitivity/gen_requests.py`, and `analyze.py extract` / `extract-mc` is the first step of the reproduce chain for every cited row in sim/solve/records/ and sim/solve/mc/RECORD-*.md, so those two modules and `sim/sensitivity/test_analyze.py` are inventoried here as part of that measurement path rather than left as unpinned helpers. The PEX grader `sim/pex/grade_pex.py` is inventoried on the same post-processor rationale, for the item-8 evidence chain: it turns the committed `klt pex` reports into `sim/pex/records/*grade-extracted-values*.json`, the derived grade that `characterization/analog.md` cites for the row-1 and row-2 post-layout statements and that `evidence/item8_analog.json`'s method names for the spec-row-9 analog share, so an unpinned grader could silently stop reproducing that record (issue #267). It is pinned by hash only, with no cold start of its own (like `sim/sensitivity/analyze.py`): regrading the recorded rows is the documented four-report `python3 -I sim/pex/grade_pex.py` invocation in README.md and sim/pex/README.md, which this attestation does not run, and no `7.analog` citation names the grade record itself -- the item-7 verdict cites the `klt pex` reports, not the derived grade. The grader imports `sim/pex/measure_frequency.py` at run time to reconstruct frequencies from crossing times for the item-8 post-layout grade in `sim/pex/records/2026-11-22-grade-extracted-frequencies.json`. This inventory pins the helper by hash alongside the grader. Cold starts are bounded by construction and do NOT re-run the multi-hour batch-fleet grids: the oscillator-bank and smoke decks run their real single-corner `ngspice -b` locally (--no-record, so a repeat appends nothing to the append-only records), the `sim/solve/` unittest suites run for real (they are pure post-processing on committed inputs), and every `klt sim` request is validated with `--dry-run` (deck staging, model resolution, corner/Monte-Carlo expansion against the pinned PDK) rather than simulated. The full fleet invocation for each grid is documented in that bench's README or `RECORD-*.md` and in manifests/README.md; it is not executed by this attestation. Being inventoried means the file is pinned by content hash and its declared cold start exited 0 -- not that a fleet run of it was recorded: 20 of the 140 `sim/solve/mc/requests-sized/` requests (the tt/1.62V/-40C chunks) are committed, drift-checked and never run, as sim/solve/mc/RECORD-2026-11-06-item6-sized-partial.md states. The 40 `sim/solve/mc/requests-topup/` requests (the operator-funded row-2 ss/sf top-up of 2026-12-06: 5 oscillators x 2 cells x 4 chunks of n = 50, `gen_binding_mc.py --topup`) were all run on the fleet; their reports are committed under `mc/reports-topup/` (sim/solve/mc/RECORD-2026-12-06-item6-ss-sf-topup.md). What each cold start does and does not cover is tabulated in manifests/README.md, \"Item 9 (testbenches shipped)\"."
   },
   "provenance": {
-    "klt_version": "0.10.0",
-    "klt_git_commit": "9152898a2cde84ba0ec2d95b1053ba3274053108",
-    "klt_reinstall_spec": "klayout-tools==0.10.0",
+    "klt_version": "0.10.9",
+    "klt_git_commit": "af4268097dde4c1abbd3bc862dd3fa95b6c5e952",
+    "klt_reinstall_spec": "klayout-tools==0.10.9",
     "klayout_version": "0.30.14",
     "pdk": null,
     "deck": null,
@@ -10708,7 +10709,7 @@
         "path": "attest/item9_analog.json",
         "scope": "repo"
       },
-      "content_hash": "sha256:9d3cef6d060dcfc649982fdc1ce457c692919d9a6df95f610be4246cf928ed7f"
+      "content_hash": "sha256:6430088f0a3ee3cf07303e66016274a2566492cab8a77f7993e1cab134854b51"
     }
   }
 }
