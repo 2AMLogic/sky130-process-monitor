@@ -153,7 +153,7 @@
         "value": {
           "cocotb": "2.1.0",
           "iverilog": "13.0",
-          "klayout-tools": "0.10.0",
+          "klayout-tools": "0.10.9",
           "verilator": "5.050",
           "yosys": "0.67"
         }
@@ -173,7 +173,7 @@
         "path": "attest/item9_digital.json",
         "scope": "repo"
       },
-      "content_hash": "sha256:2b4b42944a37a1e4238d3163fbb0e2cd5bf497789746978e6b498a791e2944f0"
+      "content_hash": "sha256:1e156bee1f6e6a284896e59a3aa9b49d3f9e148cc8c9e9b59c3eeb5547c78d8a"
     }
   }
 }
