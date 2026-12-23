@@ -1,0 +1,1267 @@
+{
+ "draws": 2000,
+ "kind": "SIMULATED",
+ "mc_pooled_sigma_lnf": {
+  "osc_hd": 0.00335645729608838,
+  "osc_nmos": 0.0030833026295411857,
+  "osc_pmos": 0.006711570064586323,
+  "osc_subth": 0.26612537512545015,
+  "osc_wire": 0.0014583321231023286
+ },
+ "row1": {
+  "fallback_bank_3": {
+   "cells_checked": 135,
+   "missing_cells": [
+    [
+     "osc_nmos",
+     "sf",
+     1.98,
+     -40
+    ]
+   ],
+   "oscillates_everywhere": false
+  },
+  "lowest_f_cell": {
+   "cell": [
+    "osc_subth",
+    "ss",
+    1.98,
+    -40
+   ],
+   "f_hz": 4836.590477614038
+  },
+  "target_bank_5": {
+   "cells_checked": 225,
+   "missing_cells": [
+    [
+     "osc_nmos",
+     "sf",
+     1.98,
+     -40
+    ],
+    [
+     "osc_wire",
+     "tt",
+     1.62,
+     -40
+    ],
+    [
+     "osc_wire",
+     "tt",
+     1.62,
+     27
+    ],
+    [
+     "osc_wire",
+     "tt",
+     1.62,
+     125
+    ],
+    [
+     "osc_wire",
+     "tt",
+     1.8,
+     -40
+    ],
+    [
+     "osc_wire",
+     "tt",
+     1.8,
+     27
+    ],
+    [
+     "osc_wire",
+     "tt",
+     1.8,
+     125
+    ],
+    [
+     "osc_wire",
+     "tt",
+     1.98,
+     -40
+    ],
+    [
+     "osc_wire",
+     "tt",
+     1.98,
+     27
+    ],
+    [
+     "osc_wire",
+     "tt",
+     1.98,
+     125
+    ],
+    [
+     "osc_wire",
+     "ff",
+     1.62,
+     -40
+    ],
+    [
+     "osc_wire",
+     "ff",
+     1.62,
+     27
+    ],
+    [
+     "osc_wire",
+     "ff",
+     1.62,
+     125
+    ],
+    [
+     "osc_wire",
+     "ff",
+     1.8,
+     -40
+    ],
+    [
+     "osc_wire",
+     "ff",
+     1.8,
+     27
+    ],
+    [
+     "osc_wire",
+     "ff",
+     1.8,
+     125
+    ],
+    [
+     "osc_wire",
+     "ff",
+     1.98,
+     -40
+    ],
+    [
+     "osc_wire",
+     "ff",
+     1.98,
+     27
+    ],
+    [
+     "osc_wire",
+     "ff",
+     1.98,
+     125
+    ],
+    [
+     "osc_wire",
+     "ss",
+     1.62,
+     -40
+    ],
+    [
+     "osc_wire",
+     "ss",
+     1.62,
+     27
+    ],
+    [
+     "osc_wire",
+     "ss",
+     1.62,
+     125
+    ],
+    [
+     "osc_wire",
+     "ss",
+     1.8,
+     -40
+    ],
+    [
+     "osc_wire",
+     "ss",
+     1.8,
+     27
+    ],
+    [
+     "osc_wire",
+     "ss",
+     1.8,
+     125
+    ],
+    [
+     "osc_wire",
+     "ss",
+     1.98,
+     -40
+    ],
+    [
+     "osc_wire",
+     "ss",
+     1.98,
+     27
+    ],
+    [
+     "osc_wire",
+     "ss",
+     1.98,
+     125
+    ],
+    [
+     "osc_wire",
+     "sf",
+     1.62,
+     -40
+    ],
+    [
+     "osc_wire",
+     "sf",
+     1.62,
+     27
+    ],
+    [
+     "osc_wire",
+     "sf",
+     1.62,
+     125
+    ],
+    [
+     "osc_wire",
+     "sf",
+     1.8,
+     -40
+    ],
+    [
+     "osc_wire",
+     "sf",
+     1.8,
+     27
+    ],
+    [
+     "osc_wire",
+     "sf",
+     1.8,
+     125
+    ],
+    [
+     "osc_wire",
+     "sf",
+     1.98,
+     -40
+    ],
+    [
+     "osc_wire",
+     "sf",
+     1.98,
+     27
+    ],
+    [
+     "osc_wire",
+     "sf",
+     1.98,
+     125
+    ],
+    [
+     "osc_wire",
+     "fs",
+     1.62,
+     -40
+    ],
+    [
+     "osc_wire",
+     "fs",
+     1.62,
+     27
+    ],
+    [
+     "osc_wire",
+     "fs",
+     1.62,
+     125
+    ],
+    [
+     "osc_wire",
+     "fs",
+     1.8,
+     -40
+    ],
+    [
+     "osc_wire",
+     "fs",
+     1.8,
+     27
+    ],
+    [
+     "osc_wire",
+     "fs",
+     1.8,
+     125
+    ],
+    [
+     "osc_wire",
+     "fs",
+     1.98,
+     -40
+    ],
+    [
+     "osc_wire",
+     "fs",
+     1.98,
+     27
+    ],
+    [
+     "osc_wire",
+     "fs",
+     1.98,
+     125
+    ],
+    [
+     "osc_subth",
+     "ss",
+     1.62,
+     -40
+    ],
+    [
+     "osc_subth",
+     "ss",
+     1.8,
+     -40
+    ],
+    [
+     "osc_subth",
+     "sf",
+     1.62,
+     -40
+    ],
+    [
+     "osc_subth",
+     "sf",
+     1.8,
+     -40
+    ],
+    [
+     "osc_subth",
+     "sf",
+     1.98,
+     -40
+    ]
+   ],
+   "oscillates_everywhere": false
+  },
+  "verdict_fallback": "FAIL",
+  "verdict_target": "FAIL"
+ },
+ "row2_ratio": {
+  "fallback_slow_fast": {
+   "cells": {
+    "1.62|-40": {
+     "confusions": {},
+     "draws_per_corner": 2000,
+     "errors": 0,
+     "gradable": true,
+     "identified": true,
+     "oscillators": [
+      "osc_hd",
+      "osc_nmos",
+      "osc_pmos"
+     ]
+    },
+    "1.62|125": {
+     "confusions": {
+      "ff->tt": 81,
+      "tt->ff": 83
+     },
+     "draws_per_corner": 2000,
+     "errors": 164,
+     "gradable": true,
+     "identified": false,
+     "oscillators": [
+      "osc_hd",
+      "osc_nmos",
+      "osc_pmos",
+      "osc_subth"
+     ]
+    },
+    "1.62|27": {
+     "confusions": {},
+     "draws_per_corner": 2000,
+     "errors": 0,
+     "gradable": true,
+     "identified": true,
+     "oscillators": [
+      "osc_hd",
+      "osc_nmos",
+      "osc_pmos",
+      "osc_subth"
+     ]
+    },
+    "1.80|-40": {
+     "confusions": {},
+     "draws_per_corner": 2000,
+     "errors": 0,
+     "gradable": true,
+     "identified": true,
+     "oscillators": [
+      "osc_hd",
+      "osc_nmos",
+      "osc_pmos"
+     ]
+    },
+    "1.80|125": {
+     "confusions": {
+      "ff->tt": 214,
+      "tt->ff": 220
+     },
+     "draws_per_corner": 2000,
+     "errors": 434,
+     "gradable": true,
+     "identified": false,
+     "oscillators": [
+      "osc_hd",
+      "osc_nmos",
+      "osc_pmos",
+      "osc_subth"
+     ]
+    },
+    "1.80|27": {
+     "confusions": {},
+     "draws_per_corner": 2000,
+     "errors": 0,
+     "gradable": true,
+     "identified": true,
+     "oscillators": [
+      "osc_hd",
+      "osc_nmos",
+      "osc_pmos",
+      "osc_subth"
+     ]
+    },
+    "1.98|-40": {
+     "confusions": {
+      "ff->tt": 252,
+      "tt->ff": 275
+     },
+     "draws_per_corner": 2000,
+     "errors": 527,
+     "gradable": true,
+     "identified": false,
+     "oscillators": [
+      "osc_hd",
+      "osc_pmos"
+     ]
+    },
+    "1.98|125": {
+     "confusions": {
+      "ff->tt": 121,
+      "tt->ff": 138
+     },
+     "draws_per_corner": 2000,
+     "errors": 259,
+     "gradable": true,
+     "identified": false,
+     "oscillators": [
+      "osc_hd",
+      "osc_nmos",
+      "osc_pmos",
+      "osc_subth"
+     ]
+    },
+    "1.98|27": {
+     "confusions": {},
+     "draws_per_corner": 2000,
+     "errors": 0,
+     "gradable": true,
+     "identified": true,
+     "oscillators": [
+      "osc_hd",
+      "osc_nmos",
+      "osc_pmos",
+      "osc_subth"
+     ]
+    }
+   },
+   "gradable_cells": 9,
+   "identified_cells": 5,
+   "total_cells": 9,
+   "verdict": "FAIL"
+  },
+  "target_5_corner": {
+   "cells": {
+    "1.62|-40": {
+     "confusions": {
+      "sf->ss": 7,
+      "ss->sf": 17
+     },
+     "draws_per_corner": 2000,
+     "errors": 24,
+     "gradable": true,
+     "identified": false,
+     "oscillators": [
+      "osc_hd",
+      "osc_nmos",
+      "osc_pmos"
+     ]
+    },
+    "1.62|125": {
+     "confusions": {
+      "ff->tt": 94,
+      "tt->ff": 107
+     },
+     "draws_per_corner": 2000,
+     "errors": 201,
+     "gradable": true,
+     "identified": false,
+     "oscillators": [
+      "osc_hd",
+      "osc_nmos",
+      "osc_pmos",
+      "osc_subth"
+     ]
+    },
+    "1.62|27": {
+     "confusions": {},
+     "draws_per_corner": 2000,
+     "errors": 0,
+     "gradable": true,
+     "identified": true,
+     "oscillators": [
+      "osc_hd",
+      "osc_nmos",
+      "osc_pmos",
+      "osc_subth"
+     ]
+    },
+    "1.80|-40": {
+     "confusions": {},
+     "draws_per_corner": 2000,
+     "errors": 0,
+     "gradable": true,
+     "identified": true,
+     "oscillators": [
+      "osc_hd",
+      "osc_nmos",
+      "osc_pmos"
+     ]
+    },
+    "1.80|125": {
+     "confusions": {
+      "ff->tt": 192,
+      "tt->ff": 233
+     },
+     "draws_per_corner": 2000,
+     "errors": 425,
+     "gradable": true,
+     "identified": false,
+     "oscillators": [
+      "osc_hd",
+      "osc_nmos",
+      "osc_pmos",
+      "osc_subth"
+     ]
+    },
+    "1.80|27": {
+     "confusions": {},
+     "draws_per_corner": 2000,
+     "errors": 0,
+     "gradable": true,
+     "identified": true,
+     "oscillators": [
+      "osc_hd",
+      "osc_nmos",
+      "osc_pmos",
+      "osc_subth"
+     ]
+    },
+    "1.98|-40": {
+     "confusions": {
+      "ff->fs": 8,
+      "ff->tt": 271,
+      "fs->ff": 12,
+      "sf->ss": 522,
+      "ss->sf": 524,
+      "tt->ff": 255
+     },
+     "draws_per_corner": 2000,
+     "errors": 1592,
+     "gradable": true,
+     "identified": false,
+     "oscillators": [
+      "osc_hd",
+      "osc_pmos"
+     ]
+    },
+    "1.98|125": {
+     "confusions": {
+      "ff->tt": 134,
+      "tt->ff": 152
+     },
+     "draws_per_corner": 2000,
+     "errors": 286,
+     "gradable": true,
+     "identified": false,
+     "oscillators": [
+      "osc_hd",
+      "osc_nmos",
+      "osc_pmos",
+      "osc_subth"
+     ]
+    },
+    "1.98|27": {
+     "confusions": {},
+     "draws_per_corner": 2000,
+     "errors": 0,
+     "gradable": true,
+     "identified": true,
+     "oscillators": [
+      "osc_hd",
+      "osc_nmos",
+      "osc_pmos",
+      "osc_subth"
+     ]
+    }
+   },
+   "gradable_cells": 9,
+   "identified_cells": 4,
+   "total_cells": 9,
+   "verdict": "FAIL"
+  }
+ },
+ "row3": {
+  "binding_cell": "-40 C fs 1.62 V",
+  "cells": {
+   "-40|ff|1.62": {
+    "in_sample": true,
+    "oscillators": [
+     "osc_hd",
+     "osc_pmos"
+    ],
+    "p99_abs_err_v": 0.006000000000000005,
+    "systematic_err_v": 0.0
+   },
+   "-40|ff|1.80": {
+    "in_sample": false,
+    "oscillators": [
+     "osc_hd",
+     "osc_pmos"
+    ],
+    "p99_abs_err_v": 0.03200000000000003,
+    "systematic_err_v": 0.026000000000000023
+   },
+   "-40|ff|1.98": {
+    "in_sample": true,
+    "oscillators": [
+     "osc_hd",
+     "osc_pmos"
+    ],
+    "p99_abs_err_v": 0.010000000000000009,
+    "systematic_err_v": 0.0
+   },
+   "-40|fs|1.62": {
+    "in_sample": true,
+    "oscillators": [
+     "osc_hd",
+     "osc_pmos"
+    ],
+    "p99_abs_err_v": 0.052000000000000046,
+    "systematic_err_v": 0.0
+   },
+   "-40|fs|1.80": {
+    "in_sample": false,
+    "oscillators": [
+     "osc_hd",
+     "osc_pmos"
+    ],
+    "p99_abs_err_v": 0.050000000000000044,
+    "systematic_err_v": 0.030000000000000027
+   },
+   "-40|fs|1.98": {
+    "in_sample": true,
+    "oscillators": [
+     "osc_hd",
+     "osc_pmos"
+    ],
+    "p99_abs_err_v": 0.01200000000000001,
+    "systematic_err_v": 0.0
+   },
+   "-40|sf|1.62": {
+    "in_sample": true,
+    "oscillators": [
+     "osc_hd",
+     "osc_pmos"
+    ],
+    "p99_abs_err_v": 0.0040000000000000036,
+    "systematic_err_v": 0.0
+   },
+   "-40|sf|1.80": {
+    "in_sample": false,
+    "oscillators": [
+     "osc_hd",
+     "osc_pmos"
+    ],
+    "p99_abs_err_v": 0.030000000000000027,
+    "systematic_err_v": 0.026000000000000023
+   },
+   "-40|sf|1.98": {
+    "in_sample": true,
+    "oscillators": [
+     "osc_hd",
+     "osc_pmos"
+    ],
+    "p99_abs_err_v": 0.010000000000000009,
+    "systematic_err_v": 0.0
+   },
+   "-40|ss|1.62": {
+    "in_sample": true,
+    "oscillators": [
+     "osc_hd",
+     "osc_pmos"
+    ],
+    "p99_abs_err_v": 0.0040000000000000036,
+    "systematic_err_v": 0.0
+   },
+   "-40|ss|1.80": {
+    "in_sample": false,
+    "oscillators": [
+     "osc_hd",
+     "osc_pmos"
+    ],
+    "p99_abs_err_v": 0.030000000000000027,
+    "systematic_err_v": 0.026000000000000023
+   },
+   "-40|ss|1.98": {
+    "in_sample": true,
+    "oscillators": [
+     "osc_hd",
+     "osc_pmos"
+    ],
+    "p99_abs_err_v": 0.008000000000000007,
+    "systematic_err_v": 0.0
+   },
+   "-40|tt|1.62": {
+    "in_sample": true,
+    "oscillators": [
+     "osc_hd",
+     "osc_pmos"
+    ],
+    "p99_abs_err_v": 0.050000000000000044,
+    "systematic_err_v": 0.0
+   },
+   "-40|tt|1.80": {
+    "in_sample": false,
+    "oscillators": [
+     "osc_hd",
+     "osc_pmos"
+    ],
+    "p99_abs_err_v": 0.050000000000000044,
+    "systematic_err_v": 0.026000000000000023
+   },
+   "-40|tt|1.98": {
+    "in_sample": true,
+    "oscillators": [
+     "osc_hd",
+     "osc_pmos"
+    ],
+    "p99_abs_err_v": 0.01200000000000001,
+    "systematic_err_v": 0.0
+   },
+   "125|ff|1.62": {
+    "in_sample": true,
+    "oscillators": [
+     "osc_hd",
+     "osc_nmos",
+     "osc_pmos",
+     "osc_subth"
+    ],
+    "p99_abs_err_v": 0.006000000000000005,
+    "systematic_err_v": 0.0
+   },
+   "125|ff|1.80": {
+    "in_sample": false,
+    "oscillators": [
+     "osc_hd",
+     "osc_nmos",
+     "osc_pmos",
+     "osc_subth"
+    ],
+    "p99_abs_err_v": 0.028000000000000025,
+    "systematic_err_v": 0.02200000000000002
+   },
+   "125|ff|1.98": {
+    "in_sample": true,
+    "oscillators": [
+     "osc_hd",
+     "osc_nmos",
+     "osc_pmos",
+     "osc_subth"
+    ],
+    "p99_abs_err_v": 0.010000000000000009,
+    "systematic_err_v": 0.0
+   },
+   "125|fs|1.62": {
+    "in_sample": true,
+    "oscillators": [
+     "osc_hd",
+     "osc_nmos",
+     "osc_pmos",
+     "osc_subth"
+    ],
+    "p99_abs_err_v": 0.0040000000000000036,
+    "systematic_err_v": 0.0
+   },
+   "125|fs|1.80": {
+    "in_sample": false,
+    "oscillators": [
+     "osc_hd",
+     "osc_nmos",
+     "osc_pmos",
+     "osc_subth"
+    ],
+    "p99_abs_err_v": 0.026000000000000023,
+    "systematic_err_v": 0.020000000000000018
+   },
+   "125|fs|1.98": {
+    "in_sample": true,
+    "oscillators": [
+     "osc_hd",
+     "osc_nmos",
+     "osc_pmos",
+     "osc_subth"
+    ],
+    "p99_abs_err_v": 0.008000000000000007,
+    "systematic_err_v": 0.0
+   },
+   "125|sf|1.62": {
+    "in_sample": true,
+    "oscillators": [
+     "osc_hd",
+     "osc_nmos",
+     "osc_pmos",
+     "osc_subth"
+    ],
+    "p99_abs_err_v": 0.0040000000000000036,
+    "systematic_err_v": 0.0
+   },
+   "125|sf|1.80": {
+    "in_sample": false,
+    "oscillators": [
+     "osc_hd",
+     "osc_nmos",
+     "osc_pmos",
+     "osc_subth"
+    ],
+    "p99_abs_err_v": 0.028000000000000025,
+    "systematic_err_v": 0.02200000000000002
+   },
+   "125|sf|1.98": {
+    "in_sample": true,
+    "oscillators": [
+     "osc_hd",
+     "osc_nmos",
+     "osc_pmos",
+     "osc_subth"
+    ],
+    "p99_abs_err_v": 0.008000000000000007,
+    "systematic_err_v": 0.0
+   },
+   "125|ss|1.62": {
+    "in_sample": true,
+    "oscillators": [
+     "osc_hd",
+     "osc_nmos",
+     "osc_pmos",
+     "osc_subth"
+    ],
+    "p99_abs_err_v": 0.0040000000000000036,
+    "systematic_err_v": 0.0
+   },
+   "125|ss|1.80": {
+    "in_sample": false,
+    "oscillators": [
+     "osc_hd",
+     "osc_nmos",
+     "osc_pmos",
+     "osc_subth"
+    ],
+    "p99_abs_err_v": 0.026000000000000023,
+    "systematic_err_v": 0.020000000000000018
+   },
+   "125|ss|1.98": {
+    "in_sample": true,
+    "oscillators": [
+     "osc_hd",
+     "osc_nmos",
+     "osc_pmos",
+     "osc_subth"
+    ],
+    "p99_abs_err_v": 0.006000000000000005,
+    "systematic_err_v": 0.0
+   },
+   "125|tt|1.62": {
+    "in_sample": true,
+    "oscillators": [
+     "osc_hd",
+     "osc_nmos",
+     "osc_pmos",
+     "osc_subth"
+    ],
+    "p99_abs_err_v": 0.0040000000000000036,
+    "systematic_err_v": 0.0
+   },
+   "125|tt|1.80": {
+    "in_sample": false,
+    "oscillators": [
+     "osc_hd",
+     "osc_nmos",
+     "osc_pmos",
+     "osc_subth"
+    ],
+    "p99_abs_err_v": 0.026000000000000023,
+    "systematic_err_v": 0.020000000000000018
+   },
+   "125|tt|1.98": {
+    "in_sample": true,
+    "oscillators": [
+     "osc_hd",
+     "osc_nmos",
+     "osc_pmos",
+     "osc_subth"
+    ],
+    "p99_abs_err_v": 0.008000000000000007,
+    "systematic_err_v": 0.0
+   },
+   "27|ff|1.62": {
+    "in_sample": true,
+    "oscillators": [
+     "osc_hd",
+     "osc_nmos",
+     "osc_pmos",
+     "osc_subth"
+    ],
+    "p99_abs_err_v": 0.006000000000000005,
+    "systematic_err_v": 0.0
+   },
+   "27|ff|1.80": {
+    "in_sample": false,
+    "oscillators": [
+     "osc_hd",
+     "osc_nmos",
+     "osc_pmos",
+     "osc_subth"
+    ],
+    "p99_abs_err_v": 0.028000000000000025,
+    "systematic_err_v": 0.02400000000000002
+   },
+   "27|ff|1.98": {
+    "in_sample": true,
+    "oscillators": [
+     "osc_hd",
+     "osc_nmos",
+     "osc_pmos",
+     "osc_subth"
+    ],
+    "p99_abs_err_v": 0.008000000000000007,
+    "systematic_err_v": 0.0
+   },
+   "27|fs|1.62": {
+    "in_sample": true,
+    "oscillators": [
+     "osc_hd",
+     "osc_nmos",
+     "osc_pmos",
+     "osc_subth"
+    ],
+    "p99_abs_err_v": 0.0040000000000000036,
+    "systematic_err_v": 0.0
+   },
+   "27|fs|1.80": {
+    "in_sample": false,
+    "oscillators": [
+     "osc_hd",
+     "osc_nmos",
+     "osc_pmos",
+     "osc_subth"
+    ],
+    "p99_abs_err_v": 0.028000000000000025,
+    "systematic_err_v": 0.02400000000000002
+   },
+   "27|fs|1.98": {
+    "in_sample": true,
+    "oscillators": [
+     "osc_hd",
+     "osc_nmos",
+     "osc_pmos",
+     "osc_subth"
+    ],
+    "p99_abs_err_v": 0.006000000000000005,
+    "systematic_err_v": 0.0
+   },
+   "27|sf|1.62": {
+    "in_sample": true,
+    "oscillators": [
+     "osc_hd",
+     "osc_nmos",
+     "osc_pmos",
+     "osc_subth"
+    ],
+    "p99_abs_err_v": 0.0040000000000000036,
+    "systematic_err_v": 0.0
+   },
+   "27|sf|1.80": {
+    "in_sample": false,
+    "oscillators": [
+     "osc_hd",
+     "osc_nmos",
+     "osc_pmos",
+     "osc_subth"
+    ],
+    "p99_abs_err_v": 0.028000000000000025,
+    "systematic_err_v": 0.02400000000000002
+   },
+   "27|sf|1.98": {
+    "in_sample": true,
+    "oscillators": [
+     "osc_hd",
+     "osc_nmos",
+     "osc_pmos",
+     "osc_subth"
+    ],
+    "p99_abs_err_v": 0.006000000000000005,
+    "systematic_err_v": 0.0
+   },
+   "27|ss|1.62": {
+    "in_sample": true,
+    "oscillators": [
+     "osc_hd",
+     "osc_nmos",
+     "osc_pmos",
+     "osc_subth"
+    ],
+    "p99_abs_err_v": 0.0040000000000000036,
+    "systematic_err_v": 0.0
+   },
+   "27|ss|1.80": {
+    "in_sample": false,
+    "oscillators": [
+     "osc_hd",
+     "osc_nmos",
+     "osc_pmos",
+     "osc_subth"
+    ],
+    "p99_abs_err_v": 0.026000000000000023,
+    "systematic_err_v": 0.02200000000000002
+   },
+   "27|ss|1.98": {
+    "in_sample": true,
+    "oscillators": [
+     "osc_hd",
+     "osc_nmos",
+     "osc_pmos",
+     "osc_subth"
+    ],
+    "p99_abs_err_v": 0.006000000000000005,
+    "systematic_err_v": 0.0
+   },
+   "27|tt|1.62": {
+    "in_sample": true,
+    "oscillators": [
+     "osc_hd",
+     "osc_nmos",
+     "osc_pmos",
+     "osc_subth"
+    ],
+    "p99_abs_err_v": 0.0040000000000000036,
+    "systematic_err_v": 0.0
+   },
+   "27|tt|1.80": {
+    "in_sample": false,
+    "oscillators": [
+     "osc_hd",
+     "osc_nmos",
+     "osc_pmos",
+     "osc_subth"
+    ],
+    "p99_abs_err_v": 0.030000000000000027,
+    "systematic_err_v": 0.026000000000000023
+   },
+   "27|tt|1.98": {
+    "in_sample": true,
+    "oscillators": [
+     "osc_hd",
+     "osc_nmos",
+     "osc_pmos",
+     "osc_subth"
+    ],
+    "p99_abs_err_v": 0.008000000000000007,
+    "systematic_err_v": 0.0
+   }
+  },
+  "cells_graded": 45,
+  "cells_total": 45,
+  "grade": {
+   "fallback": "FAIL",
+   "stretch": "FAIL",
+   "target": "FAIL"
+  },
+  "worst_p99_abs_err_v": 0.052000000000000046
+ },
+ "row4": {
+  "binding_cell": "ff 1.62 V 125 C",
+  "cells": {
+   "ff|1.62|-40": {
+    "in_sample": false,
+    "p99_abs_err_c": 10.0,
+    "systematic_err_c": 5.5
+   },
+   "ff|1.62|125": {
+    "in_sample": false,
+    "p99_abs_err_c": 29.5,
+    "systematic_err_c": -20.0
+   },
+   "ff|1.62|27": {
+    "in_sample": false,
+    "p99_abs_err_c": 9.0,
+    "systematic_err_c": -3.5
+   },
+   "ff|1.80|-40": {
+    "in_sample": false,
+    "p99_abs_err_c": 15.0,
+    "systematic_err_c": 10.5
+   },
+   "ff|1.80|125": {
+    "in_sample": false,
+    "p99_abs_err_c": 19.5,
+    "systematic_err_c": -10.5
+   },
+   "ff|1.80|27": {
+    "in_sample": false,
+    "p99_abs_err_c": 7.5,
+    "systematic_err_c": 0.0
+   },
+   "ff|1.98|-40": {
+    "in_sample": false,
+    "p99_abs_err_c": 25.0,
+    "systematic_err_c": 21.0
+   },
+   "ff|1.98|125": {
+    "in_sample": false,
+    "p99_abs_err_c": 5.0,
+    "systematic_err_c": 5.0
+   },
+   "ff|1.98|27": {
+    "in_sample": false,
+    "p99_abs_err_c": 19.5,
+    "systematic_err_c": 14.5
+   },
+   "fs|1.62|-40": {
+    "in_sample": false,
+    "p99_abs_err_c": 27.0,
+    "systematic_err_c": 22.5
+   },
+   "fs|1.62|125": {
+    "in_sample": false,
+    "p99_abs_err_c": 5.0,
+    "systematic_err_c": 5.0
+   },
+   "fs|1.62|27": {
+    "in_sample": false,
+    "p99_abs_err_c": 28.0,
+    "systematic_err_c": 22.5
+   },
+   "fs|1.80|-40": {
+    "in_sample": false,
+    "p99_abs_err_c": 5.0,
+    "systematic_err_c": 1.0
+   },
+   "fs|1.80|125": {
+    "in_sample": false,
+    "p99_abs_err_c": 5.0,
+    "systematic_err_c": 5.0
+   },
+   "fs|1.80|27": {
+    "in_sample": false,
+    "p99_abs_err_c": 6.5,
+    "systematic_err_c": 0.0
+   },
+   "fs|1.98|-40": {
+    "in_sample": false,
+    "p99_abs_err_c": 5.0,
+    "systematic_err_c": -5.0
+   },
+   "fs|1.98|125": {
+    "in_sample": false,
+    "p99_abs_err_c": 19.0,
+    "systematic_err_c": -9.5
+   },
+   "fs|1.98|27": {
+    "in_sample": false,
+    "p99_abs_err_c": 17.0,
+    "systematic_err_c": -12.5
+   },
+   "sf": {
+    "gradable": false
+   },
+   "ss": {
+    "gradable": false
+   },
+   "tt|1.62|-40": {
+    "in_sample": true,
+    "p99_abs_err_c": 5.0,
+    "systematic_err_c": 0.0
+   },
+   "tt|1.62|125": {
+    "in_sample": true,
+    "p99_abs_err_c": 8.5,
+    "systematic_err_c": 0.0
+   },
+   "tt|1.62|27": {
+    "in_sample": true,
+    "p99_abs_err_c": 6.5,
+    "systematic_err_c": 0.0
+   },
+   "tt|1.80|-40": {
+    "in_sample": true,
+    "p99_abs_err_c": 5.0,
+    "systematic_err_c": 0.0
+   },
+   "tt|1.80|125": {
+    "in_sample": true,
+    "p99_abs_err_c": 8.0,
+    "systematic_err_c": 0.0
+   },
+   "tt|1.80|27": {
+    "in_sample": true,
+    "p99_abs_err_c": 5.5,
+    "systematic_err_c": 0.0
+   },
+   "tt|1.98|-40": {
+    "in_sample": true,
+    "p99_abs_err_c": 3.5,
+    "systematic_err_c": 0.0
+   },
+   "tt|1.98|125": {
+    "in_sample": true,
+    "p99_abs_err_c": 8.0,
+    "systematic_err_c": 0.0
+   },
+   "tt|1.98|27": {
+    "in_sample": true,
+    "p99_abs_err_c": 5.5,
+    "systematic_err_c": 0.0
+   }
+  },
+  "cells_graded": 29,
+  "cells_total": 45,
+  "gradable": true,
+  "grade": {
+   "fallback": "FAIL",
+   "stretch": "FAIL",
+   "target": "FAIL"
+  },
+  "joint_VT_variant": "not run",
+  "oscillators": [
+   "osc_hd",
+   "osc_nmos",
+   "osc_pmos",
+   "osc_subth"
+  ],
+  "oscillators_excluded": [
+   "osc_wire"
+  ],
+  "worst_p99_abs_err_c": 29.5
+ },
+ "seed": 20261105
+}

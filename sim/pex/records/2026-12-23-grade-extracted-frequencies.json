@@ -1,0 +1,1216 @@
+{
+ "draws": 2000,
+ "kind": "SIMULATED",
+ "mc": {
+  "disclosure": "the pooled mismatch model is schematic-side MC data (nominal V/T, #29 reports), applied unchanged to both legs",
+  "path": "/tmp/issue-282/grade/mc.json",
+  "pooled_sigma_lnf": {
+   "osc_hd": 0.00335645729608838,
+   "osc_nmos": 0.0030833026295411857,
+   "osc_pmos": 0.006711570064586323,
+   "osc_subth": 0.26612537512545015,
+   "osc_wire": 0.0014583321231023286
+  },
+  "sha256": "sha256:2b5c474fb1fad5f38b0ce74154266d3234b0a08bae170046f5f90c35fef7fff9"
+ },
+ "oscillators": {
+  "osc_hd": {
+   "corners": 45,
+   "legs": {
+    "extracted": {
+     "causes": {},
+     "resolved": 45,
+     "unresolved": 0
+    },
+    "schematic": {
+     "causes": {},
+     "resolved": 45,
+     "unresolved": 0
+    }
+   },
+   "provenance": {
+    "extracted_netlist": {
+     "path": null,
+     "scope": "external"
+    },
+    "extraction_pdk": {
+     "install": {
+      "sha256": "655ebdc75356ff8fc848a3238e6216453dfa3bbcbd8caa34ae4f3298156abeb8",
+      "synced": "2026-11-23T06:50:51Z",
+      "version": "f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7",
+      "via": "artifact-broker"
+     },
+     "name": "sky130A",
+     "source": "search root: ~/.ciel",
+     "store_layout": "manager_family",
+     "version": "open_pdks f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7"
+    },
+    "klt_version": "0.10.11.dev254+gbac42b3ebdb9",
+    "layout": "sha256:838d0a8ccde14d5162b24050e96718e14e57c8c7a6f206d72eb6ce117c3f2d5a",
+    "measurement": {
+     "command": [
+      "python3",
+      "-I",
+      "sim/pex/measure_frequency.py",
+      "--osc",
+      "osc_hd"
+     ],
+     "timeout_s": 5400.0
+    },
+    "nested_extracted_report": {
+     "engine_version": "47",
+     "job_id": "klt-sim-0d59445a995d",
+     "oscillator": "osc_hd",
+     "report": "sim/pex/records/2026-12-22-freq-osc_hd-extracted.sim.report.json.gz",
+     "runner_ngspice": [
+      "** ngspice-47 : Circuit level simulation program"
+     ],
+     "runner_pdk": "open_pdks f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7"
+    },
+    "nested_schematic_report": {
+     "engine_version": "47",
+     "job_id": "klt-sim-020f268a0168",
+     "oscillator": "osc_hd",
+     "report": "sim/pex/records/2026-12-22-freq-osc_hd-schematic.sim.report.json.gz",
+     "runner_ngspice": [
+      "** ngspice-47 : Circuit level simulation program"
+     ],
+     "runner_pdk": "open_pdks f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7"
+    },
+    "reference_netlist": {
+     "path": "sim/pex/osc/osc_hd_dut.spice",
+     "scope": "repo"
+    },
+    "report": "sim/pex/records/2026-12-22-freq-osc_hd.pex.report.json",
+    "request": {
+     "analysis": {
+      "args": "10p 300n",
+      "kind": "tran"
+     },
+     "options": {
+      "retry_on_convergence_error": true,
+      "timeout_s": 3000
+     },
+     "path": "sim/pex/requests/osc_hd.json",
+     "sha256": "sha256:0e8db9715887b3251a309a06f205746a04d1f7f9cb93bfb96f5323b4ebaa7b34"
+    }
+   }
+  },
+  "osc_nmos": {
+   "corners": 45,
+   "legs": {
+    "extracted": {
+     "causes": {
+      "sf/1.980V/-40C": "solver error: unit error, measurement error"
+     },
+     "resolved": 44,
+     "unresolved": 1
+    },
+    "schematic": {
+     "causes": {
+      "tt/1.800V/-40C": "solver error: unit error, measurement error"
+     },
+     "resolved": 44,
+     "unresolved": 1
+    }
+   },
+   "provenance": {
+    "extracted_netlist": {
+     "path": null,
+     "scope": "external"
+    },
+    "extraction_pdk": {
+     "install": {
+      "sha256": "655ebdc75356ff8fc848a3238e6216453dfa3bbcbd8caa34ae4f3298156abeb8",
+      "synced": "2026-11-23T06:50:51Z",
+      "version": "f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7",
+      "via": "artifact-broker"
+     },
+     "name": "sky130A",
+     "source": "search root: ~/.ciel",
+     "store_layout": "manager_family",
+     "version": "open_pdks f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7"
+    },
+    "klt_version": "0.10.11.dev254+gbac42b3ebdb9",
+    "layout": "sha256:838d0a8ccde14d5162b24050e96718e14e57c8c7a6f206d72eb6ce117c3f2d5a",
+    "measurement": {
+     "command": [
+      "python3",
+      "-I",
+      "sim/pex/measure_frequency.py",
+      "--osc",
+      "osc_nmos"
+     ],
+     "timeout_s": 5400.0
+    },
+    "nested_extracted_report": {
+     "engine_version": "47",
+     "job_id": "klt-sim-3d30c8952e72",
+     "oscillator": "osc_nmos",
+     "report": "sim/pex/records/2026-12-22-freq-osc_nmos-extracted.sim.report.json.gz",
+     "runner_ngspice": [
+      "** ngspice-47 : Circuit level simulation program"
+     ],
+     "runner_pdk": "open_pdks f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7"
+    },
+    "nested_schematic_report": {
+     "engine_version": "47",
+     "job_id": "klt-sim-0416003ca36c",
+     "oscillator": "osc_nmos",
+     "report": "sim/pex/records/2026-12-22-freq-osc_nmos-schematic.sim.report.json.gz",
+     "runner_ngspice": [
+      "** ngspice-47 : Circuit level simulation program"
+     ],
+     "runner_pdk": "open_pdks f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7"
+    },
+    "reference_netlist": {
+     "path": "design/osc_bank/osc_nmos.spice",
+     "scope": "repo"
+    },
+    "report": "sim/pex/records/2026-12-22-freq-osc_nmos.pex.report.json",
+    "request": {
+     "analysis": {
+      "args": "20p 800n",
+      "kind": "tran"
+     },
+     "options": {
+      "retry_on_convergence_error": true,
+      "timeout_s": 3000
+     },
+     "path": "sim/pex/requests/osc_nmos.json",
+     "sha256": "sha256:e4437c783736c4f2cb5fc3bd67a206de5a55b9e9dfa304abb0bcd505337f5593"
+    }
+   }
+  },
+  "osc_pmos": {
+   "corners": 45,
+   "legs": {
+    "extracted": {
+     "causes": {},
+     "resolved": 45,
+     "unresolved": 0
+    },
+    "schematic": {
+     "causes": {},
+     "resolved": 45,
+     "unresolved": 0
+    }
+   },
+   "provenance": {
+    "extracted_netlist": {
+     "path": null,
+     "scope": "external"
+    },
+    "extraction_pdk": {
+     "install": {
+      "sha256": "655ebdc75356ff8fc848a3238e6216453dfa3bbcbd8caa34ae4f3298156abeb8",
+      "synced": "2026-11-23T06:50:51Z",
+      "version": "f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7",
+      "via": "artifact-broker"
+     },
+     "name": "sky130A",
+     "source": "search root: ~/.ciel",
+     "store_layout": "manager_family",
+     "version": "open_pdks f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7"
+    },
+    "klt_version": "0.10.11.dev254+gbac42b3ebdb9",
+    "layout": "sha256:838d0a8ccde14d5162b24050e96718e14e57c8c7a6f206d72eb6ce117c3f2d5a",
+    "measurement": {
+     "command": [
+      "python3",
+      "-I",
+      "sim/pex/measure_frequency.py",
+      "--osc",
+      "osc_pmos"
+     ],
+     "timeout_s": 5400.0
+    },
+    "nested_extracted_report": {
+     "engine_version": "47",
+     "job_id": "klt-sim-35978ec5e5bb",
+     "oscillator": "osc_pmos",
+     "report": "sim/pex/records/2026-12-22-freq-osc_pmos-extracted.sim.report.json.gz",
+     "runner_ngspice": [
+      "** ngspice-47 : Circuit level simulation program"
+     ],
+     "runner_pdk": "open_pdks f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7"
+    },
+    "nested_schematic_report": {
+     "engine_version": "47",
+     "job_id": "klt-sim-dd60ee637597",
+     "oscillator": "osc_pmos",
+     "report": "sim/pex/records/2026-12-22-freq-osc_pmos-schematic.sim.report.json.gz",
+     "runner_ngspice": [
+      "** ngspice-47 : Circuit level simulation program"
+     ],
+     "runner_pdk": "open_pdks f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7"
+    },
+    "reference_netlist": {
+     "path": "design/osc_bank/osc_pmos.spice",
+     "scope": "repo"
+    },
+    "report": "sim/pex/records/2026-12-22-freq-osc_pmos.pex.report.json",
+    "request": {
+     "analysis": {
+      "args": "50p 2.5u",
+      "kind": "tran"
+     },
+     "options": {
+      "retry_on_convergence_error": true,
+      "timeout_s": 3000
+     },
+     "path": "sim/pex/requests/osc_pmos.json",
+     "sha256": "sha256:db76d0f4929673b95bc367be284d6cff9f373418a4082d1823c9af109aa1007a"
+    }
+   }
+  },
+  "osc_subth": {
+   "corners": 45,
+   "legs": {
+    "extracted": {
+     "causes": {
+      "sf/1.620V/-40C": "too few edges: 0 rising edges < 9 (SKIP_EDGES=3, MIN_CYCLES=5)",
+      "sf/1.800V/-40C": "too few edges: 0 rising edges < 9 (SKIP_EDGES=3, MIN_CYCLES=5)",
+      "sf/1.980V/-40C": "too few edges: 1 rising edges < 9 (SKIP_EDGES=3, MIN_CYCLES=5)",
+      "ss/1.620V/-40C": "too few edges: 1 rising edges < 9 (SKIP_EDGES=3, MIN_CYCLES=5)",
+      "ss/1.800V/-40C": "too few edges: 3 rising edges < 9 (SKIP_EDGES=3, MIN_CYCLES=5)"
+     },
+     "resolved": 40,
+     "unresolved": 5
+    },
+    "schematic": {
+     "causes": {
+      "sf/1.620V/-40C": "too few edges: 0 rising edges < 9 (SKIP_EDGES=3, MIN_CYCLES=5)",
+      "sf/1.800V/-40C": "too few edges: 2 rising edges < 9 (SKIP_EDGES=3, MIN_CYCLES=5)",
+      "sf/1.980V/-40C": "too few edges: 2 rising edges < 9 (SKIP_EDGES=3, MIN_CYCLES=5)",
+      "ss/1.620V/-40C": "too few edges: 2 rising edges < 9 (SKIP_EDGES=3, MIN_CYCLES=5)",
+      "ss/1.800V/-40C": "too few edges: 6 rising edges < 9 (SKIP_EDGES=3, MIN_CYCLES=5)"
+     },
+     "resolved": 40,
+     "unresolved": 5
+    }
+   },
+   "provenance": {
+    "extracted_netlist": {
+     "path": null,
+     "scope": "external"
+    },
+    "extraction_pdk": {
+     "install": {
+      "sha256": "655ebdc75356ff8fc848a3238e6216453dfa3bbcbd8caa34ae4f3298156abeb8",
+      "synced": "2026-12-11T08:36:34Z",
+      "version": "f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7",
+      "via": "artifact-broker"
+     },
+     "name": "sky130A",
+     "source": "search root: ~/.ciel",
+     "store_layout": "manager_family",
+     "version": "open_pdks f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7"
+    },
+    "klt_version": "0.10.11.dev458+gecca3f18db03",
+    "layout": "sha256:838d0a8ccde14d5162b24050e96718e14e57c8c7a6f206d72eb6ce117c3f2d5a",
+    "measurement": {
+     "command": [
+      "python3",
+      "-I",
+      "sim/pex/measure_frequency.py",
+      "--osc",
+      "osc_subth"
+     ],
+     "timeout_s": 5400.0
+    },
+    "nested_extracted_report": {
+     "engine_version": "47",
+     "job_id": "klt-sim-6b026a0cc7bc",
+     "oscillator": "osc_subth",
+     "report": "sim/pex/records/2026-12-23-freq-osc_subth-extracted.sim.report.json.gz",
+     "runner_ngspice": [
+      "** ngspice-47 : Circuit level simulation program"
+     ],
+     "runner_pdk": "open_pdks f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7"
+    },
+    "nested_schematic_report": {
+     "engine_version": "47",
+     "job_id": "klt-sim-2b31bdeab4a7",
+     "oscillator": "osc_subth",
+     "report": "sim/pex/records/2026-12-23-freq-osc_subth-schematic.sim.report.json.gz",
+     "runner_ngspice": [
+      "** ngspice-47 : Circuit level simulation program"
+     ],
+     "runner_pdk": "open_pdks f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7"
+    },
+    "reference_netlist": {
+     "path": "design/osc_bank/osc_subth.spice",
+     "scope": "repo"
+    },
+    "report": "sim/pex/records/2026-12-23-freq-osc_subth.pex.report.json",
+    "request": {
+     "analysis": {
+      "args": "20n 2m",
+      "kind": "tran"
+     },
+     "options": {
+      "retry_on_convergence_error": true,
+      "timeout_s": 3000
+     },
+     "path": "sim/pex/requests/osc_subth.json",
+     "sha256": "sha256:acb1f5ce135fc39605269d7fea0e067ea761613475e80a5a7dd89109e22132b2"
+    }
+   }
+  },
+  "osc_wire": {
+   "corners": 45,
+   "legs": {
+    "extracted": {
+     "causes": {
+      "ff/1.620V/-40C": "solver error: unit error, measurement error",
+      "ff/1.620V/125C": "solver error: unit error, measurement error",
+      "ff/1.620V/27C": "solver error: unit error, measurement error",
+      "ff/1.800V/-40C": "solver error: unit error, measurement error",
+      "ff/1.800V/125C": "solver error: unit error, measurement error",
+      "ff/1.800V/27C": "solver error: unit error, measurement error",
+      "ff/1.980V/-40C": "solver error: unit error, measurement error",
+      "ff/1.980V/125C": "solver error: unit error, measurement error",
+      "ff/1.980V/27C": "solver error: unit error, measurement error",
+      "fs/1.620V/-40C": "solver error: unit error, measurement error",
+      "fs/1.620V/125C": "solver error: unit error, measurement error",
+      "fs/1.620V/27C": "solver error: unit error, measurement error",
+      "fs/1.800V/-40C": "solver error: unit error, measurement error",
+      "fs/1.800V/125C": "solver error: unit error, measurement error",
+      "fs/1.800V/27C": "solver error: unit error, measurement error",
+      "fs/1.980V/-40C": "solver error: unit error, measurement error",
+      "fs/1.980V/125C": "solver error: unit error, measurement error",
+      "fs/1.980V/27C": "solver error: unit error, measurement error",
+      "sf/1.620V/-40C": "solver error: unit error, measurement error",
+      "sf/1.620V/125C": "solver error: unit error, measurement error",
+      "sf/1.620V/27C": "solver error: unit error, measurement error",
+      "sf/1.800V/-40C": "solver error: unit error, measurement error",
+      "sf/1.800V/125C": "solver error: unit error, measurement error",
+      "sf/1.800V/27C": "solver error: unit error, measurement error",
+      "sf/1.980V/-40C": "solver error: unit error, measurement error",
+      "sf/1.980V/125C": "solver error: unit error, measurement error",
+      "sf/1.980V/27C": "solver error: unit error, measurement error",
+      "ss/1.620V/-40C": "solver error: unit error, measurement error",
+      "ss/1.620V/125C": "solver error: unit error, measurement error",
+      "ss/1.620V/27C": "solver error: unit error, measurement error",
+      "ss/1.800V/-40C": "solver error: unit error, measurement error",
+      "ss/1.800V/125C": "solver error: unit error, measurement error",
+      "ss/1.800V/27C": "solver error: unit error, measurement error",
+      "ss/1.980V/-40C": "solver error: unit error, measurement error",
+      "ss/1.980V/125C": "solver error: unit error, measurement error",
+      "ss/1.980V/27C": "solver error: unit error, measurement error",
+      "tt/1.620V/-40C": "solver error: unit error, measurement error",
+      "tt/1.620V/125C": "solver error: unit error, measurement error",
+      "tt/1.620V/27C": "solver error: unit error, measurement error",
+      "tt/1.800V/-40C": "solver error: unit error, measurement error",
+      "tt/1.800V/125C": "solver error: unit error, measurement error",
+      "tt/1.800V/27C": "solver error: unit error, measurement error",
+      "tt/1.980V/-40C": "solver error: unit error, measurement error",
+      "tt/1.980V/125C": "solver error: unit error, measurement error",
+      "tt/1.980V/27C": "solver error: unit error, measurement error"
+     },
+     "resolved": 0,
+     "unresolved": 45
+    },
+    "schematic": {
+     "causes": {
+      "sf/1.980V/-40C": "solver error: unit error, measurement error"
+     },
+     "resolved": 44,
+     "unresolved": 1
+    }
+   },
+   "provenance": {
+    "extracted_netlist": {
+     "path": null,
+     "scope": "external"
+    },
+    "extraction_pdk": {
+     "install": {
+      "sha256": "655ebdc75356ff8fc848a3238e6216453dfa3bbcbd8caa34ae4f3298156abeb8",
+      "synced": "2026-11-23T06:50:51Z",
+      "version": "f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7",
+      "via": "artifact-broker"
+     },
+     "name": "sky130A",
+     "source": "search root: ~/.ciel",
+     "store_layout": "manager_family",
+     "version": "open_pdks f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7"
+    },
+    "klt_version": "0.10.11.dev254+gbac42b3ebdb9",
+    "layout": "sha256:838d0a8ccde14d5162b24050e96718e14e57c8c7a6f206d72eb6ce117c3f2d5a",
+    "measurement": {
+     "command": [
+      "python3",
+      "-I",
+      "sim/pex/measure_frequency.py",
+      "--osc",
+      "osc_wire"
+     ],
+     "timeout_s": 5400.0
+    },
+    "nested_extracted_report": {
+     "engine_version": "47",
+     "job_id": "klt-sim-bca564ebc5cd",
+     "oscillator": "osc_wire",
+     "report": "sim/pex/records/2026-12-22-freq-osc_wire-extracted.sim.report.json.gz",
+     "runner_ngspice": [
+      "** ngspice-47 : Circuit level simulation program"
+     ],
+     "runner_pdk": "open_pdks f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7"
+    },
+    "nested_schematic_report": {
+     "engine_version": "47",
+     "job_id": "klt-sim-1e541d2bc768",
+     "oscillator": "osc_wire",
+     "report": "sim/pex/records/2026-12-22-freq-osc_wire-schematic.sim.report.json.gz",
+     "runner_ngspice": [
+      "** ngspice-47 : Circuit level simulation program"
+     ],
+     "runner_pdk": "open_pdks f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7"
+    },
+    "reference_netlist": {
+     "path": "design/osc_bank/osc_wire.spice",
+     "scope": "repo"
+    },
+    "report": "sim/pex/records/2026-12-22-freq-osc_wire.pex.report.json",
+    "request": {
+     "analysis": {
+      "args": "50p 2.5u",
+      "kind": "tran"
+     },
+     "options": {
+      "retry_on_convergence_error": true,
+      "timeout_s": 3000
+     },
+     "path": "sim/pex/requests/osc_wire.json",
+     "sha256": "sha256:74dba1cb498bb40dc2ab7e14c6e0be72f54ee0a7908f71547ceb5983cfc0366d"
+    }
+   }
+  }
+ },
+ "row2_coordinate_shift_pct": {
+  "osc_nmos": {
+   "cells": 43,
+   "max": 0.4247721922151726,
+   "median": -7.586948365319646,
+   "min": -17.125510309852032,
+   "per_cell_pct": {
+    "ff/1.62V/-40C": -17.125510309852032,
+    "ff/1.62V/125C": -4.938842881376216,
+    "ff/1.62V/27C": -11.578044818855272,
+    "ff/1.80V/-40C": -12.847761336070395,
+    "ff/1.80V/125C": -3.8055830184881456,
+    "ff/1.80V/27C": -9.057705029075825,
+    "ff/1.98V/-40C": -9.534101543904871,
+    "ff/1.98V/125C": -2.7024072971875146,
+    "ff/1.98V/27C": -6.409699748704889,
+    "fs/1.62V/-40C": -13.252046301102316,
+    "fs/1.62V/125C": -0.32235603970889315,
+    "fs/1.62V/27C": -7.492307867044801,
+    "fs/1.80V/-40C": -11.41577498523545,
+    "fs/1.80V/125C": 0.09129330528783175,
+    "fs/1.80V/27C": -6.150099354283666,
+    "fs/1.98V/-40C": -10.579843468628491,
+    "fs/1.98V/125C": 0.4247721922151726,
+    "fs/1.98V/27C": -4.445829114824662,
+    "sf/1.62V/-40C": -15.928165917065373,
+    "sf/1.62V/125C": -13.061510812370102,
+    "sf/1.62V/27C": -15.08799856893046,
+    "sf/1.80V/-40C": -11.469849035037981,
+    "sf/1.80V/125C": -9.78874213125308,
+    "sf/1.80V/27C": -10.704834539729902,
+    "sf/1.98V/125C": -7.238878262930504,
+    "sf/1.98V/27C": -7.463080403291322,
+    "ss/1.62V/-40C": -14.067891893650996,
+    "ss/1.62V/125C": -7.51041366767522,
+    "ss/1.62V/27C": -10.868928380445164,
+    "ss/1.80V/-40C": -9.991560639652574,
+    "ss/1.80V/125C": -5.485352612145578,
+    "ss/1.80V/27C": -7.754448221038446,
+    "ss/1.98V/-40C": -7.110782720538977,
+    "ss/1.98V/125C": -3.9064837794520857,
+    "ss/1.98V/27C": -5.419846379236837,
+    "tt/1.62V/-40C": -13.95288122797389,
+    "tt/1.62V/125C": -7.586948365319646,
+    "tt/1.62V/27C": -10.7995841873602,
+    "tt/1.80V/125C": -5.537145045766023,
+    "tt/1.80V/27C": -8.322622020156057,
+    "tt/1.98V/-40C": -7.252076340152492,
+    "tt/1.98V/125C": -4.261699712196121,
+    "tt/1.98V/27C": -5.7957517594846575
+   }
+  },
+  "osc_pmos": {
+   "cells": 45,
+   "max": -0.060220896102225474,
+   "median": -11.431128314851192,
+   "min": -18.84754667039109,
+   "per_cell_pct": {
+    "ff/1.62V/-40C": -18.545765077980867,
+    "ff/1.62V/125C": -6.739687265960226,
+    "ff/1.62V/27C": -12.80662233967378,
+    "ff/1.80V/-40C": -16.95623850211029,
+    "ff/1.80V/125C": -8.653997158431848,
+    "ff/1.80V/27C": -10.564161003076201,
+    "ff/1.98V/-40C": -11.016186728946698,
+    "ff/1.98V/125C": -7.878208055085068,
+    "ff/1.98V/27C": -7.999089082674981,
+    "fs/1.62V/-40C": -15.10786929250073,
+    "fs/1.62V/125C": -2.6821854781170495,
+    "fs/1.62V/27C": -8.496345214409196,
+    "fs/1.80V/-40C": -10.478150247324425,
+    "fs/1.80V/125C": -0.060220896102225474,
+    "fs/1.80V/27C": -7.983511984643011,
+    "fs/1.98V/-40C": -13.382880527870434,
+    "fs/1.98V/125C": -0.7518539610809616,
+    "fs/1.98V/27C": -5.968356843062484,
+    "sf/1.62V/-40C": -18.84754667039109,
+    "sf/1.62V/125C": -17.542678358340147,
+    "sf/1.62V/27C": -18.77897804182088,
+    "sf/1.80V/-40C": -14.602908666548586,
+    "sf/1.80V/125C": -14.123279943476529,
+    "sf/1.80V/27C": -14.838254881994306,
+    "sf/1.98V/-40C": -13.843263017293294,
+    "sf/1.98V/125C": -11.951452525702733,
+    "sf/1.98V/27C": -12.011153982581268,
+    "ss/1.62V/-40C": -16.340435640487595,
+    "ss/1.62V/125C": -11.381395405213368,
+    "ss/1.62V/27C": -13.676463916380488,
+    "ss/1.80V/-40C": -12.618430567766193,
+    "ss/1.80V/125C": -9.521105081551474,
+    "ss/1.80V/27C": -11.431128314851192,
+    "ss/1.98V/-40C": -11.639656537134002,
+    "ss/1.98V/125C": -9.108789878475697,
+    "ss/1.98V/27C": -10.230415863171416,
+    "tt/1.62V/-40C": -15.950033530667296,
+    "tt/1.62V/125C": -10.66540681657675,
+    "tt/1.62V/27C": -13.333029658882412,
+    "tt/1.80V/-40C": -15.501975777669541,
+    "tt/1.80V/125C": -10.768501884055336,
+    "tt/1.80V/27C": -9.508473911135217,
+    "tt/1.98V/-40C": -12.04566420587767,
+    "tt/1.98V/125C": -7.498963325058461,
+    "tt/1.98V/27C": -11.26865997538924
+   }
+  },
+  "osc_subth": {
+   "cells": 40,
+   "max": 93.09117706021117,
+   "median": -27.49927995121248,
+   "min": -80.21664983321511,
+   "per_cell_pct": {
+    "ff/1.62V/-40C": -38.39383775503722,
+    "ff/1.62V/125C": -37.1813948282735,
+    "ff/1.62V/27C": 0.32718176204327154,
+    "ff/1.80V/-40C": -25.702814438590117,
+    "ff/1.80V/125C": -65.77271626289422,
+    "ff/1.80V/27C": 8.33006708397046,
+    "ff/1.98V/-40C": -27.308492615572668,
+    "ff/1.98V/125C": -68.36261733613497,
+    "ff/1.98V/27C": 6.263639440605906,
+    "fs/1.62V/-40C": -5.825196341476335,
+    "fs/1.62V/125C": -54.33520326675634,
+    "fs/1.62V/27C": -3.4785386622696035,
+    "fs/1.80V/-40C": -70.39298611610303,
+    "fs/1.80V/125C": -64.4648429812741,
+    "fs/1.80V/27C": -16.98894252873162,
+    "fs/1.98V/-40C": -0.39425365787872924,
+    "fs/1.98V/125C": -4.297508614744028,
+    "fs/1.98V/27C": 29.30088501046335,
+    "sf/1.62V/125C": -44.1682592526503,
+    "sf/1.62V/27C": -27.690067286852294,
+    "sf/1.80V/125C": -80.21664983321511,
+    "sf/1.80V/27C": -22.358033969598022,
+    "sf/1.98V/125C": -72.23993146239154,
+    "sf/1.98V/27C": -22.794129081704504,
+    "ss/1.62V/125C": -3.336394343152871,
+    "ss/1.62V/27C": -29.72971133705119,
+    "ss/1.80V/125C": -69.95109245134572,
+    "ss/1.80V/27C": -38.55261460298334,
+    "ss/1.98V/-40C": -24.174935202126424,
+    "ss/1.98V/125C": -1.832998296841637,
+    "ss/1.98V/27C": -42.58691509047349,
+    "tt/1.62V/-40C": -31.15027092700384,
+    "tt/1.62V/125C": 45.302779641088286,
+    "tt/1.62V/27C": -44.35921791939901,
+    "tt/1.80V/-40C": -36.51705612378847,
+    "tt/1.80V/125C": 93.09117706021117,
+    "tt/1.80V/27C": -26.90154012208852,
+    "tt/1.98V/-40C": -43.66720966586107,
+    "tt/1.98V/125C": 39.40650976423776,
+    "tt/1.98V/27C": -60.10499145731059
+   }
+  },
+  "osc_wire": {
+   "cells": 0,
+   "max": null,
+   "median": null,
+   "min": null,
+   "per_cell_pct": {}
+  }
+ },
+ "seed": 20261105,
+ "solve_replay": {
+  "extracted": {
+   "draws": 2000,
+   "mc_pooled_sigma_lnf": {
+    "osc_hd": 0.00335645729608838,
+    "osc_nmos": 0.0030833026295411857,
+    "osc_pmos": 0.006711570064586323,
+    "osc_subth": 0.26612537512545015,
+    "osc_wire": 0.0014583321231023286
+   },
+   "row1": {
+    "lowest_f_cell": {
+     "cell": [
+      "osc_subth",
+      "ss",
+      1.98,
+      -40
+     ],
+     "f_hz": 4836.590477614038
+    },
+    "missing_cells": [
+     [
+      "osc_nmos",
+      "sf",
+      1.98,
+      -40
+     ],
+     [
+      "osc_wire",
+      "tt",
+      1.62,
+      -40
+     ],
+     [
+      "osc_wire",
+      "tt",
+      1.62,
+      27
+     ],
+     [
+      "osc_wire",
+      "tt",
+      1.62,
+      125
+     ],
+     [
+      "osc_wire",
+      "tt",
+      1.8,
+      -40
+     ],
+     [
+      "osc_wire",
+      "tt",
+      1.8,
+      27
+     ],
+     [
+      "osc_wire",
+      "tt",
+      1.8,
+      125
+     ],
+     [
+      "osc_wire",
+      "tt",
+      1.98,
+      -40
+     ],
+     [
+      "osc_wire",
+      "tt",
+      1.98,
+      27
+     ],
+     [
+      "osc_wire",
+      "tt",
+      1.98,
+      125
+     ],
+     [
+      "osc_wire",
+      "ff",
+      1.62,
+      -40
+     ],
+     [
+      "osc_wire",
+      "ff",
+      1.62,
+      27
+     ],
+     [
+      "osc_wire",
+      "ff",
+      1.62,
+      125
+     ],
+     [
+      "osc_wire",
+      "ff",
+      1.8,
+      -40
+     ],
+     [
+      "osc_wire",
+      "ff",
+      1.8,
+      27
+     ],
+     [
+      "osc_wire",
+      "ff",
+      1.8,
+      125
+     ],
+     [
+      "osc_wire",
+      "ff",
+      1.98,
+      -40
+     ],
+     [
+      "osc_wire",
+      "ff",
+      1.98,
+      27
+     ],
+     [
+      "osc_wire",
+      "ff",
+      1.98,
+      125
+     ],
+     [
+      "osc_wire",
+      "ss",
+      1.62,
+      -40
+     ],
+     [
+      "osc_wire",
+      "ss",
+      1.62,
+      27
+     ],
+     [
+      "osc_wire",
+      "ss",
+      1.62,
+      125
+     ],
+     [
+      "osc_wire",
+      "ss",
+      1.8,
+      -40
+     ],
+     [
+      "osc_wire",
+      "ss",
+      1.8,
+      27
+     ],
+     [
+      "osc_wire",
+      "ss",
+      1.8,
+      125
+     ],
+     [
+      "osc_wire",
+      "ss",
+      1.98,
+      -40
+     ],
+     [
+      "osc_wire",
+      "ss",
+      1.98,
+      27
+     ],
+     [
+      "osc_wire",
+      "ss",
+      1.98,
+      125
+     ],
+     [
+      "osc_wire",
+      "sf",
+      1.62,
+      -40
+     ],
+     [
+      "osc_wire",
+      "sf",
+      1.62,
+      27
+     ],
+     [
+      "osc_wire",
+      "sf",
+      1.62,
+      125
+     ],
+     [
+      "osc_wire",
+      "sf",
+      1.8,
+      -40
+     ],
+     [
+      "osc_wire",
+      "sf",
+      1.8,
+      27
+     ],
+     [
+      "osc_wire",
+      "sf",
+      1.8,
+      125
+     ],
+     [
+      "osc_wire",
+      "sf",
+      1.98,
+      -40
+     ],
+     [
+      "osc_wire",
+      "sf",
+      1.98,
+      27
+     ],
+     [
+      "osc_wire",
+      "sf",
+      1.98,
+      125
+     ],
+     [
+      "osc_wire",
+      "fs",
+      1.62,
+      -40
+     ],
+     [
+      "osc_wire",
+      "fs",
+      1.62,
+      27
+     ],
+     [
+      "osc_wire",
+      "fs",
+      1.62,
+      125
+     ],
+     [
+      "osc_wire",
+      "fs",
+      1.8,
+      -40
+     ],
+     [
+      "osc_wire",
+      "fs",
+      1.8,
+      27
+     ],
+     [
+      "osc_wire",
+      "fs",
+      1.8,
+      125
+     ],
+     [
+      "osc_wire",
+      "fs",
+      1.98,
+      -40
+     ],
+     [
+      "osc_wire",
+      "fs",
+      1.98,
+      27
+     ],
+     [
+      "osc_wire",
+      "fs",
+      1.98,
+      125
+     ],
+     [
+      "osc_subth",
+      "ss",
+      1.62,
+      -40
+     ],
+     [
+      "osc_subth",
+      "ss",
+      1.8,
+      -40
+     ],
+     [
+      "osc_subth",
+      "sf",
+      1.62,
+      -40
+     ],
+     [
+      "osc_subth",
+      "sf",
+      1.8,
+      -40
+     ],
+     [
+      "osc_subth",
+      "sf",
+      1.98,
+      -40
+     ]
+    ],
+    "verdict_fallback": "FAIL",
+    "verdict_target": "FAIL"
+   },
+   "row2": {
+    "fallback_slow_fast": {
+     "failing_cells": {
+      "1.62|125": {
+       "ff->tt": 81,
+       "tt->ff": 83
+      },
+      "1.80|125": {
+       "ff->tt": 214,
+       "tt->ff": 220
+      },
+      "1.98|-40": {
+       "ff->tt": 252,
+       "tt->ff": 275
+      },
+      "1.98|125": {
+       "ff->tt": 121,
+       "tt->ff": 138
+      }
+     },
+     "gradable_cells": 9,
+     "identified_cells": 5,
+     "ungradable_cells": {},
+     "verdict": "FAIL"
+    },
+    "target_5_corner": {
+     "failing_cells": {
+      "1.62|-40": {
+       "sf->ss": 7,
+       "ss->sf": 17
+      },
+      "1.62|125": {
+       "ff->tt": 94,
+       "tt->ff": 107
+      },
+      "1.80|125": {
+       "ff->tt": 192,
+       "tt->ff": 233
+      },
+      "1.98|-40": {
+       "ff->fs": 8,
+       "ff->tt": 271,
+       "fs->ff": 12,
+       "sf->ss": 522,
+       "ss->sf": 524,
+       "tt->ff": 255
+      },
+      "1.98|125": {
+       "ff->tt": 134,
+       "tt->ff": 152
+      }
+     },
+     "gradable_cells": 9,
+     "identified_cells": 4,
+     "ungradable_cells": {},
+     "verdict": "FAIL"
+    }
+   },
+   "row3": {
+    "binding_cell": "-40 C fs 1.62 V",
+    "cells_graded": 45,
+    "cells_total": 45,
+    "grade": {
+     "fallback": "FAIL",
+     "stretch": "FAIL",
+     "target": "FAIL"
+    },
+    "temperature_rows_not_gradable": {},
+    "worst_p99_abs_err_v": 0.052000000000000046
+   },
+   "row4": {
+    "binding_cell": "ff 1.62 V 125 C",
+    "cells_graded": 29,
+    "cells_total": 45,
+    "corners_not_graded": {
+     "sf": {
+      "gradable": false
+     },
+     "ss": {
+      "gradable": false
+     }
+    },
+    "gradable": true,
+    "grade": {
+     "fallback": "FAIL",
+     "stretch": "FAIL",
+     "target": "FAIL"
+    },
+    "oscillators": [
+     "osc_hd",
+     "osc_nmos",
+     "osc_pmos",
+     "osc_subth"
+    ],
+    "oscillators_excluded": [
+     "osc_wire"
+    ],
+    "worst_p99_abs_err_c": 29.5
+   },
+   "seed": 20261105
+  },
+  "schematic": {
+   "draws": 2000,
+   "mc_pooled_sigma_lnf": {
+    "osc_hd": 0.00335645729608838,
+    "osc_nmos": 0.0030833026295411857,
+    "osc_pmos": 0.006711570064586323,
+    "osc_subth": 0.26612537512545015,
+    "osc_wire": 0.0014583321231023286
+   },
+   "row1": {
+    "lowest_f_cell": {
+     "cell": [
+      "osc_subth",
+      "ss",
+      1.98,
+      -40
+     ],
+     "f_hz": 7542.433089897681
+    },
+    "missing_cells": [
+     [
+      "osc_nmos",
+      "tt",
+      1.8,
+      -40
+     ],
+     [
+      "osc_wire",
+      "sf",
+      1.98,
+      -40
+     ],
+     [
+      "osc_subth",
+      "ss",
+      1.62,
+      -40
+     ],
+     [
+      "osc_subth",
+      "ss",
+      1.8,
+      -40
+     ],
+     [
+      "osc_subth",
+      "sf",
+      1.62,
+      -40
+     ],
+     [
+      "osc_subth",
+      "sf",
+      1.8,
+      -40
+     ],
+     [
+      "osc_subth",
+      "sf",
+      1.98,
+      -40
+     ]
+    ],
+    "verdict_fallback": "FAIL",
+    "verdict_target": "FAIL"
+   },
+   "row2": {
+    "fallback_slow_fast": {
+     "failing_cells": {},
+     "gradable_cells": 9,
+     "identified_cells": 9,
+     "ungradable_cells": {},
+     "verdict": "PASS"
+    },
+    "target_5_corner": {
+     "failing_cells": {
+      "1.98|27": {
+       "fs->tt": 1
+      }
+     },
+     "gradable_cells": 9,
+     "identified_cells": 8,
+     "ungradable_cells": {},
+     "verdict": "FAIL"
+    }
+   },
+   "row3": {
+    "binding_cell": "-40 C tt 1.62 V",
+    "cells_graded": 45,
+    "cells_total": 45,
+    "grade": {
+     "fallback": "FAIL",
+     "stretch": "FAIL",
+     "target": "FAIL"
+    },
+    "temperature_rows_not_gradable": {},
+    "worst_p99_abs_err_v": 0.062000000000000055
+   },
+   "row4": {
+    "binding_cell": "ff 1.62 V 27 C",
+    "cells_graded": 29,
+    "cells_total": 45,
+    "corners_not_graded": {
+     "sf": {
+      "gradable": false
+     },
+     "ss": {
+      "gradable": false
+     }
+    },
+    "gradable": true,
+    "grade": {
+     "fallback": "FAIL",
+     "stretch": "FAIL",
+     "target": "FAIL"
+    },
+    "oscillators": [
+     "osc_hd",
+     "osc_pmos",
+     "osc_wire",
+     "osc_subth"
+    ],
+    "oscillators_excluded": [
+     "osc_nmos"
+    ],
+    "worst_p99_abs_err_c": 19.0
+   },
+   "seed": 20261105
+  }
+ }
+}

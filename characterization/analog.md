@@ -465,8 +465,8 @@ extracted frequencies) are unchanged and are not what `7.analog` grades. All
 five cited PEX reports were extracted from earlier oscillator-bank streams —
 `input_verified: false` for every citation since issue #26 changed the layout
 (`manifests/README.md`). The 2026-12-22 re-run on the current stream `838d0a8c…`
-(issue #282, `sim/pex/records/2026-12-22-freq-osc_hd.pex.report.json` and the three
-beside it, **SIMULATED**) changes no citation.
+(issue #282, `sim/pex/records/2026-12-22-freq-osc_hd.pex.report.json` and the four
+beside it — the `osc_subth` one is dated 2026-12-23 — **SIMULATED**) changes no citation.
 Per `sim/pex/README.md`: the extracted side meets the §1 "oscillates" criterion
 for four oscillators at 45/45 cells and for `osc_subth` at 40/45 (2026-11-20
 dev2493 grade), and **spec rows 2–4 are now re-graded on measured frequencies**
@@ -500,15 +500,14 @@ converged single-corner supplements for those two cells in place of the two
 (45 corners per oscillator), and `7.analog` now grades `met`; the 2026-11-10
 `osc_nmos` / `osc_wire` reports are no longer cited by any manifest evidence key.
 
-**2026-12-22 re-run on the current layout `838d0a8c…` (issue #282, partial —
-`osc_subth` not yet recorded).** Four of the five oscillators were re-extracted
+**2026-12-22/23 re-run on the current layout `838d0a8c…` (issue #282, complete — all five
+oscillators).** The five oscillators were re-extracted
 and re-measured with the same estimator
-(`sim/pex/records/2026-12-22-freq-osc_hd.pex.report.json`,
-`sim/pex/records/2026-12-22-freq-osc_nmos.pex.report.json`,
-`sim/pex/records/2026-12-22-freq-osc_pmos.pex.report.json`,
-`sim/pex/records/2026-12-22-freq-osc_wire.pex.report.json`, **SIMULATED**;
+(`sim/pex/records/2026-12-22-freq-osc_{hd,nmos,pmos,wire}.pex.report.json` and
+`sim/pex/records/2026-12-23-freq-osc_subth.pex.report.json`, **SIMULATED**;
 `sim/pex/README.md` § "Re-run 2026-12-22"). All 178 common resolved schematic
-frequencies match November exactly. Across the 134 common resolved extracted
+frequencies of the four rings match November exactly, and so do the 39 common
+`osc_subth` schematic cells. Across the 134 common resolved extracted
 cells of `osc_hd`, `osc_nmos` and `osc_pmos`, the largest frequency change
 from November rounds to +0.71 %. The drawn
 `osc_wire` passives are now in the extraction, but its extracted netlist does
@@ -518,11 +517,36 @@ name the PDK library does not define (klayout-tools#10380) — so all 45
 `sim/pex/records/2026-12-22-osc_wire-res-generic-m1-diagnosis.json`, and the
 `osc_wire` post-layout comparison is open. And the extracted `osc_nmos`
 sf / 1.98 V / −40 °C cell no longer converges (it ran to 171 edges on
-2026-11-22). `osc_subth` has no 2026-12-22 record yet (its fleet launches were
-refused by the shared batch budget), so the rows 2–4 grade, which needs all five
-oscillators, is still the 2026-11-22 record cited above. `klt signoff` with the
-CI pin reproduces the committed record byte-identically: `7.analog` stays `met`
-with every citation `input_verified: false`.
+2026-11-22). `osc_subth` resolves 40 of 45 cells on each leg (the five ss/sf
+−40 °C cells have fewer than nine rising edges), and its extracted leg moves by
+−8.8 % to +73.2 % against November although the two netlists differ only in how
+each net's series resistance is split (finding 8 in `sim/pex/README.md`).
+
+**Rows 2–4 re-graded on both legs of the current layout**
+(`sim/pex/records/2026-12-23-grade-extracted-frequencies.json`, **SIMULATED**;
+`grade_pex.py freq` on the five reports above, the same `sim/solve/solve.py`
+replay with seed 20261105 and 2000 row-2 draws, the pooled mismatch model
+applied unchanged to both legs). All 225 oscillator/corner pairs per leg are
+accounted for: 218 schematic and 174 extracted frequencies resolved, every
+other cell null with a cause, and every resolved value rebuilt from the
+recorded rising edges. The extracted leg is a **reduced bank** with no
+`osc_wire`, so its five-oscillator row-1 target, full row-2 ratio space,
+five-oscillator row-3 solve and row-4 solve with `osc_wire` are unavailable and
+are not approximated. On the **schematic leg**, row 2 identifies 8/9 cells (the
+same `1.98 V/27 °C` `fs->tt` error as the 2026-11-05 record; fallback PASS),
+row 3's worst p99 voltage error is 62 mV (−40 °C tt 1.62 V) and row 4's worst
+p99 temperature error is 19.0 °C (ff 1.62 V 27 °C) — every row FAIL at the
+target tier, as in November; the row-3 binding move from November's 158 mV is
+the one `osc_subth` cell that now resolves. On the **extracted leg**, row 2
+identifies 4/9 cells (fallback 5/9, both FAIL), row 3's worst p99 voltage error
+is 52 mV (−40 °C fs 1.62 V; fallback FAIL) and row 4's worst p99 temperature
+error is 29.5 °C (ff 1.62 V 125 °C) — every row FAIL at the target and fallback
+tiers. Row 4 does not grade `sf` and `ss` on either leg. The row-2 ratio
+coordinates shift by a median −7.6 % (`osc_nmos`), −11.4 % (`osc_pmos`) and
+−27.5 % (`osc_subth`). `klt signoff` with the CI pin (`klayout-tools==0.10.9`)
+reproduces the committed record byte-identically: `7.analog` stays `met`
+with every citation `input_verified: false`; none of these reports is cited
+for item 7.
 
 **Body bias, stated because item 7 requires the claimant to state it.**
 `manifests/design-evidence-tiers.md` item 7 says `klt signoff` surfaces a

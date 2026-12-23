@@ -1,0 +1,1223 @@
+{
+ "kind": "SIMULATED",
+ "rows": [
+  {
+   "f_hz": 669389368.2825363,
+   "osc": "osc_hd",
+   "process": "ff",
+   "temp_c": -40,
+   "vdd": 1.62
+  },
+  {
+   "f_hz": 661791636.6446321,
+   "osc": "osc_hd",
+   "process": "ff",
+   "temp_c": 27,
+   "vdd": 1.62
+  },
+  {
+   "f_hz": 640398157.3468757,
+   "osc": "osc_hd",
+   "process": "ff",
+   "temp_c": 125,
+   "vdd": 1.62
+  },
+  {
+   "f_hz": 783162253.4674091,
+   "osc": "osc_hd",
+   "process": "ff",
+   "temp_c": -40,
+   "vdd": 1.8
+  },
+  {
+   "f_hz": 763358751.5095036,
+   "osc": "osc_hd",
+   "process": "ff",
+   "temp_c": 27,
+   "vdd": 1.8
+  },
+  {
+   "f_hz": 725618810.8232411,
+   "osc": "osc_hd",
+   "process": "ff",
+   "temp_c": 125,
+   "vdd": 1.8
+  },
+  {
+   "f_hz": 875673105.1040599,
+   "osc": "osc_hd",
+   "process": "ff",
+   "temp_c": -40,
+   "vdd": 1.98
+  },
+  {
+   "f_hz": 844339304.9770085,
+   "osc": "osc_hd",
+   "process": "ff",
+   "temp_c": 27,
+   "vdd": 1.98
+  },
+  {
+   "f_hz": 796280984.8644199,
+   "osc": "osc_hd",
+   "process": "ff",
+   "temp_c": 125,
+   "vdd": 1.98
+  },
+  {
+   "f_hz": 480566307.2076629,
+   "osc": "osc_hd",
+   "process": "fs",
+   "temp_c": -40,
+   "vdd": 1.62
+  },
+  {
+   "f_hz": 451051281.10682636,
+   "osc": "osc_hd",
+   "process": "fs",
+   "temp_c": 27,
+   "vdd": 1.62
+  },
+  {
+   "f_hz": 414067772.0107624,
+   "osc": "osc_hd",
+   "process": "fs",
+   "temp_c": 125,
+   "vdd": 1.62
+  },
+  {
+   "f_hz": 591457163.4953743,
+   "osc": "osc_hd",
+   "process": "fs",
+   "temp_c": -40,
+   "vdd": 1.8
+  },
+  {
+   "f_hz": 547850277.5171918,
+   "osc": "osc_hd",
+   "process": "fs",
+   "temp_c": 27,
+   "vdd": 1.8
+  },
+  {
+   "f_hz": 494286235.33366406,
+   "osc": "osc_hd",
+   "process": "fs",
+   "temp_c": 125,
+   "vdd": 1.8
+  },
+  {
+   "f_hz": 686475873.3100263,
+   "osc": "osc_hd",
+   "process": "fs",
+   "temp_c": -40,
+   "vdd": 1.98
+  },
+  {
+   "f_hz": 632041132.4756532,
+   "osc": "osc_hd",
+   "process": "fs",
+   "temp_c": 27,
+   "vdd": 1.98
+  },
+  {
+   "f_hz": 565517235.7192628,
+   "osc": "osc_hd",
+   "process": "fs",
+   "temp_c": 125,
+   "vdd": 1.98
+  },
+  {
+   "f_hz": 372535229.7917127,
+   "osc": "osc_hd",
+   "process": "sf",
+   "temp_c": -40,
+   "vdd": 1.62
+  },
+  {
+   "f_hz": 397700907.52151924,
+   "osc": "osc_hd",
+   "process": "sf",
+   "temp_c": 27,
+   "vdd": 1.62
+  },
+  {
+   "f_hz": 422584451.9231681,
+   "osc": "osc_hd",
+   "process": "sf",
+   "temp_c": 125,
+   "vdd": 1.62
+  },
+  {
+   "f_hz": 486516157.85925347,
+   "osc": "osc_hd",
+   "process": "sf",
+   "temp_c": -40,
+   "vdd": 1.8
+  },
+  {
+   "f_hz": 494939337.6008439,
+   "osc": "osc_hd",
+   "process": "sf",
+   "temp_c": 27,
+   "vdd": 1.8
+  },
+  {
+   "f_hz": 501480260.6336021,
+   "osc": "osc_hd",
+   "process": "sf",
+   "temp_c": 125,
+   "vdd": 1.8
+  },
+  {
+   "f_hz": 588234500.7552077,
+   "osc": "osc_hd",
+   "process": "sf",
+   "temp_c": -40,
+   "vdd": 1.98
+  },
+  {
+   "f_hz": 581392297.8508034,
+   "osc": "osc_hd",
+   "process": "sf",
+   "temp_c": 27,
+   "vdd": 1.98
+  },
+  {
+   "f_hz": 571427531.0666102,
+   "osc": "osc_hd",
+   "process": "sf",
+   "temp_c": 125,
+   "vdd": 1.98
+  },
+  {
+   "f_hz": 281342679.7398704,
+   "osc": "osc_hd",
+   "process": "ss",
+   "temp_c": -40,
+   "vdd": 1.62
+  },
+  {
+   "f_hz": 290798495.7202585,
+   "osc": "osc_hd",
+   "process": "ss",
+   "temp_c": 27,
+   "vdd": 1.62
+  },
+  {
+   "f_hz": 296951287.12813896,
+   "osc": "osc_hd",
+   "process": "ss",
+   "temp_c": 125,
+   "vdd": 1.62
+  },
+  {
+   "f_hz": 369067131.94821113,
+   "osc": "osc_hd",
+   "process": "ss",
+   "temp_c": -40,
+   "vdd": 1.8
+  },
+  {
+   "f_hz": 366570450.6166858,
+   "osc": "osc_hd",
+   "process": "ss",
+   "temp_c": 27,
+   "vdd": 1.8
+  },
+  {
+   "f_hz": 360360618.49063927,
+   "osc": "osc_hd",
+   "process": "ss",
+   "temp_c": 125,
+   "vdd": 1.8
+  },
+  {
+   "f_hz": 449839177.11715204,
+   "osc": "osc_hd",
+   "process": "ss",
+   "temp_c": -40,
+   "vdd": 1.98
+  },
+  {
+   "f_hz": 436681468.037046,
+   "osc": "osc_hd",
+   "process": "ss",
+   "temp_c": 27,
+   "vdd": 1.98
+  },
+  {
+   "f_hz": 418947372.1657018,
+   "osc": "osc_hd",
+   "process": "ss",
+   "temp_c": 125,
+   "vdd": 1.98
+  },
+  {
+   "f_hz": 448727394.51022893,
+   "osc": "osc_hd",
+   "process": "tt",
+   "temp_c": -40,
+   "vdd": 1.62
+  },
+  {
+   "f_hz": 457561742.1889032,
+   "osc": "osc_hd",
+   "process": "tt",
+   "temp_c": 27,
+   "vdd": 1.62
+  },
+  {
+   "f_hz": 462207559.9973423,
+   "osc": "osc_hd",
+   "process": "tt",
+   "temp_c": 125,
+   "vdd": 1.62
+  },
+  {
+   "f_hz": 556144409.6093907,
+   "osc": "osc_hd",
+   "process": "tt",
+   "temp_c": -40,
+   "vdd": 1.8
+  },
+  {
+   "f_hz": 550963697.2039509,
+   "osc": "osc_hd",
+   "process": "tt",
+   "temp_c": 27,
+   "vdd": 1.8
+  },
+  {
+   "f_hz": 540502677.2527695,
+   "osc": "osc_hd",
+   "process": "tt",
+   "temp_c": 125,
+   "vdd": 1.8
+  },
+  {
+   "f_hz": 649962462.1951718,
+   "osc": "osc_hd",
+   "process": "tt",
+   "temp_c": -40,
+   "vdd": 1.98
+  },
+  {
+   "f_hz": 632911349.7148043,
+   "osc": "osc_hd",
+   "process": "tt",
+   "temp_c": 27,
+   "vdd": 1.98
+  },
+  {
+   "f_hz": 609756226.1359894,
+   "osc": "osc_hd",
+   "process": "tt",
+   "temp_c": 125,
+   "vdd": 1.98
+  },
+  {
+   "f_hz": 216081252.401377,
+   "osc": "osc_nmos",
+   "process": "ff",
+   "temp_c": -40,
+   "vdd": 1.62
+  },
+  {
+   "f_hz": 195159945.34716296,
+   "osc": "osc_nmos",
+   "process": "ff",
+   "temp_c": 27,
+   "vdd": 1.62
+  },
+  {
+   "f_hz": 176535243.90148067,
+   "osc": "osc_nmos",
+   "process": "ff",
+   "temp_c": 125,
+   "vdd": 1.62
+  },
+  {
+   "f_hz": 257731957.85900974,
+   "osc": "osc_nmos",
+   "process": "ff",
+   "temp_c": -40,
+   "vdd": 1.8
+  },
+  {
+   "f_hz": 230231092.43172482,
+   "osc": "osc_nmos",
+   "process": "ff",
+   "temp_c": 27,
+   "vdd": 1.8
+  },
+  {
+   "f_hz": 203802453.98158976,
+   "osc": "osc_nmos",
+   "process": "ff",
+   "temp_c": 125,
+   "vdd": 1.8
+  },
+  {
+   "f_hz": 295477831.43500113,
+   "osc": "osc_nmos",
+   "process": "ff",
+   "temp_c": -40,
+   "vdd": 1.98
+  },
+  {
+   "f_hz": 262118150.0563872,
+   "osc": "osc_nmos",
+   "process": "ff",
+   "temp_c": 27,
+   "vdd": 1.98
+  },
+  {
+   "f_hz": 228534078.48296723,
+   "osc": "osc_nmos",
+   "process": "ff",
+   "temp_c": 125,
+   "vdd": 1.98
+  },
+  {
+   "f_hz": 159654695.15539855,
+   "osc": "osc_nmos",
+   "process": "fs",
+   "temp_c": -40,
+   "vdd": 1.62
+  },
+  {
+   "f_hz": 141291456.38633767,
+   "osc": "osc_nmos",
+   "process": "fs",
+   "temp_c": 27,
+   "vdd": 1.62
+  },
+  {
+   "f_hz": 127841873.5825975,
+   "osc": "osc_nmos",
+   "process": "fs",
+   "temp_c": 125,
+   "vdd": 1.62
+  },
+  {
+   "f_hz": 202320003.32192266,
+   "osc": "osc_nmos",
+   "process": "fs",
+   "temp_c": -40,
+   "vdd": 1.8
+  },
+  {
+   "f_hz": 176448975.0349443,
+   "osc": "osc_nmos",
+   "process": "fs",
+   "temp_c": 27,
+   "vdd": 1.8
+  },
+  {
+   "f_hz": 154736776.16765213,
+   "osc": "osc_nmos",
+   "process": "fs",
+   "temp_c": 125,
+   "vdd": 1.8
+  },
+  {
+   "f_hz": 243463522.7763164,
+   "osc": "osc_nmos",
+   "process": "fs",
+   "temp_c": -40,
+   "vdd": 1.98
+  },
+  {
+   "f_hz": 210563458.46140894,
+   "osc": "osc_nmos",
+   "process": "fs",
+   "temp_c": 27,
+   "vdd": 1.98
+  },
+  {
+   "f_hz": 180668184.59493312,
+   "osc": "osc_nmos",
+   "process": "fs",
+   "temp_c": 125,
+   "vdd": 1.98
+  },
+  {
+   "f_hz": 149252822.42640686,
+   "osc": "osc_nmos",
+   "process": "sf",
+   "temp_c": -40,
+   "vdd": 1.62
+  },
+  {
+   "f_hz": 135706246.04609784,
+   "osc": "osc_nmos",
+   "process": "sf",
+   "temp_c": 27,
+   "vdd": 1.62
+  },
+  {
+   "f_hz": 122124577.38180768,
+   "osc": "osc_nmos",
+   "process": "sf",
+   "temp_c": 125,
+   "vdd": 1.62
+  },
+  {
+   "f_hz": 184109632.11373618,
+   "osc": "osc_nmos",
+   "process": "sf",
+   "temp_c": -40,
+   "vdd": 1.8
+  },
+  {
+   "f_hz": 162933985.50025362,
+   "osc": "osc_nmos",
+   "process": "sf",
+   "temp_c": 27,
+   "vdd": 1.8
+  },
+  {
+   "f_hz": 142373978.56557992,
+   "osc": "osc_nmos",
+   "process": "sf",
+   "temp_c": 125,
+   "vdd": 1.8
+  },
+  {
+   "f_hz": 187856398.2617108,
+   "osc": "osc_nmos",
+   "process": "sf",
+   "temp_c": 27,
+   "vdd": 1.98
+  },
+  {
+   "f_hz": 160870907.9482746,
+   "osc": "osc_nmos",
+   "process": "sf",
+   "temp_c": 125,
+   "vdd": 1.98
+  },
+  {
+   "f_hz": 114647207.45636389,
+   "osc": "osc_nmos",
+   "process": "ss",
+   "temp_c": -40,
+   "vdd": 1.62
+  },
+  {
+   "f_hz": 100649447.25783548,
+   "osc": "osc_nmos",
+   "process": "ss",
+   "temp_c": 27,
+   "vdd": 1.62
+  },
+  {
+   "f_hz": 88527449.74907689,
+   "osc": "osc_nmos",
+   "process": "ss",
+   "temp_c": 125,
+   "vdd": 1.62
+  },
+  {
+   "f_hz": 147135553.32964283,
+   "osc": "osc_nmos",
+   "process": "ss",
+   "temp_c": -40,
+   "vdd": 1.8
+  },
+  {
+   "f_hz": 126074629.85284203,
+   "osc": "osc_nmos",
+   "process": "ss",
+   "temp_c": 27,
+   "vdd": 1.8
+  },
+  {
+   "f_hz": 107377703.7608901,
+   "osc": "osc_nmos",
+   "process": "ss",
+   "temp_c": 125,
+   "vdd": 1.8
+  },
+  {
+   "f_hz": 178536806.64534345,
+   "osc": "osc_nmos",
+   "process": "ss",
+   "temp_c": -40,
+   "vdd": 1.98
+  },
+  {
+   "f_hz": 150820794.58139238,
+   "osc": "osc_nmos",
+   "process": "ss",
+   "temp_c": 27,
+   "vdd": 1.98
+  },
+  {
+   "f_hz": 125588951.79416974,
+   "osc": "osc_nmos",
+   "process": "ss",
+   "temp_c": 125,
+   "vdd": 1.98
+  },
+  {
+   "f_hz": 162337412.0710125,
+   "osc": "osc_nmos",
+   "process": "tt",
+   "temp_c": -40,
+   "vdd": 1.62
+  },
+  {
+   "f_hz": 144403381.32661387,
+   "osc": "osc_nmos",
+   "process": "tt",
+   "temp_c": 27,
+   "vdd": 1.62
+  },
+  {
+   "f_hz": 128710275.3068372,
+   "osc": "osc_nmos",
+   "process": "tt",
+   "temp_c": 125,
+   "vdd": 1.62
+  },
+  {
+   "f_hz": 199802728.6966191,
+   "osc": "osc_nmos",
+   "process": "tt",
+   "temp_c": -40,
+   "vdd": 1.8
+  },
+  {
+   "f_hz": 174906747.29791114,
+   "osc": "osc_nmos",
+   "process": "tt",
+   "temp_c": 27,
+   "vdd": 1.8
+  },
+  {
+   "f_hz": 152025268.04023647,
+   "osc": "osc_nmos",
+   "process": "tt",
+   "temp_c": 125,
+   "vdd": 1.8
+  },
+  {
+   "f_hz": 234636851.3638649,
+   "osc": "osc_nmos",
+   "process": "tt",
+   "temp_c": -40,
+   "vdd": 1.98
+  },
+  {
+   "f_hz": 203602173.17033678,
+   "osc": "osc_nmos",
+   "process": "tt",
+   "temp_c": 27,
+   "vdd": 1.98
+  },
+  {
+   "f_hz": 173804798.08172888,
+   "osc": "osc_nmos",
+   "process": "tt",
+   "temp_c": 125,
+   "vdd": 1.98
+  },
+  {
+   "f_hz": 53663674.08110019,
+   "osc": "osc_pmos",
+   "process": "ff",
+   "temp_c": -40,
+   "vdd": 1.62
+  },
+  {
+   "f_hz": 61367276.66315332,
+   "osc": "osc_pmos",
+   "process": "ff",
+   "temp_c": 27,
+   "vdd": 1.62
+  },
+  {
+   "f_hz": 71174379.11583018,
+   "osc": "osc_pmos",
+   "process": "ff",
+   "temp_c": 125,
+   "vdd": 1.62
+  },
+  {
+   "f_hz": 77519379.93438111,
+   "osc": "osc_pmos",
+   "process": "ff",
+   "temp_c": -40,
+   "vdd": 1.8
+  },
+  {
+   "f_hz": 81998578.02719876,
+   "osc": "osc_pmos",
+   "process": "ff",
+   "temp_c": 27,
+   "vdd": 1.8
+  },
+  {
+   "f_hz": 89285714.41160367,
+   "osc": "osc_pmos",
+   "process": "ff",
+   "temp_c": 125,
+   "vdd": 1.8
+  },
+  {
+   "f_hz": 103092784.47652048,
+   "osc": "osc_pmos",
+   "process": "ff",
+   "temp_c": -40,
+   "vdd": 1.98
+  },
+  {
+   "f_hz": 103626943.0636893,
+   "osc": "osc_pmos",
+   "process": "ff",
+   "temp_c": 27,
+   "vdd": 1.98
+  },
+  {
+   "f_hz": 107463211.80852038,
+   "osc": "osc_pmos",
+   "process": "ff",
+   "temp_c": 125,
+   "vdd": 1.98
+  },
+  {
+   "f_hz": 43010755.85194228,
+   "osc": "osc_pmos",
+   "process": "fs",
+   "temp_c": -40,
+   "vdd": 1.62
+  },
+  {
+   "f_hz": 48661800.41672689,
+   "osc": "osc_pmos",
+   "process": "fs",
+   "temp_c": 27,
+   "vdd": 1.62
+  },
+  {
+   "f_hz": 57142858.16113974,
+   "osc": "osc_pmos",
+   "process": "fs",
+   "temp_c": 125,
+   "vdd": 1.62
+  },
+  {
+   "f_hz": 61024849.576778725,
+   "osc": "osc_pmos",
+   "process": "fs",
+   "temp_c": -40,
+   "vdd": 1.8
+  },
+  {
+   "f_hz": 64752938.06295082,
+   "osc": "osc_pmos",
+   "process": "fs",
+   "temp_c": 27,
+   "vdd": 1.8
+  },
+  {
+   "f_hz": 71428584.6237494,
+   "osc": "osc_pmos",
+   "process": "fs",
+   "temp_c": 125,
+   "vdd": 1.8
+  },
+  {
+   "f_hz": 77821011.53548408,
+   "osc": "osc_pmos",
+   "process": "fs",
+   "temp_c": -40,
+   "vdd": 1.98
+  },
+  {
+   "f_hz": 80604085.34282881,
+   "osc": "osc_pmos",
+   "process": "fs",
+   "temp_c": 27,
+   "vdd": 1.98
+  },
+  {
+   "f_hz": 85836909.22351685,
+   "osc": "osc_pmos",
+   "process": "fs",
+   "temp_c": 125,
+   "vdd": 1.98
+  },
+  {
+   "f_hz": 33585151.94429243,
+   "osc": "osc_pmos",
+   "process": "sf",
+   "temp_c": -40,
+   "vdd": 1.62
+  },
+  {
+   "f_hz": 36429872.38423171,
+   "osc": "osc_pmos",
+   "process": "sf",
+   "temp_c": 27,
+   "vdd": 1.62
+  },
+  {
+   "f_hz": 41493776.99765898,
+   "osc": "osc_pmos",
+   "process": "sf",
+   "temp_c": 125,
+   "vdd": 1.62
+  },
+  {
+   "f_hz": 53587877.811133765,
+   "osc": "osc_pmos",
+   "process": "sf",
+   "temp_c": -40,
+   "vdd": 1.8
+  },
+  {
+   "f_hz": 53475979.552884445,
+   "osc": "osc_pmos",
+   "process": "sf",
+   "temp_c": 27,
+   "vdd": 1.8
+  },
+  {
+   "f_hz": 56338029.15079412,
+   "osc": "osc_pmos",
+   "process": "sf",
+   "temp_c": 125,
+   "vdd": 1.8
+  },
+  {
+   "f_hz": 77519372.18002611,
+   "osc": "osc_pmos",
+   "process": "sf",
+   "temp_c": -40,
+   "vdd": 1.98
+  },
+  {
+   "f_hz": 72833514.01566114,
+   "osc": "osc_pmos",
+   "process": "sf",
+   "temp_c": 27,
+   "vdd": 1.98
+  },
+  {
+   "f_hz": 71174374.92223199,
+   "osc": "osc_pmos",
+   "process": "sf",
+   "temp_c": 125,
+   "vdd": 1.98
+  },
+  {
+   "f_hz": 26288025.28904717,
+   "osc": "osc_pmos",
+   "process": "ss",
+   "temp_c": -40,
+   "vdd": 1.62
+  },
+  {
+   "f_hz": 29294186.99798277,
+   "osc": "osc_pmos",
+   "process": "ss",
+   "temp_c": 27,
+   "vdd": 1.62
+  },
+  {
+   "f_hz": 34136959.44325718,
+   "osc": "osc_pmos",
+   "process": "ss",
+   "temp_c": 125,
+   "vdd": 1.62
+  },
+  {
+   "f_hz": 41407867.562223785,
+   "osc": "osc_pmos",
+   "process": "ss",
+   "temp_c": -40,
+   "vdd": 1.8
+  },
+  {
+   "f_hz": 42598509.76881141,
+   "osc": "osc_pmos",
+   "process": "ss",
+   "temp_c": 27,
+   "vdd": 1.8
+  },
+  {
+   "f_hz": 45766590.06022672,
+   "osc": "osc_pmos",
+   "process": "ss",
+   "temp_c": 125,
+   "vdd": 1.8
+  },
+  {
+   "f_hz": 58711068.55218405,
+   "osc": "osc_pmos",
+   "process": "ss",
+   "temp_c": -40,
+   "vdd": 1.98
+  },
+  {
+   "f_hz": 56818181.76983083,
+   "osc": "osc_pmos",
+   "process": "ss",
+   "temp_c": 27,
+   "vdd": 1.98
+  },
+  {
+   "f_hz": 57971015.54159728,
+   "osc": "osc_pmos",
+   "process": "ss",
+   "temp_c": 125,
+   "vdd": 1.98
+  },
+  {
+   "f_hz": 38759689.66129803,
+   "osc": "osc_pmos",
+   "process": "tt",
+   "temp_c": -40,
+   "vdd": 1.62
+  },
+  {
+   "f_hz": 43859651.33987923,
+   "osc": "osc_pmos",
+   "process": "tt",
+   "temp_c": 27,
+   "vdd": 1.62
+  },
+  {
+   "f_hz": 51546394.22408968,
+   "osc": "osc_pmos",
+   "process": "tt",
+   "temp_c": 125,
+   "vdd": 1.62
+  },
+  {
+   "f_hz": 57342059.24657105,
+   "osc": "osc_pmos",
+   "process": "tt",
+   "temp_c": -40,
+   "vdd": 1.8
+  },
+  {
+   "f_hz": 61728376.58014464,
+   "osc": "osc_pmos",
+   "process": "tt",
+   "temp_c": 27,
+   "vdd": 1.8
+  },
+  {
+   "f_hz": 66666671.854399204,
+   "osc": "osc_pmos",
+   "process": "tt",
+   "temp_c": 125,
+   "vdd": 1.8
+  },
+  {
+   "f_hz": 77821011.70014931,
+   "osc": "osc_pmos",
+   "process": "tt",
+   "temp_c": -40,
+   "vdd": 1.98
+  },
+  {
+   "f_hz": 78125000.51125632,
+   "osc": "osc_pmos",
+   "process": "tt",
+   "temp_c": 27,
+   "vdd": 1.98
+  },
+  {
+   "f_hz": 82107499.4439237,
+   "osc": "osc_pmos",
+   "process": "tt",
+   "temp_c": 125,
+   "vdd": 1.98
+  },
+  {
+   "f_hz": 806342.9148084505,
+   "osc": "osc_subth",
+   "process": "ff",
+   "temp_c": -40,
+   "vdd": 1.62
+  },
+  {
+   "f_hz": 6992470.063498366,
+   "osc": "osc_subth",
+   "process": "ff",
+   "temp_c": 27,
+   "vdd": 1.62
+  },
+  {
+   "f_hz": 23485892.239121843,
+   "osc": "osc_subth",
+   "process": "ff",
+   "temp_c": 125,
+   "vdd": 1.62
+  },
+  {
+   "f_hz": 1370825.0603183128,
+   "osc": "osc_subth",
+   "process": "ff",
+   "temp_c": -40,
+   "vdd": 1.8
+  },
+  {
+   "f_hz": 9195681.394309264,
+   "osc": "osc_subth",
+   "process": "ff",
+   "temp_c": 27,
+   "vdd": 1.8
+  },
+  {
+   "f_hz": 31377906.950484004,
+   "osc": "osc_subth",
+   "process": "ff",
+   "temp_c": 125,
+   "vdd": 1.8
+  },
+  {
+   "f_hz": 2127110.0595323313,
+   "osc": "osc_subth",
+   "process": "ff",
+   "temp_c": -40,
+   "vdd": 1.98
+  },
+  {
+   "f_hz": 13883238.596210722,
+   "osc": "osc_subth",
+   "process": "ff",
+   "temp_c": 27,
+   "vdd": 1.98
+  },
+  {
+   "f_hz": 39020694.33778458,
+   "osc": "osc_subth",
+   "process": "ff",
+   "temp_c": 125,
+   "vdd": 1.98
+  },
+  {
+   "f_hz": 2731986.1030866113,
+   "osc": "osc_subth",
+   "process": "fs",
+   "temp_c": -40,
+   "vdd": 1.62
+  },
+  {
+   "f_hz": 8532652.2681585,
+   "osc": "osc_subth",
+   "process": "fs",
+   "temp_c": 27,
+   "vdd": 1.62
+  },
+  {
+   "f_hz": 23509703.90506553,
+   "osc": "osc_subth",
+   "process": "fs",
+   "temp_c": 125,
+   "vdd": 1.62
+  },
+  {
+   "f_hz": 3437366.5918523427,
+   "osc": "osc_subth",
+   "process": "fs",
+   "temp_c": -40,
+   "vdd": 1.8
+  },
+  {
+   "f_hz": 11143653.867022613,
+   "osc": "osc_subth",
+   "process": "fs",
+   "temp_c": 27,
+   "vdd": 1.8
+  },
+  {
+   "f_hz": 28300146.31212859,
+   "osc": "osc_subth",
+   "process": "fs",
+   "temp_c": 125,
+   "vdd": 1.8
+  },
+  {
+   "f_hz": 4820846.87582052,
+   "osc": "osc_subth",
+   "process": "fs",
+   "temp_c": -40,
+   "vdd": 1.98
+  },
+  {
+   "f_hz": 14283291.068264762,
+   "osc": "osc_subth",
+   "process": "fs",
+   "temp_c": 27,
+   "vdd": 1.98
+  },
+  {
+   "f_hz": 34128315.28709664,
+   "osc": "osc_subth",
+   "process": "fs",
+   "temp_c": 125,
+   "vdd": 1.98
+  },
+  {
+   "f_hz": 12718.769672214456,
+   "osc": "osc_subth",
+   "process": "sf",
+   "temp_c": 27,
+   "vdd": 1.62
+  },
+  {
+   "f_hz": 1013498.2866425163,
+   "osc": "osc_subth",
+   "process": "sf",
+   "temp_c": 125,
+   "vdd": 1.62
+  },
+  {
+   "f_hz": 25685.802372952632,
+   "osc": "osc_subth",
+   "process": "sf",
+   "temp_c": 27,
+   "vdd": 1.8
+  },
+  {
+   "f_hz": 1892255.516520418,
+   "osc": "osc_subth",
+   "process": "sf",
+   "temp_c": 125,
+   "vdd": 1.8
+  },
+  {
+   "f_hz": 51691.11322976159,
+   "osc": "osc_subth",
+   "process": "sf",
+   "temp_c": 27,
+   "vdd": 1.98
+  },
+  {
+   "f_hz": 3208882.2222962445,
+   "osc": "osc_subth",
+   "process": "sf",
+   "temp_c": 125,
+   "vdd": 1.98
+  },
+  {
+   "f_hz": 53668.39249504708,
+   "osc": "osc_subth",
+   "process": "ss",
+   "temp_c": 27,
+   "vdd": 1.62
+  },
+  {
+   "f_hz": 2451835.5774945444,
+   "osc": "osc_subth",
+   "process": "ss",
+   "temp_c": 125,
+   "vdd": 1.62
+  },
+  {
+   "f_hz": 106004.29527510397,
+   "osc": "osc_subth",
+   "process": "ss",
+   "temp_c": 27,
+   "vdd": 1.8
+  },
+  {
+   "f_hz": 3159055.87795663,
+   "osc": "osc_subth",
+   "process": "ss",
+   "temp_c": 125,
+   "vdd": 1.8
+  },
+  {
+   "f_hz": 4836.590477614038,
+   "osc": "osc_subth",
+   "process": "ss",
+   "temp_c": -40,
+   "vdd": 1.98
+  },
+  {
+   "f_hz": 202887.28898630926,
+   "osc": "osc_subth",
+   "process": "ss",
+   "temp_c": 27,
+   "vdd": 1.98
+  },
+  {
+   "f_hz": 5124201.331990334,
+   "osc": "osc_subth",
+   "process": "ss",
+   "temp_c": 125,
+   "vdd": 1.98
+  },
+  {
+   "f_hz": 31801.651069937147,
+   "osc": "osc_subth",
+   "process": "tt",
+   "temp_c": -40,
+   "vdd": 1.62
+  },
+  {
+   "f_hz": 854674.481653706,
+   "osc": "osc_subth",
+   "process": "tt",
+   "temp_c": 27,
+   "vdd": 1.62
+  },
+  {
+   "f_hz": 8455714.559187701,
+   "osc": "osc_subth",
+   "process": "tt",
+   "temp_c": 125,
+   "vdd": 1.62
+  },
+  {
+   "f_hz": 70558.22293894524,
+   "osc": "osc_subth",
+   "process": "tt",
+   "temp_c": -40,
+   "vdd": 1.8
+  },
+  {
+   "f_hz": 1784926.4053131016,
+   "osc": "osc_subth",
+   "process": "tt",
+   "temp_c": 27,
+   "vdd": 1.8
+  },
+  {
+   "f_hz": 12164607.91389077,
+   "osc": "osc_subth",
+   "process": "tt",
+   "temp_c": 125,
+   "vdd": 1.8
+  },
+  {
+   "f_hz": 147512.1196776266,
+   "osc": "osc_subth",
+   "process": "tt",
+   "temp_c": -40,
+   "vdd": 1.98
+  },
+  {
+   "f_hz": 2984910.912639384,
+   "osc": "osc_subth",
+   "process": "tt",
+   "temp_c": 27,
+   "vdd": 1.98
+  },
+  {
+   "f_hz": 15005980.689780165,
+   "osc": "osc_subth",
+   "process": "tt",
+   "temp_c": 125,
+   "vdd": 1.98
+  }
+ ]
+}
