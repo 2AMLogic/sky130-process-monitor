@@ -150,7 +150,7 @@ It also runs `klt signoff --attest 10 --check evidence/item10.json`.
 `klt synthesize --check`) and `attest/item1_analog.json` (the five `design/osc_bank/osc_*.sch` and their
 `klt netlist --check` netlists) produce `evidence/item1_{digital,analog}.json` with
 `klt signoff --attest 1 --inventory <inv> -o <envelope>`, run with `PDK=sky130A` and `PDK_ROOT` set to the pinned
-PDK and `klayout-tools==0.10.0` on `PATH`. The manifest cites them as `1.digital` / `1.analog` (hash = the
+PDK and `klayout-tools==0.10.9` on `PATH`. The manifest cites them as `1.digital` / `1.analog` (hash = the
 envelope's `provenance.input.content_hash`). Their freshness commands are `local_only` (need the PDK, xschem,
 Yosys), so CI re-checks the input hashes and carries the committed outcome; regenerate the signoff record after
 any change.
@@ -232,8 +232,8 @@ environment. With that `PATH` prefix, `attest/regen-item9.sh digital` runs too: 
 `PATH`, and its producer is the uvx `klt`, not the venv's.
 
 ```console
-python3 -m venv .venv && .venv/bin/pip install cocotb==2.1.0 klayout-tools==0.10.0
-PATH="$PWD/.venv/bin:$PATH" uvx --from "klayout-tools==0.10.0" klt signoff --attest 9 \
+python3 -m venv .venv && .venv/bin/pip install cocotb==2.1.0 klayout-tools==0.10.9
+PATH="$PWD/.venv/bin:$PATH" uvx --from "klayout-tools==0.10.9" klt signoff --attest 9 \
     --inventory attest/item9_digital.json -o evidence/item9_digital.json
 ```
 
@@ -336,7 +336,7 @@ and 2.
 reference clock only) and `verification/readout/functional-verification.report.json` (`klt
 functional-verification`, 9/9). Read `sta/README.md` for what the `constrained` verdict does not cover
 (oscillator-clocked counter untimed; 125 C / 1.62 V / 1.98 V not in the liberty set). Regenerate both with
-`uvx --from "klayout-tools==0.10.0" [--with cocotb==2.1.0] klt ...`, then the record.
+`uvx --from "klayout-tools==0.10.9" [--with cocotb==2.1.0] klt ...`, then the record.
 
 ## Item 8 (characterization report)
 

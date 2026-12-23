@@ -65,12 +65,12 @@ envelope.
 
     draft=$(mktemp)
     trap 'rm -f -- "$draft"' EXIT
-    uvx --from "klayout-tools==0.10.0" klt signoff --attest 2 \
+    uvx --from "klayout-tools==0.10.9" klt signoff --attest 2 \
         --input layout/osc_bank.gds --inventory attest/item2_analog.json \
         -o "$draft"
     digest=$(jq -er '.provenance.input.content_hash | strings' "$draft")
 
-    uvx --from "klayout-tools==0.10.0" klt signoff --attest 2 \
+    uvx --from "klayout-tools==0.10.9" klt signoff --attest 2 \
         --input layout/osc_bank.gds --inventory attest/item2_analog.json \
         --generator "python3 layout/gen/gen_osc_bank.py -o <scratch>/osc_bank.gds" \
         --regenerated-hash "$digest" \
