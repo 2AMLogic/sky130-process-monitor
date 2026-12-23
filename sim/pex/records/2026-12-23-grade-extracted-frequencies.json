@@ -3,7 +3,7 @@
  "kind": "SIMULATED",
  "mc": {
   "disclosure": "the pooled mismatch model is schematic-side MC data (nominal V/T, #29 reports), applied unchanged to both legs",
-  "path": "/tmp/issue-282/grade/mc.json",
+  "path": "mc.json",
   "pooled_sigma_lnf": {
    "osc_hd": 0.00335645729608838,
    "osc_nmos": 0.0030833026295411857,
@@ -11,7 +11,7 @@
    "osc_subth": 0.26612537512545015,
    "osc_wire": 0.0014583321231023286
   },
-  "sha256": "sha256:2b5c474fb1fad5f38b0ce74154266d3234b0a08bae170046f5f90c35fef7fff9"
+  "sha256": "sha256:01d73883c93903431b237ff06efd888c20a266fa66ef071ce334281179bad971"
  },
  "oscillators": {
   "osc_hd": {

@@ -530,7 +530,7 @@ oscillators) and row 2 identifies all nine cells, but row 4's temperature error 
 leg carries the unvalidated MC sigma disclosed in the 2026-11-05 record. No threshold was changed; no
 relaxed-solver result enters any table.
 
-The row-2 classifier coordinate ln(f_i/f_osc_hd) moves extracted-vs-schematic by (min / median / max %,
+The frequency ratio f_i/f_osc_hd changes extracted-vs-schematic by (min / median / max %,
 over the cells common to both legs): `osc_nmos` −17.1 / −7.6 / +0.6, `osc_pmos` −18.8 / −11.2 / +0.2,
 `osc_wire` −21.6 / −1.7 / +33.0 (still not like-for-like, finding 3), `osc_subth` −78.8 / −26.3 / +104.9.
 
@@ -693,6 +693,11 @@ reports and the 2026-12-23 `osc_subth` report, named explicitly.
       "sim/pex/records/2026-12-22-freq-osc_"{hd,nmos,pmos,wire}.pex.report.json \
       sim/pex/records/2026-12-23-freq-osc_subth.pex.report.json
 
+Use these relative arguments unchanged: `mc.json` stores the MC report paths as given, and the grade
+record stores `mc.json`'s own path and hash (`mc.path` = `mc.json`, `mc.sha256` = `01d73883…`). Run
+that way, the recipe reproduces all five `2026-12-23-grade-extracted-frequencies*.json` files byte for
+byte. `mc.json` is an intermediate file and is not committed.
+
 The grader rebuilds each leg's `f_hz` from the committed nested leg reports (the recorded rising
 edges reduced by the same shared estimator the callback used) and cross-checks every one against
 the pex delta values — all 392 resolved values (218 schematic, 174 extracted) match — writes one
@@ -711,31 +716,49 @@ leg is a reduced bank — it has no `osc_wire` frequency:**
 | 1 oscillates, 45 cells, all five | FAIL (7 missing: the 2 known `osc_nmos`/`osc_wire` cold cells + 5 `osc_subth`) / FAIL (the 3-oscillator fallback bank lacks `osc_nmos` tt / 1.80 V / −40 °C) | FAIL (51 missing: all 45 `osc_wire` + `osc_nmos` sf / 1.98 V / −40 °C + 5 `osc_subth`) / FAIL (the fallback bank lacks `osc_nmos` sf / 1.98 V / −40 °C) |
 | 2 five-corner ID (ratio space) | FAIL — 8/9 identified, `1.98 V/27 C` one `fs->tt` error, the **same failing cell as the 2026-11-05 and 2026-11-22 schematic records** / PASS | FAIL — 4/9 identified, 5 cells with `ff`/`tt` and `ss`/`sf` confusions / FAIL — 5/9 |
 | 3 V solve p99 (±20 / ±50 mV) | FAIL — worst **62 mV** at −40 °C tt 1.62 V / FAIL | FAIL — worst **52 mV** at −40 °C fs 1.62 V / FAIL |
-| 4 T solve p99 (±5 / ±10 °C) | FAIL — worst **19.0 °C** at ff 1.62 V 27 °C (the 2026-11-05 record's own binding cell and value), 29 of 45 cells / FAIL | FAIL — worst **29.5 °C** at ff 1.62 V 125 °C, 29 of 45 cells / FAIL |
+| 4 T solve p99 (±5 / ±10 °C) | FAIL — worst **19.0 °C** at ff 1.62 V 27 °C (the 2026-11-05 record's own binding cell and value), 27 of 45 cells / FAIL | FAIL — worst **29.5 °C** at ff 1.62 V 125 °C, 27 of 45 cells / FAIL |
 
 **Unavailable on the extracted leg, stated beside the reduced-bank grades:** the five-oscillator
 row-1 target, the full ratio space of row 2, the five-oscillator voltage solve of row 3 and the
-row-4 temperature solve with `osc_wire`. There rows 2 and 4 are graded on `osc_hd`, `osc_nmos`,
-`osc_pmos` and `osc_subth` only, and row 3 on those four at 27 and 125 °C; at −40 °C row 3 solves
+row-4 temperature solve with `osc_wire`. There row 4 is graded on `osc_hd`, `osc_nmos`, `osc_pmos`
+and `osc_subth` only, and rows 2 and 3 on those four at 27 and 125 °C; at −40 °C row 3 solves
 on the `osc_hd`/`osc_pmos` pair alone on **both** legs, which is where both binding cells sit.
-Row 4 does not grade the `sf` and `ss` corners on either leg (the `osc_subth` −40 °C cells those
-rows need), and the schematic row 4 also excludes `osc_nmos` (its tt / 1.80 V / −40 °C cold cell).
+
+Row 2 uses, in each (V, T) cell, the oscillators that resolve there at all five process corners. The
+target and fallback classifiers use the same subsets:
+
+| Row-2 cells | schematic leg | extracted leg |
+|---|---|---|
+| 27 and 125 °C, all three supplies | all five | `osc_hd`, `osc_nmos`, `osc_pmos`, `osc_subth` |
+| −40 °C, 1.62 V | `osc_hd`, `osc_nmos`, `osc_pmos`, `osc_wire` | `osc_hd`, `osc_nmos`, `osc_pmos` |
+| −40 °C, 1.80 V | `osc_hd`, `osc_pmos`, `osc_wire` | `osc_hd`, `osc_nmos`, `osc_pmos` |
+| −40 °C, 1.98 V | `osc_hd`, `osc_nmos`, `osc_pmos` | `osc_hd`, `osc_pmos` |
+
+Row 4 has a numerical result in **27 of 45 cells on each leg**: nine (V, T) cells each for `tt`, `ff`
+and `fs`. It does not grade the `sf` and `ss` corners on either leg (the `osc_subth` −40 °C cells those
+rows need). The records' stored `cells_graded` is 29 because the solver also counts one skipped-corner
+entry each for `sf` and `ss` (`characterization/analog.md`, "Numerical coverage versus the stored
+`cells_graded`"). The schematic row 4 also excludes `osc_nmos` (its tt / 1.80 V / −40 °C cold cell).
 Every `osc_subth` number carries the unvalidated MC sigma disclosed in the 2026-11-05 record. No
 threshold was changed; no relaxed-solver result enters any table.
 
-The row-2 classifier coordinate ln(f_i/f_osc_hd) moves extracted-vs-schematic by (min / median / max %,
-over the cells common to both legs): `osc_nmos` −17.1 / −7.6 / +0.4 (43 cells), `osc_pmos`
+The frequency **ratio** f_i/f_osc_hd changes extracted-vs-schematic by (min / median / max %, over the
+cells common to both legs): `osc_nmos` −17.1 / −7.6 / +0.4 (43 cells), `osc_pmos`
 −18.8 / −11.4 / −0.1 (45), `osc_subth` −80.2 / −27.5 / +93.1 (40); `osc_wire` has no cell common
-to both legs.
+to both legs. These are not percentages of the row-2 classifier coordinate x = ln(f_i/f_osc_hd): the
+record's `row2_coordinate_shift_pct` is 100 × (exp(x_ext − x_sch) − 1). For example, at `osc_subth`
+tt / 1.62 V / −40 °C, x moves from −9.1814 to −9.5547 (Δx = −0.3732), a ratio change of −31.15 %.
 
 Against 2026-11-22 (the earlier layout `625c8ff9…`): the schematic leg reproduces November exactly
 in all 217 common resolved cells, and the one schematic cell resolved now but not then — `osc_subth`
 fs / 1.62 V / 125 °C, a solver error in November, 65.19 MHz now — is the only difference. Checked on
 a scratch copy of the schematic leg table with that cell removed (a diagnosis, not a record): row 3
-returns to November's 158 mV at 125 °C fs 1.80 V and row 4 to 21 of 45 cells, so the schematic row-3
-binding move (158 → 62 mV) and the row-4 coverage gain (21 → 29 cells, `fs` now gradable) are that
+returns to November's 158 mV at 125 °C fs 1.80 V and row 4 to numerical results in 18 of 45 cells, so
+the schematic row-3 binding move (158 → 62 mV) and the row-4 coverage gain (18 → 27 cells, `fs` now
+gradable; stored `cells_graded` 21 → 29) are that
 cell, and every schematic row verdict is November's. The extracted leg is not like-for-like with
-November, whose grade ran on a full bank: with `osc_wire` absent, row 2 falls from 9/9 to 4/9
+November, whose grade ran on a fuller bank: with `osc_wire` absent everywhere and `osc_nmos` also
+absent from row 2 at 1.98 V / −40 °C (finding 6), row 2 falls from 9/9 to 4/9
 (target) and 5/9 (fallback), row 3 loses its fallback PASS (30 → 52 mV) and row 4's worst error is
 29.5 °C against 31.0 °C. The 2026-12-22 scratch check on November's inputs had anticipated the
 row-2 loss (5 of 9 cells without `osc_wire`).

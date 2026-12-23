@@ -254,12 +254,14 @@ counts are quoted as committed, and nothing was re-solved:
 | `sim/solve/records/2026-11-05-rows1-4.json` (2026-11-05 solve) | **27 of 45** | 29 | `sf`, `ss` |
 | `sim/pex/records/2026-11-22-grade-extracted-frequencies-rows234-schematic.json` (2026-11-22 schematic replay) | **18 of 45** | 21 | `fs`, `sf`, `ss` |
 | `sim/pex/records/2026-11-22-grade-extracted-frequencies-rows234-extracted.json` (2026-11-22 extracted replay) | **27 of 45** | 29 | `sf`, `ss` |
+| `sim/pex/records/2026-12-23-grade-extracted-frequencies-rows234-schematic.json` (2026-12-23 schematic replay) | **27 of 45** | 29 | `sf`, `ss` |
+| `sim/pex/records/2026-12-23-grade-extracted-frequencies-rows234-extracted.json` (2026-12-23 extracted replay, no `osc_wire`) | **27 of 45** | 29 | `sf`, `ss` |
 
-The two replays are the 2026-11-22 frequency pass of §9 (issue #282): the
-same `sim/solve/solve.py grade` run on each leg's measured frequencies,
-schematic and extracted netlist (**SIMULATED**; provenance in §9 and
-`sim/pex/README.md`). `sf` and `ss` are skipped in all three records because
-their `osc_subth` −40 °C cells do not resolve; the schematic replay also skips
+The four replays are the 2026-11-22 and 2026-12-23 frequency passes of §9
+(issue #282): the same `sim/solve/solve.py grade` run on each leg's measured
+frequencies, schematic and extracted netlist (**SIMULATED**; provenance in §9 and
+`sim/pex/README.md`). `sf` and `ss` are skipped in all five records because
+their `osc_subth` −40 °C cells do not resolve; the 2026-11-22 schematic replay also skips
 `fs`, where `osc_subth` fs / 1.62 V / 125 °C is unresolved with a solver error
 (`sim/pex/records/2026-11-22-grade-extracted-frequencies.json`). The smaller
 numerical coverage alters no recorded verdict: the worst errors and the FAIL
@@ -484,7 +486,7 @@ error), row 3's worst p99 voltage error is 30 mV at 125 °C ff 1.80 V
 (fallback PASS, target FAIL) and row 4's worst p99 temperature error is
 31.0 °C at ff 1.80 V 125 C (FAIL) — rows 3 and 4 stay FAIL at the target
 tiers on both legs, and the `osc_wire` extraction is not like-for-like. The
-§2 ratio coordinates shift by a median −7.6 % (`osc_nmos`), −11.2 %
+§2 frequency ratios f_i/f_osc_hd change by a median −7.6 % (`osc_nmos`), −11.2 %
 (`osc_pmos`), −1.7 % (`osc_wire`) and −26.3 % (`osc_subth`). All 225
 oscillator/corner pairs per leg are accounted for with unresolved cells as
 null plus cause (the two known schematic cold cells and `osc_subth`'s ss/sf
@@ -532,7 +534,9 @@ other cell null with a cause, and every resolved value rebuilt from the
 recorded rising edges. The extracted leg is a **reduced bank** with no
 `osc_wire`, so its five-oscillator row-1 target, full row-2 ratio space,
 five-oscillator row-3 solve and row-4 solve with `osc_wire` are unavailable and
-are not approximated. On the **schematic leg**, row 2 identifies 8/9 cells (the
+are not approximated. Its row-2 classifiers (target and fallback) use the other
+four oscillators at 27 and 125 °C, `osc_hd`/`osc_nmos`/`osc_pmos` at −40 °C for
+1.62 and 1.80 V, and only `osc_hd`/`osc_pmos` at −40 °C for 1.98 V. On the **schematic leg**, row 2 identifies 8/9 cells (the
 same `1.98 V/27 °C` `fs->tt` error as the 2026-11-05 record; fallback PASS),
 row 3's worst p99 voltage error is 62 mV (−40 °C tt 1.62 V) and row 4's worst
 p99 temperature error is 19.0 °C (ff 1.62 V 27 °C) — every row FAIL at the
@@ -541,9 +545,12 @@ the one `osc_subth` cell that now resolves. On the **extracted leg**, row 2
 identifies 4/9 cells (fallback 5/9, both FAIL), row 3's worst p99 voltage error
 is 52 mV (−40 °C fs 1.62 V; fallback FAIL) and row 4's worst p99 temperature
 error is 29.5 °C (ff 1.62 V 125 °C) — every row FAIL at the target and fallback
-tiers. Row 4 does not grade `sf` and `ss` on either leg. The row-2 ratio
-coordinates shift by a median −7.6 % (`osc_nmos`), −11.4 % (`osc_pmos`) and
-−27.5 % (`osc_subth`). `klt signoff` with the CI pin (`klayout-tools==0.10.9`)
+tiers. Row 4 has a numerical result in 27 of 45 cells on each leg (`tt`, `ff` and
+`fs`; stored `cells_graded` 29, see §4) and does not grade `sf` and `ss` on
+either. The frequency ratios f_i/f_osc_hd change, extracted against schematic, by
+a median −7.6 % (`osc_nmos`), −11.4 % (`osc_pmos`) and −27.5 % (`osc_subth`);
+these are percent changes of the ratio, not of its logarithm, the row-2
+classifier coordinate. `klt signoff` with the CI pin (`klayout-tools==0.10.9`)
 reproduces the committed record byte-identically: `7.analog` stays `met`
 with every citation `input_verified: false`; none of these reports is cited
 for item 7.
