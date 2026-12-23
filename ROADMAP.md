@@ -8,7 +8,7 @@ tracked in #5 — against the ratified target spec ([`spec/target-spec.md`](spec
 [decision 0001](spec/decisions/0001-ratify-target-spec.md)). A failing result is recorded as the
 result; the spec is not relaxed to make a row pass.
 
-**Status as of 2026-12-22.** Every result named here is *simulated*; nothing is
+**Status as of 2026-12-23.** Every result named here is *simulated*; nothing is
 measured. This file states direction and order. The per-row verdict of record is
 [`manifests/sky130-process-monitor.signoff.json`](manifests/sky130-process-monitor.signoff.json); the
 label-driven queue is [`WORK_PLAN.md`](WORK_PLAN.md); history is [`WORK_LOG.md`](WORK_LOG.md). Tracker
@@ -61,11 +61,16 @@ What sits behind the unmet rows, each from a committed record:
   45 cells. See the [frequency grades](sim/pex/records/2026-11-22-grade-extracted-frequencies.json)
   and [PEX run record](sim/pex/README.md). The `7.analog` grade of `met` covers evidence completeness
   under decision 0006. All five signoff citations record `input_verified: false`.
-- **December 22 current-layout frequency run** (#282). Across the four oscillators recorded on
-  `838d0a8c…`, all 178 common resolved schematic frequencies match November exactly. For the 134
-  common resolved extracted cells of `osc_hd`, `osc_nmos` and `osc_pmos`, the largest frequency
-  change rounds to +0.71 %. All 45 extracted `osc_wire` frequencies are unresolved. The December
-  rows 2–4 grade awaits the fifth report, `osc_subth`.
+- **December 22–23 current-layout frequency run** (#282). All five oscillators are recorded on
+  `838d0a8c…`: four on 2026-12-22 and `osc_subth` on 2026-12-23. All 178 common resolved schematic
+  frequencies of the four rings match November exactly, and so do the 39 common `osc_subth` schematic
+  cells. For the 134 common resolved extracted cells of `osc_hd`, `osc_nmos` and `osc_pmos`, the
+  largest frequency change rounds to +0.71 %. All 45 extracted `osc_wire` frequencies are unresolved.
+  Rows 2–4 are re-graded on both legs
+  ([grade record](sim/pex/records/2026-12-23-grade-extracted-frequencies.json)). Schematic leg: row 2
+  8/9 (fallback 9/9), row-3 p99 62 mV, row-4 p99 19.0 °C. Extracted leg, a reduced bank without
+  `osc_wire`: row 2 4/9 (fallback 5/9), row-3 p99 52 mV, row-4 p99 29.5 °C. Every row fails its
+  target on both legs. See the [PEX run record](sim/pex/README.md).
 - **Power and conversion time fail (8).** Spec §7 active and idle power fail at target, fallback and
   stretch. The worst active result is 1740 µW for `osc_wire`. The worst idle result is 125.9 µW summed across
   all five oscillators ([analog characterization](characterization/analog.md)). Spec §6 conversion
@@ -86,7 +91,7 @@ What sits behind the unmet rows, each from a committed record:
 
 ## Now
 
-Three pieces of finished or in-flight work are waiting rather than moving; they are the nearest things
+Two pieces of finished or in-flight work are waiting rather than moving; they are the nearest things
 to a changed verdict or a current record:
 
 - **Re-grade rows 1–4 on the full 225-cell table** (#277) — PR #297, held `loom:operator` since
@@ -95,11 +100,6 @@ to a changed verdict or a current record:
 - **`osc_subth` cold-corner design iteration** (#278, `loom:important`) — PR #299, held `loom:operator`;
   it needs `attest/regen-item9.sh analog` run on a host with the pinned PDK before the signoff gate can
   go green.
-- **Re-grade rows 2–4 on the current layout** (#282). `osc_hd`, `osc_nmos`, `osc_pmos` and `osc_wire`
-  are re-extracted from `838d0a8c…` and compared with the schematic (2026-12-22). What remains:
-  an `osc_subth` run that the shared batch budget admits (about 40 min per leg), then the rows 2–4
-  grade, which needs all five oscillators. The extracted `osc_wire` leg does not load in ngspice
-  (klayout-tools#10380), so its comparison stays open whatever the grade says.
 
 PR #304 adds argparse to the solve CLIs (#303). It is on hold with `loom:operator` and has a merge
 conflict. PR #433 counts row-4 results in the analog characterization report. The tracker body of #5
@@ -134,8 +134,9 @@ is stale against the graded record and is itself a `loom:important` item. For wh
 ## Blocked and waiting
 
 - **#277 and #278** — pull requests #297 and #299 are held for the operator; #318 waits on #297.
-  **#282** — four oscillators recorded on 2026-12-22; `osc_subth` still waits on batch-fleet
-  capacity and the extracted `osc_wire` leg on klayout-tools#10380.
+  **#282** — all five oscillators are recorded on `838d0a8c…` and rows 2–4 are re-graded on both
+  legs; the full five-oscillator extracted grade waits on the extracted `osc_wire` leg
+  (klayout-tools#10380).
 - **#316** — the SDF functional-verification report names a producer-absolute path again; upstream
   regression of 2AMLogic/klayout-tools#5784.
 - **#412** (optional partition argument for `sim/check_env.sh`) — parked on a worker-host fault recorded
