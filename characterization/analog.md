@@ -206,8 +206,12 @@ before the target closes.
   rather than imputing it; σ is not pooled across cells.
 - Disclosed, not relaxed: only the 1.80 V cells are held out — the 1.62 V and
   1.98 V cells are in-sample (noise-only). Grading is on the 3×3 (V,T) grid
-  points only; no off-grid truth was simulated, so **no accuracy between grid
-  points is quoted** anywhere.
+  points only. Between them one off-grid truth set exists, tt only, without
+  noise and without `osc_nmos`: the estimator's own V interpolation moves the
+  estimate by up to 6 mV at the worst of six sampled points
+  ([`sim/solve/records/2026-12-25-offgrid-tt.md`](sim/solve/records/2026-12-25-offgrid-tt.md),
+  **SIMULATED**). That is a recorded property of the model at those points, not
+  a bound, and **no accuracy between grid points is quoted** anywhere.
 - Conditioning that bears on this row is in §2 above (absolute κ 27.8–67.9,
   rank 4/4, matrix formed in 5 of 9 (V,T) cells).
 
@@ -239,6 +243,14 @@ states the row-4 joint V+T solve was not run.
   `CLAUDE.md`, the sibling block builds a PTAT/CTAT sensor; this row is an
   oscillator-frequency-derived estimate and nothing here is copied from or
   depends on that sibling.
+- Off-grid, tt, without noise: the estimator's own T interpolation moves the
+  estimate by up to 2.5 °C at the worst of twelve sampled points between the
+  grid cells, half the ±5 °C target (`osc_nmos` is excluded from this row anyway;
+  it was not run off-grid)
+  ([`sim/solve/records/2026-12-25-offgrid-tt.md`](sim/solve/records/2026-12-25-offgrid-tt.md),
+  **SIMULATED**); `osc_subth`, nearly weightless here, is interpolated in T to
+  within only −22 % to +55 % of f. A recorded property of the model at those
+  points, not a bound and not a graded accuracy; ss and ff were not run off-grid.
 
 **Numerical coverage versus the stored `cells_graded`.** `sim/solve/solve.py`
 marks each process corner whose surface is incomplete with one
@@ -590,8 +602,11 @@ frequencies.
 - **Nothing here is measured.** Every figure is simulated or a
   simulated-flow/tool output, at the corner and testbench named beside it.
 - **No estimate accuracy is quoted.** The §3 and §4 numbers are recorded graded
-  failures against those rows' limits, on the 3×3 (V,T) grid points only; no
-  off-grid truth was simulated and no between-grid accuracy exists.
+  failures against those rows' limits, on the 3×3 (V,T) grid points only. The one
+  off-grid truth set (`sim/solve/records/2026-12-25-offgrid-tt.md`: tt, without
+  noise, four of the five oscillators) measures the estimators' interpolation
+  error at twelve sampled points, not an accuracy, and no between-grid result
+  exists for `osc_nmos`, for any other corner, or with noise.
 - **No whole-block verdict** is formed for spec §8 or §9; each is recorded as a
   partition share, and §8 has no recorded verdict at all.
 - **No new simulation, extraction or Monte Carlo was run for this report.** It

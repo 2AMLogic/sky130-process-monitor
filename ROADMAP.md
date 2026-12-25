@@ -126,8 +126,13 @@ is stale against the graded record and is itself a `loom:important` item. For wh
   re-opens layout, LVS and post-layout evidence.
 - **Trust in the subthreshold oscillator.** First question: is its mismatch σ(ln f) ≈ 0.27 a real spread
   or a model artefact? It is recorded as unvalidated and dominates every solve it enters.
-- **Off-grid accuracy.** Rows 3 and 4 are graded on the 3×3 (V,T) grid points only. First question: what
-  off-grid truth set is affordable to simulate?
+- **Off-grid accuracy.** Rows 3 and 4 are graded on the 3×3 (V,T) grid points only. The first question, what
+  off-grid truth set is affordable, is answered for tt (#462): twelve points per oscillator, 65 fleet units,
+  recorded in `sim/solve/records/2026-12-25-offgrid-tt.md` (partial: the `osc_nmos` request, 13 units, was
+  never admitted by the fleet). There the estimators' own interpolation, with no noise, moves V by up to 6 mV
+  and T by up to 2.5 °C at the worst sampled points, a visible part of both budgets. Next: finish `osc_nmos`,
+  then the ss and ff off-grid set (120 units), which that result warrants and which has not been run. A
+  between-grid accuracy claim still needs noise and the other corners.
 - **Shuttle seat, measured silicon.** The last two rungs of the README ladder; not reached, and not
   scheduled here.
 
