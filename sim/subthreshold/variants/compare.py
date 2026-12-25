@@ -210,10 +210,12 @@ def main():
         _p("|------|-----------------|-----------|-------|--------------|--------------|")
         for p, v in COLD:
             f, e = rows.get((p, v, -40), (None, None))
-            b = base_rows.get((p, v, -40), (None, None))[0] or BASELINE_COLD_QUOTED[(p, v)]
+            committed = base_rows.get((p, v, -40), (None, None))[0]
+            b = committed or BASELINE_COLD_QUOTED[(p, v)]
+            mark = "" if committed else " UNVERIFIED (quoted from PR #297, not committed)"
             c10, c14 = counts(f, K_DEFAULT), counts(f, K_LONG)
-            _p("| %s / %.2f V | %.2f | %s | %s | %s | %s |" % (
-                p, v, b, ("%.2f" % f) if f else "MISSING", e,
+            _p("| %s / %.2f V | %.2f%s | %s | %s | %s | %s |" % (
+                p, v, b, mark, ("%.2f" % f) if f else "MISSING", e,
                 ("%.3f%s" % (c10, " **<1**" if c10 is not None and c10 < 1 else "")) if c10 else "-",
                 ("%.3f%s" % (c14, " **<1**" if c14 is not None and c14 < 1 else "")) if c14 else "-"))
         _p()

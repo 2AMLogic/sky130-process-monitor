@@ -134,10 +134,10 @@ Reports (order is load-bearing, last wins): ['grid_osc_subth_vbp_2_3.json.gz']
 ### The five cold cells (-40 C; SIMULATED, sensitivity bench, VDD/2 crossings)
 | cell | baseline f (Hz) | vbp_2_3 f (Hz) | edges | counts @ k=10 | counts @ k=14 |
 |------|-----------------|-----------|-------|--------------|--------------|
-| ss / 1.62 V | 1251.87 | 1543473.51 | 308 | 158.052 | 2528.827 |
-| ss / 1.80 V | 3043.81 | 3926530.87 | 400 | 402.077 | 6433.228 |
-| sf / 1.62 V | 436.93 | 301026.82 | 60 | 30.825 | 493.202 |
-| sf / 1.80 V | 586.21 | 1044321.54 | 208 | 106.939 | 1711.016 |
+| ss / 1.62 V | 1251.87 UNVERIFIED (quoted from PR #297, not committed) | 1543473.51 | 308 | 158.052 | 2528.827 |
+| ss / 1.80 V | 3043.81 UNVERIFIED (quoted from PR #297, not committed) | 3926530.87 | 400 | 402.077 | 6433.228 |
+| sf / 1.62 V | 436.93 UNVERIFIED (quoted from PR #297, not committed) | 301026.82 | 60 | 30.825 | 493.202 |
+| sf / 1.80 V | 586.21 UNVERIFIED (quoted from PR #297, not committed) | 1044321.54 | 208 | 106.939 | 1711.016 |
 | sf / 1.98 V | 1057.37 | 2846956.91 | 400 | 291.528 | 4664.454 |
 
 ### 45-cell coverage and extrema (row-1 criterion: every cell resolved)
@@ -179,10 +179,10 @@ Reports (order is load-bearing, last wins): ['grid_osc_subth_vbp_1_2.json.gz']
 ### The five cold cells (-40 C; SIMULATED, sensitivity bench, VDD/2 crossings)
 | cell | baseline f (Hz) | vbp_1_2 f (Hz) | edges | counts @ k=10 | counts @ k=14 |
 |------|-----------------|-----------|-------|--------------|--------------|
-| ss / 1.62 V | 1251.87 | 17849556.57 | 400 | 1827.795 | 29244.713 |
-| ss / 1.80 V | 3043.81 | 53650108.71 | 400 | 5493.771 | 87900.338 |
-| sf / 1.62 V | 436.93 | 22085614.68 | 400 | 2261.567 | 36185.071 |
-| sf / 1.80 V | 586.21 | 51932265.97 | 400 | 5317.864 | 85085.825 |
+| ss / 1.62 V | 1251.87 UNVERIFIED (quoted from PR #297, not committed) | 17849556.57 | 400 | 1827.795 | 29244.713 |
+| ss / 1.80 V | 3043.81 UNVERIFIED (quoted from PR #297, not committed) | 53650108.71 | 400 | 5493.771 | 87900.338 |
+| sf / 1.62 V | 436.93 UNVERIFIED (quoted from PR #297, not committed) | 22085614.68 | 400 | 2261.567 | 36185.071 |
+| sf / 1.80 V | 586.21 UNVERIFIED (quoted from PR #297, not committed) | 51932265.97 | 400 | 5317.864 | 85085.825 |
 | sf / 1.98 V | 1057.37 | 93573402.91 | 400 | 9581.916 | 153310.663 |
 
 ### 45-cell coverage and extrema (row-1 criterion: every cell resolved)
@@ -224,10 +224,10 @@ Reports (order is load-bearing, last wins): ['grid_osc_subth_hw3.json.gz', 'cold
 ### The five cold cells (-40 C; SIMULATED, sensitivity bench, VDD/2 crossings)
 | cell | baseline f (Hz) | hw3 f (Hz) | edges | counts @ k=10 | counts @ k=14 |
 |------|-----------------|-----------|-------|--------------|--------------|
-| ss / 1.62 V | 1251.87 | 4376.66 | 43 | 0.448 **<1** | 7.171 |
-| ss / 1.80 V | 3043.81 | 10755.07 | 107 | 1.101 | 17.621 |
-| sf / 1.62 V | 436.93 | 993.96 | 10 | 0.102 **<1** | 1.629 |
-| sf / 1.80 V | 586.21 | 1905.01 | 18 | 0.195 **<1** | 3.121 |
+| ss / 1.62 V | 1251.87 UNVERIFIED (quoted from PR #297, not committed) | 4376.66 | 43 | 0.448 **<1** | 7.171 |
+| ss / 1.80 V | 3043.81 UNVERIFIED (quoted from PR #297, not committed) | 10755.07 | 107 | 1.101 | 17.621 |
+| sf / 1.62 V | 436.93 UNVERIFIED (quoted from PR #297, not committed) | 993.96 | 10 | 0.102 **<1** | 1.629 |
+| sf / 1.80 V | 586.21 UNVERIFIED (quoted from PR #297, not committed) | 1905.01 | 18 | 0.195 **<1** | 3.121 |
 | sf / 1.98 V | 1057.37 | 4308.83 | 42 | 0.441 **<1** | 7.060 |
 
 ### 45-cell coverage and extrema (row-1 criterion: every cell resolved)
@@ -269,10 +269,10 @@ Reports (order is load-bearing, last wins): ['grid_osc_subth_hl35.json.gz']
 ### The five cold cells (-40 C; SIMULATED, sensitivity bench, VDD/2 crossings)
 | cell | baseline f (Hz) | hl35 f (Hz) | edges | counts @ k=10 | counts @ k=14 |
 |------|-----------------|-----------|-------|--------------|--------------|
-| ss / 1.62 V | 1251.87 | 92819.89 | 93 | 9.505 | 152.076 |
-| ss / 1.80 V | 3043.81 | 277423.34 | 276 | 28.408 | 454.530 |
-| sf / 1.62 V | 436.93 | 12414.37 | 12 | 1.271 | 20.340 |
-| sf / 1.80 V | 586.21 | 30839.96 | 30 | 3.158 | 50.528 |
+| ss / 1.62 V | 1251.87 UNVERIFIED (quoted from PR #297, not committed) | 92819.89 | 93 | 9.505 | 152.076 |
+| ss / 1.80 V | 3043.81 UNVERIFIED (quoted from PR #297, not committed) | 277423.34 | 276 | 28.408 | 454.530 |
+| sf / 1.62 V | 436.93 UNVERIFIED (quoted from PR #297, not committed) | 12414.37 | 12 | 1.271 | 20.340 |
+| sf / 1.80 V | 586.21 UNVERIFIED (quoted from PR #297, not committed) | 30839.96 | 30 | 3.158 | 50.528 |
 | sf / 1.98 V | 1057.37 | 77442.08 | 77 | 7.930 | 126.881 |
 
 ### 45-cell coverage and extrema (row-1 criterion: every cell resolved)
@@ -314,10 +314,10 @@ Reports (order is load-bearing, last wins): ['grid_osc_subth_st11.json.gz', 'col
 ### The five cold cells (-40 C; SIMULATED, sensitivity bench, VDD/2 crossings)
 | cell | baseline f (Hz) | st11 f (Hz) | edges | counts @ k=10 | counts @ k=14 |
 |------|-----------------|-----------|-------|--------------|--------------|
-| ss / 1.62 V | 1251.87 | 1908.11 | 38 | 0.195 **<1** | 3.126 |
-| ss / 1.80 V | 3043.81 | 4648.12 | 92 | 0.476 **<1** | 7.615 |
-| sf / 1.62 V | 436.93 | 717.49 | 28 | 0.073 **<1** | 1.176 |
-| sf / 1.80 V | 586.21 | 982.64 | 39 | 0.101 **<1** | 1.610 |
+| ss / 1.62 V | 1251.87 UNVERIFIED (quoted from PR #297, not committed) | 1908.11 | 38 | 0.195 **<1** | 3.126 |
+| ss / 1.80 V | 3043.81 UNVERIFIED (quoted from PR #297, not committed) | 4648.12 | 92 | 0.476 **<1** | 7.615 |
+| sf / 1.62 V | 436.93 UNVERIFIED (quoted from PR #297, not committed) | 717.49 | 28 | 0.073 **<1** | 1.176 |
+| sf / 1.80 V | 586.21 UNVERIFIED (quoted from PR #297, not committed) | 982.64 | 39 | 0.101 **<1** | 1.610 |
 | sf / 1.98 V | 1057.37 | 1860.90 | 74 | 0.191 **<1** | 3.049 |
 
 ### 45-cell coverage and extrema (row-1 criterion: every cell resolved)
