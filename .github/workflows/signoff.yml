@@ -36,8 +36,29 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install pinned klt
-        run: pip install klayout-tools==0.9.1
+      - name: Install pinned KLayout and klayout-tools
+        run: |
+          pip install klayout==0.30.14
+          pip install klayout-tools==0.10.9
+
+      - name: Check the osc_wire MiM design rules on the committed stream
+        run: python drc/check_osc_wire_mim.py layout/osc_bank.gds
+
+      - name: Check the osc_hd substrate boxes and replay each oscillator's ERC report
+        run: |
+          python erc/derive_substrate_boxes.py --check
+          for report in erc/osc_*.report.json; do
+            klt erc --check "$report" --rerun
+          done
+
+      - name: Re-extract the five oscillators and replay their item-1 LVS reports
+        run: |
+          for report in osc_hd osc_nmos osc_pmos osc_subth.item1 osc_wire.item1; do
+            top=${report%%.*}
+            klt extract layout/osc_bank.gds --deck sky130 --top "$top" -o "$RUNNER_TEMP/$top.spice"
+            cmp "$RUNNER_TEMP/$top.spice" "lvs/$top.layout.spice"
+            klt lvs --check "lvs/$report.report.json" --rerun
+          done
 
       - name: Re-run klt signoff and compare against the committed record
         run: |
@@ -145,19 +166,24 @@ jobs:
       # runner lacks (digital: OpenROAD and the pinned PDK; analog: the pinned
       # klayout==0.30.10 of layout/gen/requirements.txt and the sky130A PDK),
       # so they are marked local_only: --check re-hashes the stream and the
-      # inventory, re-runs klt's own three stream checks, re-compares the
-      # recorded regeneration claim, and carries the committed outcome of the
-      # commands. Re-run them locally (see layout/README.md).
+      # inventory, re-hashes every analog `inputs` member (the generator, the
+      # connectivity check and their repository dependencies), re-runs klt's
+      # own three stream checks, re-compares the recorded regeneration claim,
+      # and carries the committed outcome of the commands. Re-run them locally
+      # (see layout/README.md).
       #
-      # The analog --generator/--regenerated-hash flags are load-bearing, not
-      # decoration: provenance.regeneration is part of what --check compares,
-      # so dropping them or changing the hash reports `drifted` (exit 3).
+      # The explicit analog --generator/--regenerated-hash flags let --check
+      # verify the desired claim against provenance.regeneration. When both
+      # flags are omitted, klt 0.10.0 reuses the committed claim. The
+      # grader compares this hash to provenance.input.content_hash, which
+      # covers layout/osc_bank.gds and every inventoried input. Editing any
+      # member changes the digest even when the GDS stays byte-identical.
       - name: Re-attest T1 item 2 (analog, digital) and compare against the committed envelopes
         run: |
           klt signoff --attest 2 --input layout/osc_bank.gds \
                       --inventory attest/item2_analog.json \
                       --generator "python3 layout/gen/gen_osc_bank.py -o <scratch>/osc_bank.gds" \
-                      --regenerated-hash "sha256:625c8ff90f34c6fac7a88339d2c10ad5925da02e118eb6a15a6539c11e05bf29" \
+                      --regenerated-hash "sha256:f365ff8f5094b547fc6e1751dec8077e5b8faa263a4be9406ed91dd147ede593" \
                       --check evidence/item2_analog.json
           klt signoff --attest 2 --input layout/readout/out/readout.gds \
                       --inventory attest/item2_digital.json \

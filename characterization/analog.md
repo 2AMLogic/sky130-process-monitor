@@ -46,8 +46,8 @@ conditioning are shown (spec §2) before any of those rows is discussed.
 | §2 Process discrimination | **FAIL** (8 of 9 (V,T) cells) | **PASS** (slow/fast, 9 of 9) | not recorded | 1.98 V / 27 °C | `sim/solve/records/2026-11-21-rows1-4-fulltable.md` |
 | §3 Supply estimate | **FAIL** | **PASS** | not recorded | ff / 1.80 V / 125 °C | `sim/solve/records/2026-11-21-rows1-4-fulltable.md` |
 | §4 Temperature estimate | **FAIL** | **FAIL** | not recorded | sf / 1.62 V / 125 °C | `sim/solve/records/2026-11-21-rows1-4-fulltable.md` |
-| §7 Active power | **FAIL** | **FAIL** | **FAIL** | osc_wire / ff / 1.98 V / −40 °C | `sim/power/records/2026-11-05-power-complete.md` |
-| §7 Idle power | **FAIL** | **FAIL** | **FAIL** | sf / 1.62 V / 27 °C (figure SUSPECT; verdict holds without it) | `sim/power/records/2026-11-05-power-complete.md` |
+| §7 Active power | **FAIL** | **FAIL** | **FAIL** | osc_wire / ff / 1.98 V / −40 °C | `sim/power/records/2026-11-05-power-complete.md` (idle half superseded by `2026-11-21-idle-settle.md`) |
+| §7 Idle power | **FAIL** | **FAIL** | **FAIL** | fs / 1.98 V / 125 °C = 125.9 µW (settled, no suspect point) | `sim/power/records/2026-11-21-idle-settle.md` |
 | §8 Area (analog share) | **not recorded** | **not recorded** | **not recorded** | — | `layout/README.md` |
 | §9 Signoff (analog share) | **FAIL** | **FAIL** | — | — | `lvs/README.md`, `sim/pex/README.md` |
 
@@ -165,22 +165,34 @@ record (77 spot-instance interruptions), so no Q1 verdict is proposed in it.
 
 ### Mismatch-Monte-Carlo yield (T1 item 6, `6.analog`)
 
-Recorded in `sim/solve/mc/yield-sized-bank.json` (`status = fail`, the
-`6.analog` citation), narrated in
-`sim/solve/mc/RECORD-2026-11-06-item6-sized-bank.md`. **SIMULATED**,
-`mismatch_scale = 1` (`mc_mm_switch=1`), ngspice-46 on the batch fleet,
+Recorded in `sim/solve/mc/yield-sized-bank-topup-2026-12-06.json`
+(`status = fail`, the `6.analog` citation), narrated in
+`sim/solve/mc/RECORD-2026-12-06-item6-ss-sf-topup.md`. For the row-2 ss and sf
+arms it supersedes the 2026-11-06 bank record (`sim/solve/mc/yield-sized-bank.json`
+with `sim/solve/mc/RECORD-2026-11-06-item6-sized-bank.md`). The 2026-12-07
+portable-path report re-grades that historical bank's samples. Every
+other arm's samples are those of the 2026-11-23 regeneration
+(`sim/solve/mc/samples-sized-bank-2026-11-23.json`,
+`sim/solve/mc/RECORD-2026-11-23-row4-negative-control.md`), unchanged; that is
+the baseline for the row-4 negative control, which differs from the 2026-11-06
+yield report's (the pre-0005 control). **SIMULATED**,
+`mismatch_scale = 1` (`mc_mm_switch=1`), ngspice-46 on the batch fleet for the
+binding and sized draws and ngspice-47 for the 2026-12-06 top-up draws,
 testbenches `sim/sensitivity/osc/`; graded with `klt yield` 0.9.1; 95 %
 Clopper-Pearson intervals:
 
 | Measurement | Cell | n | Empirical yield [95 % CI] | Sample-size verdict |
 |---|---|---|---|---|
-| §2 margin, true tt | 1.98 V / 27 °C | 210 | 0.057 [0.030, 0.098] | insufficient (needs 2070) |
+| §2 margin, true tt | 1.98 V / 27 °C | 210 | 0.057 [0.030, 0.098] | insufficient (needs 2070; short by 1860) |
 | §2 margin, true ff | 1.98 V / 27 °C | 210 | 0.000 [0.000, 0.017] | sufficient (183) |
-| §2 margin, true ss | 1.98 V / 27 °C | 208 (2 errored) | 1.000 [0.982, 1.000] | insufficient (183; 368 for the target half-width) |
-| §2 margin, true sf | 1.98 V / 27 °C | 210 | 1.000 [0.983, 1.000] | insufficient (183; 368 for the target half-width) |
-| §2 margin, true fs | 1.98 V / 27 °C | 210 | 0.181 [0.131, 0.240] | insufficient (needs 5694) |
+| §2 margin, true ss | 1.98 V / 27 °C | 406 (4 errored) | 1.000 [0.991, 1.000] | sufficient (183; 368 for the target half-width) |
+| §2 margin, true sf | 1.98 V / 27 °C | 410 | 1.000 [0.991, 1.000] | sufficient (183; 368 for the target half-width) |
+| §2 margin, true fs | 1.98 V / 27 °C | 210 | 0.181 [0.131, 0.240] | insufficient (needs 5694; short by 5484) |
 
-As the record states: spec rows 2 (tt, ff, fs), 3 and 4 fail the ratified
+The ss and sf cells were topped up to n ≥ 368 under the operator ruling of
+2026-12-06 on #31; tt, fs and row 3 receive no further draws under that ruling
+and stay `insufficient`, with their shortfalls stated in the record. As the
+record states: spec rows 2 (tt, ff, fs), 3 and 4 fail the ratified
 limits; **none is a pass**. The `osc_subth` σ(ln f) = 0.27 remains
 **UNVALIDATED** and dominates every solve it enters
 (`sim/solve/records/2026-11-05-rows1-4.md`).
@@ -203,9 +215,9 @@ before the target closes.
   reduced-table grading had 62 mV at tt / 1.62 V / −40 °C on a reduced −40 °C
   bank). This is the failure the grader recorded against the row's limits, not
   a quoted accuracy for the block.
-- Yield half, `sim/solve/mc/yield-sized-bank.json`: at tt / 1.62 V / −40 °C,
+- Yield half, `sim/solve/mc/yield-sized-bank-topup-2026-12-06.json`: at tt / 1.62 V / −40 °C,
   n = 30, empirical yield 0.200 [0.077, 0.386], verdict **insufficient** (needs
-  6147 draws). The record states the shortfall rather than imputing it; σ is not
+  6147 draws; short by 6117, and no further draws are funded for it). The record states the shortfall rather than imputing it; σ is not
   pooled across cells. (That yield record predates the full table and grades
   the reduced-bank binding cell of the 2026-11-05 record.)
 - Disclosed, not relaxed: only the 1.80 V cells are held out — the 1.62 V and
@@ -236,7 +248,7 @@ states the row-4 joint V+T solve was not run.
   binding cell. No spec bound is changed by the re-grade.
 - Coverage disclosed in the record: 45 of 45 cells graded, five oscillators
   everywhere; the tt die is in-sample.
-- Yield half, `sim/solve/mc/yield-sized-bank.json`: at ff / 1.62 V / 27 °C,
+- Yield half, `sim/solve/mc/yield-sized-bank-topup-2026-12-06.json`: at ff / 1.62 V / 27 °C,
   n = 210, empirical yield **0.000** [0.000, 0.017], verdict **sufficient**
   (183) — i.e. that cell fails its ±5 °C limit *with confidence*, which is the
   one place in that record where the sample size is adequate to the conclusion.
@@ -247,6 +259,33 @@ states the row-4 joint V+T solve was not run.
   oscillator-frequency-derived estimate and nothing here is copied from or
   depends on that sibling.
 
+**Numerical coverage versus the stored `cells_graded`.** `sim/solve/solve.py`
+marks each process corner whose surface is incomplete with one
+`gradable: false` entry, keyed by the corner's name, in the same
+`row4.cells` map as the graded cells, and sets `cells_graded` to that map's
+length — so every skipped corner raises the stored count by one without
+adding a result. Numerical coverage below counts the `row4.cells` entries
+whose `p99_abs_err_c` is a number in each committed JSON record; the stored
+counts are quoted as committed, and nothing was re-solved:
+
+| Committed record | Numerical coverage | Stored `cells_graded` | Skipped-corner markers counted in it |
+|---|---:|---:|---|
+| `sim/solve/records/2026-11-05-rows1-4.json` (2026-11-05 solve) | **27 of 45** | 29 | `sf`, `ss` |
+| `sim/pex/records/2026-11-22-grade-extracted-frequencies-rows234-schematic.json` (2026-11-22 schematic replay) | **18 of 45** | 21 | `fs`, `sf`, `ss` |
+| `sim/pex/records/2026-11-22-grade-extracted-frequencies-rows234-extracted.json` (2026-11-22 extracted replay) | **27 of 45** | 29 | `sf`, `ss` |
+| `sim/pex/records/2026-12-23-grade-extracted-frequencies-rows234-schematic.json` (2026-12-23 schematic replay) | **27 of 45** | 29 | `sf`, `ss` |
+| `sim/pex/records/2026-12-23-grade-extracted-frequencies-rows234-extracted.json` (2026-12-23 extracted replay, no `osc_wire`) | **27 of 45** | 29 | `sf`, `ss` |
+
+The four replays are the 2026-11-22 and 2026-12-23 frequency passes of §9
+(issue #282): the same `sim/solve/solve.py grade` run on each leg's measured
+frequencies, schematic and extracted netlist (**SIMULATED**; provenance in §9 and
+`sim/pex/README.md`). `sf` and `ss` are skipped in all five records because
+their `osc_subth` −40 °C cells do not resolve; the 2026-11-22 schematic replay also skips
+`fs`, where `osc_subth` fs / 1.62 V / 125 °C is unresolved with a solver error
+(`sim/pex/records/2026-11-22-grade-extracted-frequencies.json`). The smaller
+numerical coverage alters no recorded verdict: the worst errors and the FAIL
+verdicts quoted above and in §9 are the records' own.
+
 **Stretch** (±2 °C): **not recorded**.
 
 ---
@@ -255,26 +294,33 @@ states the row-4 joint V+T solve was not run.
 
 **Verdict: active FAIL at target, fallback and stretch; idle FAIL at target,
 fallback and stretch.** Recorded in
-`sim/power/records/2026-11-05-power-complete.md` (tables
-`sim/power/records/2026-11-05-power-table-complete.json` and
-`sim/power/records/2026-11-05-power-grade-complete.json`; also carried in the
-`5.analog` envelope `evidence/item5_analog.json`).
+`sim/power/records/2026-11-21-idle-settle.md` (tables
+`sim/power/records/2026-11-21-power-table.json` and
+`sim/power/records/2026-11-21-power-grade.json`; also carried in the
+`5.analog` envelope `evidence/item5_analog.json`). The 2026-11-05 record's
+active half is carried forward verbatim; its idle half is superseded (kept;
+records are append-only).
 
 **SIMULATED**, oscillator bank only, schematic-level, no layout. Testbenches
-under `sim/power/`, run as `klt sim --batch-set` on the batch fleet; ngspice-46,
-sky130A. Graded by `sim/power/analyze_power.py`.
+under `sim/power/` ran on the sky130A batch fleet with `klt sim --batch-set`. The
+carried active results used ngspice-46 and the new idle results used ngspice-47. Graded by `sim/power/analyze_power.py`.
 
 | | Target | Fallback | Stretch | Binding cell, recorded value |
 |---|---|---|---|---|
-| Active (oscillator only) | < 100 µW **FAIL** | < 500 µW **FAIL** | < 20 µW **FAIL** | `osc_wire` / ff / 1.98 V / −40 °C = **1740 µW** |
-| Idle (bank sum) | < 1 µW **FAIL** | < 10 µW **FAIL** | < 100 nW **FAIL** | sf / 1.62 V / 27 °C = **490 µW**, SUSPECT (below) |
+| Active (oscillator only) | < 100 µW **FAIL** | < 500 µW **FAIL** | < 20 µW **FAIL** | `osc_wire` / ff / 1.98 V / −40 °C = **1740 µW** (carried, 219/225 cells) |
+| Idle (bank sum) | < 1 µW **FAIL** | < 10 µW **FAIL** | < 100 nW **FAIL** | fs / 1.98 V / 125 °C = **125.9 µW** (45/45 cells) |
 
-**Coverage, as the record discloses it:** idle 45 of 45 cells, all five
-oscillators at every cell; active **219 of 225** oscillator cells. The six not
-graded and never filled: `osc_subth` ss / 1.62 V, ss / 1.80 V, sf / 1.62 V,
-sf / 1.80 V, sf / 1.98 V at −40 °C (fewer than 8 rising edges in the window —
-the same cells §1 could not resolve) and `osc_wire` sf / 1.62 V / −40 °C
-(`timestep too small` transient abort).
+**Coverage:** idle 45 of 45 cells, all five oscillators at every cell —
+`osc_hd`/`osc_pmos`/`osc_subth` re-run as `op`; `osc_nmos` and `osc_wire`
+re-benched as **transient-settle** decks (`en` held low from t = 0, mean supply
+current over the final half-window): a transient settles the gated-off ring
+where the `op` solve does not. The graded settle decks start from the DC
+operating point (plain `tran`); the defined all-zero start (`uic`) is the
+separate cross-check recorded below. Active 219 of 225 oscillator
+cells, unchanged: the six not graded and never filled are
+`osc_subth` ss / 1.62 V, ss / 1.80 V, sf / 1.62 V, sf / 1.80 V, sf / 1.98 V at
+−40 °C (below the nine-edge minimum in the window) and `osc_wire`
+sf / 1.62 V / −40 °C (`timestep too small` transient abort).
 
 **The counter's power is NOT covered** by this row's evidence — there is no
 SPICE-level counter netlist. Spec §7 binds "one oscillator running plus
@@ -283,22 +329,52 @@ counter"; only the oscillator half is recorded, so the recorded figures are a
 in `characterization/digital.md`, and it is a different basis that cannot be
 added to these numbers to form a block figure; this report forms none.
 
-**The idle binding figure is flagged SUSPECT in its own record and is quoted
-with that flag.** The 490 µW is dominated by one `osc_nmos` DC operating point
-(489 µW at sf / 1.62 V / 27 °C) about 30 000× its tt value and not monotonic in
-its V or T neighbours; the record's author judged it a metastable/crowbar `op`
-solution rather than leakage and did not investigate further. **The idle verdict
-does not depend on it**: `osc_subth`'s ungated ~1 µA bias divider alone gives
-1.8 µW at tt / 1.80 V / 27 °C (over the 1 µW target), and the
-ff / 1.98 V / 125 °C bank sum is ~53 µW without that point (over the 10 µW
-fallback). Treat 490 µW as an upper-bound artifact until a better `op` is shown.
+**The idle figure is no longer suspect.** The 2026-11-05 idle binding figure
+(490 µW at sf / 1.62 V / 27 °C) came from the gated-off ring's DC operating-point solve. In transient runs, all nine flagged cells move to nA-scale leakage under
+the settle bench (0.36 nA at that cell, ~850 000× down); a zero-start (`uic`,
+all nodes 0 V) run and an all-nodes-1.8 V `.ic` run reach the same nA scale at
+all nine cells (the cold sf/ss graded currents are 1.62–1.70× their zero-start values, of the
+order of the rshunt floor), and no other cell in either grid moves by more
+than 10×. The record states what is not reproduced: the earlier claim that a
+different measurement set flips the sf / 1.62 V / 27 °C `op` cell to 0.36 nA was
+not reproduced in two single-unit runs (both give 301.8 µA). The
+graded 125.9 µW binding figure is the physical leakage of the gated-off bank at
+125 °C: in the settled forced logic state, the OFF pull-up pfet of every
+alternate un-gated stage conducts min-channel-length subthreshold current —
+`osc_wire`'s W = 8 µm / L = 0.15 µm pfets at 2.38 µA each (fs / 1.98 V / 125 °C)
+× 15 stages give 35.7 µA, or 70.7 µW at 1.98 V (70.6 µW measured). For `osc_nmos`,
+15 pfets (W = 3 µm, L = 0.15 µm) at 1.56 µA each give 23.4 µA, or 46.3 µW
+(45.0 µW measured). At the same corner,
+`osc_subth` contributes ~10 µW (5.03 µA) of which ~2.2 µW is its ungated bias divider.
+The named next design iteration (recorded, not adopted): lengthen or gate the
+pull-ups of the un-gated stages, and adopt the `en`-gated divider candidate.
 
-Two further disclosures carried from the record: a bench option
-`.options rshunt=1e12` was added on the `osc_nmos` and `osc_wire` benches to
-make the gated-off idle `op` converge (a bench option, not a model change;
-below the nA-scale idle currents but not zero), and active mean current is taken
-over the second half of each transient window, not an integer number of cycles
-(error ≤ 1 cycle per window).
+**`osc_subth`'s divider is ungated in the ratified design and an `en`-gated
+candidate exists.** The candidate (`sim/power/cand/osc_subth_gated.spice`, one
+edit: the divider return through an en-gated nfet) cuts the nominal-cell idle
+current from 1.004 µA to 0.478 nA (~2100×) and, over all 45 cells
+(`sim/power/records/2026-11-23-cand-idle.json`), from between 0.9 µA and 5.0 µA
+to between 0.234 nA and 643 nA (reduction 6× at fs / 1.62 V / 125 °C to ~3850×
+at ss / 1.62 V / −40 °C; the hottest fast cells keep 0.2–0.64 µA that is not
+the divider and not the switch, whose isolated OFF leakage is ≤ 0.3 nA). It
+keeps `vbp` within 0.11 mV of the ungated bench's settled value and its
+bias settles to within 1 % by 10 ns after `en` rises, at least 13× before the
+first output edge (≥ 0.13 µs). **Frequency equivalence is not established
+everywhere**: 11 of the 16 sampled cells resolve a frequency in both variants
+(by output-edge timestamps), 6 agree within 1 %, and 5 do not (fs at −40 °C
+differs by 5–8 %, tt / 1.98 V / −40 °C by 4.7 %); the other 5 cells are below the
+nine-edge rule in both variants. It is **not adopted**: `design/osc_bank/` is item-1 / LVS / pex evidence; adoption would
+invalidate the `osc_subth` rows 1-4, Monte Carlo, layout, LVS and pex evidence
+and is a follow-up issue.
+
+Disclosures carried from the record: `.options rshunt=1e12` stays on the two
+settle benches (it fails to converge without it on two ss / −40 °C `osc_wire`
+cells; with a 1e13 Ω shunt both cells converge at 0.42 / 0.47 nA against the
+graded 0.70 / 0.78 nA, so at the nA scale of the −40 °C cells the 1e12 shunt
+accounts for up to ~0.3 nA, ~1.7× of the figure there, and six orders below the
+binding figure; no converged shunt-free result was obtained); active mean current is taken over the second
+half of each transient window, not an integer number of cycles (error ≤ 1 cycle
+per window).
 
 **What sets each oscillator's power, and the over-target iteration, are recorded
 in `sim/power/records/2026-11-21-active-power-iteration.md`** (issue #280;
@@ -334,7 +410,7 @@ figures below would be a new figure, not a recorded one.
 
 What *is* recorded, for the analog share only, in `layout/README.md`
 (**SIMULATED-flow output**, derived from the committed stream
-`layout/osc_bank.gds` by `klt stats --top <cell>` and summed by hand; footprint
+`layout/osc_bank.gds` by `klt stats --top <cell>` and summed before rounding; footprint
 = cell bounding box, including port stubs and, for `osc_wire`, the serpentine
 band):
 
@@ -343,12 +419,13 @@ band):
 | `osc_hd` | 45.5 × 3.2 | 145 |
 | `osc_nmos` | 84.8 × 8.8 | 742 |
 | `osc_pmos` | 84.8 × 11.3 | 961 |
-| `osc_wire` | 83.9 × 146.1 | 12 257 |
+| `osc_wire` | 99.7 × 155.5 | 15 506 |
 | `osc_subth` | 96.4 × 27.1 | 2 613 |
-| **Sum of footprints** | | **16 720 µm² = 0.0167 mm²** |
+| **Sum of footprints** | | **19 968 µm² = 0.01997 mm²** |
 
-Against the spec §8 whole-block target, the oscillators alone are **84 % of the
-target budget and 33 % of the fallback**, before any readout. `layout/README.md`
+Against the spec §8 whole-block target, the oscillators alone are **99.8 % of the
+target budget and 39.9 % of the fallback**, before any readout (the `osc_wire`
+MiM loads of issue #26 took that cell from 12 257 µm² to 15 506 µm²). `layout/README.md`
 states verbatim that *"this issue does not pass/fail §8"* — it records the
 oscillator share only. None of these figures is DRC- or LVS-checked as an area
 claim, and none is measured.
@@ -367,20 +444,24 @@ recorded components are negative.
 `drc/osc_bank.report.json`: `klt drc --deck sky130` (curated engine) on
 `layout/osc_bank.gds`, `klayout-tools==0.9.1`, PDK sky130A — **clean, 0
 violations**. `drc/README.md` discloses what that does not mean: the curated
-deck leaves 13 stream layers without rules and skips a long rule list, and the
-**PDK-native deck disagrees on the same stream, reporting 562 violations**
-(`ct.4` ×220, `li.5` ×342) in the hand-drawn cells. That cross-check is not
+deck leaves 14 stream layers without rules and skips a long rule list, and the
+**PDK-native deck disagrees on the same stream, reporting 566 violations**
+(`ct.4` ×220, `li.5` ×346) in the hand-drawn cells. That cross-check is not
 cited as evidence. DRC covers drawn geometry only.
 
 **LVS (T1 item 4) — `4.analog` is NOT cited and stays `unmet`.** Per
 `lvs/README.md`: `osc_nmos`, `osc_pmos` and `osc_hd` match against their item-1
-netlists (`osc_hd` with a `topology.flattened` warning), but `osc_wire` and
-`osc_subth` match only against **reduced** references — `osc_wire`'s 31 ideal
-100 fF shunt caps are dropped and each wire resistor shorted; `osc_subth`'s
-reference swaps the item-1 ideal 300 kΩ/1.5 MΩ for PDK `res_high_po_0p35`
-devices. Against the unreduced item-1 netlists `osc_wire` cannot match, because
-no capacitor or wire resistor is drawn (`layout/README.md`). So the fallback
-("DRC + LVS clean") is **not** met for this partition.
+netlists (`osc_hd` with a `topology.flattened` warning). The two cells with
+passives do not: `osc_subth` matches only against a **reduced** reference that
+swaps the item-1 ideal 300 kΩ/1.5 MΩ for PDK `res_high_po_0p35` devices, and
+`osc_wire` has **no** `klt lvs` match since issue #26 drew its wire resistors
+and MiM loads — the reduced reference (which shorts each resistor and drops
+each load) now reports `mismatch`, and against the item-1 netlist `klt lvs`
+refuses to load the reference at all (its model-only `res_generic_m1` cards;
+`lvs/README.md`, "Wire passives drawn"). The drawn `osc_wire` passives are
+checked only by a stdlib topology test against the item-1 netlist and by the
+item-2 connectivity check, not by LVS. So the fallback ("DRC + LVS clean") is
+**not** met for this partition.
 
 Also disclosed, because `manifests/design-evidence-tiers.md` item 4 says an
 `"unchecked"` body verification "is not `verified`": each report's
@@ -394,8 +475,19 @@ above. `klt lvs` also does not compare resistor L/W
 (`device.geometry_not_compared`), so the `osc_subth` divider lengths agree by a
 hand check against `klt extract`, not by LVS.
 
-**Post-layout re-verification (T1 item 7) — `7.analog` is NOT met**
-(`unmet` / `check_failed` in `manifests/sky130-process-monitor.signoff.json`).
+**Post-layout re-verification (T1 item 7) — `7.analog` is `met`** for
+item-7 evidence coverage under
+[decision 0006](../spec/decisions/0006-item7-cold-cells.md)
+(`met` in `manifests/sky130-process-monitor.signoff.json`). That verdict is a
+statement about evidence coverage, not about oscillator performance: the
+oscillator and solve failures below (five cold `osc_subth` cells under row 1's
+9-edge criterion; spec rows 1/3/4 failing their target bounds on measured
+extracted frequencies) are unchanged and are not what `7.analog` grades. All
+five cited PEX reports were extracted from earlier oscillator-bank streams —
+`input_verified: false` for every citation since issue #26 changed the layout
+(`manifests/README.md`). The 2026-12-22 re-run on the current stream `838d0a8c…`
+(issue #282, `sim/pex/records/2026-12-22-freq-osc_hd.pex.report.json` and the four
+beside it — the `osc_subth` one is dated 2026-12-23 — **SIMULATED**) changes no citation.
 Per `sim/pex/README.md`: the extracted side meets the §1 "oscillates" criterion
 for four oscillators at 45/45 cells and for `osc_subth` at 40/45 (2026-11-20
 dev2493 grade), and **spec rows 2–4 are now re-graded on measured frequencies**
@@ -413,17 +505,74 @@ error), row 3's worst p99 voltage error is 30 mV at 125 °C ff 1.80 V
 (fallback PASS, target FAIL) and row 4's worst p99 temperature error is
 31.0 °C at ff 1.80 V 125 C (FAIL) — rows 3 and 4 stay FAIL at the target
 tiers on both legs, and the `osc_wire` extraction is not like-for-like. The
-§2 ratio coordinates shift by a median −7.6 % (`osc_nmos`), −11.2 %
+§2 frequency ratios f_i/f_osc_hd change by a median −7.6 % (`osc_nmos`), −11.2 %
 (`osc_pmos`), −1.7 % (`osc_wire`) and −26.3 % (`osc_subth`). All 225
 oscillator/corner pairs per leg are accounted for with unresolved cells as
 null plus cause (the two known schematic cold cells and `osc_subth`'s ss/sf
 −40 °C cells). The item-7 citation for `osc_subth`
 (`sim/pex/records/2026-11-20-osc_subth-dev2493.pex.report.json`) grades `met`;
-the overall `unmet` / `check_failed` verdict is still solely the 2026-11-10
-`osc_nmos` and `osc_wire` count reports at status `error` — one schematic-side
-cold cell each (tracked in #264; the 2026-11-22 frequency reports hit the same
-two cells on the schematic leg and record them as null with cause, and which
-citations close item 7 stays #264's decision).
+until decision 0006 the overall verdict was `unmet` / `check_failed`, solely
+because of the 2026-11-10 `osc_nmos` and `osc_wire` count reports at status
+`error` — one schematic-side cold cell each (the 2026-11-22 frequency reports
+hit the same two cells on the schematic leg and record them as null with
+cause). Decision 0006 (issue #264) closes item 7 by citing the 2026-11-11
+converged single-corner supplements for those two cells in place of the two
+`error` reports, each paired with the 44 passing cells of its 2026-11-10 report
+(45 corners per oscillator), and `7.analog` now grades `met`; the 2026-11-10
+`osc_nmos` / `osc_wire` reports are no longer cited by any manifest evidence key.
+
+**2026-12-22/23 re-run on the current layout `838d0a8c…` (issue #282, complete — all five
+oscillators).** The five oscillators were re-extracted
+and re-measured with the same estimator
+(`sim/pex/records/2026-12-22-freq-osc_{hd,nmos,pmos,wire}.pex.report.json` and
+`sim/pex/records/2026-12-23-freq-osc_subth.pex.report.json`, **SIMULATED**;
+`sim/pex/README.md` § "Re-run 2026-12-22"). All 178 common resolved schematic
+frequencies of the four rings match November exactly, and so do the 39 common
+`osc_subth` schematic cells. Across the 134 common resolved extracted
+cells of `osc_hd`, `osc_nmos` and `osc_pmos`, the largest frequency change
+from November rounds to +0.71 %. The drawn
+`osc_wire` passives are now in the extraction, but its extracted netlist does
+not load in ngspice — the klt sky130 deck writes the met1 resistor under a model
+name the PDK library does not define (klayout-tools#10380) — so all 45
+`osc_wire` extracted cells are unresolved with that cause, recorded in
+`sim/pex/records/2026-12-22-osc_wire-res-generic-m1-diagnosis.json`, and the
+`osc_wire` post-layout comparison is open. And the extracted `osc_nmos`
+sf / 1.98 V / −40 °C cell no longer converges (it ran to 171 edges on
+2026-11-22). `osc_subth` resolves 40 of 45 cells on each leg (the five ss/sf
+−40 °C cells have fewer than nine rising edges), and its extracted leg moves by
+−8.8 % to +73.2 % against November although the two netlists differ only in how
+each net's series resistance is split (finding 8 in `sim/pex/README.md`).
+
+**Rows 2–4 re-graded on both legs of the current layout**
+(`sim/pex/records/2026-12-23-grade-extracted-frequencies.json`, **SIMULATED**;
+`grade_pex.py freq` on the five reports above, the same `sim/solve/solve.py`
+replay with seed 20261105 and 2000 row-2 draws, the pooled mismatch model
+applied unchanged to both legs). All 225 oscillator/corner pairs per leg are
+accounted for: 218 schematic and 174 extracted frequencies resolved, every
+other cell null with a cause, and every resolved value rebuilt from the
+recorded rising edges. The extracted leg is a **reduced bank** with no
+`osc_wire`, so its five-oscillator row-1 target, full row-2 ratio space,
+five-oscillator row-3 solve and row-4 solve with `osc_wire` are unavailable and
+are not approximated. Its row-2 classifiers (target and fallback) use the other
+four oscillators at 27 and 125 °C, `osc_hd`/`osc_nmos`/`osc_pmos` at −40 °C for
+1.62 and 1.80 V, and only `osc_hd`/`osc_pmos` at −40 °C for 1.98 V. On the **schematic leg**, row 2 identifies 8/9 cells (the
+same `1.98 V/27 °C` `fs->tt` error as the 2026-11-05 record; fallback PASS),
+row 3's worst p99 voltage error is 62 mV (−40 °C tt 1.62 V) and row 4's worst
+p99 temperature error is 19.0 °C (ff 1.62 V 27 °C) — every row FAIL at the
+target tier, as in November; the row-3 binding move from November's 158 mV is
+the one `osc_subth` cell that now resolves. On the **extracted leg**, row 2
+identifies 4/9 cells (fallback 5/9, both FAIL), row 3's worst p99 voltage error
+is 52 mV (−40 °C fs 1.62 V; fallback FAIL) and row 4's worst p99 temperature
+error is 29.5 °C (ff 1.62 V 125 °C) — every row FAIL at the target and fallback
+tiers. Row 4 has a numerical result in 27 of 45 cells on each leg (`tt`, `ff` and
+`fs`; stored `cells_graded` 29, see §4) and does not grade `sf` and `ss` on
+either. The frequency ratios f_i/f_osc_hd change, extracted against schematic, by
+a median −7.6 % (`osc_nmos`), −11.4 % (`osc_pmos`) and −27.5 % (`osc_subth`);
+these are percent changes of the ratio, not of its logarithm, the row-2
+classifier coordinate. `klt signoff` with the CI pin (`klayout-tools==0.10.9`)
+reproduces the committed record byte-identically: `7.analog` stays `met`
+with every citation `input_verified: false`; none of these reports is cited
+for item 7.
 
 **Body bias, stated because item 7 requires the claimant to state it.**
 `manifests/design-evidence-tiers.md` item 7 says `klt signoff` surfaces a

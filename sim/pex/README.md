@@ -1,12 +1,26 @@
 # sim/pex — post-layout re-verification, analog (T1 item 7, issue #32)
 
-**SIMULATED only (ngspice 46 on the batch fleet, sky130A `open_pdks f6eeac7d…`); nothing here is measured.**
-Evidence for `7.analog`: `klt pex` reports (`klt 0.9.2.dev460+g1c0ae85debd3`) that re-run the #29 45-cell
+**SIMULATED only (ngspice 46/47 on the batch fleet and bounded single-corner local probes, sky130A `open_pdks f6eeac7d…`); nothing here is measured.**
+Evidence for `7.analog`: `klt pex` reports that re-run the #29 45-cell
 PVT-box grid (5 process × 1.62/1.80/1.98 V × −40/27/125 °C) on the schematic and on the layout-extracted
 netlist of each oscillator and report the per-corner schematic-vs-extracted delta.
 
-**Result: `7.analog` is NOT met.** `klt signoff` grades it `unmet` (`check_failed`), and the evidence is
-incomplete for two independent reasons (below). Nothing was relaxed; the failing and missing rows are the result.
+**Result: `7.analog` is MET ([decision 0006](../../spec/decisions/0006-item7-cold-cells.md), issue #264).**
+`klt signoff` (`klayout-tools==0.9.1`) grades `T1 #7 [analog]` `met` on five citations in
+[`manifests/sky130-process-monitor.json`](../../manifests/sky130-process-monitor.json):
+`records/2026-11-10-osc_{hd,pmos}.pex.report.json` (45/45 corners each),
+`records/2026-11-20-osc_subth-dev2493.pex.report.json` (45/45 corners on the net-split-fixed extractor),
+and `records/2026-11-11-osc_{nmos,wire}-coldcell-relaxed.pex.report.json` substituted per
+[decision 0006](../../spec/decisions/0006-item7-cold-cells.md), which pairs each one-corner relaxed-solver
+supplement (`osc_nmos` tt/1.80 V/−40 °C, 204 → 158 edges; `osc_wire` sf/1.98 V/−40 °C, 68 → 50 edges) with
+the 44 passing default-bench corners of its 2026-11-10 report (`records/2026-11-10-osc_{nmos,wire}.pex.report.json`,
+whose bytes and schematic-leg `timestep_too_small` errors remain untouched). **That `met` verdict covers T1
+item-7 post-layout re-simulation evidence only, not oscillator or solve performance:** extracted `osc_subth`
+falls below row 1's ≥ 9-edge threshold in 5 cold `ss`/`sf` cells, `osc_wire` extraction is not like-for-like
+against the item-1 netlist (finding 3 below, plus the `09374950…` vs `76c8872a…` extraction build difference
+on the cold-cell supplement), and on measured extracted frequencies (`records/2026-11-22-grade-extracted-frequencies.json`,
+issue #282) spec rows 1, 3 and 4 fail their target bounds (`5.analog` and `8.analog` stay `unmet`). The
+initial 2026-11-10 sections and dated subsections below are preserved as append-only run history.
 
 ## Files
 
@@ -125,7 +139,7 @@ touched and no local ngspice grid was run (two single-corner `klt pex` probes ra
 
 ### Grading the extracted values (`grade_pex.py`, `records/2026-11-11-grade-extracted-values.json`)
 
-    python3 -I sim/pex/grade_pex.py <out.json> records/2026-11-10-osc_{hd,nmos,pmos,wire}.pex.report.json
+    python3 -I sim/pex/grade_pex.py out.json sim/pex/records/2026-11-10-osc_{hd,nmos,pmos,wire}.pex.report.json
 
 - **#29 row 1 (oscillates), extracted side: met for `osc_hd`, `osc_nmos`, `osc_pmos`, `osc_wire` at all 45 cells.**
   The criterion needs at least 9 rising edges (3 dropped start-up edges + 5 cycles + 1); the smallest extracted
@@ -454,7 +468,7 @@ command and `--measure-timeout-s 7200`):
         --top <osc> --pins en,out,vdd,vss --backend batch --wait-for-capacity 600 \
         --measure-command 'python3 -I sim/pex/measure_frequency.py --osc <osc>' \
         --reference-netlist design/osc_bank/<osc>.spice \
-        -o <dir>/<osc>.spice --outdir <dir> --envelope-out records/2026-11-22-freq-<osc>.pex.report.json --format json
+        -o <dir>/<osc>.spice --outdir <dir> --envelope-out sim/pex/records/2026-11-22-freq-<osc>.pex.report.json --format json
 
 (`osc_hd`'s `--reference-netlist` is `sim/pex/osc/osc_hd_dut.spice`, the pin-order wrapper.) Records per
 oscillator: the `klt pex` report `records/2026-11-22-freq-<osc>.pex.report.json`, both nested leg `klt sim`
@@ -475,8 +489,9 @@ ran PDK `f6eeac7d…` with ngspice 47 (`environment.remote.worker_environment` i
 | `osc_wire` | error | 44/45 | sf/1.98 V/−40 C, schematic, solver error (the known #29 cold cell) | −26.8 / −16.4 / +6.5 | `09374950…` |
 | `osc_subth` | error | 39/45 | ss/{1.62,1.80} V/−40 C and sf/{1.62,1.80,1.98} V/−40 C, **both legs**, too few edges (the #29/#32 cold cells); fs/1.62 V/125 C, schematic, solver error (a one-off this run, not a known cold cell — the extracted leg measured 24.09 MHz there) | −81.1 / −36.5 / +72.6 | `a13f74ea…` |
 
-Every unresolved cell is a `null` `f_hz` with its cause in the report's `delta[].error.message` — nothing
-is dropped silently. The relaxed-solver cold-cell records of 2026-11-11 are NOT folded in (that is #264's
+Each unresolved frequency is `null`. The outer `delta[].error` describes one leg per corner.
+For the five cold `osc_subth` cells, the crossing counts in each nested leg report show why
+both frequencies are unresolved. The relaxed-solver cold-cell records of 2026-11-11 are NOT folded in (that is #264's
 decision); the two schematic cold cells above are the same two cells those records cover.
 
 ### Grading rows 2–4 on measured frequencies (`grade_pex.py freq`)
@@ -485,8 +500,8 @@ decision); the two schematic cold cells above are the same two cells those recor
     python3 -I sim/sensitivity/analyze.py extract-mc \
       $R/mc_osc_hd.json.gz $R/mc_osc_nmos.json.gz $R/mc_osc_pmos.json.gz $R/mc_osc_wire.json.gz \
       $R/mc_osc_subth.json.gz -o mc.json        # the 2026-11-05 record's pinned MC recipe
-    python3 -I sim/pex/grade_pex.py freq mc.json records/2026-11-22-grade-extracted-frequencies.json \
-      records/2026-11-22-freq-osc_{hd,nmos,pmos,wire,subth}.pex.report.json
+    python3 -I sim/pex/grade_pex.py freq mc.json sim/pex/records/2026-11-22-grade-extracted-frequencies.json \
+      sim/pex/records/2026-11-22-freq-osc_{hd,nmos,pmos,wire,subth}.pex.report.json
 
 The grader rebuilds each leg's `f_hz` from the committed nested leg reports (same shared estimator),
 cross-checks them against the pex delta values, writes one solve input per leg
@@ -515,7 +530,7 @@ oscillators) and row 2 identifies all nine cells, but row 4's temperature error 
 leg carries the unvalidated MC sigma disclosed in the 2026-11-05 record. No threshold was changed; no
 relaxed-solver result enters any table.
 
-The row-2 classifier coordinate ln(f_i/f_osc_hd) moves extracted-vs-schematic by (min / median / max %,
+The frequency ratio f_i/f_osc_hd changes extracted-vs-schematic by (min / median / max %,
 over the cells common to both legs): `osc_nmos` −17.1 / −7.6 / +0.6, `osc_pmos` −18.8 / −11.2 / +0.2,
 `osc_wire` −21.6 / −1.7 / +33.0 (still not like-for-like, finding 3), `osc_subth` −78.8 / −26.3 / +104.9.
 
@@ -532,3 +547,291 @@ stays **UNMET** (`check_failed`) — the 2026-11-10 `osc_nmos`/`osc_wire` count 
 status `error`, and the new frequency reports are not cited for item 7 (which citations close the item is
 #264's decision, not this pass). The committed signoff record reproduces unchanged after the item-9
 envelope refresh below; `T1 #7 [digital]` stays met.
+
+## Signoff closure 2026-11-23 (issue #264, decision 0006): `T1 #7 [analog]` graded `met`
+
+No simulation, extraction or report bytes changed; all `records/*.json*` remain append-only. Per the
+2026-11-23 operator ruling recorded in [`spec/decisions/0006-item7-cold-cells.md`](../../spec/decisions/0006-item7-cold-cells.md)
+(option A), `manifests/sky130-process-monitor.json` substitutes
+`records/2026-11-11-osc_nmos-coldcell-relaxed.pex.report.json` (`tt/1.800V/-40C`, 204 → 158 edges) and
+`records/2026-11-11-osc_wire-coldcell-relaxed.pex.report.json` (`sf/1.980V/-40C`, 68 → 50 edges) in
+`evidence["7.analog"]` alongside `2026-11-10-osc_{hd,pmos}.pex.report.json` and
+`2026-11-20-osc_subth-dev2493.pex.report.json`, with decision 0006 pairing each supplement's single
+relaxed-solver corner (`.options reltol=0.01 gmin=1e-10 method=gear`, `.tran 20p 800n 0 10p`, and for
+`osc_wire` the `09374950…` vs `76c8872a…` extraction build plus finding 3's non-like-for-like wire model)
+with the 44 passing default-bench corners of its 2026-11-10 report. Regenerating
+`manifests/sky130-process-monitor.signoff.json` with CI's pinned `klayout-tools==0.9.1` grades all five
+`7.analog` citations `met` and moves `T1 #7 [analog]` from `unmet` (`check_failed`) to **`met`** (`7.digital`
+stays `met`, 15/22 T1 rows `met`). Decision 0006 covers item-7 post-layout evidence completeness only; the
+oscillator and solve performance grades above (5 cold `osc_subth` cells below 9 edges, and spec rows 1, 3
+and 4 failing their targets on measured extracted frequencies) stand unchanged.
+
+## Re-run 2026-12-22 (issue #282): measured frequencies on the **current** layout (`838d0a8c…`)
+
+SIMULATED only (ngspice-47 on the batch fleet; klayout 0.30.14; client `klt
+0.10.11.dev254+gbac42b3ebdb9` for the four 2026-12-22 oscillators and `klt
+0.10.11.dev458+gecca3f18db03` for `osc_subth`).
+The 2026-11-22 pass measured layout `625c8ff9…`, which predates the drawn `osc_wire` wire resistors
+and MiM shunt loads. This pass re-extracts the oscillators from `layout/osc_bank.gds` sha256
+`838d0a8c…` (the stream every item-7 citation's `input_verified: false` points past) and re-measures
+with the same callback, committed benches and shared estimator as 2026-11-22. Nothing earlier was
+edited; no threshold was changed; no local ngspice grid was run (the local units are one
+paired-corner pilot and single-corner probes, as host rules allow). **Result: all five oscillators
+are recorded — `osc_hd`, `osc_nmos`, `osc_pmos` and `osc_wire` on 2026-12-22, `osc_subth` on
+2026-12-23 (launched 2026-12-22 23:53 UTC, envelope written 2026-12-23 01:12 UTC) — and rows 2–4
+are re-graded on both legs below.** The earlier 2026-12-22 `osc_subth` launches were refused by the
+shared vCPU budget or interrupted (below). **The extracted `osc_wire` leg has no
+frequency at all** — a klt sky130-deck gap, filed upstream as 2AMLogic/klayout-tools#10380 (finding
+7); it is recorded as 45 unresolved cells with the cause, not dropped and not approximated, and the
+extracted-leg grade runs on a reduced bank without it.
+
+### What changed since 2026-11-22 (disclosed, not corrected)
+
+1. **Layout.** `838d0a8c…` (2026-12-07, `af07ea3` + `c6073d5`): `osc_wire`'s 31 wire resistors and
+   31 MiM shunt loads are drawn, so its extraction is 126 devices / 66 nets with 31 `cap_mim_m3_1`
+   (2026-11-22: 64 / 35) and the old finding 3 "not like-for-like" gap is gone. `osc_hd`,
+   `osc_nmos` and `osc_pmos` keep 64 / 35.
+2. **Extractor.** Both builds distribute series resistance across the terminals of a net in a
+   star. On `osc_nmos` net 10, `R_10_t0` through `R_10_t3` connect to the same hub in both
+   netlists. Dev2830 assigns 272.023575 Ω to each branch. In dev254 the values alternate between
+   106.498575 Ω and 437.548575 Ω. Across the 134 common resolved extracted cells of `osc_hd`,
+   `osc_nmos` and `osc_pmos`, the largest frequency change from 2026-11-22 rounds to +0.71 %.
+   The median changes are +0.42 %, +0.31 % and +0.22 %, respectively. All 178 common resolved
+   schematic frequencies match exactly.
+3. **Extraction PDK.** The repo pin (`open_pdks c6d73a35…`) is not installed on the worker, so no
+   `--pdk-root` was given and host tools were not changed: klt's own search resolved `~/.ciel` to
+   `open_pdks f6eeac7d…`, the deck's expected revision (no `compatibility.mismatch` this time).
+   Every fleet worker on both legs ran PDK `f6eeac7d…` with ngspice 47, as on 2026-11-22.
+4. **Measure timeout.** This klt defaults `--measure-timeout-s` to 1800 s (dev2830: 5400), so it is
+   passed explicitly (5400 s on every oscillator).
+5. **Fleet capacity.** The shared vCPU budget (`BATCH_MAX_VCPU=224`) was oversubscribed for most of
+   the run (224–352 vCPU running at times), so every launch waited on `--wait-for-capacity 600`:
+   `osc_pmos` was refused three times (exit 75: 288, 288 and 224 vCPU already running, each after
+   its full 600 s wait) and `osc_wire` once (240 vCPU) before a retry was admitted; `osc_hd` and
+   `osc_nmos` were admitted at once. `osc_subth` is the long pole (about 40 min per leg unsharded)
+   and has not completed: the 2026-11-22 recipe (`--hosts 45`, one fleet admission per unit) was
+   aborted at 41 of 45 schematic shards after 56 min and a `--hosts 6` relaunch at 1 of 6 after
+   25 min (their staged jobs were cancelled, the running instances terminated); an unsharded run at
+   11:37 UTC was interrupted with its builder step; an unsharded run at 12:30 UTC measured its
+   schematic leg (job `klt-sim-d259e9b8af2e`, 2395 s, 45 of 45 units `pass`, 40 cells resolved and
+   the same five ss/sf −40 °C cells under nine edges as 2026-11-22) and was refused the extracted
+   leg (224 vCPU already running, 600 s budget exhausted); a 13:23 UTC relaunch was refused its
+   schematic leg (320 vCPU). None of those attempts is a record — the pex envelope of each is an
+   error, and both legs must come from one run. Later attempts that day are listed on issue #282
+   and are not records either: two measured a leg or both legs but lost the collecting process
+   before the envelope write, and one, on another worker, wrote its envelope but never reached the
+   forge. The record is the 23:53 UTC launch (under "How"), admitted at once on both legs.
+
+### How
+
+Pilot first (one paired corner, `--backend local`, tt / 1.80 V / 27 °C, `osc_hd`), record
+`records/2026-12-22-freq-pilot-osc_hd.pex.report.json`: sch 641.025643 MHz (191 rising edges, the
+2026-11-22 pilot value to every digit) vs ext 550.963697 MHz (164 edges), −14.05 % (2026-11-22:
+548.621745 MHz, −14.42 %). The pilot's extracted netlist is byte-identical to the grid's.
+
+Grid invocation per oscillator (foreground, blocking; the callback's nested `klt sim` routes to the
+fleet; `osc_hd` additionally takes `--rename-declared-pins` and uses `sim/pex/osc/osc_hd_dut.spice`
+as `--reference-netlist`):
+
+    klt pex layout/osc_bank.gds --deck sky130 --pdk sky130A --top <osc> --pins en,out,vdd,vss --backend batch \
+        --wait-for-capacity 600 --measure-timeout-s 5400 \
+        --measure-command 'python3 -I sim/pex/measure_frequency.py --osc <osc>' \
+        --reference-netlist design/osc_bank/<osc>.spice \
+        -o <dir>/<osc>.spice --outdir <dir> --envelope-out <report.json> --format json
+
+The pilot is the same command with `--backend local` and `--corner tt/1.800V/27C` in the measure
+command. Records per oscillator: `records/2026-12-22-freq-<osc>.pex.report.json`, both nested leg
+`klt sim` reports `records/2026-12-22-freq-<osc>-{schematic,extracted}.sim.report.json.gz`, and the
+extracted netlist `extracted/<osc>.dev254.spice`. Run times (UTC, both legs, once admitted):
+`osc_hd` 10:16–10:22, `osc_nmos` 10:35–10:41, `osc_pmos` 11:18–11:25, `osc_wire` 11:36–11:49.
+
+`osc_subth` is the same invocation, unsharded, on client `klt 0.10.11.dev458+gecca3f18db03`
+(launched 2026-12-22 23:53 UTC with `AWS_METADATA_SERVICE_TIMEOUT=10` and
+`AWS_METADATA_SERVICE_NUM_ATTEMPTS=5` exported in the client environment — the two client-only
+settings the day's earlier IMDS launch error suggests; they enter no extraction, request, bench or
+measurement). Its legs ran as fleet jobs `klt-sim-2b31bdeab4a7` (schematic, `c7i.4xlarge` spot,
+`elapsed_seconds` 2392, 23:53–00:34 UTC) and `klt-sim-6b026a0cc7bc` (extracted, `m6i.4xlarge` spot,
+`elapsed_seconds` 2237, 00:34–01:12 UTC), each admitted with no capacity wait, and `klt pex` wrote
+the envelope at 01:12:39 UTC. Because it completed on 2026-12-23 it is dated then, and it is named
+explicitly wherever it is used beside the four 2026-12-22 reports: envelope
+`records/2026-12-23-freq-osc_subth.pex.report.json`, both nested leg reports
+`records/2026-12-23-freq-osc_subth-{schematic,extracted}.sim.report.json.gz`, and the extracted
+netlist `extracted/osc_subth.dev458.spice`.
+
+### Coverage: every oscillator/corner pair accounted for on each leg (225 of 225)
+
+| Oscillator | pex status | paired cells | unresolved (cell, leg, cause) | delta % min / median / max | extracted netlist sha256 |
+|---|---|---|---|---|---|
+| `osc_hd` | `pass` | 45/45 | — | −21.7 / −14.0 / −6.0 | `23dc1bf2…` |
+| `osc_nmos` | `error` | 43/45 | tt / 1.80 V / −40 °C (schematic, solver error: the known cold cell); sf / 1.98 V / −40 °C (extracted, solver error, finding 6) | −23.6 / −21.2 / −19.0 | `1aea4cd7…` |
+| `osc_pmos` | `pass` | 45/45 | — | −26.7 / −23.7 / −21.4 | `a6c7798a…` |
+| `osc_wire` | `error` | 0/45 | all 45 (extracted, solver error, finding 7); sf / 1.98 V / −40 °C (schematic, solver error: the known cold cell) | — | `a8e7e2c2…` |
+| `osc_subth` (record dated 2026-12-23) | `error` | 40/45 | ss / 1.62 V, ss / 1.80 V, sf / 1.62 V, sf / 1.80 V and sf / 1.98 V, all at −40 °C (both legs, fewer than nine rising edges) | −82.2 / −37.3 / +63.3 | `797b836a…` |
+
+Each unresolved leg has a `null` frequency. For the failure on each leg, match the `corner_id`
+to `corners[].diagnostics` in its nested simulation report. At `osc_wire` sf / 1.98 V / −40 °C,
+both frequencies are null, but the outer `delta[].error` names only the schematic leg. The
+schematic diagnostic reports `timestep_too_small` and the extracted diagnostic reports `ngspice_fatal`.
+At the five `osc_subth` cold cells both frequencies are null and `delta[].error` again names only
+the schematic leg; every unit on both legs is `pass` (the transient completed), and the nested
+reports record 2, 6, 0, 2 and 2 rising edges on the schematic leg and 1, 3, 0, 0 and 1 on the
+extracted leg for ss / 1.62 V, ss / 1.80 V, sf / 1.62 V, sf / 1.80 V and sf / 1.98 V at −40 °C.
+Across the five reports: 225 rows per leg, 45 distinct corner ids per oscillator, 218 schematic and
+174 extracted frequencies resolved, and the other 7 and 51 null with a cause.
+No relaxed-solver result enters any table.
+
+### Grading rows 2–4 on measured frequencies (`grade_pex.py freq`)
+
+Run from the repository root in Bash. The grade is dated by its latest input: the four 2026-12-22
+reports and the 2026-12-23 `osc_subth` report, named explicitly.
+
+    R=sim/sensitivity/records/reports
+    python3 -I sim/sensitivity/analyze.py extract-mc \
+      $R/mc_osc_hd.json.gz $R/mc_osc_nmos.json.gz $R/mc_osc_pmos.json.gz $R/mc_osc_wire.json.gz \
+      $R/mc_osc_subth.json.gz -o mc.json        # the 2026-11-05 record's pinned MC recipe
+    python3 -I sim/pex/grade_pex.py freq mc.json sim/pex/records/2026-12-23-grade-extracted-frequencies.json \
+      "sim/pex/records/2026-12-22-freq-osc_"{hd,nmos,pmos,wire}.pex.report.json \
+      sim/pex/records/2026-12-23-freq-osc_subth.pex.report.json
+
+Use these relative arguments unchanged: `mc.json` stores the MC report paths as given, and the grade
+record stores `mc.json`'s own path and hash (`mc.path` = `mc.json`, `mc.sha256` = `01d73883…`). Run
+that way, the recipe reproduces all five `2026-12-23-grade-extracted-frequencies*.json` files byte for
+byte. `mc.json` is an intermediate file and is not committed.
+
+The grader rebuilds each leg's `f_hz` from the committed nested leg reports (the recorded rising
+edges reduced by the same shared estimator the callback used) and cross-checks every one against
+the pex delta values — all 392 resolved values (218 schematic, 174 extracted) match — writes one
+solve input per leg (`2026-12-23-grade-extracted-frequencies-leg-{schematic,extracted}.json`) and
+replays `sim/solve/solve.py grade` on each (seed 20261105, 2000 row-2 draws — the schematic
+record's own recipe), so the row verdicts come from the existing solver, not a reimplementation.
+**The pooled mismatch model is schematic-side MC data applied unchanged to both legs** (recorded
+in the record's `mc.disclosure`).
+
+**Row verdicts (existing thresholds, `sim/solve/solve.py` on both legs; full output in the record
+and in `2026-12-23-grade-extracted-frequencies-rows234-{schematic,extracted}.json`). The extracted
+leg is a reduced bank — it has no `osc_wire` frequency:**
+
+| Row (target / fallback) | schematic leg | extracted leg (no `osc_wire`) |
+|---|---|---|
+| 1 oscillates, 45 cells, all five | FAIL (7 missing: the 2 known `osc_nmos`/`osc_wire` cold cells + 5 `osc_subth`) / FAIL (the 3-oscillator fallback bank lacks `osc_nmos` tt / 1.80 V / −40 °C) | FAIL (51 missing: all 45 `osc_wire` + `osc_nmos` sf / 1.98 V / −40 °C + 5 `osc_subth`) / FAIL (the fallback bank lacks `osc_nmos` sf / 1.98 V / −40 °C) |
+| 2 five-corner ID (ratio space) | FAIL — 8/9 identified, `1.98 V/27 C` one `fs->tt` error, the **same failing cell as the 2026-11-05 and 2026-11-22 schematic records** / PASS | FAIL — 4/9 identified, 5 cells with `ff`/`tt` and `ss`/`sf` confusions / FAIL — 5/9 |
+| 3 V solve p99 (±20 / ±50 mV) | FAIL — worst **62 mV** at −40 °C tt 1.62 V / FAIL | FAIL — worst **52 mV** at −40 °C fs 1.62 V / FAIL |
+| 4 T solve p99 (±5 / ±10 °C) | FAIL — worst **19.0 °C** at ff 1.62 V 27 °C (the 2026-11-05 record's own binding cell and value), 27 of 45 cells / FAIL | FAIL — worst **29.5 °C** at ff 1.62 V 125 °C, 27 of 45 cells / FAIL |
+
+**Unavailable on the extracted leg, stated beside the reduced-bank grades:** the five-oscillator
+row-1 target, the full ratio space of row 2, the five-oscillator voltage solve of row 3 and the
+row-4 temperature solve with `osc_wire`. There row 4 is graded on `osc_hd`, `osc_nmos`, `osc_pmos`
+and `osc_subth` only, and rows 2 and 3 on those four at 27 and 125 °C; at −40 °C row 3 solves
+on the `osc_hd`/`osc_pmos` pair alone on **both** legs, which is where both binding cells sit.
+
+Row 2 uses, in each (V, T) cell, the oscillators that resolve there at all five process corners. The
+target and fallback classifiers use the same subsets:
+
+| Row-2 cells | schematic leg | extracted leg |
+|---|---|---|
+| 27 and 125 °C, all three supplies | all five | `osc_hd`, `osc_nmos`, `osc_pmos`, `osc_subth` |
+| −40 °C, 1.62 V | `osc_hd`, `osc_nmos`, `osc_pmos`, `osc_wire` | `osc_hd`, `osc_nmos`, `osc_pmos` |
+| −40 °C, 1.80 V | `osc_hd`, `osc_pmos`, `osc_wire` | `osc_hd`, `osc_nmos`, `osc_pmos` |
+| −40 °C, 1.98 V | `osc_hd`, `osc_nmos`, `osc_pmos` | `osc_hd`, `osc_pmos` |
+
+Row 4 has a numerical result in **27 of 45 cells on each leg**: nine (V, T) cells each for `tt`, `ff`
+and `fs`. It does not grade the `sf` and `ss` corners on either leg (the `osc_subth` −40 °C cells those
+rows need). The records' stored `cells_graded` is 29 because the solver also counts one skipped-corner
+entry each for `sf` and `ss` (`characterization/analog.md`, "Numerical coverage versus the stored
+`cells_graded`"). The schematic row 4 also excludes `osc_nmos` (its tt / 1.80 V / −40 °C cold cell).
+Every `osc_subth` number carries the unvalidated MC sigma disclosed in the 2026-11-05 record. No
+threshold was changed; no relaxed-solver result enters any table.
+
+The frequency **ratio** f_i/f_osc_hd changes extracted-vs-schematic by (min / median / max %, over the
+cells common to both legs): `osc_nmos` −17.1 / −7.6 / +0.4 (43 cells), `osc_pmos`
+−18.8 / −11.4 / −0.1 (45), `osc_subth` −80.2 / −27.5 / +93.1 (40); `osc_wire` has no cell common
+to both legs. These are not percentages of the row-2 classifier coordinate x = ln(f_i/f_osc_hd): the
+record's `row2_coordinate_shift_pct` is 100 × (exp(x_ext − x_sch) − 1). For example, at `osc_subth`
+tt / 1.62 V / −40 °C, x moves from −9.1814 to −9.5547 (Δx = −0.3732), a ratio change of −31.15 %.
+
+Against 2026-11-22 (the earlier layout `625c8ff9…`): the schematic leg reproduces November exactly
+in all 217 common resolved cells, and the one schematic cell resolved now but not then — `osc_subth`
+fs / 1.62 V / 125 °C, a solver error in November, 65.19 MHz now — is the only difference. Checked on
+a scratch copy of the schematic leg table with that cell removed (a diagnosis, not a record): row 3
+returns to November's 158 mV at 125 °C fs 1.80 V and row 4 to numerical results in 18 of 45 cells, so
+the schematic row-3 binding move (158 → 62 mV) and the row-4 coverage gain (18 → 27 cells, `fs` now
+gradable; stored `cells_graded` 21 → 29) are that
+cell, and every schematic row verdict is November's. The extracted leg is not like-for-like with
+November, whose grade ran on a fuller bank: with `osc_wire` absent everywhere and `osc_nmos` also
+absent from row 2 at 1.98 V / −40 °C (finding 6), row 2 falls from 9/9 to 4/9
+(target) and 5/9 (fallback), row 3 loses its fallback PASS (30 → 52 mV) and row 4's worst error is
+29.5 °C against 31.0 °C. The 2026-12-22 scratch check on November's inputs had anticipated the
+row-2 loss (5 of 9 cells without `osc_wire`).
+
+### Extraction provenance
+
+`osc_hd` (`23dc1bf2…`), `osc_nmos` (`1aea4cd7…`), `osc_pmos` (`a6c7798a…`) and `osc_wire`
+(`a8e7e2c2…`) each have a different netlist hash from 2026-11-22. The deck content also differs.
+The November and December `osc_nmos` netlists show the change from equal to alternating branch
+resistances on net 10. [Dev2830 netlist](extracted/osc_nmos.dev2830.spice) · [Dev254 netlist](extracted/osc_nmos.dev254.spice)
+`model_mismatch` stays the expected kinds (`osc_hd`: the schematic's hierarchy and standard cells
+vs. flat devices; `osc_wire`: the `cap_mim_m3_1` class is extracted-only) and is absent on the
+other two; `body_bias.status = biased` on all four; the report status is `pass` for `osc_hd` and
+`osc_pmos` and `error` for `osc_nmos` (one unresolved cell on each leg) and `osc_wire` (the
+extracted leg). `osc_subth` (`797b836a…`, dev458) also has a different netlist hash from 2026-11-22,
+in its resistor values only (finding 8), and its deck content hash (`bcc94d49…`) differs from the
+dev254 deck (`293a797e…`) of the four 2026-12-22 reports. Its `model_mismatch` is the expected
+`res_high_po` kind (`sky130_fd_pr__res_high_po` is extracted-only), `body_bias.status = biased`
+(0 unbiased devices), the extraction is 48 devices / 34 nets, and the report status is `error`
+(five unresolved cells on each leg, `delta[].error` naming the schematic side).
+
+### Findings
+
+6. **The extracted `osc_nmos` sf / 1.98 V / −40 °C cell no longer converges.** On 2026-11-22
+   this extracted cell produced 171 rising edges with dev2830. With dev254, the `klt sim`
+   convergence retry (`.options reltol=0.003 method=gear`) ended in `timestep_too_small`
+   (`Transient op failed`, dynamic gmin stepping failed) 21 s in. The net 10 branch resistances
+   changed between these runs. The cause of the convergence difference remains undetermined.
+   The extracted frequency for this cell is null.
+7. **The extracted `osc_wire` does not load in ngspice: the deck writes the met1 resistor under a
+   name the PDK library does not define.** All 45 extracted-leg units stop at netlist load
+   (`ngspice_fatal`, no analysis started): `Error on line 271 … r.xdut.r$96 xdut.out__t1 xdut.\$62__t0
+   857.16 res_generic_m1 l=1000.02u w=0.14u | unknown parameter (res_generic_m1)`. The klt sky130
+   deck writes each drawn met1 resistor as an `R` card with model `res_generic_m1`; `sky130A`'s
+   ngspice library defines only `.model sky130_fd_pr__res_generic_m1` and nothing under the bare
+   name, while the same extraction writes the poly resistors and MiM caps as prefixed subcircuit
+   calls (`sky130_fd_pr__res_high_po`, `sky130_fd_pr__cap_mim_m3_1`) that do load. There is no
+   request-side fix (`--device-model` remaps bipolar classes only). One local single-corner probe
+   reproduces it (`klt sim --backend local`, tt / 1.80 V / 27 °C: `ngspice_fatal`); a scratch copy
+   of the same netlist with only the model token changed to `sky130_fd_pr__res_generic_m1` runs the
+   identical bench to completion (112 rising edges, 45.09 MHz) — a diagnosis of the cause, not a
+   record of the extraction, and used by no grade. Record:
+   `records/2026-12-22-osc_wire-res-generic-m1-diagnosis.json`. Upstream (generic):
+   2AMLogic/klayout-tools#10380. No layout, bench or request change was made: the extracted
+   `osc_wire` frequencies stay unresolved until the deck writes a resolvable name, and the
+   `osc_wire` post-layout comparison on the current layout is **open** (finding 3's old gap is
+   closed by the layout, this one by the tool).
+8. **The extracted `osc_subth` frequency depends on how the extractor splits each net's series
+   resistance.** [Dev458 netlist](extracted/osc_subth.dev458.spice) (`797b836a…`) and the
+   2026-11-22 [dev2830 netlist](extracted/osc_subth.dev2830.spice) (`a13f74ea…`) have the same 48
+   subcircuit calls, 34 capacitors and 161 resistors; their only differences are the values of 77
+   resistor cards, where dev2830 gives the terminals of a net equal branches and dev458 unequal ones
+   (net 10: 308.58 Ω on every branch, against 98.86 Ω and 518.31 Ω). The extracted leg moves by
+   −8.8 % / −1.6 % / +73.2 % (min / median / max, 40 common cells) while the schematic leg
+   reproduces 2026-11-22 exactly in all 39 common cells. Which split is the better parasitic model
+   is undetermined; the frequencies here are those of the dev458 netlist, and nothing is corrected.
+
+### Signoff
+
+`klt signoff` regenerated with the CI pin (`klayout-tools==0.10.0` via uvx, as
+`.github/workflows/signoff.yml` runs it): the output is byte-identical to the committed
+`manifests/sky130-process-monitor.signoff.json`, so the record is unchanged. **`T1 #7 [analog]` is
+`met`** on the five decision-0006 citations, every one `input_verified: false` (their layout hashes
+predate `838d0a8c…`); the 2026-12-22 frequency reports are not cited for item 7 (which citations
+close the item is #264's decision, not this pass), `T1 #7 [digital]` stays met, 15 of 22 T1 rows met.
+`5.analog` and `8.analog` stay `unmet` (`check_failed`).
+
+Replayed on 2026-12-23 after the `osc_subth` record and the grade were added, with the pin
+`.github/workflows/signoff.yml` carries (`klayout-tools==0.10.9`, `klayout==0.30.14`, via uvx with
+Python 3.12, the vendored `manifests/design-evidence-tiers.md`): exit 3 and byte-identical to the
+committed `manifests/sky130-process-monitor.signoff.json`, so no regenerated verdict is committed.
+**`T1 #7 [analog]` is `met`** on the same five citations, each `input_verified: false` and each
+`body_bias.status = biased`; none of the five 2026-12-22/23 frequency reports is cited for item 7.
+17 of 22 T1 rows are `met` (the count of 15 above is the earlier replay's; #26 and #33 have moved
+it since, per `ROADMAP.md`), one is `not_applicable` (`6.digital`), and `5.analog`, `6.analog`,
+`8.analog` and `8.digital` are `unmet` (`check_failed`).

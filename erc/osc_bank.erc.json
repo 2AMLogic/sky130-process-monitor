@@ -18,6 +18,14 @@
     {
       "name": "met2",
       "layer": "69/20"
+    },
+    {
+      "name": "met3",
+      "layer": "70/20"
+    },
+    {
+      "name": "met4",
+      "layer": "71/20"
     }
   ],
   "vias": [
@@ -43,6 +51,22 @@
       "between": [
         "met1",
         "met2"
+      ]
+    },
+    {
+      "name": "via2",
+      "layer": "69/44",
+      "between": [
+        "met2",
+        "met3"
+      ]
+    },
+    {
+      "name": "via3",
+      "layer": "70/44",
+      "between": [
+        "met3",
+        "met4"
       ]
     }
   ],

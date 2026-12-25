@@ -1,9 +1,7 @@
 #!/usr/bin/env python3
-"""Derive DISCLOSED reduced references for the two oscillators whose layout does not draw every
-schematic element (layout/README.md "Not drawn"). These are NOT item-1 netlists; a match against
-them is a transistor-topology result only and is not T1 item 4 evidence for those cells.
-  osc_wire : drop the 31 ideal 100 fF shunt caps (C*); short each wire resistor (R*) -- the met1
-             serpentine is drawn as plain metal, so the extractor sees one net across it.
+"""Derive the DISCLOSED reduced reference for the oscillator whose layout does not draw every
+schematic element (layout/README.md "Not drawn"). This is NOT an item-1 netlist; a match against
+it is a transistor-topology result only and is not T1 item 4 evidence for that cell.
   osc_subth: the ideal bias divider Rb0/Rb1 (300k / 1500k) is drawn as two sky130 high-resistance poly
              resistors (the res_high_po width variant is derived from the owner file's poly_w_nm); the
              reference swaps each ideal R for that PDK device at the poly
@@ -31,22 +29,6 @@ if W_NM not in RES_HIGH_PO:
 DEV = f"sky130_fd_pr__res_high_po_{RES_HIGH_PO[W_NM]}"
 W_UM = W_NM / 1000
 
-# osc_wire
-ls = lines("osc_wire"); alias = {}
-for l in ls:
-    t = l.split()
-    if t[0].startswith("R"):
-        alias[t[2]] = t[1]
-out = []
-for l in ls:
-    t = l.split()
-    if t[0].startswith(("R", "C")):
-        continue
-    if t[0].startswith("X") or t[0].startswith("M"):
-        n = [alias.get(x, x) for x in t[1:5]]
-        t = [t[0]] + n + t[5:]
-    out.append(" ".join(t))
-open(os.path.join(HERE, "osc_wire.ref.spice"), "w").write("\n".join(out) + "\n")
 # osc_subth
 ls = []
 for l in lines("osc_subth"):

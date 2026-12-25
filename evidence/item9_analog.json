@@ -3,14 +3,14 @@
   "kind": "generic",
   "status": "pass",
   "t1_item": 9,
-  "summary": "T1 item 9 (Testbenches shipped): 612/612 attestation checks passed (klt signoff --attest)",
+  "summary": "T1 item 9 (Testbenches shipped): 1165/1165 attestation checks passed (klt signoff --attest)",
   "source": "attest/item9_analog.json",
   "attestation": {
     "producer": "klt signoff --attest",
     "inventory_schema_version": 1,
     "hash_algorithm": "sha256-raw-bytes",
-    "check_count": 612,
-    "passed_count": 612,
+    "check_count": 1165,
+    "passed_count": 1165,
     "checks": [
       {
         "check": "present",
@@ -24,7 +24,7 @@
         "role": "testbench",
         "path": "sim/check_env.sh",
         "passed": true,
-        "content_hash": "sha256:8bc12e7687c81e15110e88e6f9ceca32d4b7cc5fa7e55c2eeac96a40d8018b5f"
+        "content_hash": "sha256:5b2f2db1d5110143a8789b79ac091e69c134ebe1c39b0e58b7009597595c1f01"
       },
       {
         "check": "present",
@@ -73,7 +73,7 @@
         "role": "testbench",
         "path": "sim/osc_bank/run.sh",
         "passed": true,
-        "content_hash": "sha256:b5fb16d045d31037516609553965883d4734e575c4678282d6dbdc2f9ed7c3fd"
+        "content_hash": "sha256:230748cde887b2694952ebbde90c93047d279ace68c7c497f07a959ece8afbc4"
       },
       {
         "check": "present",
@@ -88,6 +88,13 @@
         "path": "sim/pex/grade_pex.py",
         "passed": true,
         "content_hash": "sha256:fd77e46e0b606a416a5f8e672417a01b18dbb4d466f757a05a716f3dae8b0fef"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/pex/measure_frequency.py",
+        "passed": true,
+        "content_hash": "sha256:fb69e3a304344628d6be3d1b034aa9e05a30a0afe34796744fc514be6c12f9f7"
       },
       {
         "check": "present",
@@ -211,6 +218,13 @@
       {
         "check": "present",
         "role": "testbench",
+        "path": "sim/power/cand/osc_subth_gated.spice",
+        "passed": true,
+        "content_hash": "sha256:4f7abcc7632b0050121079f311c6b8bcc800b2e6151073216979e6e6c59ec417"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
         "path": "sim/power/requests/active_osc_hd.json",
         "passed": true,
         "content_hash": "sha256:0b8390a95b66ed9cd00eddb0701c319e74cf9e31b723ab764004e7e92e8c1572"
@@ -235,6 +249,13 @@
         "path": "sim/power/requests/active_osc_subth.json",
         "passed": true,
         "content_hash": "sha256:3152acdaf1c53d4b9aec04afbfc3fcd388757e6a1e917cf854a4be63bd79248b"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/power/requests/active_osc_subth_cells.json",
+        "passed": true,
+        "content_hash": "sha256:9ea04c7b58f2c4720ea82e435546a23d61a223415f51c0ba6dcbdf43a156b979"
       },
       {
         "check": "present",
@@ -477,6 +498,27 @@
       {
         "check": "present",
         "role": "testbench",
+        "path": "sim/power/requests/gated_subth_active_cells.json",
+        "passed": true,
+        "content_hash": "sha256:3a9ae6df9d693a4047437e0cd9d7d4d8926ba26bde88a8111340753be26219d0"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/power/requests/gated_subth_idle.json",
+        "passed": true,
+        "content_hash": "sha256:80c1fd3ce2efc266e166a3d082275c61d85146070b15822e84fbe7cc5f819817"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/power/requests/gated_subth_idle_tran_xcheck.json",
+        "passed": true,
+        "content_hash": "sha256:3ac081b906fa997142350bb5800b3b4bdf43cebfb57d017b1dd5f667b143a3b2"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
         "path": "sim/power/requests/idle_osc_hd.json",
         "passed": true,
         "content_hash": "sha256:069f9aff7c0b90e2a03ec96a9802bbca164f295561bca80389127dd31c12a249"
@@ -487,6 +529,13 @@
         "path": "sim/power/requests/idle_osc_nmos.json",
         "passed": true,
         "content_hash": "sha256:d1b0c81d9c5e9784a1c6217369da01eea0b6226eb304fd1c42d3e5504bdbaba9"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/power/requests/idle_osc_nmos_settle.json",
+        "passed": true,
+        "content_hash": "sha256:9599f72716a2d7a6e30b61661351eb86a6024191741bb7cd6b836ef63676a96d"
       },
       {
         "check": "present",
@@ -508,6 +557,34 @@
         "path": "sim/power/requests/idle_osc_wire.json",
         "passed": true,
         "content_hash": "sha256:35f447b1f21c27de153ac7a521e11e4f5c02613aa6d8090ba78cc2f303c17d93"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/power/requests/idle_osc_wire_settle.json",
+        "passed": true,
+        "content_hash": "sha256:4ff9b90ea53043f4793926be250c3d0512e8428af65f62be365932925266bae9"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/power/requests/probe_off_devices.json",
+        "passed": true,
+        "content_hash": "sha256:5cf6da157fea40e25b15c7743e1d489011961016a0f5689036d609799590ca42"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/power/requests/probe_op_osc_nmos_sf162_a.json",
+        "passed": true,
+        "content_hash": "sha256:bb5dfa9fb1a16b85f50f6b40dfb2f75276cc36d52c41454b72f06f4079ec5096"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/power/requests/probe_op_osc_nmos_sf162_b.json",
+        "passed": true,
+        "content_hash": "sha256:b4d261eeac5e032a624616acf0198ea6974767c4118d60bb94007f64a586caef"
       },
       {
         "check": "present",
@@ -543,6 +620,62 @@
         "path": "sim/power/requests/probe_osc_wire.json",
         "passed": true,
         "content_hash": "sha256:1bbd5f42032bcd52007947abf68116d2f01f0719b8f477d91cd2cbff4fd0cd55"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/power/requests/xcheck_settle_osc_nmos_ic.json",
+        "passed": true,
+        "content_hash": "sha256:3d2e23c2319f0c2a3bc8b9de3342ef60ec27fdcf746121a29f2d4ed6466f41bd"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/power/requests/xcheck_settle_osc_nmos_norshunt.json",
+        "passed": true,
+        "content_hash": "sha256:259338a45395695121070109ea01c9ea67dc09fdd37ee07f6743d0d271579fbc"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/power/requests/xcheck_settle_osc_nmos_zero.json",
+        "passed": true,
+        "content_hash": "sha256:788f1238755c9942655aefe997d014effdf23a61910c2081d83dacc3cf37fd13"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/power/requests/xcheck_settle_osc_wire_ic.json",
+        "passed": true,
+        "content_hash": "sha256:b25b515795531b87038e3e73e64f026ed98f8980fc504fc314a7c2a07b9000a7"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/power/requests/xcheck_settle_osc_wire_norshunt.json",
+        "passed": true,
+        "content_hash": "sha256:a15ff359024b42daa35ce1e474fcc3b6018e29e32bf43805b4f264dec5248388"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/power/requests/xcheck_settle_osc_wire_shunt13.json",
+        "passed": true,
+        "content_hash": "sha256:7d00f6a4b594baecde166144fb6615de5127d9683102a1e5adab459dac2c42f0"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/power/requests/xcheck_settle_osc_wire_shunt14.json",
+        "passed": true,
+        "content_hash": "sha256:adad5800d7763e6e4d129614bb374216e0d5dccd5c557210f9a9257f558fbf65"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/power/requests/xcheck_settle_osc_wire_zero.json",
+        "passed": true,
+        "content_hash": "sha256:cc32ff15a3cf8fd180d1ceeb1fc6a94ece18263e592d5be4b58de897571f1023"
       },
       {
         "check": "present",
@@ -925,6 +1058,27 @@
       {
         "check": "present",
         "role": "testbench",
+        "path": "sim/power/tb/gated_subth_active.spice",
+        "passed": true,
+        "content_hash": "sha256:1a728e68873332783a11f3bdcc1d33b677aea8bf188e2a30465e734d68521024"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/power/tb/gated_subth_idle.spice",
+        "passed": true,
+        "content_hash": "sha256:1ac2caf9c8a4c9796a1b8bb08e0941258fe81def130ab62f4f1cdade0194645b"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/power/tb/gated_subth_idle_tran.spice",
+        "passed": true,
+        "content_hash": "sha256:31f792f3d0d106fbd358767d8d486ec4565bafa4b4543ffb537398fe6abd854f"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
         "path": "sim/power/tb/idle_osc_hd.spice",
         "passed": true,
         "content_hash": "sha256:df284bf7212b20d4d2c1609c835a240daee11cee634f9f46e953b2c4deec9558"
@@ -935,6 +1089,13 @@
         "path": "sim/power/tb/idle_osc_nmos.spice",
         "passed": true,
         "content_hash": "sha256:c2468183e529e4060715add43d018af2335d96d07545f6afdd37c64f5069092f"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/power/tb/idle_osc_nmos_settle.spice",
+        "passed": true,
+        "content_hash": "sha256:b35da5501dd82aab0510f25cd99360fbdcb1addda26f223fce62bd770d0f173f"
       },
       {
         "check": "present",
@@ -960,9 +1121,79 @@
       {
         "check": "present",
         "role": "testbench",
+        "path": "sim/power/tb/idle_osc_wire_settle.spice",
+        "passed": true,
+        "content_hash": "sha256:765ca0df158ace89e7f99f214fe9f2f6414f08d8eeecffa2928437ea2128cbbe"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/power/tb/probe_off_devices.spice",
+        "passed": true,
+        "content_hash": "sha256:be0da23579471b491adc5fe2d1a5c10c567de50e5f2f6056a4fddf8c16fc8eca"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/power/tb/xcheck_settle_osc_nmos_ic.spice",
+        "passed": true,
+        "content_hash": "sha256:e658e8fb3d1c6b7f02b7858332797239ca8163db6a00dc45a1bcf31d232c71bc"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/power/tb/xcheck_settle_osc_nmos_norshunt.spice",
+        "passed": true,
+        "content_hash": "sha256:37dbc51cf70ea7b3db91c414d8803c680b215495056d4283c37a463583822927"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/power/tb/xcheck_settle_osc_nmos_zero.spice",
+        "passed": true,
+        "content_hash": "sha256:d10e9c4b53db1c65e3f6a9c4ac24b9eaaa932b3fe3ee61f9ba38437f1df3c461"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/power/tb/xcheck_settle_osc_wire_ic.spice",
+        "passed": true,
+        "content_hash": "sha256:36d1be8dc22ca96f5d254ea33d7ec1e798ed0828f56be26b5cc2629f8371b635"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/power/tb/xcheck_settle_osc_wire_norshunt.spice",
+        "passed": true,
+        "content_hash": "sha256:cbc1ccb912694307acd4bd33947fc19d4d8ece4c87e89af64ea750ae684e9856"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/power/tb/xcheck_settle_osc_wire_shunt13.spice",
+        "passed": true,
+        "content_hash": "sha256:b1ea62ba39bec0a87a07ec7c1e1219008781a1dfd848a7f38634d8520b093310"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/power/tb/xcheck_settle_osc_wire_shunt14.spice",
+        "passed": true,
+        "content_hash": "sha256:eff64712de48a4d5f617fe7f953f9da8673768385e7d658cd1bca7209a29d2b7"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/power/tb/xcheck_settle_osc_wire_zero.spice",
+        "passed": true,
+        "content_hash": "sha256:1ac058e183039e82bc2cc2b2c4cd3a2ade5539f4a365d2139ba32c9d560d70e0"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
         "path": "sim/sensitivity/analyze.py",
         "passed": true,
-        "content_hash": "sha256:550dc0f6cd73a04456918a693588b23d2a7684506fd236c3aa8814ed18a308e8"
+        "content_hash": "sha256:74df513d45bffa793770433985bb7af28ae30375506b772cb6587aeaaa01cfa4"
       },
       {
         "check": "present",
@@ -1200,21 +1431,21 @@
         "role": "testbench",
         "path": "sim/smoke/run.sh",
         "passed": true,
-        "content_hash": "sha256:79144d6ffdbc5d6dc1c2b154cb93c2289a00045088e15729684108a9a647870f"
+        "content_hash": "sha256:3e9aa8c090ca96611880fa8d97f2b1bdadc000ea9337fc8efe728323fed5e436"
       },
       {
         "check": "present",
         "role": "testbench",
         "path": "sim/solve/gen_binding_mc.py",
         "passed": true,
-        "content_hash": "sha256:9fc090a2c00c520ef5ff45264b671d46165741e6e171cd3ccf8f54bcc1bfdd94"
+        "content_hash": "sha256:cdc13d143d48f8d3f718b47bec8ae2d9414c90445f4292b9650208a091ecb37a"
       },
       {
         "check": "present",
         "role": "testbench",
         "path": "sim/solve/make_envelope.py",
         "passed": true,
-        "content_hash": "sha256:f36d97679e258886317e3e9f89877d01484960f939c6bebc3eb6217c65f560bc"
+        "content_hash": "sha256:c2c4da5985af73014dc666a95e5839749b21834c926582377a90fe89d2af91a3"
       },
       {
         "check": "present",
@@ -2199,6 +2430,286 @@
       {
         "check": "present",
         "role": "testbench",
+        "path": "sim/solve/mc/requests-topup/mc_topup_osc_hd_sf_1.98V_27C_c0.json",
+        "passed": true,
+        "content_hash": "sha256:b3bd2d9b49690fb234145f29aa360e3e7b38f7c0d9dd462ab35c3eacfaea9fbf"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/solve/mc/requests-topup/mc_topup_osc_hd_sf_1.98V_27C_c1.json",
+        "passed": true,
+        "content_hash": "sha256:0ac56f6a9c6fbfa2e3a8c1b80fc5f2726a882fe69739550e701c569731d32595"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/solve/mc/requests-topup/mc_topup_osc_hd_sf_1.98V_27C_c2.json",
+        "passed": true,
+        "content_hash": "sha256:8d7f6c2ef5298748156836e8634ed326ef278ed109a67ee1b4d1987c3afa1f3d"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/solve/mc/requests-topup/mc_topup_osc_hd_sf_1.98V_27C_c3.json",
+        "passed": true,
+        "content_hash": "sha256:757ddcc55df710fb6fe93c18c3c7ecd6d90ce3bb753ccf7f8a1399fe3cb17701"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/solve/mc/requests-topup/mc_topup_osc_hd_ss_1.98V_27C_c0.json",
+        "passed": true,
+        "content_hash": "sha256:45cf5557ef5783e9e859b024d1f29d872710202b2b9480bd6f6848bedd3dc842"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/solve/mc/requests-topup/mc_topup_osc_hd_ss_1.98V_27C_c1.json",
+        "passed": true,
+        "content_hash": "sha256:3820adbac994e331673d3add49ed8c265acd916475a814c3ec324752a24e1cde"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/solve/mc/requests-topup/mc_topup_osc_hd_ss_1.98V_27C_c2.json",
+        "passed": true,
+        "content_hash": "sha256:4d040f2983c8b5e0713cc64f0276e855c8d357e74d6d76829dc8934dbc047eae"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/solve/mc/requests-topup/mc_topup_osc_hd_ss_1.98V_27C_c3.json",
+        "passed": true,
+        "content_hash": "sha256:f04b6ad80813acab63fdfc7424264a4a4ed6cfcb11c6f30dbf153fc4421fdb0c"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/solve/mc/requests-topup/mc_topup_osc_nmos_sf_1.98V_27C_c0.json",
+        "passed": true,
+        "content_hash": "sha256:2f3ad22bf064bf8ac3b6f428c71850390e22d9e79ed84a096c83e38514e4c27c"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/solve/mc/requests-topup/mc_topup_osc_nmos_sf_1.98V_27C_c1.json",
+        "passed": true,
+        "content_hash": "sha256:3e203060c13f0a5d808e93411ff1ff771b01c868f78681dc18cb522e9ea1ae67"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/solve/mc/requests-topup/mc_topup_osc_nmos_sf_1.98V_27C_c2.json",
+        "passed": true,
+        "content_hash": "sha256:21ddbc16736847b84a056893c37c36bc23dd472323fd218bfc52bbc10d88bd29"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/solve/mc/requests-topup/mc_topup_osc_nmos_sf_1.98V_27C_c3.json",
+        "passed": true,
+        "content_hash": "sha256:b443ee44744f262b8501b1e9cd8c36899e464017754f204c317b2948fb6cc67b"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/solve/mc/requests-topup/mc_topup_osc_nmos_ss_1.98V_27C_c0.json",
+        "passed": true,
+        "content_hash": "sha256:bccda8a2f68b7d5de52bfb1b9ba824e58970eeb49f1d714d1654165205d7846e"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/solve/mc/requests-topup/mc_topup_osc_nmos_ss_1.98V_27C_c1.json",
+        "passed": true,
+        "content_hash": "sha256:c5e601860e80cdf50d565d10c2d4960ce518d80ee4ea3d0b14947803ae109d9a"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/solve/mc/requests-topup/mc_topup_osc_nmos_ss_1.98V_27C_c2.json",
+        "passed": true,
+        "content_hash": "sha256:d0458531063c1a9767c5d2cae52e7ec63cb4e35b9a11087deaf034cf301c83c5"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/solve/mc/requests-topup/mc_topup_osc_nmos_ss_1.98V_27C_c3.json",
+        "passed": true,
+        "content_hash": "sha256:ee456efb214998fdbd765845442adea30ecf254862dd2c37f518cef61816273b"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/solve/mc/requests-topup/mc_topup_osc_pmos_sf_1.98V_27C_c0.json",
+        "passed": true,
+        "content_hash": "sha256:6fd8069575a0e05296b70086ff3c28492628bf0f57ed9ef2a411c1cd7b3c4f04"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/solve/mc/requests-topup/mc_topup_osc_pmos_sf_1.98V_27C_c1.json",
+        "passed": true,
+        "content_hash": "sha256:e8f3d417c19040cfef32cf0ebc5792152eb532682443ed1201d16e0d4a0ef24b"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/solve/mc/requests-topup/mc_topup_osc_pmos_sf_1.98V_27C_c2.json",
+        "passed": true,
+        "content_hash": "sha256:335d734458b48b9b1a7981fa2dce6e3fe93f13a7cbf76fa051250baa0c51612b"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/solve/mc/requests-topup/mc_topup_osc_pmos_sf_1.98V_27C_c3.json",
+        "passed": true,
+        "content_hash": "sha256:ec4cc4ac4464d8d995b34c9d704a134bc72d330977c8930f5c0af5ca45e6064b"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/solve/mc/requests-topup/mc_topup_osc_pmos_ss_1.98V_27C_c0.json",
+        "passed": true,
+        "content_hash": "sha256:f0494f6ea2e3321ac1f95d7d9dba8572546b04765be83a878eead38f4a45d89f"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/solve/mc/requests-topup/mc_topup_osc_pmos_ss_1.98V_27C_c1.json",
+        "passed": true,
+        "content_hash": "sha256:b5e2f158f5dd28c9fc0f2ca28207f5ac014c46c882c9da9cfda49b1968edc1c0"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/solve/mc/requests-topup/mc_topup_osc_pmos_ss_1.98V_27C_c2.json",
+        "passed": true,
+        "content_hash": "sha256:f0d14d2be8e63b6f5f81e00e7a8c087e5e986a3e4a2fa187aab99e443cb3cd51"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/solve/mc/requests-topup/mc_topup_osc_pmos_ss_1.98V_27C_c3.json",
+        "passed": true,
+        "content_hash": "sha256:68f15e42be319d0f12048655661e2fcb4052b43f91e3ff1d90a996d00f3e525a"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/solve/mc/requests-topup/mc_topup_osc_subth_sf_1.98V_27C_c0.json",
+        "passed": true,
+        "content_hash": "sha256:5ecc57cdc75e8ee7ef53c09b810ef79b897942b1c6ac086ac56955f2885ab073"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/solve/mc/requests-topup/mc_topup_osc_subth_sf_1.98V_27C_c1.json",
+        "passed": true,
+        "content_hash": "sha256:807be362befa17f8f0438ef810af319fb836af59effb17103a6fd0d17bd1a247"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/solve/mc/requests-topup/mc_topup_osc_subth_sf_1.98V_27C_c2.json",
+        "passed": true,
+        "content_hash": "sha256:7b6ee13ad0df28e992e730bf99f56703c543ff9257e93d72ead418e842787f97"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/solve/mc/requests-topup/mc_topup_osc_subth_sf_1.98V_27C_c3.json",
+        "passed": true,
+        "content_hash": "sha256:ccc03c9cbd6556ea28a2ec0401a2ed1453b6d7477016de9875ebf24da4884d72"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/solve/mc/requests-topup/mc_topup_osc_subth_ss_1.98V_27C_c0.json",
+        "passed": true,
+        "content_hash": "sha256:6b649451c3559bfaacc5f90bd4d7cdd6218060fb3e9527aa837114914e5477a8"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/solve/mc/requests-topup/mc_topup_osc_subth_ss_1.98V_27C_c1.json",
+        "passed": true,
+        "content_hash": "sha256:c1e55e79b70dcebd58c537cda1a1a476c1504d2edb0fc52e7a6c29d81a6ba873"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/solve/mc/requests-topup/mc_topup_osc_subth_ss_1.98V_27C_c2.json",
+        "passed": true,
+        "content_hash": "sha256:2c109b1a8a4d5c927632a2fea52b17fa773f22d00b2c836c9a48878fb790294a"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/solve/mc/requests-topup/mc_topup_osc_subth_ss_1.98V_27C_c3.json",
+        "passed": true,
+        "content_hash": "sha256:6453c311b096fac5442d37bd5d3185eaeb5b80a55eb2fc2e03e12fcb63fdf9e4"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/solve/mc/requests-topup/mc_topup_osc_wire_sf_1.98V_27C_c0.json",
+        "passed": true,
+        "content_hash": "sha256:1d2335adb7b45bade63a59e5bd22939823188fb53dcb8eae1653e08608db0486"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/solve/mc/requests-topup/mc_topup_osc_wire_sf_1.98V_27C_c1.json",
+        "passed": true,
+        "content_hash": "sha256:e640da1daaee63daa46b89f5b101ae1bf94abbaa6a7a2330b55262dc1c9c8e30"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/solve/mc/requests-topup/mc_topup_osc_wire_sf_1.98V_27C_c2.json",
+        "passed": true,
+        "content_hash": "sha256:c8f97f6ff68bc589fc8fc5e2f4eb190e0ca40e08415bbd0002262e9809d7f858"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/solve/mc/requests-topup/mc_topup_osc_wire_sf_1.98V_27C_c3.json",
+        "passed": true,
+        "content_hash": "sha256:a9be6ca4c447df314fedc297079d4072f4460ffda19b8a1359c9e3ae0ffcf13c"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/solve/mc/requests-topup/mc_topup_osc_wire_ss_1.98V_27C_c0.json",
+        "passed": true,
+        "content_hash": "sha256:c9337c3931fa6c6544787907f8e32f9e325b270d77aaa5552ed153dc97e841b6"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/solve/mc/requests-topup/mc_topup_osc_wire_ss_1.98V_27C_c1.json",
+        "passed": true,
+        "content_hash": "sha256:d460cc6bc9a37f347d7868d94d5e7ce9de29358872598d5f5ffd62ee16faac9b"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/solve/mc/requests-topup/mc_topup_osc_wire_ss_1.98V_27C_c2.json",
+        "passed": true,
+        "content_hash": "sha256:c724c10a84dd333810914a00f8dd9bbefc05ee672820df232833fcce8f216627"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/solve/mc/requests-topup/mc_topup_osc_wire_ss_1.98V_27C_c3.json",
+        "passed": true,
+        "content_hash": "sha256:6924bc5d9e3d558bde6c65805b7ae255403f799f5d3084c6e30abf2e9c781f8b"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
         "path": "sim/solve/mc/requests/mc_bind_osc_hd.json",
         "passed": true,
         "content_hash": "sha256:672d46dc93a0f129acb5844608673ca2135aa64aab77a9c6cd12d4c58628fcd8"
@@ -2334,21 +2845,21 @@
         "role": "testbench",
         "path": "sim/solve/test_gen_binding_mc.py",
         "passed": true,
-        "content_hash": "sha256:c3d2633531d71e894adc9754b83c7d9231e3bacd4f979f81c1e0e92aef709752"
+        "content_hash": "sha256:3bfde9b6e8a4234b83254738b834f7908c5d4968a33ab6e00097de4a7e8b4414"
       },
       {
         "check": "present",
         "role": "testbench",
         "path": "sim/solve/test_solve.py",
         "passed": true,
-        "content_hash": "sha256:3b3938e49da4e832f1c4b17f1df3379999f207b7f810df4311d0a145a337b331"
+        "content_hash": "sha256:b715073cc143e295fa427a1a7b470550913f61f16446f782335ca30aa024fb63"
       },
       {
         "check": "present",
         "role": "testbench",
         "path": "sim/solve/yield_samples.py",
         "passed": true,
-        "content_hash": "sha256:9e212276d6777de07d386a9b703f34d2c5797d0d7a9f0568b3fd2f9636649a3a"
+        "content_hash": "sha256:91bfb6cd0eb70e83d9965f679ff0b2d89b37b355de9021f6a61f625f4585dce5"
       },
       {
         "check": "present",
@@ -2466,7 +2977,8 @@
         "check": "command",
         "role": "cold_start",
         "argv": [
-          "sim/check_env.sh"
+          "sim/check_env.sh",
+          "analog"
         ],
         "cwd": ".",
         "exit_status": 0,
@@ -2701,6 +3213,21 @@
           "klt",
           "sim",
           "active_osc_subth.json",
+          "--dry-run"
+        ],
+        "cwd": "sim/power/requests",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "sim/power/requests/active_osc_subth_cells.json",
+        "argv": [
+          "klt",
+          "sim",
+          "active_osc_subth_cells.json",
           "--dry-run"
         ],
         "cwd": "sim/power/requests",
@@ -3221,6 +3748,51 @@
       {
         "check": "command",
         "role": "cold_start",
+        "testbench": "sim/power/requests/gated_subth_active_cells.json",
+        "argv": [
+          "klt",
+          "sim",
+          "gated_subth_active_cells.json",
+          "--dry-run"
+        ],
+        "cwd": "sim/power/requests",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "sim/power/requests/gated_subth_idle.json",
+        "argv": [
+          "klt",
+          "sim",
+          "gated_subth_idle.json",
+          "--dry-run"
+        ],
+        "cwd": "sim/power/requests",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "sim/power/requests/gated_subth_idle_tran_xcheck.json",
+        "argv": [
+          "klt",
+          "sim",
+          "gated_subth_idle_tran_xcheck.json",
+          "--dry-run"
+        ],
+        "cwd": "sim/power/requests",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
         "testbench": "sim/power/requests/idle_osc_hd.json",
         "argv": [
           "klt",
@@ -3241,6 +3813,21 @@
           "klt",
           "sim",
           "idle_osc_nmos.json",
+          "--dry-run"
+        ],
+        "cwd": "sim/power/requests",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "sim/power/requests/idle_osc_nmos_settle.json",
+        "argv": [
+          "klt",
+          "sim",
+          "idle_osc_nmos_settle.json",
           "--dry-run"
         ],
         "cwd": "sim/power/requests",
@@ -3286,6 +3873,66 @@
           "klt",
           "sim",
           "idle_osc_wire.json",
+          "--dry-run"
+        ],
+        "cwd": "sim/power/requests",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "sim/power/requests/idle_osc_wire_settle.json",
+        "argv": [
+          "klt",
+          "sim",
+          "idle_osc_wire_settle.json",
+          "--dry-run"
+        ],
+        "cwd": "sim/power/requests",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "sim/power/requests/probe_off_devices.json",
+        "argv": [
+          "klt",
+          "sim",
+          "probe_off_devices.json",
+          "--dry-run"
+        ],
+        "cwd": "sim/power/requests",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "sim/power/requests/probe_op_osc_nmos_sf162_a.json",
+        "argv": [
+          "klt",
+          "sim",
+          "probe_op_osc_nmos_sf162_a.json",
+          "--dry-run"
+        ],
+        "cwd": "sim/power/requests",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "sim/power/requests/probe_op_osc_nmos_sf162_b.json",
+        "argv": [
+          "klt",
+          "sim",
+          "probe_op_osc_nmos_sf162_b.json",
           "--dry-run"
         ],
         "cwd": "sim/power/requests",
@@ -3361,6 +4008,126 @@
           "klt",
           "sim",
           "probe_osc_wire.json",
+          "--dry-run"
+        ],
+        "cwd": "sim/power/requests",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "sim/power/requests/xcheck_settle_osc_nmos_ic.json",
+        "argv": [
+          "klt",
+          "sim",
+          "xcheck_settle_osc_nmos_ic.json",
+          "--dry-run"
+        ],
+        "cwd": "sim/power/requests",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "sim/power/requests/xcheck_settle_osc_nmos_norshunt.json",
+        "argv": [
+          "klt",
+          "sim",
+          "xcheck_settle_osc_nmos_norshunt.json",
+          "--dry-run"
+        ],
+        "cwd": "sim/power/requests",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "sim/power/requests/xcheck_settle_osc_nmos_zero.json",
+        "argv": [
+          "klt",
+          "sim",
+          "xcheck_settle_osc_nmos_zero.json",
+          "--dry-run"
+        ],
+        "cwd": "sim/power/requests",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "sim/power/requests/xcheck_settle_osc_wire_ic.json",
+        "argv": [
+          "klt",
+          "sim",
+          "xcheck_settle_osc_wire_ic.json",
+          "--dry-run"
+        ],
+        "cwd": "sim/power/requests",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "sim/power/requests/xcheck_settle_osc_wire_norshunt.json",
+        "argv": [
+          "klt",
+          "sim",
+          "xcheck_settle_osc_wire_norshunt.json",
+          "--dry-run"
+        ],
+        "cwd": "sim/power/requests",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "sim/power/requests/xcheck_settle_osc_wire_shunt13.json",
+        "argv": [
+          "klt",
+          "sim",
+          "xcheck_settle_osc_wire_shunt13.json",
+          "--dry-run"
+        ],
+        "cwd": "sim/power/requests",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "sim/power/requests/xcheck_settle_osc_wire_shunt14.json",
+        "argv": [
+          "klt",
+          "sim",
+          "xcheck_settle_osc_wire_shunt14.json",
+          "--dry-run"
+        ],
+        "cwd": "sim/power/requests",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "sim/power/requests/xcheck_settle_osc_wire_zero.json",
+        "argv": [
+          "klt",
+          "sim",
+          "xcheck_settle_osc_wire_zero.json",
           "--dry-run"
         ],
         "cwd": "sim/power/requests",
@@ -5858,6 +6625,606 @@
       {
         "check": "command",
         "role": "cold_start",
+        "testbench": "sim/solve/mc/requests-topup/mc_topup_osc_hd_sf_1.98V_27C_c0.json",
+        "argv": [
+          "klt",
+          "sim",
+          "mc_topup_osc_hd_sf_1.98V_27C_c0.json",
+          "--dry-run"
+        ],
+        "cwd": "sim/solve/mc/requests-topup",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "sim/solve/mc/requests-topup/mc_topup_osc_hd_sf_1.98V_27C_c1.json",
+        "argv": [
+          "klt",
+          "sim",
+          "mc_topup_osc_hd_sf_1.98V_27C_c1.json",
+          "--dry-run"
+        ],
+        "cwd": "sim/solve/mc/requests-topup",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "sim/solve/mc/requests-topup/mc_topup_osc_hd_sf_1.98V_27C_c2.json",
+        "argv": [
+          "klt",
+          "sim",
+          "mc_topup_osc_hd_sf_1.98V_27C_c2.json",
+          "--dry-run"
+        ],
+        "cwd": "sim/solve/mc/requests-topup",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "sim/solve/mc/requests-topup/mc_topup_osc_hd_sf_1.98V_27C_c3.json",
+        "argv": [
+          "klt",
+          "sim",
+          "mc_topup_osc_hd_sf_1.98V_27C_c3.json",
+          "--dry-run"
+        ],
+        "cwd": "sim/solve/mc/requests-topup",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "sim/solve/mc/requests-topup/mc_topup_osc_hd_ss_1.98V_27C_c0.json",
+        "argv": [
+          "klt",
+          "sim",
+          "mc_topup_osc_hd_ss_1.98V_27C_c0.json",
+          "--dry-run"
+        ],
+        "cwd": "sim/solve/mc/requests-topup",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "sim/solve/mc/requests-topup/mc_topup_osc_hd_ss_1.98V_27C_c1.json",
+        "argv": [
+          "klt",
+          "sim",
+          "mc_topup_osc_hd_ss_1.98V_27C_c1.json",
+          "--dry-run"
+        ],
+        "cwd": "sim/solve/mc/requests-topup",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "sim/solve/mc/requests-topup/mc_topup_osc_hd_ss_1.98V_27C_c2.json",
+        "argv": [
+          "klt",
+          "sim",
+          "mc_topup_osc_hd_ss_1.98V_27C_c2.json",
+          "--dry-run"
+        ],
+        "cwd": "sim/solve/mc/requests-topup",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "sim/solve/mc/requests-topup/mc_topup_osc_hd_ss_1.98V_27C_c3.json",
+        "argv": [
+          "klt",
+          "sim",
+          "mc_topup_osc_hd_ss_1.98V_27C_c3.json",
+          "--dry-run"
+        ],
+        "cwd": "sim/solve/mc/requests-topup",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "sim/solve/mc/requests-topup/mc_topup_osc_nmos_sf_1.98V_27C_c0.json",
+        "argv": [
+          "klt",
+          "sim",
+          "mc_topup_osc_nmos_sf_1.98V_27C_c0.json",
+          "--dry-run"
+        ],
+        "cwd": "sim/solve/mc/requests-topup",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "sim/solve/mc/requests-topup/mc_topup_osc_nmos_sf_1.98V_27C_c1.json",
+        "argv": [
+          "klt",
+          "sim",
+          "mc_topup_osc_nmos_sf_1.98V_27C_c1.json",
+          "--dry-run"
+        ],
+        "cwd": "sim/solve/mc/requests-topup",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "sim/solve/mc/requests-topup/mc_topup_osc_nmos_sf_1.98V_27C_c2.json",
+        "argv": [
+          "klt",
+          "sim",
+          "mc_topup_osc_nmos_sf_1.98V_27C_c2.json",
+          "--dry-run"
+        ],
+        "cwd": "sim/solve/mc/requests-topup",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "sim/solve/mc/requests-topup/mc_topup_osc_nmos_sf_1.98V_27C_c3.json",
+        "argv": [
+          "klt",
+          "sim",
+          "mc_topup_osc_nmos_sf_1.98V_27C_c3.json",
+          "--dry-run"
+        ],
+        "cwd": "sim/solve/mc/requests-topup",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "sim/solve/mc/requests-topup/mc_topup_osc_nmos_ss_1.98V_27C_c0.json",
+        "argv": [
+          "klt",
+          "sim",
+          "mc_topup_osc_nmos_ss_1.98V_27C_c0.json",
+          "--dry-run"
+        ],
+        "cwd": "sim/solve/mc/requests-topup",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "sim/solve/mc/requests-topup/mc_topup_osc_nmos_ss_1.98V_27C_c1.json",
+        "argv": [
+          "klt",
+          "sim",
+          "mc_topup_osc_nmos_ss_1.98V_27C_c1.json",
+          "--dry-run"
+        ],
+        "cwd": "sim/solve/mc/requests-topup",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "sim/solve/mc/requests-topup/mc_topup_osc_nmos_ss_1.98V_27C_c2.json",
+        "argv": [
+          "klt",
+          "sim",
+          "mc_topup_osc_nmos_ss_1.98V_27C_c2.json",
+          "--dry-run"
+        ],
+        "cwd": "sim/solve/mc/requests-topup",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "sim/solve/mc/requests-topup/mc_topup_osc_nmos_ss_1.98V_27C_c3.json",
+        "argv": [
+          "klt",
+          "sim",
+          "mc_topup_osc_nmos_ss_1.98V_27C_c3.json",
+          "--dry-run"
+        ],
+        "cwd": "sim/solve/mc/requests-topup",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "sim/solve/mc/requests-topup/mc_topup_osc_pmos_sf_1.98V_27C_c0.json",
+        "argv": [
+          "klt",
+          "sim",
+          "mc_topup_osc_pmos_sf_1.98V_27C_c0.json",
+          "--dry-run"
+        ],
+        "cwd": "sim/solve/mc/requests-topup",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "sim/solve/mc/requests-topup/mc_topup_osc_pmos_sf_1.98V_27C_c1.json",
+        "argv": [
+          "klt",
+          "sim",
+          "mc_topup_osc_pmos_sf_1.98V_27C_c1.json",
+          "--dry-run"
+        ],
+        "cwd": "sim/solve/mc/requests-topup",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "sim/solve/mc/requests-topup/mc_topup_osc_pmos_sf_1.98V_27C_c2.json",
+        "argv": [
+          "klt",
+          "sim",
+          "mc_topup_osc_pmos_sf_1.98V_27C_c2.json",
+          "--dry-run"
+        ],
+        "cwd": "sim/solve/mc/requests-topup",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "sim/solve/mc/requests-topup/mc_topup_osc_pmos_sf_1.98V_27C_c3.json",
+        "argv": [
+          "klt",
+          "sim",
+          "mc_topup_osc_pmos_sf_1.98V_27C_c3.json",
+          "--dry-run"
+        ],
+        "cwd": "sim/solve/mc/requests-topup",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "sim/solve/mc/requests-topup/mc_topup_osc_pmos_ss_1.98V_27C_c0.json",
+        "argv": [
+          "klt",
+          "sim",
+          "mc_topup_osc_pmos_ss_1.98V_27C_c0.json",
+          "--dry-run"
+        ],
+        "cwd": "sim/solve/mc/requests-topup",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "sim/solve/mc/requests-topup/mc_topup_osc_pmos_ss_1.98V_27C_c1.json",
+        "argv": [
+          "klt",
+          "sim",
+          "mc_topup_osc_pmos_ss_1.98V_27C_c1.json",
+          "--dry-run"
+        ],
+        "cwd": "sim/solve/mc/requests-topup",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "sim/solve/mc/requests-topup/mc_topup_osc_pmos_ss_1.98V_27C_c2.json",
+        "argv": [
+          "klt",
+          "sim",
+          "mc_topup_osc_pmos_ss_1.98V_27C_c2.json",
+          "--dry-run"
+        ],
+        "cwd": "sim/solve/mc/requests-topup",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "sim/solve/mc/requests-topup/mc_topup_osc_pmos_ss_1.98V_27C_c3.json",
+        "argv": [
+          "klt",
+          "sim",
+          "mc_topup_osc_pmos_ss_1.98V_27C_c3.json",
+          "--dry-run"
+        ],
+        "cwd": "sim/solve/mc/requests-topup",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "sim/solve/mc/requests-topup/mc_topup_osc_subth_sf_1.98V_27C_c0.json",
+        "argv": [
+          "klt",
+          "sim",
+          "mc_topup_osc_subth_sf_1.98V_27C_c0.json",
+          "--dry-run"
+        ],
+        "cwd": "sim/solve/mc/requests-topup",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "sim/solve/mc/requests-topup/mc_topup_osc_subth_sf_1.98V_27C_c1.json",
+        "argv": [
+          "klt",
+          "sim",
+          "mc_topup_osc_subth_sf_1.98V_27C_c1.json",
+          "--dry-run"
+        ],
+        "cwd": "sim/solve/mc/requests-topup",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "sim/solve/mc/requests-topup/mc_topup_osc_subth_sf_1.98V_27C_c2.json",
+        "argv": [
+          "klt",
+          "sim",
+          "mc_topup_osc_subth_sf_1.98V_27C_c2.json",
+          "--dry-run"
+        ],
+        "cwd": "sim/solve/mc/requests-topup",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "sim/solve/mc/requests-topup/mc_topup_osc_subth_sf_1.98V_27C_c3.json",
+        "argv": [
+          "klt",
+          "sim",
+          "mc_topup_osc_subth_sf_1.98V_27C_c3.json",
+          "--dry-run"
+        ],
+        "cwd": "sim/solve/mc/requests-topup",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "sim/solve/mc/requests-topup/mc_topup_osc_subth_ss_1.98V_27C_c0.json",
+        "argv": [
+          "klt",
+          "sim",
+          "mc_topup_osc_subth_ss_1.98V_27C_c0.json",
+          "--dry-run"
+        ],
+        "cwd": "sim/solve/mc/requests-topup",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "sim/solve/mc/requests-topup/mc_topup_osc_subth_ss_1.98V_27C_c1.json",
+        "argv": [
+          "klt",
+          "sim",
+          "mc_topup_osc_subth_ss_1.98V_27C_c1.json",
+          "--dry-run"
+        ],
+        "cwd": "sim/solve/mc/requests-topup",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "sim/solve/mc/requests-topup/mc_topup_osc_subth_ss_1.98V_27C_c2.json",
+        "argv": [
+          "klt",
+          "sim",
+          "mc_topup_osc_subth_ss_1.98V_27C_c2.json",
+          "--dry-run"
+        ],
+        "cwd": "sim/solve/mc/requests-topup",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "sim/solve/mc/requests-topup/mc_topup_osc_subth_ss_1.98V_27C_c3.json",
+        "argv": [
+          "klt",
+          "sim",
+          "mc_topup_osc_subth_ss_1.98V_27C_c3.json",
+          "--dry-run"
+        ],
+        "cwd": "sim/solve/mc/requests-topup",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "sim/solve/mc/requests-topup/mc_topup_osc_wire_sf_1.98V_27C_c0.json",
+        "argv": [
+          "klt",
+          "sim",
+          "mc_topup_osc_wire_sf_1.98V_27C_c0.json",
+          "--dry-run"
+        ],
+        "cwd": "sim/solve/mc/requests-topup",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "sim/solve/mc/requests-topup/mc_topup_osc_wire_sf_1.98V_27C_c1.json",
+        "argv": [
+          "klt",
+          "sim",
+          "mc_topup_osc_wire_sf_1.98V_27C_c1.json",
+          "--dry-run"
+        ],
+        "cwd": "sim/solve/mc/requests-topup",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "sim/solve/mc/requests-topup/mc_topup_osc_wire_sf_1.98V_27C_c2.json",
+        "argv": [
+          "klt",
+          "sim",
+          "mc_topup_osc_wire_sf_1.98V_27C_c2.json",
+          "--dry-run"
+        ],
+        "cwd": "sim/solve/mc/requests-topup",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "sim/solve/mc/requests-topup/mc_topup_osc_wire_sf_1.98V_27C_c3.json",
+        "argv": [
+          "klt",
+          "sim",
+          "mc_topup_osc_wire_sf_1.98V_27C_c3.json",
+          "--dry-run"
+        ],
+        "cwd": "sim/solve/mc/requests-topup",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "sim/solve/mc/requests-topup/mc_topup_osc_wire_ss_1.98V_27C_c0.json",
+        "argv": [
+          "klt",
+          "sim",
+          "mc_topup_osc_wire_ss_1.98V_27C_c0.json",
+          "--dry-run"
+        ],
+        "cwd": "sim/solve/mc/requests-topup",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "sim/solve/mc/requests-topup/mc_topup_osc_wire_ss_1.98V_27C_c1.json",
+        "argv": [
+          "klt",
+          "sim",
+          "mc_topup_osc_wire_ss_1.98V_27C_c1.json",
+          "--dry-run"
+        ],
+        "cwd": "sim/solve/mc/requests-topup",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "sim/solve/mc/requests-topup/mc_topup_osc_wire_ss_1.98V_27C_c2.json",
+        "argv": [
+          "klt",
+          "sim",
+          "mc_topup_osc_wire_ss_1.98V_27C_c2.json",
+          "--dry-run"
+        ],
+        "cwd": "sim/solve/mc/requests-topup",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "sim/solve/mc/requests-topup/mc_topup_osc_wire_ss_1.98V_27C_c3.json",
+        "argv": [
+          "klt",
+          "sim",
+          "mc_topup_osc_wire_ss_1.98V_27C_c3.json",
+          "--dry-run"
+        ],
+        "cwd": "sim/solve/mc/requests-topup",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
         "testbench": "sim/solve/mc/requests/mc_bind_osc_hd.json",
         "argv": [
           "klt",
@@ -6349,6 +7716,2967 @@
         "local_only": true
       },
       {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/_siblings.py",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/check_env.sh",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/corner_box.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/osc_bank/bench_osc_hd.spice",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/osc_bank/bench_osc_nmos.spice",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/osc_bank/bench_osc_pmos.spice",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/osc_bank/bench_osc_subth.spice",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/osc_bank/bench_osc_wire.spice",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/osc_bank/run.sh",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/pdk.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/pex/grade_pex.py",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/pex/measure_frequency.py",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/pex/osc/osc_hd_dut.spice",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/pex/osc/tb_osc_hd.spice",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/pex/osc/tb_osc_nmos.spice",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/pex/osc/tb_osc_nmos_relaxed.spice",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/pex/osc/tb_osc_pmos.spice",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/pex/osc/tb_osc_subth.spice",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/pex/osc/tb_osc_wire.spice",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/pex/osc/tb_osc_wire_relaxed.spice",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/pex/probe/osc_subth_vbp_probe.cir",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/pex/probe/run_probe.sh",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/pex/requests/osc_hd.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/pex/requests/osc_nmos.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/pex/requests/osc_nmos_coldcell.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/pex/requests/osc_pmos.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/pex/requests/osc_subth.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/pex/requests/osc_wire.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/pex/requests/osc_wire_coldcell.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/power/cand/osc_subth_gated.spice",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/power/requests/active_osc_hd.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/power/requests/active_osc_nmos.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/power/requests/active_osc_pmos.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/power/requests/active_osc_subth.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/power/requests/active_osc_subth_cells.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/power/requests/active_osc_wire.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/power/requests/cand_hd_n021.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/power/requests/cand_hd_n061.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/power/requests/cand_nmos_l10.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/power/requests/cand_nmos_l20.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/power/requests/cand_nmos_l30.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/power/requests/cand_nmos_n021.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/power/requests/cand_nmos_wp015.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/power/requests/cand_pmos_l10.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/power/requests/cand_pmos_l20.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/power/requests/cand_pmos_n021.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/power/requests/cand_pmos_wn015.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/power/requests/cand_wire_c025.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/power/requests/cand_wire_c050.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/power/requests/cand_wire_n021.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/power/requests/cand_wire_n061.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/power/requests/cand_wire_r002.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/power/requests/cand_wire_r002w02.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/power/requests/cand_wire_r004.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/power/requests/cand_wire_r004w02.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/power/requests/cand_wire_r005.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/power/requests/cand_wire_w02.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/power/requests/cand_wire_w04.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/power/requests/candgrid_hd_n061.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/power/requests/candgrid_nmos_l30.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/power/requests/candgrid_pmos_l10.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/power/requests/candgrid_wire_r004w02.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/power/requests/gap_osc_subth_sf_1.62V_-40C.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/power/requests/gap_osc_subth_sf_1.80V_-40C.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/power/requests/gap_osc_subth_sf_1.98V_-40C.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/power/requests/gap_osc_subth_ss_1.62V_-40C.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/power/requests/gap_osc_subth_ss_1.80V_-40C.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/power/requests/gap_osc_wire_sf_1.62V_-40C.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/power/requests/gap_osc_wire_sf_1.62V_-40C_relaxed.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/power/requests/gated_subth_active_cells.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/power/requests/gated_subth_idle.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/power/requests/gated_subth_idle_tran_xcheck.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/power/requests/idle_osc_hd.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/power/requests/idle_osc_nmos.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/power/requests/idle_osc_nmos_settle.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/power/requests/idle_osc_pmos.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/power/requests/idle_osc_subth.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/power/requests/idle_osc_wire.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/power/requests/idle_osc_wire_settle.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/power/requests/probe_off_devices.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/power/requests/probe_op_osc_nmos_sf162_a.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/power/requests/probe_op_osc_nmos_sf162_b.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/power/requests/probe_osc_hd.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/power/requests/probe_osc_nmos.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/power/requests/probe_osc_pmos.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/power/requests/probe_osc_subth.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/power/requests/probe_osc_wire.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/power/requests/xcheck_settle_osc_nmos_ic.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/power/requests/xcheck_settle_osc_nmos_norshunt.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/power/requests/xcheck_settle_osc_nmos_zero.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/power/requests/xcheck_settle_osc_wire_ic.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/power/requests/xcheck_settle_osc_wire_norshunt.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/power/requests/xcheck_settle_osc_wire_shunt13.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/power/requests/xcheck_settle_osc_wire_shunt14.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/power/requests/xcheck_settle_osc_wire_zero.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/power/tb/active_cand_hd_n021.spice",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/power/tb/active_cand_hd_n061.spice",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/power/tb/active_cand_nmos_l10.spice",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/power/tb/active_cand_nmos_l20.spice",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/power/tb/active_cand_nmos_l30.spice",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/power/tb/active_cand_nmos_n021.spice",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/power/tb/active_cand_nmos_wp015.spice",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/power/tb/active_cand_pmos_l10.spice",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/power/tb/active_cand_pmos_l20.spice",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/power/tb/active_cand_pmos_n021.spice",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/power/tb/active_cand_pmos_wn015.spice",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/power/tb/active_cand_wire_c025.spice",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/power/tb/active_cand_wire_c050.spice",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/power/tb/active_cand_wire_n021.spice",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/power/tb/active_cand_wire_n061.spice",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/power/tb/active_cand_wire_r002.spice",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/power/tb/active_cand_wire_r002w02.spice",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/power/tb/active_cand_wire_r004.spice",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/power/tb/active_cand_wire_r004w02.spice",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/power/tb/active_cand_wire_r005.spice",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/power/tb/active_cand_wire_w02.spice",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/power/tb/active_cand_wire_w04.spice",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/power/tb/active_osc_hd.spice",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/power/tb/active_osc_nmos.spice",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/power/tb/active_osc_pmos.spice",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/power/tb/active_osc_subth.spice",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/power/tb/active_osc_wire.spice",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/power/tb/active_osc_wire_probe.spice",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/power/tb/cand/hd_base.spice",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/power/tb/cand/hd_n021.spice",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/power/tb/cand/hd_n061.spice",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/power/tb/cand/nmos_base.spice",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/power/tb/cand/nmos_l10.spice",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/power/tb/cand/nmos_l20.spice",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/power/tb/cand/nmos_l30.spice",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/power/tb/cand/nmos_n021.spice",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/power/tb/cand/nmos_wp015.spice",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/power/tb/cand/pmos_base.spice",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/power/tb/cand/pmos_l10.spice",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/power/tb/cand/pmos_l20.spice",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/power/tb/cand/pmos_n021.spice",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/power/tb/cand/pmos_wn015.spice",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/power/tb/cand/wire_base.spice",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/power/tb/cand/wire_c025.spice",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/power/tb/cand/wire_c050.spice",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/power/tb/cand/wire_n021.spice",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/power/tb/cand/wire_n061.spice",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/power/tb/cand/wire_r002.spice",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/power/tb/cand/wire_r002w02.spice",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/power/tb/cand/wire_r004.spice",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/power/tb/cand/wire_r004w02.spice",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/power/tb/cand/wire_r005.spice",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/power/tb/cand/wire_w02.spice",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/power/tb/cand/wire_w04.spice",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/power/tb/gated_subth_active.spice",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/power/tb/gated_subth_idle.spice",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/power/tb/gated_subth_idle_tran.spice",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/power/tb/idle_osc_hd.spice",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/power/tb/idle_osc_nmos.spice",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/power/tb/idle_osc_nmos_settle.spice",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/power/tb/idle_osc_pmos.spice",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/power/tb/idle_osc_subth.spice",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/power/tb/idle_osc_wire.spice",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/power/tb/idle_osc_wire_settle.spice",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/power/tb/probe_off_devices.spice",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/power/tb/xcheck_settle_osc_nmos_ic.spice",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/power/tb/xcheck_settle_osc_nmos_norshunt.spice",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/power/tb/xcheck_settle_osc_nmos_zero.spice",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/power/tb/xcheck_settle_osc_wire_ic.spice",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/power/tb/xcheck_settle_osc_wire_norshunt.spice",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/power/tb/xcheck_settle_osc_wire_shunt13.spice",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/power/tb/xcheck_settle_osc_wire_shunt14.spice",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/power/tb/xcheck_settle_osc_wire_zero.spice",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/sensitivity/analyze.py",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/sensitivity/gen_requests.py",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/sensitivity/osc/tb_osc_hd.spice",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/sensitivity/osc/tb_osc_nmos.spice",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/sensitivity/osc/tb_osc_pmos.spice",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/sensitivity/osc/tb_osc_subth.spice",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/sensitivity/osc/tb_osc_wire.spice",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/sensitivity/osc/tb_osc_wire_probe.spice",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/sensitivity/requests/grid_osc_hd.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/sensitivity/requests/grid_osc_hd_5p.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/sensitivity/requests/grid_osc_nmos.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/sensitivity/requests/grid_osc_pmos.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/sensitivity/requests/grid_osc_subth.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/sensitivity/requests/grid_osc_subth_sf_cold.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/sensitivity/requests/grid_osc_wire.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/sensitivity/requests/grid_osc_wire_sf_cold.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/sensitivity/requests/mc_offnom_osc_hd.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/sensitivity/requests/mc_offnom_osc_hd_5p.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/sensitivity/requests/mc_offnom_osc_nmos.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/sensitivity/requests/mc_offnom_osc_pmos.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/sensitivity/requests/mc_offnom_osc_subth_1.62V_125C.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/sensitivity/requests/mc_offnom_osc_subth_1.98V_-40C.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/sensitivity/requests/mc_offnom_osc_subth_sf_1.98V_-40C.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/sensitivity/requests/mc_offnom_osc_wire.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/sensitivity/requests/mc_osc_hd.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/sensitivity/requests/mc_osc_hd_5p.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/sensitivity/requests/mc_osc_nmos.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/sensitivity/requests/mc_osc_pmos.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/sensitivity/requests/mc_osc_subth.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/sensitivity/requests/mc_osc_wire.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/sensitivity/requests/probe_wire_sf.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/sensitivity/requests/probe_wire_val.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/sensitivity/test_analyze.py",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/smoke/inv_smoke.spice",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/smoke/run.sh",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/gen_binding_mc.py",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/make_envelope.py",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-sized/mc_sized_osc_hd_ff_1.62V_27C_c0.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-sized/mc_sized_osc_hd_ff_1.62V_27C_c1.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-sized/mc_sized_osc_hd_ff_1.62V_27C_c2.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-sized/mc_sized_osc_hd_ff_1.62V_27C_c3.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-sized/mc_sized_osc_hd_ff_1.98V_27C_c0.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-sized/mc_sized_osc_hd_ff_1.98V_27C_c1.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-sized/mc_sized_osc_hd_ff_1.98V_27C_c2.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-sized/mc_sized_osc_hd_ff_1.98V_27C_c3.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-sized/mc_sized_osc_hd_fs_1.98V_27C_c0.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-sized/mc_sized_osc_hd_fs_1.98V_27C_c1.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-sized/mc_sized_osc_hd_fs_1.98V_27C_c2.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-sized/mc_sized_osc_hd_fs_1.98V_27C_c3.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-sized/mc_sized_osc_hd_sf_1.98V_27C_c0.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-sized/mc_sized_osc_hd_sf_1.98V_27C_c1.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-sized/mc_sized_osc_hd_sf_1.98V_27C_c2.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-sized/mc_sized_osc_hd_sf_1.98V_27C_c3.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-sized/mc_sized_osc_hd_ss_1.98V_27C_c0.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-sized/mc_sized_osc_hd_ss_1.98V_27C_c1.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-sized/mc_sized_osc_hd_ss_1.98V_27C_c2.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-sized/mc_sized_osc_hd_ss_1.98V_27C_c3.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-sized/mc_sized_osc_hd_tt_1.62V_-40C_c0.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-sized/mc_sized_osc_hd_tt_1.62V_-40C_c1.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-sized/mc_sized_osc_hd_tt_1.62V_-40C_c2.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-sized/mc_sized_osc_hd_tt_1.62V_-40C_c3.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-sized/mc_sized_osc_hd_tt_1.98V_27C_c0.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-sized/mc_sized_osc_hd_tt_1.98V_27C_c1.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-sized/mc_sized_osc_hd_tt_1.98V_27C_c2.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-sized/mc_sized_osc_hd_tt_1.98V_27C_c3.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-sized/mc_sized_osc_nmos_ff_1.62V_27C_c0.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-sized/mc_sized_osc_nmos_ff_1.62V_27C_c1.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-sized/mc_sized_osc_nmos_ff_1.62V_27C_c2.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-sized/mc_sized_osc_nmos_ff_1.62V_27C_c3.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-sized/mc_sized_osc_nmos_ff_1.98V_27C_c0.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-sized/mc_sized_osc_nmos_ff_1.98V_27C_c1.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-sized/mc_sized_osc_nmos_ff_1.98V_27C_c2.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-sized/mc_sized_osc_nmos_ff_1.98V_27C_c3.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-sized/mc_sized_osc_nmos_fs_1.98V_27C_c0.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-sized/mc_sized_osc_nmos_fs_1.98V_27C_c1.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-sized/mc_sized_osc_nmos_fs_1.98V_27C_c2.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-sized/mc_sized_osc_nmos_fs_1.98V_27C_c3.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-sized/mc_sized_osc_nmos_sf_1.98V_27C_c0.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-sized/mc_sized_osc_nmos_sf_1.98V_27C_c1.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-sized/mc_sized_osc_nmos_sf_1.98V_27C_c2.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-sized/mc_sized_osc_nmos_sf_1.98V_27C_c3.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-sized/mc_sized_osc_nmos_ss_1.98V_27C_c0.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-sized/mc_sized_osc_nmos_ss_1.98V_27C_c1.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-sized/mc_sized_osc_nmos_ss_1.98V_27C_c2.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-sized/mc_sized_osc_nmos_ss_1.98V_27C_c3.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-sized/mc_sized_osc_nmos_tt_1.62V_-40C_c0.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-sized/mc_sized_osc_nmos_tt_1.62V_-40C_c1.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-sized/mc_sized_osc_nmos_tt_1.62V_-40C_c2.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-sized/mc_sized_osc_nmos_tt_1.62V_-40C_c3.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-sized/mc_sized_osc_nmos_tt_1.98V_27C_c0.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-sized/mc_sized_osc_nmos_tt_1.98V_27C_c1.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-sized/mc_sized_osc_nmos_tt_1.98V_27C_c2.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-sized/mc_sized_osc_nmos_tt_1.98V_27C_c3.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-sized/mc_sized_osc_pmos_ff_1.62V_27C_c0.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-sized/mc_sized_osc_pmos_ff_1.62V_27C_c1.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-sized/mc_sized_osc_pmos_ff_1.62V_27C_c2.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-sized/mc_sized_osc_pmos_ff_1.62V_27C_c3.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-sized/mc_sized_osc_pmos_ff_1.98V_27C_c0.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-sized/mc_sized_osc_pmos_ff_1.98V_27C_c1.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-sized/mc_sized_osc_pmos_ff_1.98V_27C_c2.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-sized/mc_sized_osc_pmos_ff_1.98V_27C_c3.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-sized/mc_sized_osc_pmos_fs_1.98V_27C_c0.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-sized/mc_sized_osc_pmos_fs_1.98V_27C_c1.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-sized/mc_sized_osc_pmos_fs_1.98V_27C_c2.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-sized/mc_sized_osc_pmos_fs_1.98V_27C_c3.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-sized/mc_sized_osc_pmos_sf_1.98V_27C_c0.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-sized/mc_sized_osc_pmos_sf_1.98V_27C_c1.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-sized/mc_sized_osc_pmos_sf_1.98V_27C_c2.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-sized/mc_sized_osc_pmos_sf_1.98V_27C_c3.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-sized/mc_sized_osc_pmos_ss_1.98V_27C_c0.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-sized/mc_sized_osc_pmos_ss_1.98V_27C_c1.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-sized/mc_sized_osc_pmos_ss_1.98V_27C_c2.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-sized/mc_sized_osc_pmos_ss_1.98V_27C_c3.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-sized/mc_sized_osc_pmos_tt_1.62V_-40C_c0.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-sized/mc_sized_osc_pmos_tt_1.62V_-40C_c1.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-sized/mc_sized_osc_pmos_tt_1.62V_-40C_c2.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-sized/mc_sized_osc_pmos_tt_1.62V_-40C_c3.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-sized/mc_sized_osc_pmos_tt_1.98V_27C_c0.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-sized/mc_sized_osc_pmos_tt_1.98V_27C_c1.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-sized/mc_sized_osc_pmos_tt_1.98V_27C_c2.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-sized/mc_sized_osc_pmos_tt_1.98V_27C_c3.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-sized/mc_sized_osc_subth_ff_1.62V_27C_c0.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-sized/mc_sized_osc_subth_ff_1.62V_27C_c1.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-sized/mc_sized_osc_subth_ff_1.62V_27C_c2.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-sized/mc_sized_osc_subth_ff_1.62V_27C_c3.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-sized/mc_sized_osc_subth_ff_1.98V_27C_c0.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-sized/mc_sized_osc_subth_ff_1.98V_27C_c1.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-sized/mc_sized_osc_subth_ff_1.98V_27C_c2.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-sized/mc_sized_osc_subth_ff_1.98V_27C_c3.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-sized/mc_sized_osc_subth_fs_1.98V_27C_c0.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-sized/mc_sized_osc_subth_fs_1.98V_27C_c1.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-sized/mc_sized_osc_subth_fs_1.98V_27C_c2.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-sized/mc_sized_osc_subth_fs_1.98V_27C_c3.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-sized/mc_sized_osc_subth_sf_1.98V_27C_c0.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-sized/mc_sized_osc_subth_sf_1.98V_27C_c1.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-sized/mc_sized_osc_subth_sf_1.98V_27C_c2.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-sized/mc_sized_osc_subth_sf_1.98V_27C_c3.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-sized/mc_sized_osc_subth_ss_1.98V_27C_c0.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-sized/mc_sized_osc_subth_ss_1.98V_27C_c1.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-sized/mc_sized_osc_subth_ss_1.98V_27C_c2.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-sized/mc_sized_osc_subth_ss_1.98V_27C_c3.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-sized/mc_sized_osc_subth_tt_1.62V_-40C_c0.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-sized/mc_sized_osc_subth_tt_1.62V_-40C_c1.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-sized/mc_sized_osc_subth_tt_1.62V_-40C_c2.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-sized/mc_sized_osc_subth_tt_1.62V_-40C_c3.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-sized/mc_sized_osc_subth_tt_1.98V_27C_c0.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-sized/mc_sized_osc_subth_tt_1.98V_27C_c1.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-sized/mc_sized_osc_subth_tt_1.98V_27C_c2.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-sized/mc_sized_osc_subth_tt_1.98V_27C_c3.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-sized/mc_sized_osc_wire_ff_1.62V_27C_c0.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-sized/mc_sized_osc_wire_ff_1.62V_27C_c1.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-sized/mc_sized_osc_wire_ff_1.62V_27C_c2.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-sized/mc_sized_osc_wire_ff_1.62V_27C_c3.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-sized/mc_sized_osc_wire_ff_1.98V_27C_c0.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-sized/mc_sized_osc_wire_ff_1.98V_27C_c1.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-sized/mc_sized_osc_wire_ff_1.98V_27C_c2.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-sized/mc_sized_osc_wire_ff_1.98V_27C_c3.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-sized/mc_sized_osc_wire_fs_1.98V_27C_c0.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-sized/mc_sized_osc_wire_fs_1.98V_27C_c1.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-sized/mc_sized_osc_wire_fs_1.98V_27C_c2.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-sized/mc_sized_osc_wire_fs_1.98V_27C_c3.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-sized/mc_sized_osc_wire_sf_1.98V_27C_c0.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-sized/mc_sized_osc_wire_sf_1.98V_27C_c1.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-sized/mc_sized_osc_wire_sf_1.98V_27C_c2.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-sized/mc_sized_osc_wire_sf_1.98V_27C_c3.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-sized/mc_sized_osc_wire_ss_1.98V_27C_c0.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-sized/mc_sized_osc_wire_ss_1.98V_27C_c1.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-sized/mc_sized_osc_wire_ss_1.98V_27C_c2.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-sized/mc_sized_osc_wire_ss_1.98V_27C_c3.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-sized/mc_sized_osc_wire_tt_1.62V_-40C_c0.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-sized/mc_sized_osc_wire_tt_1.62V_-40C_c1.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-sized/mc_sized_osc_wire_tt_1.62V_-40C_c2.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-sized/mc_sized_osc_wire_tt_1.62V_-40C_c3.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-sized/mc_sized_osc_wire_tt_1.98V_27C_c0.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-sized/mc_sized_osc_wire_tt_1.98V_27C_c1.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-sized/mc_sized_osc_wire_tt_1.98V_27C_c2.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-sized/mc_sized_osc_wire_tt_1.98V_27C_c3.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-topup/mc_topup_osc_hd_sf_1.98V_27C_c0.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-topup/mc_topup_osc_hd_sf_1.98V_27C_c1.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-topup/mc_topup_osc_hd_sf_1.98V_27C_c2.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-topup/mc_topup_osc_hd_sf_1.98V_27C_c3.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-topup/mc_topup_osc_hd_ss_1.98V_27C_c0.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-topup/mc_topup_osc_hd_ss_1.98V_27C_c1.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-topup/mc_topup_osc_hd_ss_1.98V_27C_c2.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-topup/mc_topup_osc_hd_ss_1.98V_27C_c3.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-topup/mc_topup_osc_nmos_sf_1.98V_27C_c0.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-topup/mc_topup_osc_nmos_sf_1.98V_27C_c1.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-topup/mc_topup_osc_nmos_sf_1.98V_27C_c2.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-topup/mc_topup_osc_nmos_sf_1.98V_27C_c3.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-topup/mc_topup_osc_nmos_ss_1.98V_27C_c0.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-topup/mc_topup_osc_nmos_ss_1.98V_27C_c1.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-topup/mc_topup_osc_nmos_ss_1.98V_27C_c2.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-topup/mc_topup_osc_nmos_ss_1.98V_27C_c3.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-topup/mc_topup_osc_pmos_sf_1.98V_27C_c0.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-topup/mc_topup_osc_pmos_sf_1.98V_27C_c1.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-topup/mc_topup_osc_pmos_sf_1.98V_27C_c2.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-topup/mc_topup_osc_pmos_sf_1.98V_27C_c3.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-topup/mc_topup_osc_pmos_ss_1.98V_27C_c0.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-topup/mc_topup_osc_pmos_ss_1.98V_27C_c1.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-topup/mc_topup_osc_pmos_ss_1.98V_27C_c2.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-topup/mc_topup_osc_pmos_ss_1.98V_27C_c3.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-topup/mc_topup_osc_subth_sf_1.98V_27C_c0.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-topup/mc_topup_osc_subth_sf_1.98V_27C_c1.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-topup/mc_topup_osc_subth_sf_1.98V_27C_c2.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-topup/mc_topup_osc_subth_sf_1.98V_27C_c3.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-topup/mc_topup_osc_subth_ss_1.98V_27C_c0.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-topup/mc_topup_osc_subth_ss_1.98V_27C_c1.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-topup/mc_topup_osc_subth_ss_1.98V_27C_c2.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-topup/mc_topup_osc_subth_ss_1.98V_27C_c3.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-topup/mc_topup_osc_wire_sf_1.98V_27C_c0.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-topup/mc_topup_osc_wire_sf_1.98V_27C_c1.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-topup/mc_topup_osc_wire_sf_1.98V_27C_c2.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-topup/mc_topup_osc_wire_sf_1.98V_27C_c3.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-topup/mc_topup_osc_wire_ss_1.98V_27C_c0.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-topup/mc_topup_osc_wire_ss_1.98V_27C_c1.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-topup/mc_topup_osc_wire_ss_1.98V_27C_c2.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests-topup/mc_topup_osc_wire_ss_1.98V_27C_c3.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests/mc_bind_osc_hd.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests/mc_bind_osc_nmos_ff_1.62V_27C.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests/mc_bind_osc_nmos_ff_1.98V_27C.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests/mc_bind_osc_nmos_fs_1.98V_27C.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests/mc_bind_osc_nmos_sf_1.98V_27C.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests/mc_bind_osc_nmos_ss_1.98V_27C.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests/mc_bind_osc_nmos_tt_1.62V_-40C.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests/mc_bind_osc_nmos_tt_1.98V_27C.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests/mc_bind_osc_pmos.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests/mc_bind_osc_subth_-40C.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests/mc_bind_osc_subth_27C.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests/mc_bind_osc_wire_ff_1.62V_27C.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests/mc_bind_osc_wire_ff_1.98V_27C.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests/mc_bind_osc_wire_fs_1.98V_27C.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests/mc_bind_osc_wire_sf_1.98V_27C.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests/mc_bind_osc_wire_ss_1.98V_27C.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests/mc_bind_osc_wire_tt_1.62V_-40C.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/mc/requests/mc_bind_osc_wire_tt_1.98V_27C.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/solve.py",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/test_gen_binding_mc.py",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/test_solve.py",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/yield_samples.py",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/subthreshold/osc_grid.request.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/subthreshold/osc_grid_cold_2ms.request.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/subthreshold/osc_grid_cold_2ms_edges.request.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/subthreshold/osc_grid_fast.request.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/subthreshold/osc_grid_long.request.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/subthreshold/osc_mc.request.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/subthreshold/osc_mc_125_fast.request.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/subthreshold/osc_mc_cold_long.request.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/subthreshold/osc_mc_control0.request.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/subthreshold/osc_subth_tb.spice",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/subthreshold/probe.request.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/subthreshold/probe_gmin1e-15_abstol1e-18.request.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/subthreshold/probe_gmin1e-17.request.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/subthreshold/probe_gmin1e-18.request.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/subthreshold/probe_tb.spice",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/toolchain.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
         "check": "pin",
         "role": "pdk",
         "passed": true,
@@ -6362,15 +10690,18 @@
         "role": "tools",
         "passed": true,
         "value": {
-          "klayout-tools": "0.9.1",
+          "klayout-tools": "0.10.9",
           "ngspice": ">=46"
         }
       }
-    ]
+    ],
+    "description": "Analog partition testbenches: every committed SPICE deck behind a recorded analog measurement, every committed `klt sim` request that drives one, and the solve procedure's own Python bench (`sim/solve/`), which post-processes those surfaces into the rows 1-4 estimate and the item-6 yield figures without re-simulating. The solve bench does not stand alone: `sim/solve/solve.py` imports `sim/sensitivity/analyze.py` (for OSCS/BASELINE/PROCESS/VDD/TEMP and the sigma_quant quantization term) and `sim/solve/gen_binding_mc.py` imports `sim/sensitivity/gen_requests.py`, and `analyze.py extract` / `extract-mc` is the first step of the reproduce chain for every cited row in sim/solve/records/ and sim/solve/mc/RECORD-*.md, so those two modules and `sim/sensitivity/test_analyze.py` are inventoried here as part of that measurement path rather than left as unpinned helpers. The PEX grader `sim/pex/grade_pex.py` is inventoried on the same post-processor rationale, for the item-8 evidence chain: it turns the committed `klt pex` reports into `sim/pex/records/*grade-extracted-values*.json`, the derived grade that `characterization/analog.md` cites for the row-1 and row-2 post-layout statements and that `evidence/item8_analog.json`'s method names for the spec-row-9 analog share, so an unpinned grader could silently stop reproducing that record (issue #267). It is pinned by hash only, with no cold start of its own (like `sim/sensitivity/analyze.py`): regrading the recorded rows is the documented four-report `python3 -I sim/pex/grade_pex.py` invocation in README.md and sim/pex/README.md, which this attestation does not run, and no `7.analog` citation names the grade record itself -- the item-7 verdict cites the `klt pex` reports, not the derived grade. The grader imports `sim/pex/measure_frequency.py` at run time to reconstruct frequencies from crossing times for the item-8 post-layout grade in `sim/pex/records/2026-11-22-grade-extracted-frequencies.json`. This inventory pins the helper by hash alongside the grader. Cold starts are bounded by construction and do NOT re-run the multi-hour batch-fleet grids: the oscillator-bank and smoke decks run their real single-corner `ngspice -b` locally (--no-record, so a repeat appends nothing to the append-only records), the `sim/solve/` unittest suites run for real (they are pure post-processing on committed inputs), and every `klt sim` request is validated with `--dry-run` (deck staging, model resolution, corner/Monte-Carlo expansion against the pinned PDK) rather than simulated. The full fleet invocation for each grid is documented in that bench's README or `RECORD-*.md` and in manifests/README.md; it is not executed by this attestation. Being inventoried means the file is pinned by content hash and its declared cold start exited 0 -- not that a fleet run of it was recorded: 20 of the 140 `sim/solve/mc/requests-sized/` requests (the tt/1.62V/-40C chunks) are committed, drift-checked and never run, as sim/solve/mc/RECORD-2026-11-06-item6-sized-partial.md states. The 40 `sim/solve/mc/requests-topup/` requests (the operator-funded row-2 ss/sf top-up of 2026-12-06: 5 oscillators x 2 cells x 4 chunks of n = 50, `gen_binding_mc.py --topup`) were all run on the fleet; their reports are committed under `mc/reports-topup/` (sim/solve/mc/RECORD-2026-12-06-item6-ss-sf-topup.md). What each cold start does and does not cover is tabulated in manifests/README.md, \"Item 9 (testbenches shipped)\"."
   },
   "provenance": {
-    "klt_version": "0.9.1",
-    "klayout_version": null,
+    "klt_version": "0.10.9",
+    "klt_git_commit": "af4268097dde4c1abbd3bc862dd3fa95b6c5e952",
+    "klt_reinstall_spec": "klayout-tools==0.10.9",
+    "klayout_version": "0.30.14",
     "pdk": null,
     "deck": null,
     "input": {
@@ -6378,7 +10709,7 @@
         "path": "attest/item9_analog.json",
         "scope": "repo"
       },
-      "content_hash": "sha256:bad7ec19fae89f4a300417b3781c95cb4f4cee974405bc4a15fef0b87e3356ed"
+      "content_hash": "sha256:08d1e284dad70292458d0d6f5f204b18ae62a215a45c8796dfbc23c7e3214cb3"
     }
   }
 }

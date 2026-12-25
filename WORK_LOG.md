@@ -3,6 +3,199 @@
 Chronological record of merged PRs and closed issues, maintained by the Guide
 role. Newest first.
 
+## Entries
+
+## Archives
+
+- [2026-10](work_log/WORK_LOG_2026-10.md)
+
+### 2026-12-24
+
+- **PR #457**: chore(loom): resync installed Loom to v0.20.176
+
+### 2026-12-23
+
+- **PR #456**: fix(attest): align klayout-tools pins and recipes with 0.10.9
+- **Issue #454** (closed): Documented klayout-tools commands and item-9 inventory pins still say 0.10.0; the workflow pins 0.10.9
+- **PR #453**: feat(sim): add analog|digital partition argument to check_env.sh
+- **Issue #412** (closed): Remove the analog flows' unused dependency on the digital tool pins: an optional partition argument for sim/check_env.sh so analog item-9 re-attestation needs no cocotb venv
+- **PR #451**: feat(sim/pex): record the osc_subth current-layout PEX frequency run and grade rows 2-4
+
+### 2026-12-22
+
+- **PR #450**: feat(signoff): verify power delivery for all five oscillators
+- **Issue #292** (closed): osc_hd ERC missing_tie on the substrate-complement strip above the PDK n-well overhang: disposition record and what closes it
+- **Issue #33** (closed): T1 item 11 (power delivery): klt erc supply specs for both partitions plus readout PDN and power_connectivity evidence
+- **PR #447**: feat: verify oscillator bank LVS against all five item-1 schematics
+- **PR #446**: feat(sim/pex): record the 2026-12-22 current-layout PEX frequency run
+- **PR #445**: chore(loom): resync installed Loom to v0.20.165
+- **PR #443**: chore(loom): resync installed Loom to v0.20.164
+- **Issue #26** (closed): T1 item 4 (LVS clean): klt lvs for the oscillator bank (vs schematics) and the readout (vs gate-level netlist)
+
+### 2026-12-21
+
+- **PR #442**: docs: refresh the roadmap to 2026-12-21
+- **PR #441**: fix: reject --pair-by-seed selectors naming no graded cell
+- **PR #406**: feat(sim): top up row-2 ss/sf MC to n >= 368, rerun klt yield
+- **Issue #440** (closed): Reject unmatched seed-pairing cells in yield sample generation
+- **Issue #31** (closed): T1 item 6 (Monte Carlo): klt yield evidence for the matching-dependent rows 2-4, and a not-applicable statement for the digital partition
+- **Issue #190** (closed): klt signoff gate: item 9 pins sim/ source modules, but has no CLAUDE.md warning and no regen script (the item-10 guardrails from #172 have no item-9 sibling)
+
+### 2026-12-19
+
+- **PR #438**: docs(characterization): separate row-4 coverage from stored counts
+- **Issue #432** (closed): Analog characterization counts skipped process corners as graded temperature cells
+
+### 2026-12-17
+
+- **PR #436**: Bump Repo Skills 0.26.1 -> 0.29.20
+
+### 2026-12-16
+
+- **PR #434**: chore(loom): resync installed Loom to v0.20.144
+- **PR #431**: chore(loom): resync installed Loom to v0.20.136
+
+### 2026-12-13
+
+- **PR #430**: fix(lvs): stop regenerating the historical osc_wire reduced reference
+- **PR #426**: chore(loom): resync installed Loom to v0.20.125
+- **Issue #429** (closed): Retire live regeneration of the historical osc_wire reduced LVS reference
+
+### 2026-12-12
+
+- **PR #425**: ci: remove the duplicate sized-request drift workflow
+- **Issue #146** (closed): Remove .github/workflows/drift.yml: its only step already runs in tests.yml (npm test)
+
+### 2026-12-08
+
+- **PR #424**: chore(loom): resync installed Loom to v0.20.112
+
+### 2026-12-07
+
+- **PR #423**: chore(loom): resync installed Loom to v0.20.108
+- **PR #422**: docs(characterization): name the 2026-12-07 yield report as 6.analog
+- **Issue #420** (closed): characterization/analog.md calls yield-sized-bank.json "the 6.analog citation"; the citation moved in #419
+- **PR #419**: fix(signoff): re-record the item-6 yield report with a repository-relative samples path
+- **Issue #416** (closed): T1 tier record renders host-dependently under klt 0.10.0: yield-sized-bank.json names its samples document by a producer-absolute path
+- **PR #421**: feat(lvs): compare the extracted osc_subth with its item-1 netlist and pin the diagnostic
+- **PR #417**: feat(layout): draw osc_wire wire-resistor markers and MiM shunt loads
+- **PR #415**: fix(attest): pin the item-2 layout generator's inputs and move the klt pin to 0.10.0
+- **Issue #362** (closed): Item-2 attestation pins no generator inputs: attest/item2_analog.json attests regenerate-byte-identical without hashing the files gen_osc_bank.py reads
+- **PR #413**: fix: parse the analyze_power.py CLI with argparse, not index slicing
+- **Issue #408** (closed): Replace the hand-rolled CLI dispatcher in sim/power/analyze_power.py with argparse: extract silently drops reports named after -o
+- **PR #414**: chore(loom): resync installed Loom to v0.20.103
+- **PR #411**: chore: remove the dangling worktree:return script from package.json
+- **Issue #409** (closed): Remove the dangling worktree:return npm script from package.json: its target was deleted by the Loom resync in dc5d6e1
+- **PR #410**: chore(loom): resync installed Loom to v0.20.101
+
+### 2026-12-06
+
+- **PR #404**: chore(loom): resync installed Loom to v0.20.95
+- **PR #295**: fix: settle row 7 idle power with transient-settle benches; add en-gated osc_subth divider candidate
+- **Issue #279** (closed): Spec row 7 idle power: settle the nine suspect gated-off operating points (osc_nmos, osc_wire) and study an en-gated osc_subth bias divider
+
+### 2026-12-05
+
+- **PR #402**: chore(loom): resync installed Loom to v0.20.92
+- **PR #399**: chore(loom): resync installed Loom to v0.20.87
+
+### 2026-12-03
+
+- **PR #395**: chore(loom): resync installed Loom to v0.20.84
+- **PR #392**: fix(power): share active-cell gradability rule in extract and gaps
+- **Issue #390** (closed): Share the active-power grading rule so failed gap runs are excluded
+- **PR #386**: test(readout): fold four DONE polling loops into one bounded wait
+- **Issue #384** (closed): Share bounded DONE polling in the readout bench so the second transfer cannot stall the sequencing test
+
+### 2026-12-02
+
+- **PR #375**: refactor(osc_bank): drop unread NFET/PFET constants and Sheet.title from gen_schematics
+- **PR #372**: refactor(power): derive active-power candidate benches from SPECS, gen_requests and the committed decks
+- **Issue #374** (closed): Remove dead symbol constants NFET/PFET and unread Sheet.title in design/osc_bank/gen_schematics.py
+- **Issue #371** (closed): Simplify sim/power/gen_candidates.py: derive decks, request envelopes, and base ring geometry from their upstream owners
+
+### 2026-12-01
+
+- **PR #356**: chore(loom): resync installed Loom to v0.20.59
+- **PR #365**: test: discover tracked test_*.py suites in npm test instead of a hand-maintained chain
+- **Issue #363** (closed): Remove the hand-maintained 15-suite test chain in package.json: discover tracked test_*.py files like scripts.lint
+- **PR #361**: refactor: derive the oscillator stage/W/L table from gen_schematics.py SPECS
+- **PR #360**: refactor: drop two dead constants from test_inventory_inputs.py
+- **Issue #359** (closed): Remove the hand-copied oscillator stage/W/L table: layout/gen/gen_osc_bank.py::stages_for and check_connectivity.py restate design/osc_bank/gen_schematics.py SPECS in nm
+- **Issue #358** (closed): Remove two dead constants in attest/test_inventory_inputs.py: INVENTORY_GLOB and _TRIGGER_SUFFIXES are defined, documented, and never read
+
+### 2026-11-30
+
+- **PR #354**: fix: accept *(held)* and *(held: <reason>)* in plan-body guard
+- **PR #349**: chore: resync installed Loom surfaces
+- **Issue #352** (closed): attest/test_work_plan_region.py rejects *(held)* and *(held: …)* suffixes emitted by resynced Guide render_plan_body()
+
+### 2026-11-26
+
+- **PR #346**: refactor: remove the readout bench's always-running clk_ref counter
+- **PR #343**: fix: pin the PEX frequency helper in analog item 9
+- **Issue #345** (closed): Remove the always-running reference-clock counter from the readout test host
+- **Issue #321** (closed): Pin sim/pex/measure_frequency.py in the item-9 analog inventory (run-time import of the pinned grader)
+
+### 2026-11-25
+
+- **PR #341**: refactor: share power candidate measurements and close input files
+- **Issue #340** (closed): Simplify sim/power/gen_candidates.py: deduplicate measurement builders, remove LEVERS indirection, and close leaked file handles
+
+### 2026-11-24
+
+- **PR #338**: refactor: share report loading and identity parsing in power iteration analysis
+- **PR #335**: fix: pin item-10's nested audit klt through a temporary PATH shim
+- **PR #333**: refactor: share regen preflight/install/check boilerplate in regen-common.sh
+- **PR #329**: fix: ignore .loom/account-ranking.codex in the loom-managed block
+- **PR #327**: docs: drop drift-prone prose suite-size counts from README tables
+- **PR #326**: docs(characterization): state 7.analog met under decision 0006 in item-7 passage and item-8 summary
+- **PR #314**: docs(sta): mark the exploratory osc-probe STA run superseded
+- **Issue #337** (closed): Deduplicate report loading, identity parsing, and single-corner extraction in sim/power/analyze_iteration.py
+- **Issue #332** (closed): Live item-10 re-attest (attest/regen-item10.sh) fails its circular bootstrap on dispatch workers
+- **Issue #330** (closed): Consolidate duplicated install and signoff-check boilerplate in attest/regen-item9.sh and attest/regen-item10.sh into attest/lib/regen-common.sh
+- **Issue #328** (closed): bug: loom daemon writes .loom/account-ranking.<runtime> that the loom-managed .gitignore block does not cover, tripping check-main-clean.sh
+- **Issue #325** (closed): characterization/analog.md still states 7.analog is NOT met after decision 0006
+- **Issue #323** (closed): Prose test counts still drift-prone in two docs after #320 dropped the solve-row figure
+- **Issue #165** (closed): Mark the exploratory osc-probe STA run as superseded in sta/README.md
+- **Issue #32** (closed): T1 item 7 (post-layout verification): klt pex re-run of the oscillator benches and SDF-annotated readout re-run
+
+### 2026-11-23
+
+- **PR #324**: feat: close T1 item 7 analog via decision 0006 cold-cell PEX pairs
+- **PR #322**: docs(manifests): drop stale test counts from item-9 solve-suite row
+- **PR #319**: fix(sim): inject the row-4 yield defect on the measurement draw only
+- **PR #305**: feat(sim/pex): re-grade spec rows 2-4 on measured extracted frequencies (issue #282)
+- **PR #301**: feat(power): row-7 active-power iteration — decomposition, lever sweeps, decision 0004 (proposed), six gap cells graded
+- **PR #300**: chore: ignore worktree-local PDK install (/.pdk/)
+- **PR #298**: test(readout): record spec §6 conversion time at surface-derived oscillator periods
+- **PR #296**: fix(sim): gate yield cell eligibility on the analyzer's per-cell sigma
+- **Issue #320** (closed): manifests/README.md still says the sim/solve suites run 13 and 12 tests (actual: 20 and 12)
+- **Issue #317** (closed): Row 4 yield negative control cannot fail: the seeded defect cancels in the one-point calibration
+- **Issue #288** (closed): Use one per-cell sigma check for Monte Carlo yield eligibility
+- **Issue #287** (closed): Add a .gitignore rule for a worktree-local PDK install (.pdk/)
+- **Issue #282** (closed): Re-grade spec rows 2–4 on extracted frequencies for all five oscillators using klt pex --measure-command
+- **Issue #281** (closed): Record and grade spec section 6 conversion time at surface-derived oscillator periods (8.digital 'not recorded' row)
+- **Issue #280** (closed): Spec row 7 active power: record what sets each oscillator's power and iterate the over-target ones
+- **Issue #264** (closed): Close T1 item 7 [analog] using the two accepted #102 cold-cell PEX records
+- **Issue #312** (closed): sim/README.md: stale unittest counts and request-set coverage for the two solve/ suites
+- **PR #313**: docs: fix stale solve/ suite test counts and request-set coverage in sim/README.md
+- **Issue #283** (closed): Share the six repeated checks in the binding and sized Monte Carlo request drift tests
+- **PR #290**: refactor: share the six drift checks in test_gen_binding_mc.py via a mixin
+
+### 2026-11-22
+
+- **Issue #310** (closed): Generate the item 10 evidence file during the classification pass
+- **PR #311**: refactor(attest): reuse the classifying attestation pass for the item 10 envelope
+- **Issue #306** (closed): erc/README.md: cite klayout-tools#5597 where the deferred 11.analog citation is explained, and don't frame it as a 0.9.1-only limit
+- **PR #309**: docs: cite klayout-tools#5597 for the deferred 11.analog citation
+- **Issue #307** (closed): Remove the unused gate-channel intersection and empty net traversal from the connectivity checker
+- **PR #308**: refactor: drop unused gate-channel intersection and net traversal from connectivity checker
+- **Issue #276** (closed): T1 item 11 (analog): klt erc supply spec and report for the oscillator bank
+- **PR #294**: erc: per-oscillator klt erc supply-spec evidence for the analog bank
+- **Issue #275** (closed): osc_subth: verify the original LVS report and one-corner ring start on klayout-tools 0.9.2
+- **PR #291**: docs(pex): verify the osc_subth vh-split fix on released klayout-tools 0.9.2
+
 ### 2026-11-21
 
 - **PR #286**: fix(sim): parse the analyze.py CLI with argparse so a report after -o is kept
@@ -247,17 +440,3 @@ role. Newest first.
 - **PR #34**: feat(hygiene): attest T1 item 10 and add README reproduce section
 - **Issue #28** (closed): T1 item 10 (repo hygiene): hygiene inventory and klt signoff --attest 10 envelope
 
-### 2026-10-21
-
-- **PR #13**: Bump Repo Skills 0.24.3 -> 0.24.7
-
-### 2026-10-20
-
-- **PR #7**: ci: add T1 block manifest, klt signoff record and CI check
-- **Issue #4** (closed): Commit a T1 block manifest and a klt signoff CI job (T1 item 10)
-
-### 2026-10-17
-
-- **PR #9**: docs(spec): ratify target spec, corner box and decision record
-- **PR #1**: chore(loom): Install Loom 0.19.1181
-- **Issue #2** (closed): Draft and ratify the target spec

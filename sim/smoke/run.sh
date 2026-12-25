@@ -12,7 +12,7 @@ HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 SIM="$(dirname "$HERE")"
 REPO="$(dirname "$SIM")"
 
-envout="$("$SIM/check_env.sh")"
+envout="$("$SIM/check_env.sh" analog)"
 echo "$envout"
 ROOT="$(printf '%s\n' "$envout" | sed -n 's/^PDK_ROOT=//p')"
 PDK_JSON="$SIM/pdk.json"

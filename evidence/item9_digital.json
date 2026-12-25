@@ -3,21 +3,21 @@
   "kind": "generic",
   "status": "pass",
   "t1_item": 9,
-  "summary": "T1 item 9 (Testbenches shipped): 11/11 attestation checks passed (klt signoff --attest)",
+  "summary": "T1 item 9 (Testbenches shipped): 19/19 attestation checks passed (klt signoff --attest)",
   "source": "attest/item9_digital.json",
   "attestation": {
     "producer": "klt signoff --attest",
     "inventory_schema_version": 1,
     "hash_algorithm": "sha256-raw-bytes",
-    "check_count": 11,
-    "passed_count": 11,
+    "check_count": 19,
+    "passed_count": 19,
     "checks": [
       {
         "check": "present",
         "role": "testbench",
         "path": "sim/check_env.sh",
         "passed": true,
-        "content_hash": "sha256:8bc12e7687c81e15110e88e6f9ceca32d4b7cc5fa7e55c2eeac96a40d8018b5f"
+        "content_hash": "sha256:5b2f2db1d5110143a8789b79ac091e69c134ebe1c39b0e58b7009597595c1f01"
       },
       {
         "check": "present",
@@ -66,7 +66,7 @@
         "role": "testbench",
         "path": "verification/readout/test_readout.py",
         "passed": true,
-        "content_hash": "sha256:fb9afbc6d3c36aa5254b610742011226fd9163ff834cb7187b4109283f1a9ba1"
+        "content_hash": "sha256:359d3bbcba90c1a14b9280ee6aebe4749478cbf45c5f85ef97c83409726eb1b6"
       },
       {
         "check": "command",
@@ -80,6 +80,62 @@
         "exit_status": 0,
         "passed": true,
         "local_only": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/check_env.sh",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/pdk.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/toolchain.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/readout/Makefile",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/readout/cocotb.mk",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/readout/functional-verification.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/readout/request-sdf.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "verification/readout/test_readout.py",
+        "declared": 0,
+        "passed": true
       },
       {
         "check": "pin",
@@ -97,16 +153,19 @@
         "value": {
           "cocotb": "2.1.0",
           "iverilog": "13.0",
-          "klayout-tools": "0.9.1",
+          "klayout-tools": "0.10.9",
           "verilator": "5.050",
           "yosys": "0.67"
         }
       }
-    ]
+    ],
+    "description": "Digital partition testbenches: the readout cocotb bench (rtl/readout/, spec rows 5 and 6) and the two klt functional-verification requests that drive it -- the pre-layout run cited as 5.digital and the SDF-annotated post-route re-run cited as 7.digital. The cold start is the documented entry point `make -C verification/readout` (check_env, Verilator lint -Wall, then the full cocotb suite on Icarus); it reproduces the pre-layout run in full, and it does not stand alone: its first target runs `sim/check_env.sh`, which loads `sim/pdk.json` and `sim/toolchain.json` on every invocation, so those three environment files are inventoried here as inputs of the attested run rather than left unpinned (issue #218). The SDF re-run is NOT re-executed: request-sdf.json names host-absolute PDK timing-model and SDF paths (verification/README.md), so a third party adjusts them for their own install."
   },
   "provenance": {
-    "klt_version": "0.9.1",
-    "klayout_version": null,
+    "klt_version": "0.10.9",
+    "klt_git_commit": "af4268097dde4c1abbd3bc862dd3fa95b6c5e952",
+    "klt_reinstall_spec": "klayout-tools==0.10.9",
+    "klayout_version": "0.30.14",
     "pdk": null,
     "deck": null,
     "input": {
@@ -114,7 +173,7 @@
         "path": "attest/item9_digital.json",
         "scope": "repo"
       },
-      "content_hash": "sha256:26212095d5e2bc1cab6af91382a0ec588ff94d4117e803a7b9a799519aa08164"
+      "content_hash": "sha256:1e156bee1f6e6a284896e59a3aa9b49d3f9e148cc8c9e9b59c3eeb5547c78d8a"
     }
   }
 }
