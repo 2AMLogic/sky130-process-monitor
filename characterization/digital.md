@@ -389,9 +389,13 @@ listed here as components — not as a §9 pass:
   `klt drc --deck sky130` on `layout/readout/out/readout.gds`,
   `klayout-tools==0.9.1`, PDK sky130A — **clean, 0 violations**.
   `drc/README.md` discloses that the curated deck leaves 18 stream layers
-  without rules and skips a rule list, and that the **PDK-native deck run on the
-  same readout stream ends `coverage_unknown` (exit 4), which is not a clean
-  verdict either**. DRC covers drawn geometry only.
+  without rules and skips a rule list. Cross-check, not cited: the PDK's
+  `sky130A_mr.drc` on the same stream
+  (`drc/readout.sky130A_mr.report.json`, `klayout-tools==0.10.9`, open_pdks
+  `c6d73a35…`) is **clean, 0 violations in 256 of 256 expected rule
+  categories**, with front-end, back-end, off-grid and seal groups on and the
+  floating-metal group off; 108 of those categories read a layer this stream
+  does not draw (list in `drc/README.md`). DRC covers drawn geometry only.
 - **LVS (T1 item 4, `4.digital`, graded `met`)** — `lvs/readout.report.json`:
   layout side `readout.gate.spice` from `klt extract --abstract-cells
   'sky130_fd_sc_hd__*' --def-net-names`, reference the **as-built**
