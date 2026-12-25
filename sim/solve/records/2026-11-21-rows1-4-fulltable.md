@@ -30,7 +30,7 @@ records/reports/probe_wire_sf_relaxed.json.gz
 records/reports/grid_osc_subth_ss_1.8V_-40C.json.gz
 records/reports/grid_osc_subth_ss_1.62V_-40C.json.gz
 records/reports/grid_osc_subth_sf_1.8V_-40C.json.gz
-records/reports/grid_osc_subth_sf_1.62V_-40C.json.gz
+records/reports/grid_osc_subth_sf_1.62V_-40C_settled.json.gz
 records/reports/probe_nmos_tt_relaxed.json.gz
 ```
 
@@ -51,21 +51,33 @@ reports take coverage to 225/225.
 | `osc_subth` ss / 1.80 V / -40 C | `grid_osc_subth_ss_1.8V_-40C` (this issue) | 3043.81 Hz | longer window (10 ms, 10 ns max step), fleet job klt-sim-2a87a76bfba6 |
 | `osc_subth` ss / 1.62 V / -40 C | `grid_osc_subth_ss_1.62V_-40C` (this issue) | 1251.87 Hz | longer window (20 ms, 20 ns max step), fleet job klt-sim-20fe1964e087 |
 | `osc_subth` sf / 1.80 V / -40 C | `grid_osc_subth_sf_1.8V_-40C` (this issue) | 586.21 Hz | longer window (40 ms, 40 ns max step), fleet job klt-sim-2b166cd03834 |
-| `osc_subth` sf / 1.62 V / -40 C | `grid_osc_subth_sf_1.62V_-40C` (this issue) | 436.93 Hz | longer window (80 ms, 80 ns max step), fleet job klt-sim-a8f52ea96150 |
+| `osc_subth` sf / 1.62 V / -40 C | `grid_osc_subth_sf_1.62V_-40C_settled` (this issue) | 404.46 Hz | longer window (80 ms, 80 ns max step), crossings saved from 2 ms to exclude the start-up burst (below); **local** single-unit run |
 
-The five new runs are ngspice 47 on open_pdks `f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7` (the runner's own
-install), submitted as single-cell `klt sim` batch jobs (`--wait-for-capacity 600`, no hand-launched ngspice).
+Four of the five new reports used here are ngspice 47 fleet runs; the sf / 1.62 V run is a local one (below). All are on open_pdks `f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7` (the runner's own
+install for the fleet runs, the same version stamp on the worker for the local one), each a single-cell `klt sim`
+request (`--wait-for-capacity 600` for the batch jobs, no hand-launched ngspice).
 Window sizes follow the #44 2 ms edge-spacing runs (`sim/subthreshold/README.md`) with >= 2x margin over the
 nine edges the estimator needs; the max step is sized per window so each job stays ~1M internal steps, inside
-the fleet whole-job ceiling. Edge counts: 202 / 30 / 25 / 23 / 38 rising edges — all well above the five-cycle
+the fleet whole-job ceiling. Edge counts: 202 / 30 / 25 / 23 / 32 rising edges — all well above the five-cycle
 minimum. The ss/1.62 V and sf/1.80 V frequencies agree with the #44 spacings (~1.25 kHz, one edge at 1.94 ms);
 nothing is interpolated or taken from edge spacing.
+
+### Start-up burst at `osc_subth` sf / 1.62 V / -40 C
+
+The first run of this cell (`grid_osc_subth_sf_1.62V_-40C`, fleet job klt-sim-a8f52ea96150, kept as evidence,
+**not** an input here) has six rising edges 177 ns apart near 1.307 ms, a 1.18 ms gap, then a steady 2.47 ms
+period. The estimator's fixed three-edge start-up skip leaves three burst edges in the mean, giving 436.93 Hz,
+about 8 % high. The input used here is a re-run of the same deck, models, PDK version and step with
+`tran 80n 80m 2m` (`grid_osc_subth_sf_1.62V_-40C_settled.json`): 32 edges, all intervals after the skip
+between 2.471 and 2.475 ms, f = 404.46 Hz. It ran with `--backend local` (ngspice 47 on the worker, 268 s)
+because the batch job klt-sim-4613e05b90c6 was refused for lack of fleet vCPU capacity. `SKIP_EDGES` is
+unchanged, so no other record is re-derived.
 
 ## Verdicts (target / fallback)
 
 | Row | Target | Fallback | Binding / why |
 |---|---|---|---|
-| 1 oscillates at all 45 cells | **PASS** (225/225) | **PASS** (135/135) | was FAIL/FAIL with 7 missing cells; the full bank oscillates everywhere. Lowest f is the new `osc_subth` sf / 1.62 V / -40 C cell, 436.93 Hz |
+| 1 oscillates at all 45 cells | **PASS** (225/225) | **PASS** (135/135) | was FAIL/FAIL with 7 missing cells; the full bank oscillates everywhere. Lowest f is the new `osc_subth` sf / 1.62 V / -40 C cell, 404.46 Hz |
 | 2 five-corner ID at known V,T (ratio space) | **FAIL** (8 of 9 (V,T) cells identified) | **PASS** (slow/fast, 9 of 9) | 1.98 V / 27 C: 1 fs->tt error in 2000 draws — unchanged from the reduced-table grade. **Every (V,T) cell now grades on the full 5-oscillator bank** (the three -40 C cells used 3-4 oscillators before) |
 | 3 V solve, T known, corner unknown | **FAIL** | **PASS** | worst p99 \|dV\| = 34 mV at 125 C, ff, 1.80 V (the held-out interior cell; systematic 28 mV). Was FAIL/FAIL with 62 mV at -40 C, tt, 1.62 V on the reduced -40 C bank. 45/45 cells graded, five oscillators everywhere |
 | 4 T solve, one-point cal at 27 C/1.80 V, V known | **FAIL** | **FAIL** | worst p99 \|dT\| = 36.0 C at sf, 1.62 V, 125 C (systematic -31.5 C). **Worse than the recorded 19.0 C** because 45/45 cells are now graded with all five oscillators (was 29/45, `osc_nmos` excluded): the previously ungradable cells fail harder than the old binding cell (ff, 1.62 V, 27 C). tt-model, corner-agnostic; the tt die is in-sample |

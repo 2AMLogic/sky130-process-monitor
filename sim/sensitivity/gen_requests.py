@@ -202,12 +202,27 @@ def cold2_subth_requests():
     return out
 
 
+# The sf / 1.62 V / -40 C run above starts with a six-edge burst (177 ns spacing, then a 1.18 ms gap)
+# before the ring settles; analyze.py's fixed SKIP_EDGES=3 leaves three burst edges in the mean and
+# reads ~8 % high. This re-run of the same cell (same window end and max step) starts saving at 2 ms,
+# so only settled edges reach the estimator. New name; the burst run is kept as evidence.
+COLD2_SETTLED_TRAN = "80n 80m 2m"  # "tstep tstop tstart"
+
+
+def cold2_settled_requests():
+    """name -> request for the settled-window re-run of the osc_subth sf / 1.62 V / -40 C cell."""
+    r = cold2_subth_requests()["grid_osc_subth_sf_1.62V_-40C.json"]
+    r["analysis"]["args"] = COLD2_SETTLED_TRAN
+    return {"grid_osc_subth_sf_1.62V_-40C_settled.json": r}
+
+
 def all_requests():
-    """name -> request for the full generated set (26 files; the hand-written probe_*.json are not ours)."""
+    """name -> request for the full generated set (27 files; the hand-written probe_*.json are not ours)."""
     out = {}
     out.update(hd_5p_requests())
     out.update(cold_sf_requests())
     out.update(cold2_subth_requests())
+    out.update(cold2_settled_requests())
     for osc, (tran, cap) in OSCS.items():
         out["grid_%s.json" % osc] = grid(osc, tran, cap)
         out["mc_%s.json" % osc] = mc(osc, tran, cap)

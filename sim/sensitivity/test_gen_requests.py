@@ -56,9 +56,9 @@ class SensitivityRequestsDrift(unittest.TestCase):
                          "regenerate with: python3 -I sim/sensitivity/gen_requests.py")
 
     def test_covers_full_generated_set(self):
-        # 26 generated files: the 22 through issue #48 plus the four single-cell osc_subth
-        # cold completions of issue #277 (COLD2_SUBTH in gen_requests.py).
-        self.assertEqual(len(self.fresh), 26)
+        # 27 generated files: the 22 through issue #48 plus the four single-cell osc_subth
+        # cold completions of issue #277 (COLD2_SUBTH in gen_requests.py) and the settled-window re-run of one of them.
+        self.assertEqual(len(self.fresh), 27)
 
     def test_nonempty(self):
         self.assertGreater(len(self.fresh), 0)

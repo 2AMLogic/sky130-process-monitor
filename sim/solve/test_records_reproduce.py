@@ -93,15 +93,17 @@ GRID_8 = ["%s/grid_osc_%s.json.gz" % (R, o) for o in
           ("hd", "hd_5p", "nmos", "pmos", "subth", "subth_sf_cold", "wire", "wire_sf_cold")]
 
 # The nine reports of records/2026-11-14-osc-subth-gate-sizing.md section 1 (in that record's order:
-# hd_5p BEFORE hd so the default-step osc_hd value wins; probe_wire_sf_relaxed last), plus the five
-# single-cell cold reports of issue #277 (four long-window osc_subth grids, then the relaxed-options
-# osc_nmos probe). 225 of 225 coordinates resolve on this list; it grades the full-table record.
-# NOTE the order is neither GRID_5's nor GRID_8's -- it is the 2026-11-14 record's own, extended.
-_COLD2 = ("subth_ss_1.8V_-40C", "subth_ss_1.62V_-40C", "subth_sf_1.8V_-40C", "subth_sf_1.62V_-40C")
+# hd_5p BEFORE hd so the default-step osc_hd value wins; probe_wire_sf_relaxed after both wire grids),
+# then the five single-cell cold reports of issue #277 (four long-window osc_subth grids -- sf/1.62 V
+# from the settled-window re-run, not the burst-contaminated first run -- and the relaxed-options
+# osc_nmos probe). 225 of 225 coordinates resolve on this list, in the order of the full-table
+# record's Inputs block. NOTE the order is neither GRID_5's nor GRID_8's.
+_COLD2 = ("subth_ss_1.8V_-40C", "subth_ss_1.62V_-40C", "subth_sf_1.8V_-40C", "subth_sf_1.62V_-40C_settled")
 GRID_14 = (["%s/grid_osc_%s.json.gz" % (R, o) for o in
             ("hd_5p", "hd", "nmos", "pmos", "subth", "subth_sf_cold", "wire", "wire_sf_cold")]
+           + ["%s/probe_wire_sf_relaxed.json.gz" % R]
            + ["%s/grid_osc_%s.json.gz" % (R, c) for c in _COLD2]
-           + ["%s/probe_wire_sf_relaxed.json.gz" % R, "%s/probe_nmos_tt_relaxed.json.gz" % R])
+           + ["%s/probe_nmos_tt_relaxed.json.gz" % R])
 
 # `sim/solve/mc/reports/*.json.gz` from f1026ec onwards: osc_hd / osc_pmos / osc_subth in one report
 # each, osc_nmos / osc_wire one report per binding cell (the per-cell resubmission of that record).

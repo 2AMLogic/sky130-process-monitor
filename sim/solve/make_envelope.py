@@ -38,9 +38,9 @@ def build():
     lo = a["row1"]["lowest_f_cell"]
     ms = [
         meas("row1_non_oscillating_cells", "cells", len(r1["missing_cells"]), 0,
-             "%d of %d cells resolve; lowest f %g Hz at %s %g V/%d C"
+             "%d of %d cells resolve; lowest f %g Hz at %s %s %g V/%d C"
              % (r1["cells_checked"] - len(r1["missing_cells"]), r1["cells_checked"], lo["f_hz"],
-                lo["cell"][0], lo["cell"][2], lo["cell"][3]),
+                lo["cell"][0], lo["cell"][1], lo["cell"][2], lo["cell"][3]),
              "spec row 1 target: oscillates at all 45 cells; two of the fills rest on relaxed-solver values (see record)"),
         meas("row2_unidentified_vt_cells", "cells", r2["total_cells"] - r2["identified_cells"], 0, "1.98 V / 27 C",
              "spec row 2 target: five-corner identification; fallback (slow/fast) passes"),

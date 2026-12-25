@@ -1,7 +1,7 @@
 {
  "inputs": {
   "sim/power/records/2026-11-21-power-grade.json": "sha256:23fdf4ec59fce908dfe3c1a5862a336206cfd86f954d87a860c204d4b5c7979c",
-  "sim/solve/records/2026-11-21-rows1-4-fulltable.json": "sha256:d98e2c415715856c340ce3333b0593468f89dd71925b8b7adbf3fa766a350e43"
+  "sim/solve/records/2026-11-21-rows1-4-fulltable.json": "sha256:74aea29dd427533da45c73894b96d1bc0a38e12ed19651fd9d3b71fc80b74161"
  },
  "kind": "model-run",
  "measurements": [
@@ -14,7 +14,7 @@
    "status": "pass",
    "unit": "cells",
    "worst_case": {
-    "corner_id": "225 of 225 cells resolve; lowest f 436.934 Hz at osc_subth 1.62 V/-40 C",
+    "corner_id": "225 of 225 cells resolve; lowest f 404.461 Hz at osc_subth sf 1.62 V/-40 C",
     "margin": 0,
     "value": 0
    }

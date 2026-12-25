@@ -1471,6 +1471,20 @@
    }
   },
   {
+   "path": "sim/sensitivity/requests/grid_osc_subth_sf_1.62V_-40C_settled.json",
+   "cold_start": {
+    "argv": [
+     "klt",
+     "sim",
+     "grid_osc_subth_sf_1.62V_-40C_settled.json",
+     "--dry-run"
+    ],
+    "cwd": "sim/sensitivity/requests",
+    "local_only": true,
+    "timeout_s": 600
+   }
+  },
+  {
    "path": "sim/sensitivity/requests/grid_osc_subth_sf_1.8V_-40C.json",
    "cold_start": {
     "argv": [

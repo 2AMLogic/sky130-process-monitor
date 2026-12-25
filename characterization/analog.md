@@ -76,10 +76,10 @@ cold-cell fills ngspice-47 on open_pdks `f6eeac7`.
 
 - **All 225 oscillator cells resolve a frequency** on the full table. The seven
   formerly missing cells (all at −40 °C) were filled by five new single-cell
-  fleet runs plus the two 2026-11-06 cold fills
+  runs (four on the fleet, one local) plus the two 2026-11-06 cold fills
   (`sim/solve/records/2026-11-21-rows1-4-fulltable.md` tabulates which report
   filled which cell). Lowest frequency on the table: `osc_subth` sf /
-  1.62 V / −40 °C, 436.93 Hz.
+  1.62 V / −40 °C, 404.46 Hz.
 - **Two of the fills rest on relaxed-solver values** (`osc_wire` sf /
   1.98 V / −40 °C and `osc_nmos` tt / 1.80 V / −40 °C, options
   `reltol=0.01 gmin=1e-10 method=gear`): the bias at those cells themselves is
@@ -271,6 +271,7 @@ counts are quoted as committed, and nothing was re-solved:
 | Committed record | Numerical coverage | Stored `cells_graded` | Skipped-corner markers counted in it |
 |---|---:|---:|---|
 | `sim/solve/records/2026-11-05-rows1-4.json` (2026-11-05 solve) | **27 of 45** | 29 | `sf`, `ss` |
+| `sim/solve/records/2026-11-21-rows1-4-fulltable.json` (full-table re-grade, #277) | **45 of 45** | 45 | — |
 | `sim/pex/records/2026-11-22-grade-extracted-frequencies-rows234-schematic.json` (2026-11-22 schematic replay) | **18 of 45** | 21 | `fs`, `sf`, `ss` |
 | `sim/pex/records/2026-11-22-grade-extracted-frequencies-rows234-extracted.json` (2026-11-22 extracted replay) | **27 of 45** | 29 | `sf`, `ss` |
 | `sim/pex/records/2026-12-23-grade-extracted-frequencies-rows234-schematic.json` (2026-12-23 schematic replay) | **27 of 45** | 29 | `sf`, `ss` |
@@ -279,7 +280,7 @@ counts are quoted as committed, and nothing was re-solved:
 The four replays are the 2026-11-22 and 2026-12-23 frequency passes of §9
 (issue #282): the same `sim/solve/solve.py grade` run on each leg's measured
 frequencies, schematic and extracted netlist (**SIMULATED**; provenance in §9 and
-`sim/pex/README.md`). `sf` and `ss` are skipped in all five records because
+`sim/pex/README.md`). `sf` and `ss` are skipped in the 2026-11-05 record and the four replays because
 their `osc_subth` −40 °C cells do not resolve; the 2026-11-22 schematic replay also skips
 `fs`, where `osc_subth` fs / 1.62 V / 125 °C is unresolved with a solver error
 (`sim/pex/records/2026-11-22-grade-extracted-frequencies.json`). The smaller
