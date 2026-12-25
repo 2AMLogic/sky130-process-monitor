@@ -8,7 +8,7 @@ The body below is a snapshot of GitHub label state as of the last merged docs-ma
 <!-- Maintained automatically by the Guide triage agent. Manual edits are fine but may be overwritten. -->
 
 <!-- guide:plan-body:start -->
-_Generated: 2026-12-24T08:35:54Z (snapshot; compare against live labels)_
+_Generated: 2026-12-25T05:00:30Z (snapshot; compare against live labels)_
 ## Operator Attention: Merge-Risk-Hold Pileup
 
 Judge-approved PRs under a hold (`loom:blocked` or `loom:operator`) — a human merge decision, or the prerequisite shown, is missing.
@@ -34,7 +34,10 @@ _None._
 
 Human-approved issues (`loom:issue`) ready for implementation — excluding held (`loom:blocked`/`loom:operator`/`loom:frozen`), `loom:building`, and issues with an open linked PR (native admission `OPEN_PR`; listed under Issues with Open PRs).
 
-_None._
+- **#448**: Remove the dead nested-audit klt PATH shim from attest/regen-item10.sh: at the 0.10.0 pin the audit never resolves through it
+- **#460**: Find out whether the osc_subth mismatch spread of 0.27 is real or a model artefact
+- **#461**: Get a DRC verdict with known coverage from the PDK's own deck on the readout layout
+- **#462**: Simulate a small off-grid voltage and temperature set to measure interpolation error in rows 3 and 4
 
 ## Issues with Open PRs (Not Dispatchable)
 
@@ -70,10 +73,13 @@ Issues carrying `loom:curated`.
 - **#278**: osc_subth design iteration: at the slow corners and -40 C it runs at about 1-3 kHz or does not resolve, below one count in the default gate *(curated)*
 - **#282**: Re-grade spec rows 2–4 on extracted frequencies for all five oscillators using klt pex --measure-command *(curated)* *(held)*
 - **#316**: Committed SDF functional-verification report names a producer-absolute path again at the klayout-tools 0.9.1 pin (upstream klayout-tools#5784 regression) *(curated)*
+- **#460**: Find out whether the osc_subth mismatch spread of 0.27 is real or a model artefact *(curated)*
+- **#461**: Get a DRC verdict with known coverage from the PDK's own deck on the readout layout *(curated)*
+- **#462**: Simulate a small off-grid voltage and temperature set to measure interpolation error in rows 3 and 4 *(curated)*
 
 ## Proposed (Architect / Hermit)
 
-- **#448**: Remove the dead nested-audit klt PATH shim from attest/regen-item10.sh: at the 0.10.0 pin the audit never resolves through it *(hermit)* *(held)*
+- **#463**: Retire live regeneration of the superseded osc_subth reduced LVS reference (the item-1 comparison is now the cited evidence) *(hermit)* *(held)*
 
 ## Epics
 
@@ -86,12 +92,12 @@ _None._
 | Operator merge-risk holds | 0 |
 | Very important | 0 |
 | Important | 4 |
-| Ready (`loom:issue`, net of holds/building/open-linked-PRs) | 0 |
+| Ready (`loom:issue`, net of holds/building/open-linked-PRs) | 4 |
 | In Progress (`loom:building`) | 2 |
 | Held, no other bucket | 2 |
 | PRs awaiting review | 0 |
 | Approved PRs awaiting merge | 0 |
-| Curated | 5 |
+| Curated | 8 |
 | Architect / Hermit proposals | 1 |
 | Active epics | 0 |
 <!-- guide:plan-body:end -->
