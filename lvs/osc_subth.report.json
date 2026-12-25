@@ -22,7 +22,7 @@
   "options": {
     "combine_devices": false,
     "combine_devices_per_circuit": null,
-    "combine_devices_max_attempts": 5,
+    "combine_devices_max_attempts": 25,
     "flatten_layout": false,
     "flatten_reference": false,
     "netgen_setup": null,
@@ -32,6 +32,7 @@
     "anchor_top_level_pins": null,
     "strict_top_level_pin_count": false,
     "compare_mos_flavour": false,
+    "ignore_mos_bulk": false,
     "supply_nets": [
       "GND",
       "VCC",
@@ -40,7 +41,8 @@
       "VPWR",
       "VSS"
     ],
-    "finfet_bulk": null
+    "finfet_bulk": null,
+    "normalize_stacks": false
   },
   "hints_applied": null,
   "constant_nets_applied": null,
@@ -54,6 +56,8 @@
     "expected_nets": null,
     "unchecked_expected_pins": [],
     "excluded_pins": [],
+    "well_pin_method": null,
+    "substrate_pin_method": null,
     "findings": [],
     "finding_count": 0
   },
@@ -62,10 +66,71 @@
     "reason": null,
     "device_classes": [],
     "device_count": 0,
+    "inspected_count": 46,
     "findings": [],
     "finding_count": 0
   },
+  "top_level_pin_anchoring": {
+    "enabled": false,
+    "anchored_pin_count": 0
+  },
   "device_parameter_coverage": [
+    {
+      "class": "NFET",
+      "device_kind": "mos",
+      "layout_devices": 16,
+      "reference_devices": 16,
+      "compared": [
+        "L",
+        "W"
+      ],
+      "not_compared": [
+        {
+          "parameter": "AS",
+          "reason": "secondary"
+        },
+        {
+          "parameter": "AD",
+          "reason": "secondary"
+        },
+        {
+          "parameter": "PS",
+          "reason": "secondary"
+        },
+        {
+          "parameter": "PD",
+          "reason": "secondary"
+        }
+      ]
+    },
+    {
+      "class": "PFET",
+      "device_kind": "mos",
+      "layout_devices": 30,
+      "reference_devices": 30,
+      "compared": [
+        "L",
+        "W"
+      ],
+      "not_compared": [
+        {
+          "parameter": "AS",
+          "reason": "secondary"
+        },
+        {
+          "parameter": "AD",
+          "reason": "secondary"
+        },
+        {
+          "parameter": "PS",
+          "reason": "secondary"
+        },
+        {
+          "parameter": "PD",
+          "reason": "secondary"
+        }
+      ]
+    },
     {
       "class": "res_high_po",
       "device_kind": "resistor",
@@ -96,6 +161,7 @@
       ]
     }
   ],
+  "mismatches_omitted": false,
   "mismatch_count": 2,
   "error_count": 0,
   "category_counts": {
@@ -120,6 +186,19 @@
       "matched": 5
     }
   },
+  "pin_set_difference": {
+    "deck_synthesized_layout_pins": [],
+    "layout_only_pins": [
+      "VBP"
+    ],
+    "layout_only_pins_count": 1,
+    "layout_only_pins_truncated": false,
+    "reference_only_pins": [],
+    "reference_only_pins_count": 0,
+    "reference_only_pins_truncated": false
+  },
+  "ignored_layers": [],
+  "warnings": [],
   "device_classes": [
     "nfet",
     "pfet",
@@ -138,28 +217,42 @@
   ],
   "environment": {
     "engine": "klayout",
-    "engine_version": "0.30.13",
+    "engine_version": "0.30.14",
     "netgen_binary": null,
-    "layout_sha256": "53ac658119facd1444b8f3b8763e71c2d29d43b5457530ac5f7abbec797970eb",
+    "layout_sha256": "6c34b327e09906cdc66410b7c3e66e582cf700769e150b89f975b9ec245ea7a3",
+    "layout_netlist_closure": [
+      {
+        "path": "lvs/osc_subth.layout.spice",
+        "scope": "repo",
+        "sha256": "6c34b327e09906cdc66410b7c3e66e582cf700769e150b89f975b9ec245ea7a3"
+      }
+    ],
     "reference_sha256": "ef64cf9b5960655e11f3e0c77c5e844b8d4496c5bcdeceb13e71b8e3154a2f40",
+    "reference_netlist_closure": [
+      {
+        "path": "lvs/osc_subth.ref.spice",
+        "scope": "repo",
+        "sha256": "ef64cf9b5960655e11f3e0c77c5e844b8d4496c5bcdeceb13e71b8e3154a2f40"
+      }
+    ],
     "extracted_netlist": null
   },
   "provenance": {
-    "klt_version": "0.9.1",
-    "klt_git_commit": "4d0d29be4fd991f499d59e783a908082d5e24c56",
-    "klt_reinstall_spec": "klayout-tools==0.9.1",
-    "klayout_version": "0.30.13",
+    "klt_version": "0.10.9",
+    "klt_git_commit": "af4268097dde4c1abbd3bc862dd3fa95b6c5e952",
+    "klt_reinstall_spec": "klayout-tools==0.10.9",
+    "klayout_version": "0.30.14",
     "pdk": null,
     "deck": {
       "name": "sky130",
-      "content_hash": "sha256:029ef177c1f4e872c13cc81093f94a02a9bbfe1f51939a88194a83532d60bf7c",
+      "content_hash": "sha256:293a797ec83ffe99843aefb706a2af006bb4a99ebb918687cc7f4ada0c7fa257",
       "released": true
     },
     "input": {
-      "content_hash": "sha256:53ac658119facd1444b8f3b8763e71c2d29d43b5457530ac5f7abbec797970eb",
+      "content_hash": "sha256:6c34b327e09906cdc66410b7c3e66e582cf700769e150b89f975b9ec245ea7a3",
       "role": "netlist"
     },
-    "klayout_version_mismatch": true
+    "klayout_version_mismatch": false
   },
   "mismatches": [
     {
@@ -220,172 +313,444 @@
   "net_correspondence": [
     {
       "layout": "EN",
+      "layout_id": 0,
+      "layout_structural_id": "$15.g,$17.g",
+      "layout_circuit": "OSC_SUBTH",
+      "layout_anchor": null,
       "reference": "EN",
+      "reference_id": 0,
+      "reference_structural_id": "N16.g,P6.g",
+      "reference_circuit": "OSC_SUBTH",
+      "reference_anchor": null,
       "pin": true
     },
     {
       "layout": "\\$17",
+      "layout_id": 19,
+      "layout_structural_id": "$15.d,$16.s",
+      "layout_circuit": "OSC_SUBTH",
+      "layout_anchor": null,
       "reference": "MID",
+      "reference_id": 5,
+      "reference_structural_id": "N11.s,N16.d",
+      "reference_circuit": "OSC_SUBTH",
+      "reference_anchor": null,
+      "pin": false
+    },
+    {
+      "layout": "\\$2",
+      "layout_id": 6,
+      "layout_structural_id": "$1.g,$16.d,$17.d,$18.s,$19.g",
+      "layout_circuit": "OSC_SUBTH",
+      "layout_anchor": null,
+      "reference": "N0",
+      "reference_id": 4,
+      "reference_structural_id": "N11.d,N26.g,P1.d,P21.g,P6.d",
+      "reference_circuit": "OSC_SUBTH",
+      "reference_anchor": null,
       "pin": false
     },
     {
       "layout": "\\$3",
-      "reference": "N0",
-      "pin": false
-    },
-    {
-      "layout": "\\$4",
+      "layout_id": 5,
+      "layout_structural_id": "$1.d,$19.d,$2.g,$20.g",
+      "layout_circuit": "OSC_SUBTH",
+      "layout_anchor": null,
       "reference": "N1",
-      "pin": false
-    },
-    {
-      "layout": "\\$13",
-      "reference": "N10",
-      "pin": false
-    },
-    {
-      "layout": "\\$14",
-      "reference": "N11",
-      "pin": false
-    },
-    {
-      "layout": "\\$15",
-      "reference": "N12",
-      "pin": false
-    },
-    {
-      "layout": "\\$16",
-      "reference": "N13",
-      "pin": false
-    },
-    {
-      "layout": "\\$5",
-      "reference": "N2",
-      "pin": false
-    },
-    {
-      "layout": "\\$6",
-      "reference": "N3",
-      "pin": false
-    },
-    {
-      "layout": "\\$7",
-      "reference": "N4",
-      "pin": false
-    },
-    {
-      "layout": "\\$8",
-      "reference": "N5",
-      "pin": false
-    },
-    {
-      "layout": "\\$9",
-      "reference": "N6",
-      "pin": false
-    },
-    {
-      "layout": "\\$10",
-      "reference": "N7",
-      "pin": false
-    },
-    {
-      "layout": "\\$11",
-      "reference": "N8",
+      "reference_id": 6,
+      "reference_structural_id": "N26.d,N41.g,P21.d,P36.g",
+      "reference_circuit": "OSC_SUBTH",
+      "reference_anchor": null,
       "pin": false
     },
     {
       "layout": "\\$12",
+      "layout_id": 15,
+      "layout_structural_id": "$10.d,$11.g,$28.d,$29.g",
+      "layout_circuit": "OSC_SUBTH",
+      "layout_anchor": null,
+      "reference": "N10",
+      "reference_id": 25,
+      "reference_structural_id": "N161.d,N176.g,P156.d,P171.g",
+      "reference_circuit": "OSC_SUBTH",
+      "reference_anchor": null,
+      "pin": false
+    },
+    {
+      "layout": "\\$13",
+      "layout_id": 16,
+      "layout_structural_id": "$11.d,$12.g,$29.d,$30.g",
+      "layout_circuit": "OSC_SUBTH",
+      "layout_anchor": null,
+      "reference": "N11",
+      "reference_id": 27,
+      "reference_structural_id": "N176.d,N191.g,P171.d,P186.g",
+      "reference_circuit": "OSC_SUBTH",
+      "reference_anchor": null,
+      "pin": false
+    },
+    {
+      "layout": "\\$14",
+      "layout_id": 17,
+      "layout_structural_id": "$12.d,$13.g,$30.d,$31.g",
+      "layout_circuit": "OSC_SUBTH",
+      "layout_anchor": null,
+      "reference": "N12",
+      "reference_id": 29,
+      "reference_structural_id": "N191.d,N206.g,P186.d,P201.g",
+      "reference_circuit": "OSC_SUBTH",
+      "reference_anchor": null,
+      "pin": false
+    },
+    {
+      "layout": "\\$15",
+      "layout_id": 18,
+      "layout_structural_id": "$13.d,$14.g,$31.d,$32.g",
+      "layout_circuit": "OSC_SUBTH",
+      "layout_anchor": null,
+      "reference": "N13",
+      "reference_id": 31,
+      "reference_structural_id": "N206.d,N221.g,P201.d,P216.g",
+      "reference_circuit": "OSC_SUBTH",
+      "reference_anchor": null,
+      "pin": false
+    },
+    {
+      "layout": "\\$4",
+      "layout_id": 7,
+      "layout_structural_id": "$2.d,$20.d,$21.g,$3.g",
+      "layout_circuit": "OSC_SUBTH",
+      "layout_anchor": null,
+      "reference": "N2",
+      "reference_id": 9,
+      "reference_structural_id": "N41.d,N56.g,P36.d,P51.g",
+      "reference_circuit": "OSC_SUBTH",
+      "reference_anchor": null,
+      "pin": false
+    },
+    {
+      "layout": "\\$5",
+      "layout_id": 8,
+      "layout_structural_id": "$21.d,$22.g,$3.d,$4.g",
+      "layout_circuit": "OSC_SUBTH",
+      "layout_anchor": null,
+      "reference": "N3",
+      "reference_id": 11,
+      "reference_structural_id": "N56.d,N71.g,P51.d,P66.g",
+      "reference_circuit": "OSC_SUBTH",
+      "reference_anchor": null,
+      "pin": false
+    },
+    {
+      "layout": "\\$6",
+      "layout_id": 9,
+      "layout_structural_id": "$22.d,$23.g,$4.d,$5.g",
+      "layout_circuit": "OSC_SUBTH",
+      "layout_anchor": null,
+      "reference": "N4",
+      "reference_id": 13,
+      "reference_structural_id": "N71.d,N86.g,P66.d,P81.g",
+      "reference_circuit": "OSC_SUBTH",
+      "reference_anchor": null,
+      "pin": false
+    },
+    {
+      "layout": "\\$7",
+      "layout_id": 10,
+      "layout_structural_id": "$23.d,$24.g,$5.d,$6.g",
+      "layout_circuit": "OSC_SUBTH",
+      "layout_anchor": null,
+      "reference": "N5",
+      "reference_id": 15,
+      "reference_structural_id": "N101.g,N86.d,P81.d,P96.g",
+      "reference_circuit": "OSC_SUBTH",
+      "reference_anchor": null,
+      "pin": false
+    },
+    {
+      "layout": "\\$8",
+      "layout_id": 11,
+      "layout_structural_id": "$24.d,$25.g,$6.d,$7.g",
+      "layout_circuit": "OSC_SUBTH",
+      "layout_anchor": null,
+      "reference": "N6",
+      "reference_id": 17,
+      "reference_structural_id": "N101.d,N116.g,P111.g,P96.d",
+      "reference_circuit": "OSC_SUBTH",
+      "reference_anchor": null,
+      "pin": false
+    },
+    {
+      "layout": "\\$9",
+      "layout_id": 12,
+      "layout_structural_id": "$25.d,$26.g,$7.d,$8.g",
+      "layout_circuit": "OSC_SUBTH",
+      "layout_anchor": null,
+      "reference": "N7",
+      "reference_id": 19,
+      "reference_structural_id": "N116.d,N131.g,P111.d,P126.g",
+      "reference_circuit": "OSC_SUBTH",
+      "reference_anchor": null,
+      "pin": false
+    },
+    {
+      "layout": "\\$10",
+      "layout_id": 13,
+      "layout_structural_id": "$26.d,$27.g,$8.d,$9.g",
+      "layout_circuit": "OSC_SUBTH",
+      "layout_anchor": null,
+      "reference": "N8",
+      "reference_id": 21,
+      "reference_structural_id": "N131.d,N146.g,P126.d,P141.g",
+      "reference_circuit": "OSC_SUBTH",
+      "reference_anchor": null,
+      "pin": false
+    },
+    {
+      "layout": "\\$11",
+      "layout_id": 14,
+      "layout_structural_id": "$10.g,$27.d,$28.g,$9.d",
+      "layout_circuit": "OSC_SUBTH",
+      "layout_anchor": null,
       "reference": "N9",
+      "reference_id": 23,
+      "reference_structural_id": "N146.d,N161.g,P141.d,P156.g",
+      "reference_circuit": "OSC_SUBTH",
+      "reference_anchor": null,
       "pin": false
     },
     {
       "layout": "OUT",
+      "layout_id": 1,
+      "layout_structural_id": "$14.d,$16.g,$18.g,$32.d",
+      "layout_circuit": "OSC_SUBTH",
+      "layout_anchor": null,
       "reference": "OUT",
+      "reference_id": 1,
+      "reference_structural_id": "N11.g,N221.d,P1.g,P216.d",
+      "reference_circuit": "OSC_SUBTH",
+      "reference_anchor": null,
       "pin": true
     },
     {
       "layout": "VBP",
+      "layout_id": 2,
+      "layout_structural_id": "$33.g,$34.g,$35.g,$36.g,$37.g,$38.g,$39.g,$40.g,$41.g,$42.g,$43.g,$44.g,$45.g,$46.g,$47.b,$48.a",
+      "layout_circuit": "OSC_SUBTH",
+      "layout_anchor": null,
       "reference": "VBP",
+      "reference_id": 8,
+      "reference_structural_id": "B0.b,B1.a,P106.g,P121.g,P136.g,P151.g,P166.g,P181.g,P196.g,P211.g,P226.g,P31.g,P46.g,P61.g,P76.g,P91.g",
+      "reference_circuit": "OSC_SUBTH",
+      "reference_anchor": null,
       "pin": true
     },
     {
       "layout": "VDD",
+      "layout_id": 3,
+      "layout_structural_id": "$17.b,$17.s,$18.b,$18.d,$19.b,$20.b,$21.b,$22.b,$23.b,$24.b,$25.b,$26.b,$27.b,$28.b,$29.b,$30.b,$31.b,$32.b,$33.b,$33.d,$34.b,$34.d,$35.b,$35.d,$36.b,$36.d,$37.b,$37.d,$38.b,$38.d,$39.b,$39.d,$40.b,$40.d,$41.b,$41.d,$42.b,$42.d,$43.b,$43.d,$44.b,$44.d,$45.b,$45.d,$46.b,$46.d,$48.b",
+      "layout_circuit": "OSC_SUBTH",
+      "layout_anchor": null,
       "reference": "VDD",
+      "reference_id": 2,
+      "reference_structural_id": "B0.a,P1.b,P1.s,P106.b,P106.s,P111.b,P121.b,P121.s,P126.b,P136.b,P136.s,P141.b,P151.b,P151.s,P156.b,P166.b,P166.s,P171.b,P181.b,P181.s,P186.b,P196.b,P196.s,P201.b,P21.b,P211.b,P211.s,P216.b,P226.b,P226.s,P31.b,P31.s,P36.b,P46.b,P46.s,P51.b,P6.b,P6.s,P61.b,P61.s,P66.b,P76.b,P76.s,P81.b,P91.b,P91.s,P96.b",
+      "reference_circuit": "OSC_SUBTH",
+      "reference_anchor": null,
       "pin": true
     },
     {
-      "layout": "\\$21",
+      "layout": "\\$20",
+      "layout_id": 20,
+      "layout_structural_id": "$19.s,$33.s",
+      "layout_circuit": "OSC_SUBTH",
+      "layout_anchor": null,
       "reference": "VH1",
-      "pin": false
-    },
-    {
-      "layout": "\\$30",
-      "reference": "VH10",
-      "pin": false
-    },
-    {
-      "layout": "\\$31",
-      "reference": "VH11",
-      "pin": false
-    },
-    {
-      "layout": "\\$32",
-      "reference": "VH12",
-      "pin": false
-    },
-    {
-      "layout": "\\$33",
-      "reference": "VH13",
-      "pin": false
-    },
-    {
-      "layout": "\\$34",
-      "reference": "VH14",
-      "pin": false
-    },
-    {
-      "layout": "\\$22",
-      "reference": "VH2",
-      "pin": false
-    },
-    {
-      "layout": "\\$23",
-      "reference": "VH3",
-      "pin": false
-    },
-    {
-      "layout": "\\$24",
-      "reference": "VH4",
-      "pin": false
-    },
-    {
-      "layout": "\\$25",
-      "reference": "VH5",
-      "pin": false
-    },
-    {
-      "layout": "\\$26",
-      "reference": "VH6",
-      "pin": false
-    },
-    {
-      "layout": "\\$27",
-      "reference": "VH7",
-      "pin": false
-    },
-    {
-      "layout": "\\$28",
-      "reference": "VH8",
+      "reference_id": 7,
+      "reference_structural_id": "P21.s,P31.d",
+      "reference_circuit": "OSC_SUBTH",
+      "reference_anchor": null,
       "pin": false
     },
     {
       "layout": "\\$29",
+      "layout_id": 29,
+      "layout_structural_id": "$28.s,$42.s",
+      "layout_circuit": "OSC_SUBTH",
+      "layout_anchor": null,
+      "reference": "VH10",
+      "reference_id": 26,
+      "reference_structural_id": "P156.s,P166.d",
+      "reference_circuit": "OSC_SUBTH",
+      "reference_anchor": null,
+      "pin": false
+    },
+    {
+      "layout": "\\$30",
+      "layout_id": 30,
+      "layout_structural_id": "$29.s,$43.s",
+      "layout_circuit": "OSC_SUBTH",
+      "layout_anchor": null,
+      "reference": "VH11",
+      "reference_id": 28,
+      "reference_structural_id": "P171.s,P181.d",
+      "reference_circuit": "OSC_SUBTH",
+      "reference_anchor": null,
+      "pin": false
+    },
+    {
+      "layout": "\\$31",
+      "layout_id": 31,
+      "layout_structural_id": "$30.s,$44.s",
+      "layout_circuit": "OSC_SUBTH",
+      "layout_anchor": null,
+      "reference": "VH12",
+      "reference_id": 30,
+      "reference_structural_id": "P186.s,P196.d",
+      "reference_circuit": "OSC_SUBTH",
+      "reference_anchor": null,
+      "pin": false
+    },
+    {
+      "layout": "\\$32",
+      "layout_id": 32,
+      "layout_structural_id": "$31.s,$45.s",
+      "layout_circuit": "OSC_SUBTH",
+      "layout_anchor": null,
+      "reference": "VH13",
+      "reference_id": 32,
+      "reference_structural_id": "P201.s,P211.d",
+      "reference_circuit": "OSC_SUBTH",
+      "reference_anchor": null,
+      "pin": false
+    },
+    {
+      "layout": "\\$33",
+      "layout_id": 33,
+      "layout_structural_id": "$32.s,$46.s",
+      "layout_circuit": "OSC_SUBTH",
+      "layout_anchor": null,
+      "reference": "VH14",
+      "reference_id": 33,
+      "reference_structural_id": "P216.s,P226.d",
+      "reference_circuit": "OSC_SUBTH",
+      "reference_anchor": null,
+      "pin": false
+    },
+    {
+      "layout": "\\$21",
+      "layout_id": 21,
+      "layout_structural_id": "$20.s,$34.s",
+      "layout_circuit": "OSC_SUBTH",
+      "layout_anchor": null,
+      "reference": "VH2",
+      "reference_id": 10,
+      "reference_structural_id": "P36.s,P46.d",
+      "reference_circuit": "OSC_SUBTH",
+      "reference_anchor": null,
+      "pin": false
+    },
+    {
+      "layout": "\\$22",
+      "layout_id": 22,
+      "layout_structural_id": "$21.s,$35.s",
+      "layout_circuit": "OSC_SUBTH",
+      "layout_anchor": null,
+      "reference": "VH3",
+      "reference_id": 12,
+      "reference_structural_id": "P51.s,P61.d",
+      "reference_circuit": "OSC_SUBTH",
+      "reference_anchor": null,
+      "pin": false
+    },
+    {
+      "layout": "\\$23",
+      "layout_id": 23,
+      "layout_structural_id": "$22.s,$36.s",
+      "layout_circuit": "OSC_SUBTH",
+      "layout_anchor": null,
+      "reference": "VH4",
+      "reference_id": 14,
+      "reference_structural_id": "P66.s,P76.d",
+      "reference_circuit": "OSC_SUBTH",
+      "reference_anchor": null,
+      "pin": false
+    },
+    {
+      "layout": "\\$24",
+      "layout_id": 24,
+      "layout_structural_id": "$23.s,$37.s",
+      "layout_circuit": "OSC_SUBTH",
+      "layout_anchor": null,
+      "reference": "VH5",
+      "reference_id": 16,
+      "reference_structural_id": "P81.s,P91.d",
+      "reference_circuit": "OSC_SUBTH",
+      "reference_anchor": null,
+      "pin": false
+    },
+    {
+      "layout": "\\$25",
+      "layout_id": 25,
+      "layout_structural_id": "$24.s,$38.s",
+      "layout_circuit": "OSC_SUBTH",
+      "layout_anchor": null,
+      "reference": "VH6",
+      "reference_id": 18,
+      "reference_structural_id": "P106.d,P96.s",
+      "reference_circuit": "OSC_SUBTH",
+      "reference_anchor": null,
+      "pin": false
+    },
+    {
+      "layout": "\\$26",
+      "layout_id": 26,
+      "layout_structural_id": "$25.s,$39.s",
+      "layout_circuit": "OSC_SUBTH",
+      "layout_anchor": null,
+      "reference": "VH7",
+      "reference_id": 20,
+      "reference_structural_id": "P111.s,P121.d",
+      "reference_circuit": "OSC_SUBTH",
+      "reference_anchor": null,
+      "pin": false
+    },
+    {
+      "layout": "\\$27",
+      "layout_id": 27,
+      "layout_structural_id": "$26.s,$40.s",
+      "layout_circuit": "OSC_SUBTH",
+      "layout_anchor": null,
+      "reference": "VH8",
+      "reference_id": 22,
+      "reference_structural_id": "P126.s,P136.d",
+      "reference_circuit": "OSC_SUBTH",
+      "reference_anchor": null,
+      "pin": false
+    },
+    {
+      "layout": "\\$28",
+      "layout_id": 28,
+      "layout_structural_id": "$27.s,$41.s",
+      "layout_circuit": "OSC_SUBTH",
+      "layout_anchor": null,
       "reference": "VH9",
+      "reference_id": 24,
+      "reference_structural_id": "P141.s,P151.d",
+      "reference_circuit": "OSC_SUBTH",
+      "reference_anchor": null,
       "pin": false
     },
     {
       "layout": "VSS",
+      "layout_id": 4,
+      "layout_structural_id": "$1.b,$1.s,$10.b,$10.s,$11.b,$11.s,$12.b,$12.s,$13.b,$13.s,$14.b,$14.s,$15.b,$15.s,$16.b,$2.b,$2.s,$3.b,$3.s,$4.b,$4.s,$47.a,$47.w,$48.w,$5.b,$5.s,$6.b,$6.s,$7.b,$7.s,$8.b,$8.s,$9.b,$9.s",
+      "layout_circuit": "OSC_SUBTH",
+      "layout_anchor": null,
       "reference": "VSS",
+      "reference_id": 3,
+      "reference_structural_id": "B0.w,B1.b,B1.w,N101.b,N101.s,N11.b,N116.b,N116.s,N131.b,N131.s,N146.b,N146.s,N16.b,N16.s,N161.b,N161.s,N176.b,N176.s,N191.b,N191.s,N206.b,N206.s,N221.b,N221.s,N26.b,N26.s,N41.b,N41.s,N56.b,N56.s,N71.b,N71.s,N86.b,N86.s",
+      "reference_circuit": "OSC_SUBTH",
+      "reference_anchor": null,
       "pin": true
     }
   ]

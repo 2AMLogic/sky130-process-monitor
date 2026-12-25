@@ -15,7 +15,7 @@ RECORD=1
 if [ "${1:-}" = "--no-record" ]; then RECORD=0; shift; fi
 OSCS=("$@"); [ ${#OSCS[@]} -gt 0 ] || OSCS=(osc_hd osc_nmos osc_pmos osc_wire osc_subth)
 
-envout="$("$SIM/check_env.sh")"
+envout="$("$SIM/check_env.sh" analog)"
 echo "$envout"
 ROOT="$(printf '%s\n' "$envout" | sed -n 's/^PDK_ROOT=//p')"
 PDK_JSON="$SIM/pdk.json"

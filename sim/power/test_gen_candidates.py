@@ -11,16 +11,18 @@ Two subjects, both load-bearing for the record:
 """
 import json
 import os
+import shutil
 import sys
 import tempfile
 import unittest
+import warnings
+from pathlib import Path
+from unittest.mock import patch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
 import gen_candidates as G  # noqa: E402
 import analyze_iteration as I  # noqa: E402
-
-DESIGN = os.path.join(HERE, "..", "..", "design", "osc_bank")
 
 
 def canon_family(fam, tag):
@@ -86,6 +88,32 @@ class Levers(unittest.TestCase):
 
 
 class Requests(unittest.TestCase):
+    def test_write_all_reproduces_committed_files(self):
+        # The subthreshold probe and the unrelaxed wire gap have requests but no retained report.
+        requests = (PROBES + ["probe_osc_subth"] + CANDS + GAPS + ["gap_osc_wire_sf_1.62V_-40C"]
+                    + ["candgrid_" + name for name in CARRIED])
+        paths = ["requests/%s.json" % name for name in requests]
+        paths.append("tb/active_osc_wire_probe.spice")
+        paths += ["tb/active_%s.spice" % name for name in CANDS]
+        paths += ["tb/cand/%s.spice" % name.removeprefix("cand_") for name in CANDS]
+        paths += ["tb/cand/%s_base.spice" % fam for fam in ("wire", "nmos", "pmos", "hd")]
+        self.assertEqual(len(set(paths)), 87)
+
+        committed = Path(HERE)
+        with tempfile.TemporaryDirectory() as tmp:
+            generated = Path(tmp) / "power"
+            for rel in ("tb/active_osc_hd.spice", "tb/active_osc_nmos.spice", "tb/active_osc_pmos.spice",
+                        "tb/active_osc_wire.spice", "../sensitivity/osc/tb_osc_wire_probe.spice"):
+                (generated / rel).parent.mkdir(parents=True, exist_ok=True)
+                shutil.copyfile(committed / rel, generated / rel)
+            with patch.object(G, "HERE", generated), warnings.catch_warnings(record=True) as caught:
+                warnings.simplefilter("always", ResourceWarning)
+                G.write_all(CARRIED)
+            for rel in paths:
+                with self.subTest(path=rel):
+                    self.assertEqual((generated / rel).read_bytes(), (committed / rel).read_bytes())
+            self.assertEqual([str(w.message) for w in caught if issubclass(w.category, ResourceWarning)], [])
+
     def test_probe_targets_the_binding_cell(self):
         for name, req in G.all_requests().items():
             if not name.startswith("probe_"):
@@ -127,6 +155,18 @@ class Requests(unittest.TestCase):
         idx = probe_non_comment.index(".options rshunt=1e12")
         self.assertEqual(probe_non_comment[idx - 1], opt)
         self.assertEqual(probe_non_comment[:idx - 1] + probe_non_comment[idx:], base_non_comment)
+
+    def test_candidate_deck_refuses_a_deck_missing_the_swapped_lines(self):
+        with open(os.path.join(HERE, "tb", "active_osc_wire.spice")) as f:
+            committed = f.read().splitlines()
+        for victim in ('.include "../../../design/osc_bank/osc_wire.spice"', "Xdut en out vdd vss osc_wire"):
+            with self.subTest(missing=victim), tempfile.TemporaryDirectory() as tmp:
+                staged = Path(tmp) / "power" / "tb"
+                staged.mkdir(parents=True)
+                (staged / "active_osc_wire.spice").write_text(
+                    "\n".join(l for l in committed if l != victim) + "\n")
+                with patch.object(G, "HERE", staged.parent), self.assertRaises(AssertionError):
+                    G.deck_text("wire_c050", "osc_wire")
 
 
 def probe_report(osc="osc_wire", e_j=2.0e-9, win_s=1.25e-6, i_a=-1.0e-3, n_edges=100,
@@ -186,11 +226,11 @@ class AnalyzeDecompose(unittest.TestCase):
 
 
 class AnalyzeGaps(unittest.TestCase):
-    def _gap(self, n_edges, i_a=1e-7):
+    def _gap(self, n_edges, i_a=1e-7, status="pass"):
         times = [(k + 1) * 1e-3 for k in range(n_edges)]
         return {"netlist": {"path": "sim/power/tb/active_osc_subth.spice"},
                 "corners": [{"process": "sf", "supply_v": {"vdd": 1.62}, "temperature_c": -40,
-                             "status": "pass",
+                             "status": status,
                              "measurements": [{"name": "i_avg", "value": i_a, "status": "pass"},
                                               {"name": "t_rise", "value": n_edges, "status": "pass",
                                                "crossings": {"times": times}}]}],
@@ -205,6 +245,126 @@ class AnalyzeGaps(unittest.TestCase):
                 rows = I.gaps([p])["gaps"]
                 self.assertEqual(rows[0]["gradable"], gradable, "n=%d" % n)
                 self.assertEqual(rows[0]["n_edges"], n)
+
+    def test_gaps_and_extract_share_active_gradability_rule(self):
+        # Both row-7 paths must agree on unit status, the 8/9-edge boundary, and missing current,
+        # while gaps() keeps raw measurements available for diagnosing failed runs.
+        self.assertEqual(I.MIN_EDGES, 9)
+        cases = [
+            ("pass_sufficient", 45, -1.05073e-6, "pass", True),
+            ("error_status", 45, -1.05073e-6, "error", False),
+            ("fail_status", 45, -1.05073e-6, "fail", False),
+            ("eight_edges", 8, -1.05073e-6, "pass", False),
+            ("nine_edges", 9, -1.05073e-6, "pass", True),
+            ("missing_current", 45, None, "pass", False),
+        ]
+        with tempfile.TemporaryDirectory() as d:
+            p = os.path.join(d, "g.json")
+            for label, n_edges, i_a, status, want_gradable in cases:
+                with self.subTest(case=label):
+                    with open(p, "w") as f:
+                        json.dump(self._gap(n_edges, i_a=i_a, status=status), f)
+                    ext_row = I._POWER.extract([p])["rows"][0]
+                    gap_row = I.gaps([p])["gaps"][0]
+                    self.assertEqual(ext_row["i_a"] is not None, want_gradable)
+                    self.assertEqual(gap_row["gradable"], want_gradable)
+                    self.assertEqual(gap_row["unit_status"], status)
+                    self.assertEqual(gap_row["n_edges"], n_edges)
+                    if n_edges >= I.MIN_EDGES:
+                        self.assertIsNotNone(gap_row["f_hz"])
+                    else:
+                        self.assertIsNone(gap_row["f_hz"])
+                    if i_a is not None:
+                        self.assertAlmostEqual(gap_row["P_uW"], 1.62 * abs(i_a) * 1e6)
+                    else:
+                        self.assertIsNone(gap_row["P_uW"])
+                    if want_gradable:
+                        self.assertAlmostEqual(ext_row["i_a"], abs(i_a))
+
+
+# Pinned (explicit, no glob): open PRs add reports to these directories, so a glob would drift.
+REC = os.path.join(HERE, "records")
+RPT = os.path.join(REC, "reports")
+SENS_RPT = os.path.join(HERE, "..", "sensitivity", "records", "reports")
+IDLE_TABLE = os.path.join(REC, "2026-11-05-power-table-complete.json")
+PROBES = ["probe_osc_wire", "probe_osc_nmos", "probe_osc_pmos", "probe_osc_hd"]
+CANDS = ["cand_hd_n021", "cand_hd_n061", "cand_nmos_l10", "cand_nmos_l20", "cand_nmos_l30",
+         "cand_nmos_n021", "cand_nmos_wp015", "cand_pmos_l10", "cand_pmos_l20", "cand_pmos_n021",
+         "cand_pmos_wn015", "cand_wire_c025", "cand_wire_c050", "cand_wire_n021", "cand_wire_n061",
+         "cand_wire_r002", "cand_wire_r002w02", "cand_wire_r004", "cand_wire_r004w02",
+         "cand_wire_r005", "cand_wire_w02", "cand_wire_w04"]
+GAPS = ["gap_osc_subth_sf_1.62V_-40C", "gap_osc_subth_sf_1.80V_-40C", "gap_osc_subth_sf_1.98V_-40C",
+        "gap_osc_subth_ss_1.62V_-40C", "gap_osc_subth_ss_1.80V_-40C",
+        "gap_osc_wire_sf_1.62V_-40C_relaxed"]
+CARRIED = ["hd_n061", "nmos_l30", "pmos_l10", "wire_r004w02"]
+# order matters: grid_osc_hd_5p is attributed to osc_hd by _osc_of and must come after grid_osc_hd
+BASELINE = ["grid_osc_hd", "grid_osc_nmos", "grid_osc_pmos", "grid_osc_subth", "grid_osc_wire",
+            "grid_osc_hd_5p"]
+
+
+def rpt(name):
+    return os.path.join(RPT, name + ".json.gz")
+
+
+def rec(name):
+    with open(os.path.join(REC, name)) as f:
+        return json.load(f)
+
+
+class ReproduceCommittedRecords(unittest.TestCase):
+    """The committed 2026-11-21 records regenerate from the committed .json.gz raw reports."""
+
+    def test_binding(self):
+        got = I.binding(IDLE_TABLE)
+        want = rec("2026-11-21-binding.json")
+        self.assertEqual(json.loads(json.dumps(got)), want)
+
+    def test_decompose(self):
+        got = I.decompose([rpt(n) for n in PROBES], IDLE_TABLE)
+        self.assertEqual(json.loads(json.dumps(got)), rec("2026-11-21-decompose.json"))
+
+    def test_screens(self):
+        got = I.screens([rpt(n) for n in CANDS])
+        self.assertEqual(json.loads(json.dumps(got)), rec("2026-11-21-screens.json"))
+
+    def test_gaps_retained_rows(self):
+        got = I.gaps([rpt(n) for n in GAPS])
+        want = [g for g in rec("2026-11-21-gaps.json")["gaps"] if g.get("report_retained", True)]
+        self.assertEqual(len(want), 6)
+        self.assertEqual(json.loads(json.dumps(got["gaps"])), want)
+
+    def test_candgrid(self):
+        base = [os.path.join(SENS_RPT, n + ".json.gz") for n in BASELINE]
+        for name in CARRIED:
+            got = I.candgrid(rpt("candgrid_" + name), base)
+            self.assertEqual(json.loads(json.dumps(got)),
+                             rec("2026-11-21-candgrid-%s.json" % name), name)
+
+
+class IdentityFromNetlistMetadata(unittest.TestCase):
+    """Oscillator/candidate identity comes from netlist.path, never from the report's filename."""
+
+    def test_screens_and_decompose_ignore_outer_filename(self):
+        import gzip
+        import shutil
+        with tempfile.TemporaryDirectory() as d:
+            c = os.path.join(d, "anything.json.gz")
+            shutil.copy(rpt("cand_wire_r004w02"), c)
+            self.assertEqual(I.screens([c])["screens"][0]["candidate"], "wire_r004w02")
+            pr = os.path.join(d, "renamed.json.gz")
+            shutil.copy(rpt("probe_osc_wire"), pr)
+            self.assertEqual(I.decompose([pr], IDLE_TABLE)["probes"][0]["osc"], "osc_wire")
+            with gzip.open(c, "rt") as f:
+                rep = json.load(f)
+            self.assertEqual(I._cand_of(rep), "wire_r004w02")
+
+    def test_cand_of_rejects_non_candidate_netlist(self):
+        with self.assertRaises(ValueError):
+            I._cand_of({"netlist": {"path": "sim/power/tb/active_osc_wire.spice"}})
+
+    def test_skip_edges_is_the_shared_constant(self):
+        self.assertIs(I.SKIP_EDGES, I._SENS.SKIP_EDGES)
+        self.assertIs(I._load, I._SENS._load)
 
 
 if __name__ == "__main__":

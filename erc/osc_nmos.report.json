@@ -4,6 +4,7 @@
     "path": "layout/osc_bank.gds",
     "scope": "repo"
   },
+  "top": "osc_nmos",
   "spec": "erc/osc_bank.erc.json",
   "pdk": null,
   "findings_only": true,
@@ -45,13 +46,15 @@
     "skipped": [
       {
         "id": "antenna:[]",
-        "reason": "findings_only"
+        "reason": "findings_only",
+        "count": 160
       }
     ],
     "inapplicable": [
       {
         "id": "antenna:[\"gate_reference_level\"]",
-        "reason": "gate_reference_level"
+        "reason": "gate_reference_level",
+        "count": 32
       }
     ],
     "unknown": [],
@@ -101,15 +104,12 @@
       "erc.missing_tie:[\"nwell_tap\"]",
       "erc.missing_tie:[\"psub_tap\"]",
       "erc.net_connectivity:[\"vdd\"]",
-      "erc.net_connectivity:[\"vss\"]"
+      "erc.net_connectivity:[\"vss\"]",
+      "erc.supply_short",
+      "erc.supply_short.substrate"
     ],
     "skipped": [],
-    "inapplicable": [
-      {
-        "id": "erc.supply_short",
-        "reason": "substrate_continuity_not_modelled"
-      }
-    ],
+    "inapplicable": [],
     "unknown": [],
     "nothing_checked": false,
     "nothing_checked_reasons": [],
@@ -122,26 +122,27 @@
       "65/20",
       "68/16"
     ],
-    "well_assertion_coverage": []
+    "well_assertion_coverage": [],
+    "well_selection_coverage": []
   },
   "ties_disclosure": null,
   "provenance": {
-    "klt_version": "0.9.1",
-    "klt_git_commit": "4d0d29be4fd991f499d59e783a908082d5e24c56",
-    "klt_reinstall_spec": "klayout-tools==0.9.1",
-    "klayout_version": "0.30.13",
+    "klt_version": "0.10.9",
+    "klt_git_commit": "af4268097dde4c1abbd3bc862dd3fa95b6c5e952",
+    "klt_reinstall_spec": "klayout-tools==0.10.9",
+    "klayout_version": "0.30.14",
     "pdk": null,
     "deck": {
       "name": "sky130",
-      "content_hash": "sha256:029ef177c1f4e872c13cc81093f94a02a9bbfe1f51939a88194a83532d60bf7c",
+      "content_hash": "sha256:293a797ec83ffe99843aefb706a2af006bb4a99ebb918687cc7f4ada0c7fa257",
       "released": true
     },
     "input": {
-      "content_hash": "sha256:625c8ff90f34c6fac7a88339d2c10ad5925da02e118eb6a15a6539c11e05bf29",
+      "content_hash": "sha256:838d0a8ccde14d5162b24050e96718e14e57c8c7a6f206d72eb6ce117c3f2d5a",
       "role": "layout"
     },
     "spec": {
-      "content_hash": "sha256:aac3348e3768e1370edcfa3a6464ae6fac47f48dc7f3255149e0459f8c4b6fe3"
+      "content_hash": "sha256:fe1c452391453ce18a2f15157c6c3997495a356dd0a6ff076d73c8b8ed960475"
     },
     "devices": [],
     "net_exclusions": [],
@@ -155,6 +156,22 @@
         "name": "met1",
         "label_layer": "68/5",
         "label_text_count": 4
+      }
+    ],
+    "substrate_bodies": [
+      {
+        "kind": "substrate",
+        "id": "vsubs",
+        "ties": [
+          "psub_tap"
+        ]
+      },
+      {
+        "kind": "well",
+        "id": "-150,3090,84030,7340",
+        "ties": [
+          "nwell_tap"
+        ]
       }
     ]
   }

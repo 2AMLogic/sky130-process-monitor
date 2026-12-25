@@ -1,0 +1,2033 @@
+{
+  "schema_version": 3,
+  "engine": "klayout",
+  "layout": {
+    "path": "lvs/osc_wire.layout.spice",
+    "scope": "repo"
+  },
+  "reference": {
+    "path": "design/osc_bank/osc_wire.spice",
+    "scope": "repo"
+  },
+  "top": "OSC_WIRE",
+  "reference_top": "OSC_WIRE",
+  "reference_conversion": {
+    "form": "subckt-call",
+    "deck": "sky130",
+    "device_map": null
+  },
+  "parameter_tolerance": 0.008,
+  "options": {
+    "combine_devices": false,
+    "combine_devices_per_circuit": null,
+    "combine_devices_max_attempts": 25,
+    "flatten_layout": false,
+    "flatten_reference": false,
+    "netgen_setup": null,
+    "parameter_tolerance": 0.008,
+    "compare_parameters": null,
+    "device_class_pairs": {
+      "sky130_fd_pr__model__cap_mim": "CAP"
+    },
+    "power_connectivity": null,
+    "anchor_top_level_pins": null,
+    "strict_top_level_pin_count": false,
+    "compare_mos_flavour": false,
+    "ignore_mos_bulk": false,
+    "supply_nets": [
+      "GND",
+      "VCC",
+      "VDD",
+      "VGND",
+      "VPWR",
+      "VSS"
+    ],
+    "finfet_bulk": null,
+    "normalize_stacks": false
+  },
+  "hints_applied": null,
+  "constant_nets_applied": null,
+  "status": "match",
+  "power_connectivity": {
+    "status": "unchecked",
+    "reason": "reference.form is 'subckt-call', whose reference netlist carries its own power/ground pins and nets -- they take part in the ordinary compare, so this check (which exists to cover the signal-only 'gate-level-verilog' form) does not apply",
+    "power_pins": [],
+    "power_pins_derivation": null,
+    "instance_count": 0,
+    "expected_nets": null,
+    "unchecked_expected_pins": [],
+    "excluded_pins": [],
+    "well_pin_method": null,
+    "substrate_pin_method": null,
+    "findings": [],
+    "finding_count": 0
+  },
+  "body_verification": {
+    "status": "verified",
+    "reason": null,
+    "device_classes": [],
+    "device_count": 0,
+    "inspected_count": 64,
+    "findings": [],
+    "finding_count": 0
+  },
+  "top_level_pin_anchoring": {
+    "enabled": false,
+    "anchored_pin_count": 0
+  },
+  "device_parameter_coverage": [
+    {
+      "class": "CAP",
+      "device_kind": "capacitor",
+      "layout_devices": 0,
+      "reference_devices": 31,
+      "compared": [
+        "C"
+      ],
+      "not_compared": [
+        {
+          "parameter": "A",
+          "reason": "secondary"
+        },
+        {
+          "parameter": "P",
+          "reason": "secondary"
+        }
+      ]
+    },
+    {
+      "class": "NFET",
+      "device_kind": "mos",
+      "layout_devices": 32,
+      "reference_devices": 32,
+      "compared": [
+        "L",
+        "W"
+      ],
+      "not_compared": [
+        {
+          "parameter": "AS",
+          "reason": "secondary"
+        },
+        {
+          "parameter": "AD",
+          "reason": "secondary"
+        },
+        {
+          "parameter": "PS",
+          "reason": "secondary"
+        },
+        {
+          "parameter": "PD",
+          "reason": "secondary"
+        }
+      ]
+    },
+    {
+      "class": "PFET",
+      "device_kind": "mos",
+      "layout_devices": 32,
+      "reference_devices": 32,
+      "compared": [
+        "L",
+        "W"
+      ],
+      "not_compared": [
+        {
+          "parameter": "AS",
+          "reason": "secondary"
+        },
+        {
+          "parameter": "AD",
+          "reason": "secondary"
+        },
+        {
+          "parameter": "PS",
+          "reason": "secondary"
+        },
+        {
+          "parameter": "PD",
+          "reason": "secondary"
+        }
+      ]
+    },
+    {
+      "class": "RES_GENERIC_M1",
+      "device_kind": "resistor",
+      "layout_devices": 31,
+      "reference_devices": 31,
+      "compared": [],
+      "not_compared": [
+        {
+          "parameter": "R",
+          "reason": "placeholder_value"
+        },
+        {
+          "parameter": "L",
+          "reason": "secondary"
+        },
+        {
+          "parameter": "W",
+          "reason": "secondary"
+        },
+        {
+          "parameter": "A",
+          "reason": "secondary"
+        },
+        {
+          "parameter": "P",
+          "reason": "secondary"
+        }
+      ]
+    },
+    {
+      "class": "sky130_fd_pr__model__cap_mim",
+      "device_kind": "capacitor",
+      "layout_devices": 31,
+      "reference_devices": 0,
+      "compared": [
+        "C"
+      ],
+      "not_compared": [
+        {
+          "parameter": "A",
+          "reason": "secondary"
+        },
+        {
+          "parameter": "P",
+          "reason": "secondary"
+        }
+      ]
+    }
+  ],
+  "mismatches_omitted": false,
+  "mismatch_count": 36,
+  "error_count": 0,
+  "category_counts": {
+    "device.class_paired": 1,
+    "device.geometry_not_compared": 3,
+    "device.parameter_tolerated": 31,
+    "device.placeholder_value": 1
+  },
+  "category_error_counts": {},
+  "counts": {
+    "nets": {
+      "layout": 66,
+      "reference": 66,
+      "matched": 66
+    },
+    "devices": {
+      "layout": 126,
+      "reference": 126,
+      "matched": 126
+    },
+    "pins": {
+      "layout": 4,
+      "reference": 4,
+      "matched": 4
+    }
+  },
+  "pin_set_difference": {
+    "deck_synthesized_layout_pins": [],
+    "layout_only_pins": [],
+    "layout_only_pins_count": 0,
+    "layout_only_pins_truncated": false,
+    "reference_only_pins": [],
+    "reference_only_pins_count": 0,
+    "reference_only_pins_truncated": false
+  },
+  "ignored_layers": [],
+  "warnings": [],
+  "device_classes": [
+    "nfet",
+    "pfet",
+    "pnp",
+    "sky130_fd_pr__model__cap_mim",
+    "sky130_fd_pr__model__cap_mim_m4",
+    "resistor",
+    "diode_pw2nd_05v5",
+    "diode_pw2nd_05v5_lvt",
+    "diode_pw2nd_05v5_nvt",
+    "diode_pw2nd_11v0",
+    "diode_pd2nw_05v5",
+    "diode_pd2nw_05v5_lvt",
+    "diode_pd2nw_05v5_hvt",
+    "diode_pd2nw_11v0"
+  ],
+  "environment": {
+    "engine": "klayout",
+    "engine_version": "0.30.14",
+    "netgen_binary": null,
+    "layout_sha256": "628718b26266b46af7385f6469747fcca8ac8278d1349722ac906384937ec86c",
+    "layout_netlist_closure": [
+      {
+        "path": "lvs/osc_wire.layout.spice",
+        "scope": "repo",
+        "sha256": "628718b26266b46af7385f6469747fcca8ac8278d1349722ac906384937ec86c"
+      }
+    ],
+    "reference_sha256": "11ed4cb7fb1aac224dd0f10bc39b575ee6dec0921ba2e95c90948a27db1ed4a8",
+    "reference_netlist_closure": [
+      {
+        "path": "design/osc_bank/osc_wire.spice",
+        "scope": "repo",
+        "sha256": "11ed4cb7fb1aac224dd0f10bc39b575ee6dec0921ba2e95c90948a27db1ed4a8"
+      }
+    ],
+    "extracted_netlist": null
+  },
+  "provenance": {
+    "klt_version": "0.10.9",
+    "klt_git_commit": "af4268097dde4c1abbd3bc862dd3fa95b6c5e952",
+    "klt_reinstall_spec": "klayout-tools==0.10.9",
+    "klayout_version": "0.30.14",
+    "pdk": null,
+    "deck": {
+      "name": "sky130",
+      "content_hash": "sha256:293a797ec83ffe99843aefb706a2af006bb4a99ebb918687cc7f4ada0c7fa257",
+      "released": true
+    },
+    "input": {
+      "content_hash": "sha256:628718b26266b46af7385f6469747fcca8ac8278d1349722ac906384937ec86c",
+      "role": "netlist"
+    },
+    "klayout_version_mismatch": false
+  },
+  "mismatches": [
+    {
+      "category": "device.class_paired",
+      "severity": "warning",
+      "description": "options.device_class_pairs declared layout device class 'sky130_fd_pr__model__cap_mim' and reference device class 'CAP' to be the same device (layout: 31 instance(s), reference: 31 instance(s)) -- NetlistComparer paired them on that assertion rather than on a shared class name, so a 'match' does not confirm the two netlists name the device alike. The pair's parameters are still compared; scope them with options.compare_parameters to leave any of them out (see docs/cli/lvs.md, 'device.class_paired')",
+      "side": "both",
+      "net": null,
+      "device": {
+        "layout": null,
+        "reference": null,
+        "class": "sky130_fd_pr__model__cap_mim"
+      },
+      "property": null,
+      "details": {
+        "layout_class": "sky130_fd_pr__model__cap_mim",
+        "reference_class": "CAP",
+        "layout_devices": 31,
+        "reference_devices": 31
+      },
+      "circuit": null,
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "device.geometry_not_compared",
+      "severity": "warning",
+      "description": "device class 'CAP' is a capacitor class, whose ['A', 'P'] parameter(s) KLayout declares *secondary*: kdb.NetlistComparer compares primary parameters only, so none of them took part in this compare and each is NOT verified -- this capacitor's geometry could differ between the two sides by any amount and this run would still report 'match'. The compared parameter(s) were ['C']. Name them in options.compare_parameters to compare them (see docs/cli/lvs.md, 'device.geometry_not_compared')",
+      "side": "both",
+      "net": null,
+      "device": {
+        "layout": null,
+        "reference": null,
+        "class": "CAP"
+      },
+      "property": null,
+      "details": {
+        "device_kind": "capacitor",
+        "compared_parameters": [
+          "C"
+        ],
+        "not_compared_parameters": [
+          "A",
+          "P"
+        ],
+        "layout_devices": 0,
+        "reference_devices": 31
+      },
+      "circuit": null,
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "device.geometry_not_compared",
+      "severity": "warning",
+      "description": "device class 'RES_GENERIC_M1' is a resistor class, whose ['A', 'L', 'P', 'W'] parameter(s) KLayout declares *secondary*: kdb.NetlistComparer compares primary parameters only, so none of them took part in this compare and each is NOT verified -- this resistor's geometry could differ between the two sides by any amount and this run would still report 'match'. No parameter of this class was compared at all: the remaining parameter(s) were separately excluded from this run (see the device.placeholder_value/device.parameter_excluded entries), so the two sides were paired on topology alone. Name them in options.compare_parameters to compare them (see docs/cli/lvs.md, 'device.geometry_not_compared')",
+      "side": "both",
+      "net": null,
+      "device": {
+        "layout": null,
+        "reference": null,
+        "class": "RES_GENERIC_M1"
+      },
+      "property": null,
+      "details": {
+        "device_kind": "resistor",
+        "compared_parameters": [],
+        "not_compared_parameters": [
+          "A",
+          "L",
+          "P",
+          "W"
+        ],
+        "layout_devices": 31,
+        "reference_devices": 31
+      },
+      "circuit": null,
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "device.geometry_not_compared",
+      "severity": "warning",
+      "description": "device class 'sky130_fd_pr__model__cap_mim' is a capacitor class, whose ['A', 'P'] parameter(s) KLayout declares *secondary*: kdb.NetlistComparer compares primary parameters only, so none of them took part in this compare and each is NOT verified -- this capacitor's geometry could differ between the two sides by any amount and this run would still report 'match'. The compared parameter(s) were ['C']. Name them in options.compare_parameters to compare them (see docs/cli/lvs.md, 'device.geometry_not_compared')",
+      "side": "both",
+      "net": null,
+      "device": {
+        "layout": null,
+        "reference": null,
+        "class": "sky130_fd_pr__model__cap_mim"
+      },
+      "property": null,
+      "details": {
+        "device_kind": "capacitor",
+        "compared_parameters": [
+          "C"
+        ],
+        "not_compared_parameters": [
+          "A",
+          "P"
+        ],
+        "layout_devices": 31,
+        "reference_devices": 0
+      },
+      "circuit": null,
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "device.parameter_tolerated",
+      "severity": "warning",
+      "description": "matched device parameter 'c' differs by 0.7422%, within the requested options.parameter_tolerance -- the reference value was snapped to the layout value for the comparison, so this dimension of the compare was verified only to that tolerance, not exactly (see docs/cli/lvs.md, 'device.parameter_tolerated')",
+      "side": "both",
+      "net": null,
+      "device": {
+        "layout": "\\$65",
+        "reference": "24",
+        "class": "sky130_fd_pr__model__cap_mim"
+      },
+      "property": {
+        "name": "c",
+        "layout": 1.0074779999999999e-13,
+        "reference": 1e-13
+      },
+      "details": {
+        "relative_delta": 0.0074224945854895995,
+        "tolerance": 0.008
+      },
+      "circuit": null,
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "device.parameter_tolerated",
+      "severity": "warning",
+      "description": "matched device parameter 'c' differs by 0.7422%, within the requested options.parameter_tolerance -- the reference value was snapped to the layout value for the comparison, so this dimension of the compare was verified only to that tolerance, not exactly (see docs/cli/lvs.md, 'device.parameter_tolerated')",
+      "side": "both",
+      "net": null,
+      "device": {
+        "layout": "\\$66",
+        "reference": "40",
+        "class": "sky130_fd_pr__model__cap_mim"
+      },
+      "property": {
+        "name": "c",
+        "layout": 1.0074779999999999e-13,
+        "reference": 1e-13
+      },
+      "details": {
+        "relative_delta": 0.0074224945854895995,
+        "tolerance": 0.008
+      },
+      "circuit": null,
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "device.parameter_tolerated",
+      "severity": "warning",
+      "description": "matched device parameter 'c' differs by 0.7422%, within the requested options.parameter_tolerance -- the reference value was snapped to the layout value for the comparison, so this dimension of the compare was verified only to that tolerance, not exactly (see docs/cli/lvs.md, 'device.parameter_tolerated')",
+      "side": "both",
+      "net": null,
+      "device": {
+        "layout": "\\$67",
+        "reference": "56",
+        "class": "sky130_fd_pr__model__cap_mim"
+      },
+      "property": {
+        "name": "c",
+        "layout": 1.0074779999999999e-13,
+        "reference": 1e-13
+      },
+      "details": {
+        "relative_delta": 0.0074224945854895995,
+        "tolerance": 0.008
+      },
+      "circuit": null,
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "device.parameter_tolerated",
+      "severity": "warning",
+      "description": "matched device parameter 'c' differs by 0.7422%, within the requested options.parameter_tolerance -- the reference value was snapped to the layout value for the comparison, so this dimension of the compare was verified only to that tolerance, not exactly (see docs/cli/lvs.md, 'device.parameter_tolerated')",
+      "side": "both",
+      "net": null,
+      "device": {
+        "layout": "\\$68",
+        "reference": "72",
+        "class": "sky130_fd_pr__model__cap_mim"
+      },
+      "property": {
+        "name": "c",
+        "layout": 1.0074779999999999e-13,
+        "reference": 1e-13
+      },
+      "details": {
+        "relative_delta": 0.0074224945854895995,
+        "tolerance": 0.008
+      },
+      "circuit": null,
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "device.parameter_tolerated",
+      "severity": "warning",
+      "description": "matched device parameter 'c' differs by 0.7422%, within the requested options.parameter_tolerance -- the reference value was snapped to the layout value for the comparison, so this dimension of the compare was verified only to that tolerance, not exactly (see docs/cli/lvs.md, 'device.parameter_tolerated')",
+      "side": "both",
+      "net": null,
+      "device": {
+        "layout": "\\$69",
+        "reference": "88",
+        "class": "sky130_fd_pr__model__cap_mim"
+      },
+      "property": {
+        "name": "c",
+        "layout": 1.0074779999999999e-13,
+        "reference": 1e-13
+      },
+      "details": {
+        "relative_delta": 0.0074224945854895995,
+        "tolerance": 0.008
+      },
+      "circuit": null,
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "device.parameter_tolerated",
+      "severity": "warning",
+      "description": "matched device parameter 'c' differs by 0.7422%, within the requested options.parameter_tolerance -- the reference value was snapped to the layout value for the comparison, so this dimension of the compare was verified only to that tolerance, not exactly (see docs/cli/lvs.md, 'device.parameter_tolerated')",
+      "side": "both",
+      "net": null,
+      "device": {
+        "layout": "\\$70",
+        "reference": "104",
+        "class": "sky130_fd_pr__model__cap_mim"
+      },
+      "property": {
+        "name": "c",
+        "layout": 1.0074779999999999e-13,
+        "reference": 1e-13
+      },
+      "details": {
+        "relative_delta": 0.0074224945854895995,
+        "tolerance": 0.008
+      },
+      "circuit": null,
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "device.parameter_tolerated",
+      "severity": "warning",
+      "description": "matched device parameter 'c' differs by 0.7422%, within the requested options.parameter_tolerance -- the reference value was snapped to the layout value for the comparison, so this dimension of the compare was verified only to that tolerance, not exactly (see docs/cli/lvs.md, 'device.parameter_tolerated')",
+      "side": "both",
+      "net": null,
+      "device": {
+        "layout": "\\$71",
+        "reference": "120",
+        "class": "sky130_fd_pr__model__cap_mim"
+      },
+      "property": {
+        "name": "c",
+        "layout": 1.0074779999999999e-13,
+        "reference": 1e-13
+      },
+      "details": {
+        "relative_delta": 0.0074224945854895995,
+        "tolerance": 0.008
+      },
+      "circuit": null,
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "device.parameter_tolerated",
+      "severity": "warning",
+      "description": "matched device parameter 'c' differs by 0.7422%, within the requested options.parameter_tolerance -- the reference value was snapped to the layout value for the comparison, so this dimension of the compare was verified only to that tolerance, not exactly (see docs/cli/lvs.md, 'device.parameter_tolerated')",
+      "side": "both",
+      "net": null,
+      "device": {
+        "layout": "\\$72",
+        "reference": "136",
+        "class": "sky130_fd_pr__model__cap_mim"
+      },
+      "property": {
+        "name": "c",
+        "layout": 1.0074779999999999e-13,
+        "reference": 1e-13
+      },
+      "details": {
+        "relative_delta": 0.0074224945854895995,
+        "tolerance": 0.008
+      },
+      "circuit": null,
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "device.parameter_tolerated",
+      "severity": "warning",
+      "description": "matched device parameter 'c' differs by 0.7422%, within the requested options.parameter_tolerance -- the reference value was snapped to the layout value for the comparison, so this dimension of the compare was verified only to that tolerance, not exactly (see docs/cli/lvs.md, 'device.parameter_tolerated')",
+      "side": "both",
+      "net": null,
+      "device": {
+        "layout": "\\$73",
+        "reference": "152",
+        "class": "sky130_fd_pr__model__cap_mim"
+      },
+      "property": {
+        "name": "c",
+        "layout": 1.0074779999999999e-13,
+        "reference": 1e-13
+      },
+      "details": {
+        "relative_delta": 0.0074224945854895995,
+        "tolerance": 0.008
+      },
+      "circuit": null,
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "device.parameter_tolerated",
+      "severity": "warning",
+      "description": "matched device parameter 'c' differs by 0.7422%, within the requested options.parameter_tolerance -- the reference value was snapped to the layout value for the comparison, so this dimension of the compare was verified only to that tolerance, not exactly (see docs/cli/lvs.md, 'device.parameter_tolerated')",
+      "side": "both",
+      "net": null,
+      "device": {
+        "layout": "\\$74",
+        "reference": "168",
+        "class": "sky130_fd_pr__model__cap_mim"
+      },
+      "property": {
+        "name": "c",
+        "layout": 1.0074779999999999e-13,
+        "reference": 1e-13
+      },
+      "details": {
+        "relative_delta": 0.0074224945854895995,
+        "tolerance": 0.008
+      },
+      "circuit": null,
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "device.parameter_tolerated",
+      "severity": "warning",
+      "description": "matched device parameter 'c' differs by 0.7422%, within the requested options.parameter_tolerance -- the reference value was snapped to the layout value for the comparison, so this dimension of the compare was verified only to that tolerance, not exactly (see docs/cli/lvs.md, 'device.parameter_tolerated')",
+      "side": "both",
+      "net": null,
+      "device": {
+        "layout": "\\$75",
+        "reference": "184",
+        "class": "sky130_fd_pr__model__cap_mim"
+      },
+      "property": {
+        "name": "c",
+        "layout": 1.0074779999999999e-13,
+        "reference": 1e-13
+      },
+      "details": {
+        "relative_delta": 0.0074224945854895995,
+        "tolerance": 0.008
+      },
+      "circuit": null,
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "device.parameter_tolerated",
+      "severity": "warning",
+      "description": "matched device parameter 'c' differs by 0.7422%, within the requested options.parameter_tolerance -- the reference value was snapped to the layout value for the comparison, so this dimension of the compare was verified only to that tolerance, not exactly (see docs/cli/lvs.md, 'device.parameter_tolerated')",
+      "side": "both",
+      "net": null,
+      "device": {
+        "layout": "\\$76",
+        "reference": "200",
+        "class": "sky130_fd_pr__model__cap_mim"
+      },
+      "property": {
+        "name": "c",
+        "layout": 1.0074779999999999e-13,
+        "reference": 1e-13
+      },
+      "details": {
+        "relative_delta": 0.0074224945854895995,
+        "tolerance": 0.008
+      },
+      "circuit": null,
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "device.parameter_tolerated",
+      "severity": "warning",
+      "description": "matched device parameter 'c' differs by 0.7422%, within the requested options.parameter_tolerance -- the reference value was snapped to the layout value for the comparison, so this dimension of the compare was verified only to that tolerance, not exactly (see docs/cli/lvs.md, 'device.parameter_tolerated')",
+      "side": "both",
+      "net": null,
+      "device": {
+        "layout": "\\$77",
+        "reference": "216",
+        "class": "sky130_fd_pr__model__cap_mim"
+      },
+      "property": {
+        "name": "c",
+        "layout": 1.0074779999999999e-13,
+        "reference": 1e-13
+      },
+      "details": {
+        "relative_delta": 0.0074224945854895995,
+        "tolerance": 0.008
+      },
+      "circuit": null,
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "device.parameter_tolerated",
+      "severity": "warning",
+      "description": "matched device parameter 'c' differs by 0.7422%, within the requested options.parameter_tolerance -- the reference value was snapped to the layout value for the comparison, so this dimension of the compare was verified only to that tolerance, not exactly (see docs/cli/lvs.md, 'device.parameter_tolerated')",
+      "side": "both",
+      "net": null,
+      "device": {
+        "layout": "\\$78",
+        "reference": "232",
+        "class": "sky130_fd_pr__model__cap_mim"
+      },
+      "property": {
+        "name": "c",
+        "layout": 1.0074779999999999e-13,
+        "reference": 1e-13
+      },
+      "details": {
+        "relative_delta": 0.0074224945854895995,
+        "tolerance": 0.008
+      },
+      "circuit": null,
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "device.parameter_tolerated",
+      "severity": "warning",
+      "description": "matched device parameter 'c' differs by 0.7422%, within the requested options.parameter_tolerance -- the reference value was snapped to the layout value for the comparison, so this dimension of the compare was verified only to that tolerance, not exactly (see docs/cli/lvs.md, 'device.parameter_tolerated')",
+      "side": "both",
+      "net": null,
+      "device": {
+        "layout": "\\$79",
+        "reference": "248",
+        "class": "sky130_fd_pr__model__cap_mim"
+      },
+      "property": {
+        "name": "c",
+        "layout": 1.0074779999999999e-13,
+        "reference": 1e-13
+      },
+      "details": {
+        "relative_delta": 0.0074224945854895995,
+        "tolerance": 0.008
+      },
+      "circuit": null,
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "device.parameter_tolerated",
+      "severity": "warning",
+      "description": "matched device parameter 'c' differs by 0.7422%, within the requested options.parameter_tolerance -- the reference value was snapped to the layout value for the comparison, so this dimension of the compare was verified only to that tolerance, not exactly (see docs/cli/lvs.md, 'device.parameter_tolerated')",
+      "side": "both",
+      "net": null,
+      "device": {
+        "layout": "\\$80",
+        "reference": "264",
+        "class": "sky130_fd_pr__model__cap_mim"
+      },
+      "property": {
+        "name": "c",
+        "layout": 1.0074779999999999e-13,
+        "reference": 1e-13
+      },
+      "details": {
+        "relative_delta": 0.0074224945854895995,
+        "tolerance": 0.008
+      },
+      "circuit": null,
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "device.parameter_tolerated",
+      "severity": "warning",
+      "description": "matched device parameter 'c' differs by 0.7422%, within the requested options.parameter_tolerance -- the reference value was snapped to the layout value for the comparison, so this dimension of the compare was verified only to that tolerance, not exactly (see docs/cli/lvs.md, 'device.parameter_tolerated')",
+      "side": "both",
+      "net": null,
+      "device": {
+        "layout": "\\$81",
+        "reference": "280",
+        "class": "sky130_fd_pr__model__cap_mim"
+      },
+      "property": {
+        "name": "c",
+        "layout": 1.0074779999999999e-13,
+        "reference": 1e-13
+      },
+      "details": {
+        "relative_delta": 0.0074224945854895995,
+        "tolerance": 0.008
+      },
+      "circuit": null,
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "device.parameter_tolerated",
+      "severity": "warning",
+      "description": "matched device parameter 'c' differs by 0.7422%, within the requested options.parameter_tolerance -- the reference value was snapped to the layout value for the comparison, so this dimension of the compare was verified only to that tolerance, not exactly (see docs/cli/lvs.md, 'device.parameter_tolerated')",
+      "side": "both",
+      "net": null,
+      "device": {
+        "layout": "\\$82",
+        "reference": "296",
+        "class": "sky130_fd_pr__model__cap_mim"
+      },
+      "property": {
+        "name": "c",
+        "layout": 1.0074779999999999e-13,
+        "reference": 1e-13
+      },
+      "details": {
+        "relative_delta": 0.0074224945854895995,
+        "tolerance": 0.008
+      },
+      "circuit": null,
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "device.parameter_tolerated",
+      "severity": "warning",
+      "description": "matched device parameter 'c' differs by 0.7422%, within the requested options.parameter_tolerance -- the reference value was snapped to the layout value for the comparison, so this dimension of the compare was verified only to that tolerance, not exactly (see docs/cli/lvs.md, 'device.parameter_tolerated')",
+      "side": "both",
+      "net": null,
+      "device": {
+        "layout": "\\$83",
+        "reference": "312",
+        "class": "sky130_fd_pr__model__cap_mim"
+      },
+      "property": {
+        "name": "c",
+        "layout": 1.0074779999999999e-13,
+        "reference": 1e-13
+      },
+      "details": {
+        "relative_delta": 0.0074224945854895995,
+        "tolerance": 0.008
+      },
+      "circuit": null,
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "device.parameter_tolerated",
+      "severity": "warning",
+      "description": "matched device parameter 'c' differs by 0.7422%, within the requested options.parameter_tolerance -- the reference value was snapped to the layout value for the comparison, so this dimension of the compare was verified only to that tolerance, not exactly (see docs/cli/lvs.md, 'device.parameter_tolerated')",
+      "side": "both",
+      "net": null,
+      "device": {
+        "layout": "\\$84",
+        "reference": "328",
+        "class": "sky130_fd_pr__model__cap_mim"
+      },
+      "property": {
+        "name": "c",
+        "layout": 1.0074779999999999e-13,
+        "reference": 1e-13
+      },
+      "details": {
+        "relative_delta": 0.0074224945854895995,
+        "tolerance": 0.008
+      },
+      "circuit": null,
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "device.parameter_tolerated",
+      "severity": "warning",
+      "description": "matched device parameter 'c' differs by 0.7422%, within the requested options.parameter_tolerance -- the reference value was snapped to the layout value for the comparison, so this dimension of the compare was verified only to that tolerance, not exactly (see docs/cli/lvs.md, 'device.parameter_tolerated')",
+      "side": "both",
+      "net": null,
+      "device": {
+        "layout": "\\$85",
+        "reference": "344",
+        "class": "sky130_fd_pr__model__cap_mim"
+      },
+      "property": {
+        "name": "c",
+        "layout": 1.0074779999999999e-13,
+        "reference": 1e-13
+      },
+      "details": {
+        "relative_delta": 0.0074224945854895995,
+        "tolerance": 0.008
+      },
+      "circuit": null,
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "device.parameter_tolerated",
+      "severity": "warning",
+      "description": "matched device parameter 'c' differs by 0.7422%, within the requested options.parameter_tolerance -- the reference value was snapped to the layout value for the comparison, so this dimension of the compare was verified only to that tolerance, not exactly (see docs/cli/lvs.md, 'device.parameter_tolerated')",
+      "side": "both",
+      "net": null,
+      "device": {
+        "layout": "\\$86",
+        "reference": "360",
+        "class": "sky130_fd_pr__model__cap_mim"
+      },
+      "property": {
+        "name": "c",
+        "layout": 1.0074779999999999e-13,
+        "reference": 1e-13
+      },
+      "details": {
+        "relative_delta": 0.0074224945854895995,
+        "tolerance": 0.008
+      },
+      "circuit": null,
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "device.parameter_tolerated",
+      "severity": "warning",
+      "description": "matched device parameter 'c' differs by 0.7422%, within the requested options.parameter_tolerance -- the reference value was snapped to the layout value for the comparison, so this dimension of the compare was verified only to that tolerance, not exactly (see docs/cli/lvs.md, 'device.parameter_tolerated')",
+      "side": "both",
+      "net": null,
+      "device": {
+        "layout": "\\$87",
+        "reference": "376",
+        "class": "sky130_fd_pr__model__cap_mim"
+      },
+      "property": {
+        "name": "c",
+        "layout": 1.0074779999999999e-13,
+        "reference": 1e-13
+      },
+      "details": {
+        "relative_delta": 0.0074224945854895995,
+        "tolerance": 0.008
+      },
+      "circuit": null,
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "device.parameter_tolerated",
+      "severity": "warning",
+      "description": "matched device parameter 'c' differs by 0.7422%, within the requested options.parameter_tolerance -- the reference value was snapped to the layout value for the comparison, so this dimension of the compare was verified only to that tolerance, not exactly (see docs/cli/lvs.md, 'device.parameter_tolerated')",
+      "side": "both",
+      "net": null,
+      "device": {
+        "layout": "\\$88",
+        "reference": "392",
+        "class": "sky130_fd_pr__model__cap_mim"
+      },
+      "property": {
+        "name": "c",
+        "layout": 1.0074779999999999e-13,
+        "reference": 1e-13
+      },
+      "details": {
+        "relative_delta": 0.0074224945854895995,
+        "tolerance": 0.008
+      },
+      "circuit": null,
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "device.parameter_tolerated",
+      "severity": "warning",
+      "description": "matched device parameter 'c' differs by 0.7422%, within the requested options.parameter_tolerance -- the reference value was snapped to the layout value for the comparison, so this dimension of the compare was verified only to that tolerance, not exactly (see docs/cli/lvs.md, 'device.parameter_tolerated')",
+      "side": "both",
+      "net": null,
+      "device": {
+        "layout": "\\$89",
+        "reference": "408",
+        "class": "sky130_fd_pr__model__cap_mim"
+      },
+      "property": {
+        "name": "c",
+        "layout": 1.0074779999999999e-13,
+        "reference": 1e-13
+      },
+      "details": {
+        "relative_delta": 0.0074224945854895995,
+        "tolerance": 0.008
+      },
+      "circuit": null,
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "device.parameter_tolerated",
+      "severity": "warning",
+      "description": "matched device parameter 'c' differs by 0.7422%, within the requested options.parameter_tolerance -- the reference value was snapped to the layout value for the comparison, so this dimension of the compare was verified only to that tolerance, not exactly (see docs/cli/lvs.md, 'device.parameter_tolerated')",
+      "side": "both",
+      "net": null,
+      "device": {
+        "layout": "\\$90",
+        "reference": "424",
+        "class": "sky130_fd_pr__model__cap_mim"
+      },
+      "property": {
+        "name": "c",
+        "layout": 1.0074779999999999e-13,
+        "reference": 1e-13
+      },
+      "details": {
+        "relative_delta": 0.0074224945854895995,
+        "tolerance": 0.008
+      },
+      "circuit": null,
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "device.parameter_tolerated",
+      "severity": "warning",
+      "description": "matched device parameter 'c' differs by 0.7422%, within the requested options.parameter_tolerance -- the reference value was snapped to the layout value for the comparison, so this dimension of the compare was verified only to that tolerance, not exactly (see docs/cli/lvs.md, 'device.parameter_tolerated')",
+      "side": "both",
+      "net": null,
+      "device": {
+        "layout": "\\$91",
+        "reference": "440",
+        "class": "sky130_fd_pr__model__cap_mim"
+      },
+      "property": {
+        "name": "c",
+        "layout": 1.0074779999999999e-13,
+        "reference": 1e-13
+      },
+      "details": {
+        "relative_delta": 0.0074224945854895995,
+        "tolerance": 0.008
+      },
+      "circuit": null,
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "device.parameter_tolerated",
+      "severity": "warning",
+      "description": "matched device parameter 'c' differs by 0.7422%, within the requested options.parameter_tolerance -- the reference value was snapped to the layout value for the comparison, so this dimension of the compare was verified only to that tolerance, not exactly (see docs/cli/lvs.md, 'device.parameter_tolerated')",
+      "side": "both",
+      "net": null,
+      "device": {
+        "layout": "\\$92",
+        "reference": "456",
+        "class": "sky130_fd_pr__model__cap_mim"
+      },
+      "property": {
+        "name": "c",
+        "layout": 1.0074779999999999e-13,
+        "reference": 1e-13
+      },
+      "details": {
+        "relative_delta": 0.0074224945854895995,
+        "tolerance": 0.008
+      },
+      "circuit": null,
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "device.parameter_tolerated",
+      "severity": "warning",
+      "description": "matched device parameter 'c' differs by 0.7422%, within the requested options.parameter_tolerance -- the reference value was snapped to the layout value for the comparison, so this dimension of the compare was verified only to that tolerance, not exactly (see docs/cli/lvs.md, 'device.parameter_tolerated')",
+      "side": "both",
+      "net": null,
+      "device": {
+        "layout": "\\$93",
+        "reference": "472",
+        "class": "sky130_fd_pr__model__cap_mim"
+      },
+      "property": {
+        "name": "c",
+        "layout": 1.0074779999999999e-13,
+        "reference": 1e-13
+      },
+      "details": {
+        "relative_delta": 0.0074224945854895995,
+        "tolerance": 0.008
+      },
+      "circuit": null,
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "device.parameter_tolerated",
+      "severity": "warning",
+      "description": "matched device parameter 'c' differs by 0.7422%, within the requested options.parameter_tolerance -- the reference value was snapped to the layout value for the comparison, so this dimension of the compare was verified only to that tolerance, not exactly (see docs/cli/lvs.md, 'device.parameter_tolerated')",
+      "side": "both",
+      "net": null,
+      "device": {
+        "layout": "\\$94",
+        "reference": "488",
+        "class": "sky130_fd_pr__model__cap_mim"
+      },
+      "property": {
+        "name": "c",
+        "layout": 1.0074779999999999e-13,
+        "reference": 1e-13
+      },
+      "details": {
+        "relative_delta": 0.0074224945854895995,
+        "tolerance": 0.008
+      },
+      "circuit": null,
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "device.parameter_tolerated",
+      "severity": "warning",
+      "description": "matched device parameter 'c' differs by 0.7422%, within the requested options.parameter_tolerance -- the reference value was snapped to the layout value for the comparison, so this dimension of the compare was verified only to that tolerance, not exactly (see docs/cli/lvs.md, 'device.parameter_tolerated')",
+      "side": "both",
+      "net": null,
+      "device": {
+        "layout": "\\$95",
+        "reference": "504",
+        "class": "sky130_fd_pr__model__cap_mim"
+      },
+      "property": {
+        "name": "c",
+        "layout": 1.0074779999999999e-13,
+        "reference": 1e-13
+      },
+      "details": {
+        "relative_delta": 0.0074224945854895995,
+        "tolerance": 0.008
+      },
+      "circuit": null,
+      "instance": null,
+      "subcircuit": null
+    },
+    {
+      "category": "device.placeholder_value",
+      "severity": "warning",
+      "description": "reference device class 'RES_GENERIC_M1' was converted from a subcircuit call (request.reference.form: \"subckt-call\"), so its 'R' value is the literal 0 placeholder on all 31 reference instance(s) -- klt lvs has no PDK sheet-resistance/capacitance-per-area data to compute a real one. 'R' was therefore excluded from this compare on both sides (layout: 31 instance(s), R 857.16) and the two sides were paired on topology alone -- that dimension of the compare is not independently verified. Supply a reference in the plain-element form carrying real 'R' values to compare it (see docs/cli/lvs.md, 'device.placeholder_value')",
+      "side": "reference",
+      "net": null,
+      "device": {
+        "layout": null,
+        "reference": null,
+        "class": "RES_GENERIC_M1"
+      },
+      "property": null,
+      "details": {
+        "parameter": "R",
+        "device_kind": "resistor",
+        "reference_devices": 31,
+        "layout_devices": 31,
+        "layout_values": [
+          857.16
+        ]
+      },
+      "circuit": null,
+      "instance": null,
+      "subcircuit": null
+    }
+  ],
+  "net_correspondence": [
+    {
+      "layout": "EN",
+      "layout_id": 0,
+      "layout_structural_id": "$31.g,$33.g",
+      "layout_circuit": "OSC_WIRE",
+      "layout_anchor": null,
+      "reference": "EN",
+      "reference_id": 0,
+      "reference_structural_id": "N16.g,P6.g",
+      "reference_circuit": "OSC_WIRE",
+      "reference_anchor": null,
+      "pin": true
+    },
+    {
+      "layout": "\\$64",
+      "layout_id": 64,
+      "layout_structural_id": "$31.d,$32.s",
+      "layout_circuit": "OSC_WIRE",
+      "layout_anchor": null,
+      "reference": "MID",
+      "reference_id": 5,
+      "reference_structural_id": "N11.s,N16.d",
+      "reference_circuit": "OSC_WIRE",
+      "reference_anchor": null,
+      "pin": false
+    },
+    {
+      "layout": "\\$31",
+      "layout_id": 5,
+      "layout_structural_id": "$1.g,$126.a,$35.g,$65.a",
+      "layout_circuit": "OSC_WIRE",
+      "layout_anchor": null,
+      "reference": "N0",
+      "reference_id": 6,
+      "reference_structural_id": "21.b,24.a,N32.g,P27.g",
+      "reference_circuit": "OSC_WIRE",
+      "reference_anchor": null,
+      "pin": false
+    },
+    {
+      "layout": "\\$29",
+      "layout_id": 7,
+      "layout_structural_id": "$125.a,$2.g,$36.g,$66.a",
+      "layout_circuit": "OSC_WIRE",
+      "layout_anchor": null,
+      "reference": "N1",
+      "reference_id": 8,
+      "reference_structural_id": "37.b,40.a,N48.g,P43.g",
+      "reference_circuit": "OSC_WIRE",
+      "reference_anchor": null,
+      "pin": false
+    },
+    {
+      "layout": "\\$21",
+      "layout_id": 25,
+      "layout_structural_id": "$11.g,$116.a,$45.g,$75.a",
+      "layout_circuit": "OSC_WIRE",
+      "layout_anchor": null,
+      "reference": "N10",
+      "reference_id": 26,
+      "reference_structural_id": "181.b,184.a,N192.g,P187.g",
+      "reference_circuit": "OSC_WIRE",
+      "reference_anchor": null,
+      "pin": false
+    },
+    {
+      "layout": "\\$19",
+      "layout_id": 27,
+      "layout_structural_id": "$115.a,$12.g,$46.g,$76.a",
+      "layout_circuit": "OSC_WIRE",
+      "layout_anchor": null,
+      "reference": "N11",
+      "reference_id": 28,
+      "reference_structural_id": "197.b,200.a,N208.g,P203.g",
+      "reference_circuit": "OSC_WIRE",
+      "reference_anchor": null,
+      "pin": false
+    },
+    {
+      "layout": "\\$20",
+      "layout_id": 29,
+      "layout_structural_id": "$114.a,$13.g,$47.g,$77.a",
+      "layout_circuit": "OSC_WIRE",
+      "layout_anchor": null,
+      "reference": "N12",
+      "reference_id": 30,
+      "reference_structural_id": "213.b,216.a,N224.g,P219.g",
+      "reference_circuit": "OSC_WIRE",
+      "reference_anchor": null,
+      "pin": false
+    },
+    {
+      "layout": "\\$17",
+      "layout_id": 31,
+      "layout_structural_id": "$113.a,$14.g,$48.g,$78.a",
+      "layout_circuit": "OSC_WIRE",
+      "layout_anchor": null,
+      "reference": "N13",
+      "reference_id": 32,
+      "reference_structural_id": "229.b,232.a,N240.g,P235.g",
+      "reference_circuit": "OSC_WIRE",
+      "reference_anchor": null,
+      "pin": false
+    },
+    {
+      "layout": "\\$18",
+      "layout_id": 33,
+      "layout_structural_id": "$112.a,$15.g,$49.g,$79.a",
+      "layout_circuit": "OSC_WIRE",
+      "layout_anchor": null,
+      "reference": "N14",
+      "reference_id": 34,
+      "reference_structural_id": "245.b,248.a,N256.g,P251.g",
+      "reference_circuit": "OSC_WIRE",
+      "reference_anchor": null,
+      "pin": false
+    },
+    {
+      "layout": "\\$15",
+      "layout_id": 35,
+      "layout_structural_id": "$111.a,$16.g,$50.g,$80.a",
+      "layout_circuit": "OSC_WIRE",
+      "layout_anchor": null,
+      "reference": "N15",
+      "reference_id": 36,
+      "reference_structural_id": "261.b,264.a,N272.g,P267.g",
+      "reference_circuit": "OSC_WIRE",
+      "reference_anchor": null,
+      "pin": false
+    },
+    {
+      "layout": "\\$16",
+      "layout_id": 37,
+      "layout_structural_id": "$110.a,$17.g,$51.g,$81.a",
+      "layout_circuit": "OSC_WIRE",
+      "layout_anchor": null,
+      "reference": "N16",
+      "reference_id": 38,
+      "reference_structural_id": "277.b,280.a,N288.g,P283.g",
+      "reference_circuit": "OSC_WIRE",
+      "reference_anchor": null,
+      "pin": false
+    },
+    {
+      "layout": "\\$13",
+      "layout_id": 39,
+      "layout_structural_id": "$109.a,$18.g,$52.g,$82.a",
+      "layout_circuit": "OSC_WIRE",
+      "layout_anchor": null,
+      "reference": "N17",
+      "reference_id": 40,
+      "reference_structural_id": "293.b,296.a,N304.g,P299.g",
+      "reference_circuit": "OSC_WIRE",
+      "reference_anchor": null,
+      "pin": false
+    },
+    {
+      "layout": "\\$14",
+      "layout_id": 41,
+      "layout_structural_id": "$108.a,$19.g,$53.g,$83.a",
+      "layout_circuit": "OSC_WIRE",
+      "layout_anchor": null,
+      "reference": "N18",
+      "reference_id": 42,
+      "reference_structural_id": "309.b,312.a,N320.g,P315.g",
+      "reference_circuit": "OSC_WIRE",
+      "reference_anchor": null,
+      "pin": false
+    },
+    {
+      "layout": "\\$12",
+      "layout_id": 43,
+      "layout_structural_id": "$107.a,$20.g,$54.g,$84.a",
+      "layout_circuit": "OSC_WIRE",
+      "layout_anchor": null,
+      "reference": "N19",
+      "reference_id": 44,
+      "reference_structural_id": "325.b,328.a,N336.g,P331.g",
+      "reference_circuit": "OSC_WIRE",
+      "reference_anchor": null,
+      "pin": false
+    },
+    {
+      "layout": "\\$30",
+      "layout_id": 9,
+      "layout_structural_id": "$124.a,$3.g,$37.g,$67.a",
+      "layout_circuit": "OSC_WIRE",
+      "layout_anchor": null,
+      "reference": "N2",
+      "reference_id": 10,
+      "reference_structural_id": "53.b,56.a,N64.g,P59.g",
+      "reference_circuit": "OSC_WIRE",
+      "reference_anchor": null,
+      "pin": false
+    },
+    {
+      "layout": "\\$11",
+      "layout_id": 45,
+      "layout_structural_id": "$106.a,$21.g,$55.g,$85.a",
+      "layout_circuit": "OSC_WIRE",
+      "layout_anchor": null,
+      "reference": "N20",
+      "reference_id": 46,
+      "reference_structural_id": "341.b,344.a,N352.g,P347.g",
+      "reference_circuit": "OSC_WIRE",
+      "reference_anchor": null,
+      "pin": false
+    },
+    {
+      "layout": "\\$10",
+      "layout_id": 47,
+      "layout_structural_id": "$105.a,$22.g,$56.g,$86.a",
+      "layout_circuit": "OSC_WIRE",
+      "layout_anchor": null,
+      "reference": "N21",
+      "reference_id": 48,
+      "reference_structural_id": "357.b,360.a,N368.g,P363.g",
+      "reference_circuit": "OSC_WIRE",
+      "reference_anchor": null,
+      "pin": false
+    },
+    {
+      "layout": "\\$9",
+      "layout_id": 49,
+      "layout_structural_id": "$104.a,$23.g,$57.g,$87.a",
+      "layout_circuit": "OSC_WIRE",
+      "layout_anchor": null,
+      "reference": "N22",
+      "reference_id": 50,
+      "reference_structural_id": "373.b,376.a,N384.g,P379.g",
+      "reference_circuit": "OSC_WIRE",
+      "reference_anchor": null,
+      "pin": false
+    },
+    {
+      "layout": "\\$8",
+      "layout_id": 51,
+      "layout_structural_id": "$103.a,$24.g,$58.g,$88.a",
+      "layout_circuit": "OSC_WIRE",
+      "layout_anchor": null,
+      "reference": "N23",
+      "reference_id": 52,
+      "reference_structural_id": "389.b,392.a,N400.g,P395.g",
+      "reference_circuit": "OSC_WIRE",
+      "reference_anchor": null,
+      "pin": false
+    },
+    {
+      "layout": "\\$7",
+      "layout_id": 53,
+      "layout_structural_id": "$102.a,$25.g,$59.g,$89.a",
+      "layout_circuit": "OSC_WIRE",
+      "layout_anchor": null,
+      "reference": "N24",
+      "reference_id": 54,
+      "reference_structural_id": "405.b,408.a,N416.g,P411.g",
+      "reference_circuit": "OSC_WIRE",
+      "reference_anchor": null,
+      "pin": false
+    },
+    {
+      "layout": "\\$6",
+      "layout_id": 55,
+      "layout_structural_id": "$101.a,$26.g,$60.g,$90.a",
+      "layout_circuit": "OSC_WIRE",
+      "layout_anchor": null,
+      "reference": "N25",
+      "reference_id": 56,
+      "reference_structural_id": "421.b,424.a,N432.g,P427.g",
+      "reference_circuit": "OSC_WIRE",
+      "reference_anchor": null,
+      "pin": false
+    },
+    {
+      "layout": "\\$5",
+      "layout_id": 57,
+      "layout_structural_id": "$100.a,$27.g,$61.g,$91.a",
+      "layout_circuit": "OSC_WIRE",
+      "layout_anchor": null,
+      "reference": "N26",
+      "reference_id": 58,
+      "reference_structural_id": "437.b,440.a,N448.g,P443.g",
+      "reference_circuit": "OSC_WIRE",
+      "reference_anchor": null,
+      "pin": false
+    },
+    {
+      "layout": "\\$4",
+      "layout_id": 59,
+      "layout_structural_id": "$28.g,$62.g,$92.a,$99.a",
+      "layout_circuit": "OSC_WIRE",
+      "layout_anchor": null,
+      "reference": "N27",
+      "reference_id": 60,
+      "reference_structural_id": "453.b,456.a,N464.g,P459.g",
+      "reference_circuit": "OSC_WIRE",
+      "reference_anchor": null,
+      "pin": false
+    },
+    {
+      "layout": "\\$3",
+      "layout_id": 61,
+      "layout_structural_id": "$29.g,$63.g,$93.a,$98.a",
+      "layout_circuit": "OSC_WIRE",
+      "layout_anchor": null,
+      "reference": "N28",
+      "reference_id": 62,
+      "reference_structural_id": "469.b,472.a,N480.g,P475.g",
+      "reference_circuit": "OSC_WIRE",
+      "reference_anchor": null,
+      "pin": false
+    },
+    {
+      "layout": "\\$1",
+      "layout_id": 63,
+      "layout_structural_id": "$30.g,$64.g,$94.a,$97.a",
+      "layout_circuit": "OSC_WIRE",
+      "layout_anchor": null,
+      "reference": "N29",
+      "reference_id": 64,
+      "reference_structural_id": "485.b,488.a,N496.g,P491.g",
+      "reference_circuit": "OSC_WIRE",
+      "reference_anchor": null,
+      "pin": false
+    },
+    {
+      "layout": "\\$28",
+      "layout_id": 11,
+      "layout_structural_id": "$123.a,$38.g,$4.g,$68.a",
+      "layout_circuit": "OSC_WIRE",
+      "layout_anchor": null,
+      "reference": "N3",
+      "reference_id": 12,
+      "reference_structural_id": "69.b,72.a,N80.g,P75.g",
+      "reference_circuit": "OSC_WIRE",
+      "reference_anchor": null,
+      "pin": false
+    },
+    {
+      "layout": "\\$26",
+      "layout_id": 13,
+      "layout_structural_id": "$122.a,$39.g,$5.g,$69.a",
+      "layout_circuit": "OSC_WIRE",
+      "layout_anchor": null,
+      "reference": "N4",
+      "reference_id": 14,
+      "reference_structural_id": "85.b,88.a,N96.g,P91.g",
+      "reference_circuit": "OSC_WIRE",
+      "reference_anchor": null,
+      "pin": false
+    },
+    {
+      "layout": "\\$25",
+      "layout_id": 15,
+      "layout_structural_id": "$121.a,$40.g,$6.g,$70.a",
+      "layout_circuit": "OSC_WIRE",
+      "layout_anchor": null,
+      "reference": "N5",
+      "reference_id": 16,
+      "reference_structural_id": "101.b,104.a,N112.g,P107.g",
+      "reference_circuit": "OSC_WIRE",
+      "reference_anchor": null,
+      "pin": false
+    },
+    {
+      "layout": "\\$27",
+      "layout_id": 17,
+      "layout_structural_id": "$120.a,$41.g,$7.g,$71.a",
+      "layout_circuit": "OSC_WIRE",
+      "layout_anchor": null,
+      "reference": "N6",
+      "reference_id": 18,
+      "reference_structural_id": "117.b,120.a,N128.g,P123.g",
+      "reference_circuit": "OSC_WIRE",
+      "reference_anchor": null,
+      "pin": false
+    },
+    {
+      "layout": "\\$23",
+      "layout_id": 19,
+      "layout_structural_id": "$119.a,$42.g,$72.a,$8.g",
+      "layout_circuit": "OSC_WIRE",
+      "layout_anchor": null,
+      "reference": "N7",
+      "reference_id": 20,
+      "reference_structural_id": "133.b,136.a,N144.g,P139.g",
+      "reference_circuit": "OSC_WIRE",
+      "reference_anchor": null,
+      "pin": false
+    },
+    {
+      "layout": "\\$24",
+      "layout_id": 21,
+      "layout_structural_id": "$118.a,$43.g,$73.a,$9.g",
+      "layout_circuit": "OSC_WIRE",
+      "layout_anchor": null,
+      "reference": "N8",
+      "reference_id": 22,
+      "reference_structural_id": "149.b,152.a,N160.g,P155.g",
+      "reference_circuit": "OSC_WIRE",
+      "reference_anchor": null,
+      "pin": false
+    },
+    {
+      "layout": "\\$22",
+      "layout_id": 23,
+      "layout_structural_id": "$10.g,$117.a,$44.g,$74.a",
+      "layout_circuit": "OSC_WIRE",
+      "layout_anchor": null,
+      "reference": "N9",
+      "reference_id": 24,
+      "reference_structural_id": "165.b,168.a,N176.g,P171.g",
+      "reference_circuit": "OSC_WIRE",
+      "reference_anchor": null,
+      "pin": false
+    },
+    {
+      "layout": "OUT",
+      "layout_id": 1,
+      "layout_structural_id": "$32.g,$34.g,$95.a,$96.a",
+      "layout_circuit": "OSC_WIRE",
+      "layout_anchor": null,
+      "reference": "OUT",
+      "reference_id": 1,
+      "reference_structural_id": "501.b,504.a,N11.g,P1.g",
+      "reference_circuit": "OSC_WIRE",
+      "reference_anchor": null,
+      "pin": true
+    },
+    {
+      "layout": "\\$32",
+      "layout_id": 65,
+      "layout_structural_id": "$126.b,$32.d,$33.d,$34.s",
+      "layout_circuit": "OSC_WIRE",
+      "layout_anchor": null,
+      "reference": "S0",
+      "reference_id": 4,
+      "reference_structural_id": "21.a,N11.d,P1.d,P6.d",
+      "reference_circuit": "OSC_WIRE",
+      "reference_anchor": null,
+      "pin": false
+    },
+    {
+      "layout": "\\$33",
+      "layout_id": 4,
+      "layout_structural_id": "$1.d,$125.b,$35.d",
+      "layout_circuit": "OSC_WIRE",
+      "layout_anchor": null,
+      "reference": "S1",
+      "reference_id": 7,
+      "reference_structural_id": "37.a,N32.d,P27.d",
+      "reference_circuit": "OSC_WIRE",
+      "reference_anchor": null,
+      "pin": false
+    },
+    {
+      "layout": "\\$42",
+      "layout_id": 22,
+      "layout_structural_id": "$10.d,$116.b,$44.d",
+      "layout_circuit": "OSC_WIRE",
+      "layout_anchor": null,
+      "reference": "S10",
+      "reference_id": 25,
+      "reference_structural_id": "181.a,N176.d,P171.d",
+      "reference_circuit": "OSC_WIRE",
+      "reference_anchor": null,
+      "pin": false
+    },
+    {
+      "layout": "\\$43",
+      "layout_id": 24,
+      "layout_structural_id": "$11.d,$115.b,$45.d",
+      "layout_circuit": "OSC_WIRE",
+      "layout_anchor": null,
+      "reference": "S11",
+      "reference_id": 27,
+      "reference_structural_id": "197.a,N192.d,P187.d",
+      "reference_circuit": "OSC_WIRE",
+      "reference_anchor": null,
+      "pin": false
+    },
+    {
+      "layout": "\\$44",
+      "layout_id": 26,
+      "layout_structural_id": "$114.b,$12.d,$46.d",
+      "layout_circuit": "OSC_WIRE",
+      "layout_anchor": null,
+      "reference": "S12",
+      "reference_id": 29,
+      "reference_structural_id": "213.a,N208.d,P203.d",
+      "reference_circuit": "OSC_WIRE",
+      "reference_anchor": null,
+      "pin": false
+    },
+    {
+      "layout": "\\$45",
+      "layout_id": 28,
+      "layout_structural_id": "$113.b,$13.d,$47.d",
+      "layout_circuit": "OSC_WIRE",
+      "layout_anchor": null,
+      "reference": "S13",
+      "reference_id": 31,
+      "reference_structural_id": "229.a,N224.d,P219.d",
+      "reference_circuit": "OSC_WIRE",
+      "reference_anchor": null,
+      "pin": false
+    },
+    {
+      "layout": "\\$46",
+      "layout_id": 30,
+      "layout_structural_id": "$112.b,$14.d,$48.d",
+      "layout_circuit": "OSC_WIRE",
+      "layout_anchor": null,
+      "reference": "S14",
+      "reference_id": 33,
+      "reference_structural_id": "245.a,N240.d,P235.d",
+      "reference_circuit": "OSC_WIRE",
+      "reference_anchor": null,
+      "pin": false
+    },
+    {
+      "layout": "\\$47",
+      "layout_id": 32,
+      "layout_structural_id": "$111.b,$15.d,$49.d",
+      "layout_circuit": "OSC_WIRE",
+      "layout_anchor": null,
+      "reference": "S15",
+      "reference_id": 35,
+      "reference_structural_id": "261.a,N256.d,P251.d",
+      "reference_circuit": "OSC_WIRE",
+      "reference_anchor": null,
+      "pin": false
+    },
+    {
+      "layout": "\\$48",
+      "layout_id": 34,
+      "layout_structural_id": "$110.b,$16.d,$50.d",
+      "layout_circuit": "OSC_WIRE",
+      "layout_anchor": null,
+      "reference": "S16",
+      "reference_id": 37,
+      "reference_structural_id": "277.a,N272.d,P267.d",
+      "reference_circuit": "OSC_WIRE",
+      "reference_anchor": null,
+      "pin": false
+    },
+    {
+      "layout": "\\$49",
+      "layout_id": 36,
+      "layout_structural_id": "$109.b,$17.d,$51.d",
+      "layout_circuit": "OSC_WIRE",
+      "layout_anchor": null,
+      "reference": "S17",
+      "reference_id": 39,
+      "reference_structural_id": "293.a,N288.d,P283.d",
+      "reference_circuit": "OSC_WIRE",
+      "reference_anchor": null,
+      "pin": false
+    },
+    {
+      "layout": "\\$50",
+      "layout_id": 38,
+      "layout_structural_id": "$108.b,$18.d,$52.d",
+      "layout_circuit": "OSC_WIRE",
+      "layout_anchor": null,
+      "reference": "S18",
+      "reference_id": 41,
+      "reference_structural_id": "309.a,N304.d,P299.d",
+      "reference_circuit": "OSC_WIRE",
+      "reference_anchor": null,
+      "pin": false
+    },
+    {
+      "layout": "\\$51",
+      "layout_id": 40,
+      "layout_structural_id": "$107.b,$19.d,$53.d",
+      "layout_circuit": "OSC_WIRE",
+      "layout_anchor": null,
+      "reference": "S19",
+      "reference_id": 43,
+      "reference_structural_id": "325.a,N320.d,P315.d",
+      "reference_circuit": "OSC_WIRE",
+      "reference_anchor": null,
+      "pin": false
+    },
+    {
+      "layout": "\\$34",
+      "layout_id": 6,
+      "layout_structural_id": "$124.b,$2.d,$36.d",
+      "layout_circuit": "OSC_WIRE",
+      "layout_anchor": null,
+      "reference": "S2",
+      "reference_id": 9,
+      "reference_structural_id": "53.a,N48.d,P43.d",
+      "reference_circuit": "OSC_WIRE",
+      "reference_anchor": null,
+      "pin": false
+    },
+    {
+      "layout": "\\$52",
+      "layout_id": 42,
+      "layout_structural_id": "$106.b,$20.d,$54.d",
+      "layout_circuit": "OSC_WIRE",
+      "layout_anchor": null,
+      "reference": "S20",
+      "reference_id": 45,
+      "reference_structural_id": "341.a,N336.d,P331.d",
+      "reference_circuit": "OSC_WIRE",
+      "reference_anchor": null,
+      "pin": false
+    },
+    {
+      "layout": "\\$53",
+      "layout_id": 44,
+      "layout_structural_id": "$105.b,$21.d,$55.d",
+      "layout_circuit": "OSC_WIRE",
+      "layout_anchor": null,
+      "reference": "S21",
+      "reference_id": 47,
+      "reference_structural_id": "357.a,N352.d,P347.d",
+      "reference_circuit": "OSC_WIRE",
+      "reference_anchor": null,
+      "pin": false
+    },
+    {
+      "layout": "\\$54",
+      "layout_id": 46,
+      "layout_structural_id": "$104.b,$22.d,$56.d",
+      "layout_circuit": "OSC_WIRE",
+      "layout_anchor": null,
+      "reference": "S22",
+      "reference_id": 49,
+      "reference_structural_id": "373.a,N368.d,P363.d",
+      "reference_circuit": "OSC_WIRE",
+      "reference_anchor": null,
+      "pin": false
+    },
+    {
+      "layout": "\\$55",
+      "layout_id": 48,
+      "layout_structural_id": "$103.b,$23.d,$57.d",
+      "layout_circuit": "OSC_WIRE",
+      "layout_anchor": null,
+      "reference": "S23",
+      "reference_id": 51,
+      "reference_structural_id": "389.a,N384.d,P379.d",
+      "reference_circuit": "OSC_WIRE",
+      "reference_anchor": null,
+      "pin": false
+    },
+    {
+      "layout": "\\$56",
+      "layout_id": 50,
+      "layout_structural_id": "$102.b,$24.d,$58.d",
+      "layout_circuit": "OSC_WIRE",
+      "layout_anchor": null,
+      "reference": "S24",
+      "reference_id": 53,
+      "reference_structural_id": "405.a,N400.d,P395.d",
+      "reference_circuit": "OSC_WIRE",
+      "reference_anchor": null,
+      "pin": false
+    },
+    {
+      "layout": "\\$57",
+      "layout_id": 52,
+      "layout_structural_id": "$101.b,$25.d,$59.d",
+      "layout_circuit": "OSC_WIRE",
+      "layout_anchor": null,
+      "reference": "S25",
+      "reference_id": 55,
+      "reference_structural_id": "421.a,N416.d,P411.d",
+      "reference_circuit": "OSC_WIRE",
+      "reference_anchor": null,
+      "pin": false
+    },
+    {
+      "layout": "\\$58",
+      "layout_id": 54,
+      "layout_structural_id": "$100.b,$26.d,$60.d",
+      "layout_circuit": "OSC_WIRE",
+      "layout_anchor": null,
+      "reference": "S26",
+      "reference_id": 57,
+      "reference_structural_id": "437.a,N432.d,P427.d",
+      "reference_circuit": "OSC_WIRE",
+      "reference_anchor": null,
+      "pin": false
+    },
+    {
+      "layout": "\\$59",
+      "layout_id": 56,
+      "layout_structural_id": "$27.d,$61.d,$99.b",
+      "layout_circuit": "OSC_WIRE",
+      "layout_anchor": null,
+      "reference": "S27",
+      "reference_id": 59,
+      "reference_structural_id": "453.a,N448.d,P443.d",
+      "reference_circuit": "OSC_WIRE",
+      "reference_anchor": null,
+      "pin": false
+    },
+    {
+      "layout": "\\$60",
+      "layout_id": 58,
+      "layout_structural_id": "$28.d,$62.d,$98.b",
+      "layout_circuit": "OSC_WIRE",
+      "layout_anchor": null,
+      "reference": "S28",
+      "reference_id": 61,
+      "reference_structural_id": "469.a,N464.d,P459.d",
+      "reference_circuit": "OSC_WIRE",
+      "reference_anchor": null,
+      "pin": false
+    },
+    {
+      "layout": "\\$61",
+      "layout_id": 60,
+      "layout_structural_id": "$29.d,$63.d,$97.b",
+      "layout_circuit": "OSC_WIRE",
+      "layout_anchor": null,
+      "reference": "S29",
+      "reference_id": 63,
+      "reference_structural_id": "485.a,N480.d,P475.d",
+      "reference_circuit": "OSC_WIRE",
+      "reference_anchor": null,
+      "pin": false
+    },
+    {
+      "layout": "\\$35",
+      "layout_id": 8,
+      "layout_structural_id": "$123.b,$3.d,$37.d",
+      "layout_circuit": "OSC_WIRE",
+      "layout_anchor": null,
+      "reference": "S3",
+      "reference_id": 11,
+      "reference_structural_id": "69.a,N64.d,P59.d",
+      "reference_circuit": "OSC_WIRE",
+      "reference_anchor": null,
+      "pin": false
+    },
+    {
+      "layout": "\\$62",
+      "layout_id": 62,
+      "layout_structural_id": "$30.d,$64.d,$96.b",
+      "layout_circuit": "OSC_WIRE",
+      "layout_anchor": null,
+      "reference": "S30",
+      "reference_id": 65,
+      "reference_structural_id": "501.a,N496.d,P491.d",
+      "reference_circuit": "OSC_WIRE",
+      "reference_anchor": null,
+      "pin": false
+    },
+    {
+      "layout": "\\$36",
+      "layout_id": 10,
+      "layout_structural_id": "$122.b,$38.d,$4.d",
+      "layout_circuit": "OSC_WIRE",
+      "layout_anchor": null,
+      "reference": "S4",
+      "reference_id": 13,
+      "reference_structural_id": "85.a,N80.d,P75.d",
+      "reference_circuit": "OSC_WIRE",
+      "reference_anchor": null,
+      "pin": false
+    },
+    {
+      "layout": "\\$37",
+      "layout_id": 12,
+      "layout_structural_id": "$121.b,$39.d,$5.d",
+      "layout_circuit": "OSC_WIRE",
+      "layout_anchor": null,
+      "reference": "S5",
+      "reference_id": 15,
+      "reference_structural_id": "101.a,N96.d,P91.d",
+      "reference_circuit": "OSC_WIRE",
+      "reference_anchor": null,
+      "pin": false
+    },
+    {
+      "layout": "\\$38",
+      "layout_id": 14,
+      "layout_structural_id": "$120.b,$40.d,$6.d",
+      "layout_circuit": "OSC_WIRE",
+      "layout_anchor": null,
+      "reference": "S6",
+      "reference_id": 17,
+      "reference_structural_id": "117.a,N112.d,P107.d",
+      "reference_circuit": "OSC_WIRE",
+      "reference_anchor": null,
+      "pin": false
+    },
+    {
+      "layout": "\\$39",
+      "layout_id": 16,
+      "layout_structural_id": "$119.b,$41.d,$7.d",
+      "layout_circuit": "OSC_WIRE",
+      "layout_anchor": null,
+      "reference": "S7",
+      "reference_id": 19,
+      "reference_structural_id": "133.a,N128.d,P123.d",
+      "reference_circuit": "OSC_WIRE",
+      "reference_anchor": null,
+      "pin": false
+    },
+    {
+      "layout": "\\$40",
+      "layout_id": 18,
+      "layout_structural_id": "$118.b,$42.d,$8.d",
+      "layout_circuit": "OSC_WIRE",
+      "layout_anchor": null,
+      "reference": "S8",
+      "reference_id": 21,
+      "reference_structural_id": "149.a,N144.d,P139.d",
+      "reference_circuit": "OSC_WIRE",
+      "reference_anchor": null,
+      "pin": false
+    },
+    {
+      "layout": "\\$41",
+      "layout_id": 20,
+      "layout_structural_id": "$117.b,$43.d,$9.d",
+      "layout_circuit": "OSC_WIRE",
+      "layout_anchor": null,
+      "reference": "S9",
+      "reference_id": 23,
+      "reference_structural_id": "165.a,N160.d,P155.d",
+      "reference_circuit": "OSC_WIRE",
+      "reference_anchor": null,
+      "pin": false
+    },
+    {
+      "layout": "VDD",
+      "layout_id": 2,
+      "layout_structural_id": "$33.b,$33.s,$34.b,$34.d,$35.b,$35.s,$36.b,$36.s,$37.b,$37.s,$38.b,$38.s,$39.b,$39.s,$40.b,$40.s,$41.b,$41.s,$42.b,$42.s,$43.b,$43.s,$44.b,$44.s,$45.b,$45.s,$46.b,$46.s,$47.b,$47.s,$48.b,$48.s,$49.b,$49.s,$50.b,$50.s,$51.b,$51.s,$52.b,$52.s,$53.b,$53.s,$54.b,$54.s,$55.b,$55.s,$56.b,$56.s,$57.b,$57.s,$58.b,$58.s,$59.b,$59.s,$60.b,$60.s,$61.b,$61.s,$62.b,$62.s,$63.b,$63.s,$64.b,$64.s",
+      "layout_circuit": "OSC_WIRE",
+      "layout_anchor": null,
+      "reference": "VDD",
+      "reference_id": 2,
+      "reference_structural_id": "P1.b,P1.s,P107.b,P107.s,P123.b,P123.s,P139.b,P139.s,P155.b,P155.s,P171.b,P171.s,P187.b,P187.s,P203.b,P203.s,P219.b,P219.s,P235.b,P235.s,P251.b,P251.s,P267.b,P267.s,P27.b,P27.s,P283.b,P283.s,P299.b,P299.s,P315.b,P315.s,P331.b,P331.s,P347.b,P347.s,P363.b,P363.s,P379.b,P379.s,P395.b,P395.s,P411.b,P411.s,P427.b,P427.s,P43.b,P43.s,P443.b,P443.s,P459.b,P459.s,P475.b,P475.s,P491.b,P491.s,P59.b,P59.s,P6.b,P6.s,P75.b,P75.s,P91.b,P91.s",
+      "reference_circuit": "OSC_WIRE",
+      "reference_anchor": null,
+      "pin": true
+    },
+    {
+      "layout": "VSS",
+      "layout_id": 3,
+      "layout_structural_id": "$1.b,$1.s,$10.b,$10.s,$11.b,$11.s,$12.b,$12.s,$13.b,$13.s,$14.b,$14.s,$15.b,$15.s,$16.b,$16.s,$17.b,$17.s,$18.b,$18.s,$19.b,$19.s,$2.b,$2.s,$20.b,$20.s,$21.b,$21.s,$22.b,$22.s,$23.b,$23.s,$24.b,$24.s,$25.b,$25.s,$26.b,$26.s,$27.b,$27.s,$28.b,$28.s,$29.b,$29.s,$3.b,$3.s,$30.b,$30.s,$31.b,$31.s,$32.b,$4.b,$4.s,$5.b,$5.s,$6.b,$6.s,$65.b,$66.b,$67.b,$68.b,$69.b,$7.b,$7.s,$70.b,$71.b,$72.b,$73.b,$74.b,$75.b,$76.b,$77.b,$78.b,$79.b,$8.b,$8.s,$80.b,$81.b,$82.b,$83.b,$84.b,$85.b,$86.b,$87.b,$88.b,$89.b,$9.b,$9.s,$90.b,$91.b,$92.b,$93.b,$94.b,$95.b",
+      "layout_circuit": "OSC_WIRE",
+      "layout_anchor": null,
+      "reference": "VSS",
+      "reference_id": 3,
+      "reference_structural_id": "104.b,120.b,136.b,152.b,168.b,184.b,200.b,216.b,232.b,24.b,248.b,264.b,280.b,296.b,312.b,328.b,344.b,360.b,376.b,392.b,40.b,408.b,424.b,440.b,456.b,472.b,488.b,504.b,56.b,72.b,88.b,N11.b,N112.b,N112.s,N128.b,N128.s,N144.b,N144.s,N16.b,N16.s,N160.b,N160.s,N176.b,N176.s,N192.b,N192.s,N208.b,N208.s,N224.b,N224.s,N240.b,N240.s,N256.b,N256.s,N272.b,N272.s,N288.b,N288.s,N304.b,N304.s,N32.b,N32.s,N320.b,N320.s,N336.b,N336.s,N352.b,N352.s,N368.b,N368.s,N384.b,N384.s,N400.b,N400.s,N416.b,N416.s,N432.b,N432.s,N448.b,N448.s,N464.b,N464.s,N48.b,N48.s,N480.b,N480.s,N496.b,N496.s,N64.b,N64.s,N80.b,N80.s,N96.b,N96.s",
+      "reference_circuit": "OSC_WIRE",
+      "reference_anchor": null,
+      "pin": true
+    }
+  ]
+}
