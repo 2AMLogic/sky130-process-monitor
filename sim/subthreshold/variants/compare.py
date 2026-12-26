@@ -5,11 +5,11 @@ comparison tables of `sim/sensitivity/records/2026-11-21-osc-subth-cold-iteratio
     python3 -I sim/subthreshold/variants/compare.py            # print every table
     python3 -I sim/subthreshold/variants/compare.py --selftest # synthetic-data checks
 
-Pure post-processing (stdlib only): no simulator runs, nothing submitted. Every input is
-a committed `klt sim` report. It reuses `sim/sensitivity/analyze.py` unchanged (imported
-as a sibling module) for the frequency extraction rule (skip 3 start-up edges, >= 5
-cycles, VDD/2 rising crossings), the sensitivity rows and the ratio-space margins, so a
-variant table and the committed baseline tables are computed by the same code.
+The tables use committed klt reports and four baseline frequencies quoted from PR #297.
+The shared sensitivity analyzer estimates frequency from at least five VDD/2 rising-edge
+intervals after discarding three start-up edges. One eleven-stage fill uses only its
+final five periods because the earlier crossings contain chatter. Row sensitivities and
+counter-valid margins use the same analyzer for the baseline and all variants.
 
 SIMULATED figures only, schematic-level; nothing measured. Counts are expected counts,
 f_Hz * 2^k / 10 MHz (spec section 5 gate convention); no estimate accuracy is quoted.
@@ -19,7 +19,7 @@ import json
 import math
 import os
 import sys
-from statistics import stdev
+from statistics import median, stdev
 from tempfile import TemporaryDirectory
 from unittest import TestCase
 
@@ -75,13 +75,18 @@ MC_JOBS = {
     "hl35": "klt-sim-1adddabf4b9c",
     "st11": "klt-sim-07eec9241b4c",
 }
+# Traces whose post-start-up crossings include chatter pairs: (report, final complete
+# intervals to use). The shared skip-3 rule counts each pair as a cycle and reads high.
+SETTLED_TAIL = {"cold_osc_subth_st11_sf_1.62V_-40C.json.gz": 5}
 # The five cold cells of the issue (osc_subth at -40 C: ss 1.62/1.80 V, sf 1.62/1.80/1.98 V).
 COLD = [("ss", 1.62), ("ss", 1.80), ("sf", 1.62), ("sf", 1.80), ("sf", 1.98)]
 # Baseline frequencies at those cells from the committed reports (grid + the 10 ms
 # sf/1.98 V fill) and -- the four cells main cannot resolve -- from the #277 single-cell
-# fleet reports quoted in its record (PR #297, branch feature/issue-277; not on main).
+# fleet reports quoted in its record (PR #297, branch feature/issue-277; not on main), as
+# of commit 71950612d64a (sim/solve/records/2026-11-21-rows1-4-fulltable.md there).
+# sf/1.62 V discards a start-up burst by taking crossings from 2 ms.
 BASELINE_COLD_QUOTED = {("ss", 1.62): 1251.87, ("ss", 1.80): 3043.81,
-                        ("sf", 1.62): 436.93, ("sf", 1.80): 586.21,
+                        ("sf", 1.62): 404.46, ("sf", 1.80): 586.21,
                         ("sf", 1.98): 1057.37}
 REF_HZ = 1e7
 K_DEFAULT, K_LONG = 10, 14
@@ -121,14 +126,57 @@ def counts(f_hz, k):
     return None if f_hz is None else f_hz * (2 ** k) / REF_HZ
 
 
-def extract(paths):
-    return analyze.extract(paths)
+def settled_frequency(times, intervals):
+    """Use the last complete intervals, still excluding the start-up crossings."""
+    skip = max(analyze.SKIP_EDGES, len(times) - intervals - 1)
+    return analyze.freq_from_crossings(times, skip=skip, min_cycles=intervals)
+
+
+def frequency_rows(paths):
+    """Keep each report's extraction and the declared last-fill-wins ordering."""
+    for path in paths:
+        rows = analyze.extract([path])["rows"]
+        tail = SETTLED_TAIL.get(os.path.basename(path))
+        if tail:
+            row, = rows
+            corner, = _load(path)["corners"]
+            times = corner["measurements"][0]["crossings"]["times"]
+            row["f_hz"] = settled_frequency(times, tail)
+        yield from rows
+
+
+def spacing_screen(times):
+    """(short, long, total, median Hz) of the post-start-up intervals outside 0.5-1.5x median."""
+    t = times[analyze.SKIP_EDGES:]
+    d = [b - a for a, b in zip(t, t[1:])]
+    if not d:
+        return None
+    med = median(d)
+    return (sum(x < 0.5 * med for x in d), sum(x > 1.5 * med for x in d), len(d), 1.0 / med)
+
+
+def cold_spacing(paths):
+    """spacing_screen per cold cell, last report wins (as for the frequencies)."""
+    out = {}
+    for path in paths:
+        for c in _load(path)["corners"]:
+            cell = (c["process"], round(c["supply_v"]["vdd"], 2))
+            if c["temperature_c"] == -40 and cell in COLD:
+                times = (c["measurements"][0].get("crossings") or {}).get("times") or []
+                out[cell] = spacing_screen(times)
+    return out
+
+
+def below_one_count(tab):
+    """(V, T) cells where any corner of any oscillator reads under one count at k = 10. The
+    +-0.5-count quantization model behind analyze.margin does not hold there."""
+    return {(v, t) for (_o, _p, v, t), f in tab.items()
+            if f is not None and counts(f, K_DEFAULT) < 1}
 
 
 def freq_rows(rep_paths):
-    rows = extract(rep_paths)["rows"]
     return {(r["process"], round(r["vdd"], 2), r["temp_c"]): (r["f_hz"], r["n_edges"])
-            for r in rows if r["osc"] == "osc_subth"}
+            for r in frequency_rows(rep_paths) if r["osc"] == "osc_subth"}
 
 
 def nominal_draws(mc):
@@ -147,16 +195,24 @@ def matched_sigma(draws, seeds):
     return stdev(math.log(draws[seed]) for seed in sorted(seeds))
 
 
-def margins(freq_paths, sigma):
+def margins(tab, sigma, invalid):
     """(absolute, ratio-only) minima with the supplied per-oscillator noise terms."""
-    tab = analyze.table(extract(freq_paths)["rows"])
     out = {}
-    for iv in range(len(analyze.VDD)):
-        for it in range(len(analyze.TEMP)):
+    for iv, v in enumerate(analyze.VDD):
+        for it, t in enumerate(analyze.TEMP):
+            if (v, t) in invalid:
+                out[v, t] = (None, None, None, None)
+                continue
             a, pa = analyze.margin(tab, iv, it, sigma, ratio=False)
             r, pr = analyze.margin(tab, iv, it, sigma, ratio=True)
-            out[(analyze.VDD[iv], analyze.TEMP[it])] = (a, pa, r, pr)
-    return out, tab
+            out[v, t] = (a, pa, r, pr)
+    return out
+
+
+def margin_text(value, invalid):
+    if invalid:
+        return "invalid (<1 count)"
+    return "%.3f" % value if value is not None else "ungradable"
 
 
 def sensitivity_rows(tab):
@@ -197,8 +253,6 @@ def probe_table():
         data[corner] = vals
     devs = {"baseline/st11": "l050_w042", "hw3": "l050_w126", "hl35": "l035_w042"}
     # |Vgs| the divider ratios reach at the three VDDs (vbp = Rb1/(Rb0+Rb1)):
-    drives = {"baseline/st11/hw3/hl35": [0.30], "vbp_2_3": [0.54, 0.60, 0.66],
-              "vbp_1_2": [0.81, 0.90, 0.99]}
     _p("### Header Id (A) from the DC probe: device x |Vgs| at the cold corners and the tt/27 control")
     _p("| device / lever | corner | Id @ 0.30 V | @ 0.54 | @ 0.60 | @ 0.66 | @ 0.81 | @ 0.90 | @ 0.99 |")
     _p("|---|---|---|---|---|---|---|---|---|")
@@ -213,8 +267,28 @@ def probe_table():
     _p()
     _p("Divider-ratio mapping (|Vgs| = (1 - Rb1/(Rb0+Rb1)) x VDD): baseline 0.8333 ratio "
        "-> 0.27/0.30/0.33 V at 1.62/1.80/1.98 V; vbp_2_3 -> 0.54/0.60/0.66 V; "
-       "vbp_1_2 -> 0.81/0.90/0.99 V. The hw3/hl35/st11 rows read the baseline drive "
-       "(0.30 V at 1.80 V) on their own device column.")
+       "vbp_1_2 -> 0.81/0.90/0.99 V. The hw3/hl35 rows read the baseline drive "
+       "(0.27/0.30/0.33 V) on their own device row; |Vds| = 0.90 V and Vdd = 1.8 V throughout.")
+    _p()
+
+
+def probe_endpoint_table():
+    """Header currents from the single-unit DC probes at the two cold process corners."""
+    _p("### Simulated header current at the baseline divider biases (local DC probes, −40 °C)")
+    _p("| Process | Header | 0.27 V (1.62 V supply) | 0.30 V (1.80 V) | 0.33 V (1.98 V) |")
+    _p("|---|---|---:|---:|---:|")
+    for process in ("ss", "sf"):
+        name = f"probe_hdr_{process}_-40C_local.json.gz"
+        rep = _load(os.path.join(REPORTS, name))
+        c, = rep["corners"]
+        if (rep["netlist"]["path"] != "sim/subthreshold/variants/probe_hdr_tb.spice"
+                or (c["process"], c["temperature_c"], c["supply_v"]["vdd"]) != (process, -40, 1.8)
+                or rep["status"] != "pass" or c["status"] != "pass"):
+            raise ValueError(f"{name}: unexpected bench, corner or simulation status")
+        amps = {m["name"]: abs(m["value"]) for m in c["measurements"] if m["status"] == "pass"}
+        for label, dev in (("baseline/st11", "l050_w042"), ("hw3", "l050_w126"), ("hl35", "l035_w042")):
+            currents = [amps[f"i{v:03d}_{dev}"] for v in (27, 30, 33)]
+            _p(f"| {process} | {label} | " + " | ".join(f"{a:.3g} A" for a in currents) + " |")
     _p()
 
 
@@ -240,14 +314,18 @@ def main():
     _p("Baseline osc_subth sigma(ln f): %.5f (five-corner pooled RMS, historical); "
        "%.5f (20 matched tt seeds, used in margins)." % (base_historical["osc_subth"], base_sigma))
     _p()
-    bm, base_tab = margins(base_bank, dict(bank_sigma, osc_subth=base_sigma))
+    base_tab = analyze.table(frequency_rows(base_bank))
+    base_cold = {cell: base_rows[(*cell, -40)][0] or BASELINE_COLD_QUOTED[cell] for cell in COLD}
+    base_low = below_one_count(base_tab)
+    base_low.update((v, -40) for (_, v), f in base_cold.items() if counts(f, K_DEFAULT) < 1)
+    bm = margins(base_tab, dict(bank_sigma, osc_subth=base_sigma), base_low)
     base_sens = sensitivity_rows(base_tab)
     _p("| V | T | abs | pair | ratio | pair |")
     _p("|---|---|-----|------|-------|------|")
     for (v, t), (a, pa, r, pr) in sorted(bm.items()):
         _p("| %.2f | %d | %s | %s | %s | %s |" % (
-            v, t, "%.3f" % a if a else "ungradable", pa or "-",
-            "%.3f" % r if r else "ungradable", pr or "-"))
+            v, t, margin_text(a, (v, t) in base_low), pa or "-",
+            margin_text(r, (v, t) in base_low), pr or "-"))
     _p()
     _p("Baseline osc_subth sensitivity rows (scaled dV/dT/dPn/dPp of ln f), where gradable:")
     _p("| V | T | dV | dT | dPn | dPp |")
@@ -257,7 +335,6 @@ def main():
             _p("| %.2f | %d | %.3f | %.3f | %.3f | %.3f |" % (v, t, *row))
     _p()
 
-    base_cold = {cell: base_rows[(*cell, -40)][0] or BASELINE_COLD_QUOTED[cell] for cell in COLD}
     summary = [cold_summary("baseline‡", base_cold, base_sigma)]
     for stem in FREQUENCY_REPORTS:
         vpaths = _var_reports(stem)
@@ -302,17 +379,35 @@ def main():
         cold = {cell: rows.get((*cell, -40), (None, None))[0] for cell in COLD}
         summary.append(cold_summary(stem, cold, sigma))
         vbank = [_report_path(n) for n in BANK] + vpaths
-        mm, tab = margins(vbank, dict(bank_sigma, osc_subth=sigma))
+        tab = analyze.table(frequency_rows(vbank))
+        low = below_one_count(tab)
+        mm = margins(tab, dict(bank_sigma, osc_subth=sigma), low)
+        screen = cold_spacing(vpaths)
+        _p("### Crossing-spacing screen at the five cold cells (after the 3 start-up edges)")
+        _p("| cell | intervals < 0.5x median | > 1.5x median | total | 1 / median (Hz) |")
+        _p("|---|---:|---:|---:|---:|")
+        for p, v in COLD:
+            if screen.get((p, v)):
+                _p("| %s / %.2f V | %d | %d | %d | %.2f |" % (p, v, *screen[(p, v)]))
+        _p()
         _p("### Row-2 margins with %s (default gate, matched osc_subth draws; other four fixed)" % stem)
+        shared = []
         _p("| V | T | abs | pair | ratio | pair | vs baseline abs | vs baseline ratio |")
         _p("|---|---|-----|------|-------|------|-----------------|-------------------|")
         for (v, t), (a, pa, r, pr) in sorted(mm.items()):
             ba, _bpa, br, _bpr = bm[(v, t)]
+            bad = (v, t) in low
+            ok = None not in (a, r, ba, br)
+            if ok:
+                shared.append((a - ba, r - br))
             _p("| %.2f | %d | %s | %s | %s | %s | %s | %s |" % (
-                v, t, "%.3f" % a if a else "ungradable", pa or "-",
-                "%.3f" % r if r else "ungradable", pr or "-",
-                "%.3f" % ((a / ba) if (a and ba) else float("nan")) if (a and ba) else "-",
-                "%.3f" % ((r / br) if (r and br) else float("nan")) if (r and br) else "-"))
+                v, t, margin_text(a, bad), pa or "-", margin_text(r, bad), pr or "-",
+                "%.3f" % (a / ba) if ok and ba else "-", "%.3f" % (r / br) if ok and br else "-"))
+        _p()
+        _p("Totals over the %d cells valid and gradable for both: ratio margin higher in %d, "
+           "lower in %d; absolute higher in %d, lower in %d."
+           % (len(shared), sum(r > 0 for _a, r in shared), sum(r < 0 for _a, r in shared),
+              sum(a > 0 for a, _r in shared), sum(a < 0 for a, _r in shared)))
         _p()
         srows = sensitivity_rows(tab)
         _p("### %s sensitivity rows (scaled), where gradable" % stem)
@@ -331,6 +426,15 @@ def main():
        % (1.62 / 1.8, 1.8 / 1.8, 1.98 / 1.8))
     _p()
     probe_table()
+    probe_endpoint_table()
+    _p("### Stage count: st11 / baseline frequency at the five cold cells (15/11 = 1.364)")
+    st11 = freq_rows(_var_reports("st11"))
+    _p("| cell | baseline f (Hz) | st11 f (Hz) | ratio |")
+    _p("|---|---:|---:|---:|")
+    for p, v in COLD:
+        f = st11[(p, v, -40)][0]
+        _p("| %s / %.2f V | %.2f | %.2f | %.3f |" % (p, v, base_cold[(p, v)], f, f / base_cold[(p, v)]))
+    _p()
     _p("### Minimum expected counts over the five cold cells")
     _p("| Variant | Limiting cell (process / V) | Min @ k=10 | Min @ k=14 | "
        "First k ≥ 10 with ≥1 count | Five gate windows (µs) | σ(ln f), 20 matched tt seeds |")
@@ -343,6 +447,15 @@ def selftest():
     # counts math, extraction rule reuse, and margin smoke on synthetic tables.
     assert abs(counts(9765.625, 10) - 1.0) < 1e-9
     assert abs(counts(1057.366320595822, 14) - 1.73239) < 1e-4
+    # A chatter pair inflates the edge count but not the settled-tail frequency.
+    times = [0., 1., 2., 3., 3.001, 4., 5., 6., 7., 8., 9.]
+    assert abs(settled_frequency(times, 5) - 1.0) < 1e-9
+    assert settled_frequency(times[:8], 5) is None  # fewer than five post-startup periods
+    assert spacing_screen(times)[:3] == (1, 0, 7)
+    low_tab = {("osc_subth", "ss", 1.98, -40): 9000., ("osc_subth", "tt", 1.8, 27): 1e6}
+    assert below_one_count(low_tab) == {(1.98, -40)}
+    assert margin_text(0.8, True) == "invalid (<1 count)"
+    assert margin_text(0.0, False) == "0.000"
     cold = dict.fromkeys(COLD, 1e5)
     cold[("ss", 1.62)] = REF_HZ / 2**14
     assert "| ss / 1.62 | 0.062 | 1.000 | 14 | 2,048.0 |" in cold_summary("test", cold, 0.2)
@@ -356,6 +469,20 @@ def selftest():
         matched_sigma({3: 1., 7: 3.}, seeds)
 
     with TemporaryDirectory() as directory:
+        # A settled-window override belongs to its source trace, even when another
+        # report supplies the same oscillator and corner later in the input list.
+        paths = []
+        for name, crossing_times in [(next(iter(SETTLED_TAIL)), times),
+                                     ("later.json.gz", [2 * i for i in range(10)])]:
+            corner = {"process": "sf", "supply_v": {"vdd": 1.62}, "temperature_c": -40,
+                      "measurements": [{"crossings": {"times": crossing_times}}], "status": "pass"}
+            path = os.path.join(directory, name)
+            with gzip.open(path, "wt") as f:
+                json.dump({"netlist": {"path": "tb_osc_subth_st11.spice"}, "corners": [corner]}, f)
+            paths.append(path)
+        assert freq_rows(paths)["sf", 1.62, -40][0] == 0.5
+        assert freq_rows(paths[::-1])["sf", 1.62, -40][0] == 1.0
+
         def fixture(name, stem, job):
             path = os.path.join(directory, name + ".json.gz")
             rep = {"netlist": {"path": f"sim/subthreshold/variants/tb_osc_subth_{stem}.spice"},
@@ -387,6 +514,11 @@ def selftest():
                                                + (0.2 + 0.03 * oi) * analyze.VDD.index(v)
                                                + (0.05 + 0.01 * oi) * analyze.TEMP.index(t))
     sigma = {o: 0.01 for o in analyze.OSCS}
+    tab["osc_subth", "ss", 1.98, -40] = 9000.
+    invalid = below_one_count(tab)
+    assert margins(tab, sigma, invalid)[1.98, -40] == (None, None, None, None)
+    tab["osc_subth", "ss", 1.98, -40] = REF_HZ / 2**K_DEFAULT
+    assert (1.98, -40) not in below_one_count(tab)
     a, pa = analyze.margin(tab, 1, 1, sigma, ratio=False)
     r, pr = analyze.margin(tab, 1, 1, sigma, ratio=True)
     assert a and a > 0 and r and r > 0 and pa and pr

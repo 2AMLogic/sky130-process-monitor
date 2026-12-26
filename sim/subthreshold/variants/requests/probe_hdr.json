@@ -26,9 +26,19 @@
       "spice": ".meas dc i015_l050_w042 find i(Vd_l050_w042) at=0.15"
     },
     {
+      "name": "i027_l050_w042",
+      "unit": "A",
+      "spice": ".meas dc i027_l050_w042 find i(Vd_l050_w042) at=0.27"
+    },
+    {
       "name": "i030_l050_w042",
       "unit": "A",
       "spice": ".meas dc i030_l050_w042 find i(Vd_l050_w042) at=0.3"
+    },
+    {
+      "name": "i033_l050_w042",
+      "unit": "A",
+      "spice": ".meas dc i033_l050_w042 find i(Vd_l050_w042) at=0.33"
     },
     {
       "name": "i045_l050_w042",
@@ -86,9 +96,19 @@
       "spice": ".meas dc i015_l050_w126 find i(Vd_l050_w126) at=0.15"
     },
     {
+      "name": "i027_l050_w126",
+      "unit": "A",
+      "spice": ".meas dc i027_l050_w126 find i(Vd_l050_w126) at=0.27"
+    },
+    {
       "name": "i030_l050_w126",
       "unit": "A",
       "spice": ".meas dc i030_l050_w126 find i(Vd_l050_w126) at=0.3"
+    },
+    {
+      "name": "i033_l050_w126",
+      "unit": "A",
+      "spice": ".meas dc i033_l050_w126 find i(Vd_l050_w126) at=0.33"
     },
     {
       "name": "i045_l050_w126",
@@ -146,9 +166,19 @@
       "spice": ".meas dc i015_l035_w042 find i(Vd_l035_w042) at=0.15"
     },
     {
+      "name": "i027_l035_w042",
+      "unit": "A",
+      "spice": ".meas dc i027_l035_w042 find i(Vd_l035_w042) at=0.27"
+    },
+    {
       "name": "i030_l035_w042",
       "unit": "A",
       "spice": ".meas dc i030_l035_w042 find i(Vd_l035_w042) at=0.3"
+    },
+    {
+      "name": "i033_l035_w042",
+      "unit": "A",
+      "spice": ".meas dc i033_l035_w042 find i(Vd_l035_w042) at=0.33"
     },
     {
       "name": "i045_l035_w042",

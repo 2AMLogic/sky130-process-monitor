@@ -92,7 +92,7 @@ COLD_FILL = {
     ("hw3", "sf", 1.98, -40): "10n 10m",
     ("hw3", "ss", 1.62, -40): "10n 10m",
     ("hw3", "ss", 1.80, -40): "10n 10m",
-    # st11: only ~1.36x faster, so the cold cells are near-baseline (437-3044 Hz):
+    # st11: only ~1.36x faster, so the cold cells are near-baseline (404-3044 Hz):
     # 40 ms for the three slowest, 20 ms for the ss pair (>= 2x margin over 9 edges).
     ("st11", "sf", 1.62, -40): "40n 40m",
     ("st11", "sf", 1.80, -40): "40n 40m",
@@ -105,7 +105,7 @@ FAST_FILL = {}
 # Header device probe: (name, L, W) for the baseline header and the two geometry levers.
 # L stops at 0.35: the lvt discrete model bins have no L below that (see the hl35 note).
 HDR_DEVS = [("l050_w042", 0.5, 0.42), ("l050_w126", 0.5, 1.26), ("l035_w042", 0.35, 0.42)]
-VG_POINTS = [0.0, 0.05, 0.15, 0.30, 0.45, 0.54, 0.60, 0.66, 0.75, 0.81, 0.90, 0.99]
+VG_POINTS = [0.0, 0.05, 0.15, 0.27, 0.30, 0.33, 0.45, 0.54, 0.60, 0.66, 0.75, 0.81, 0.90, 0.99]
 PROBE_CELLS = [{"process": p, "temperature_c": t, "supply_v": {"vdd": 1.8}}
                for p, t in [("tt", 27), ("tt", -40), ("ff", -40), ("ss", -40),
                             ("sf", -40), ("fs", -40)]]
