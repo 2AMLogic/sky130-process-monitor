@@ -207,12 +207,12 @@ before the target closes.
 - Disclosed, not relaxed: only the 1.80 V cells are held out — the 1.62 V and
   1.98 V cells are in-sample (noise-only). Grading is on the 3×3 (V,T) grid
   points only. Between them an off-grid truth set exists at tt, ss and ff,
-  without noise, with all five oscillators at tt and ss (ff `osc_nmos` was
-  still queued for fleet capacity): the estimator's own V interpolation moves
-  the estimate by up to 6 mV (tt, ss) and 8 mV (ff) at the worst of six
-  sampled points per corner
-  ([`sim/solve/records/2026-12-26-offgrid-tt.md`](sim/solve/records/2026-12-26-offgrid-tt.md)
-  and [`sim/solve/records/2026-12-26-offgrid-ss-ff.md`](sim/solve/records/2026-12-26-offgrid-ss-ff.md),
+  without noise, with all five oscillators at every corner: the estimator's
+  own V interpolation moves the estimate by up to 6 mV at each of tt, ss and
+  ff at the worst of six sampled points per corner
+  ([`sim/solve/records/2026-12-26-offgrid-tt.md`](sim/solve/records/2026-12-26-offgrid-tt.md),
+  [`sim/solve/records/2026-12-26-offgrid-ss-ff.md`](sim/solve/records/2026-12-26-offgrid-ss-ff.md) and
+  [`sim/solve/records/2026-12-26-offgrid-ff-complete.md`](sim/solve/records/2026-12-26-offgrid-ff-complete.md),
   **SIMULATED**). That is a recorded property of the model at those points, not
   a bound, and **no accuracy between grid points is quoted** anywhere.
 - Conditioning that bears on this row is in §2 above (absolute κ 27.8–67.9,
@@ -618,9 +618,10 @@ frequencies.
   simulated-flow/tool output, at the corner and testbench named beside it.
 - **No estimate accuracy is quoted.** The §3 and §4 numbers are recorded graded
   failures against those rows' limits, on the 3×3 (V,T) grid points only. The
-  off-grid truth sets (`sim/solve/records/2026-12-26-offgrid-tt.md` and
-  `sim/solve/records/2026-12-26-offgrid-ss-ff.md`: tt, ss and ff, without noise;
-  the ff `osc_nmos` report is not in) measure the estimators' interpolation
+  off-grid truth sets (`sim/solve/records/2026-12-26-offgrid-tt.md`,
+  `sim/solve/records/2026-12-26-offgrid-ss-ff.md` and
+  `sim/solve/records/2026-12-26-offgrid-ff-complete.md`: tt, ss and ff, without
+  noise, all five oscillators at every corner) measure the estimators' interpolation
   error at twelve sampled points per corner, not an accuracy, and no
   between-grid result exists with noise or for sf or fs.
 - **No whole-block verdict** is formed for spec §8 or §9; each is recorded as a
