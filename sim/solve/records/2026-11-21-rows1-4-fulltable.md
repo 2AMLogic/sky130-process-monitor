@@ -80,8 +80,14 @@ refusal `klt-sim-4613e05b90c6`, contains the same 32 timestamps. The grade reads
 | 3 V solve, T known, corner unknown | **FAIL** | **PASS** | worst p99 \|dV\| = 34 mV at 125 C, ff, 1.80 V (the held-out interior cell, systematic +28 mV). Was FAIL/FAIL with 62 mV at -40 C, tt, 1.62 V on the reduced -40 C bank. 45/45 cells graded, five oscillators everywhere |
 | 4 T solve, one-point cal at 27 C/1.80 V, V known | **FAIL** | **FAIL** | worst p99 \|dT\| = 36.0 C at sf, 1.62 V, 125 C (systematic -31.5 C). **Worse than the recorded 19.0 C** because 45/45 cells are now graded with all five oscillators (previously 27/45 numerical results, `osc_nmos` excluded): the previously ungradable cells fail harder than the old binding cell (ff, 1.62 V, 27 C). tt-model, corner-agnostic; the tt die is in-sample |
 
-Row 2 remains limited by the `osc_hd`/`osc_subth` ratio separation between fs and tt at 1.98 V / 27 C
-under the pooled noise. For row 3, the fit holds out the true ff / 1.80 V / 125 C point and linearly
+Row 2 misclassifies fs draw 272 (one-based) as tt at 1.98 V / 27 C. A replay with the recorded seed
+gives four contributions to the difference in squared distance (tt minus fs, with negative values
+favoring tt). The contributions are −11.32 (`osc_nmos`/`osc_hd`), +13.53 (`osc_pmos`/`osc_hd`),
+−3.33 (`osc_wire`/`osc_hd`) and −2.85 (`osc_subth`/`osc_hd`). Omitting the subthreshold ratio still
+selects tt on that draw. Omitting the NMOS ratio selects fs. These comparisons explain the decision
+on this draw. A redesign would require evidence across draws and cells.
+
+For row 3, the fit holds out the true ff / 1.80 V / 125 C point and linearly
 interpolates each oscillator's log frequency between 1.62 and 1.98 V. On the noiseless vector the solver selects ff at 1.828 V, a systematic
 error of +28 mV before noise brings the p99 to 34 mV. For row 4, the one-point-calibrated tt model
 has a systematic error of −31.5 C at the newly graded sf / 1.62 V / 125 C cell. Its p99 of 36.0 C

@@ -43,12 +43,27 @@ class Row2EvidenceTests(unittest.TestCase):
         ]
         for cells, verdict, count, locations in scenarios:
             with self.subTest(cells=cells, fallback=verdict):
-                ratio = {"target_5_corner": {"cells": cells}, "fallback_slow_fast": {"verdict": verdict}}
+                grade = {"cells": cells, "total_cells": len(cells), "identified_cells": len(cells) - count}
+                ratio = {"target_5_corner": grade, "fallback_slow_fast": {"verdict": verdict}}
                 measurement = make_envelope.row2_measurement(ratio)
                 self.assertEqual(measurement["worst_case"]["corner_id"], locations)
                 self.assertEqual(measurement["worst_case"]["value"], count)
                 self.assertEqual(measurement["status"], "fail" if count else "pass")
                 self.assertIn("fallback (slow/fast) " + verdict, measurement["note"])
+
+    def test_missing_unidentified_cell_cannot_turn_target_into_pass(self):
+        grade = {"cells": {"1.80|27": {"identified": True}, "1.98|27": {"identified": False}},
+                 "total_cells": 2, "identified_cells": 1, "verdict": "FAIL"}
+        ratio = {"target_5_corner": grade, "fallback_slow_fast": {"verdict": "PASS"}}
+        self.assertEqual(make_envelope.row2_measurement(ratio)["status"], "fail")
+        del grade["cells"]["1.98|27"]
+        with self.assertRaisesRegex(ValueError, "row 2 cell map disagrees with grade totals"):
+            make_envelope.row2_measurement(ratio)
+
+        # An equal-size map can still disagree with the declared identified count.
+        grade["cells"]["1.98|27"] = {"identified": True}
+        with self.assertRaisesRegex(ValueError, "row 2 cell map disagrees with grade totals"):
+            make_envelope.row2_measurement(ratio)
 
 
 class T(unittest.TestCase):

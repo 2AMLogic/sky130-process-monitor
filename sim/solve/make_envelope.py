@@ -30,9 +30,15 @@ def meas(name, unit, value, mx, cell, note):
 
 
 def row2_measurement(ratio):
-    cells = ratio["target_5_corner"]["cells"]
+    grade = ratio["target_5_corner"]
+    cells = grade["cells"]
     unidentified = ["%s V / %s C" % tuple(key.split("|"))
                     for key, cell in sorted(cells.items()) if not cell.get("identified", False)]
+    expected = grade["total_cells"]
+    identified = grade["identified_cells"]
+    if len(cells) != expected or len(unidentified) != expected - identified:
+        raise ValueError("row 2 cell map disagrees with grade totals: expected %d cells, %d identified"
+                         % (expected, identified))
     return meas("row2_unidentified_vt_cells", "cells", len(unidentified), 0,
                 ", ".join(unidentified) or "all (V,T) cells identified",
                 "spec row 2 target: five-corner identification; fallback (slow/fast) %s"
@@ -79,6 +85,7 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("-o", required=True)
     args = ap.parse_args()
+    envelope = build()
     with open(args.o, "w") as f:
-        json.dump(build(), f, indent=1, sort_keys=True)
+        json.dump(envelope, f, indent=1, sort_keys=True)
         f.write("\n")

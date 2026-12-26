@@ -250,10 +250,8 @@ a joint P/V/T solve, which has no recorded result.
   error had no numerical result in that run. The tt die is in-sample.
 - Yield half, `sim/solve/mc/yield-sized-bank-topup-2026-12-06.json`: at ff / 1.62 V / 27 °C,
   n = 210, empirical yield **0.000** [0.000, 0.017], verdict **sufficient**
-  (183) — i.e. that cell fails its ±5 °C limit *with confidence*, which is the
-  one place in that record where the sample size is adequate to the conclusion.
-  (That yield record predates the full table and grades the reduced-table
-  binding cell.)
+  (183). The sample supports a failure of the ±5 °C limit at that cell, which
+  was the binding cell on the reduced table when the yield run was recorded.
 - This estimate is **not** `sky130-temp-por`. Per `spec/target-spec.md` §4 and
   `CLAUDE.md`, the sibling block builds a PTAT/CTAT sensor; this row is an
   oscillator-frequency-derived estimate and nothing here is copied from or
