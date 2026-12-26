@@ -11,7 +11,9 @@ four-oscillator ff record, its JSON and its four reports are unchanged; the tt a
 
 What this record measures, with no reading noise: at ff, how far the estimators of `sim/solve/solve.py` land
 between the grid points they are built from, now with `osc_nmos` in the row 3 bank at 27 and 125 °C. For row 3
-the model is the corner's own quadratic in V, so this is ff's interpolation error. For row 4 the model is the
+the model is the corner's own quadratic in V, so the residual includes ff's interpolation error; the truth and
+model runs also differ in environment, whose contribution away from the control cell was not isolated (section
+8). For row 4 the model is the
 tt temperature-response surface for every die, so its off-grid residual at ff is a combined corner-model and
 interpolation error, as the ss-ff record states; row 4 does not use `osc_nmos` at any corner, and every ff row 4
 number here is the ss-ff record's, unchanged.
@@ -139,8 +141,9 @@ cells (1.62 and 1.98 V) and 32 / 28 / 28 mV at the held-out 1.80 V cells at −4
 held-out point. That is a different quantity from a quadratic between two grid points, and neither is an
 accuracy; the recorded worst p99 **with noise** is 62 mV (tt / 1.62 V / −40 °C).
 
-The tt and ss figures are 6 mV each (`2026-12-26-offgrid-tt.md`, `2026-12-26-offgrid-ss-ff.md`), so with the
-bank complete each corner's own V interpolation is of the same size, 6 mV, at all three corners.
+So 6 mV is the largest observed noise-free row 3 residual across the six sampled ff points; the environment
+contribution away from the control cell was not isolated (section 8). The tt and ss figures are also 6 mV
+(`2026-12-26-offgrid-tt.md`, `2026-12-26-offgrid-ss-ff.md`).
 
 ## 5. Noise-free dT: row 4 (T solved, V known), unchanged
 
@@ -200,20 +203,22 @@ without a frequency is the ss `osc_subth` cell at 1.71 V / −40 °C, listed in 
 
 ## 8. What this does and does not say
 
-- It measures the interpolation error of the estimators exactly as they are built from the 2026-11-05
+- It measures the off-grid residual of the estimators exactly as they are built from the 2026-11-05
   coarse-step grid, at ff, noise-free, on all five oscillators and the twelve sampled points. That includes
   whatever the `tran` step does to each ring between grid points (`osc_hd` 10 ps,
   `2026-11-05-osc-hd-step-refined.md`), which this set cannot separate from model curvature. The set is too
   small to bound the error everywhere between the grid points; it samples twelve places.
-- Completing the bank moves the ff row 3 figure from 8 to 6 mV, one estimator search step, and leaves the
-  reading unchanged: each corner's own V interpolation is small and of the same size at tt, ss and ff. It is a
-  recorded property of the model at those points, not a bound.
+- Completing the bank moves the ff row 3 figure from 8 to 6 mV, one estimator search step. 6 mV is the largest
+  observed noise-free row 3 residual across the six sampled ff points. It is not a bound.
 - Row 4 at ff is unchanged and remains a combined corner-model and interpolation residual; this set does not
   separate the two, and the ff grid comparison of section 5 is at different points.
 - It is not an accuracy for the block. No off-grid accuracy is claimed with noise, and none for sf or fs, which
   were not run. Rows 3 and 4 keep their recorded FAIL verdicts.
-- The truth runs and the model runs come from different fleet images (section 1); the five exact controls are
-  what make the comparison one of interpolation and corner rather than of environment.
+- The truth runs and the model runs come from different fleet images (section 1). For each oscillator the two
+  sets share one operating point, the control cell 1.80 V / 27 °C, and all five frequencies agree there. That
+  does not exclude a voltage- or temperature-dependent difference between the environments, which would pass
+  every control. The environment contribution away from the control was not isolated, so the residuals of
+  sections 3 to 5 are not attributed to interpolation and corner effects alone.
 
 ## 9. Run notes (reported, not hidden)
 

@@ -207,12 +207,14 @@ before the target closes.
 - Disclosed, not relaxed: only the 1.80 V cells are held out — the 1.62 V and
   1.98 V cells are in-sample (noise-only). Grading is on the 3×3 (V,T) grid
   points only. Between them an off-grid truth set exists at tt, ss and ff,
-  without noise, with all five oscillators at every corner: the estimator's
-  own V interpolation moves the estimate by up to 6 mV at each of tt, ss and
-  ff at the worst of six sampled points per corner
-  ([`sim/solve/records/2026-12-26-offgrid-tt.md`](sim/solve/records/2026-12-26-offgrid-tt.md),
-  [`sim/solve/records/2026-12-26-offgrid-ss-ff.md`](sim/solve/records/2026-12-26-offgrid-ss-ff.md) and
-  [`sim/solve/records/2026-12-26-offgrid-ff-complete.md`](sim/solve/records/2026-12-26-offgrid-ff-complete.md),
+  without noise, with all five oscillators at every corner: the largest
+  observed noise-free residual across the six sampled points per corner is
+  6 mV at each of tt, ss and ff. The truth and model runs used different PDK
+  and ngspice builds and share only the 1.80 V / 27 °C control cell per
+  oscillator, so the environment contribution away from it was not isolated
+  ([`sim/solve/records/2026-12-26-offgrid-tt.md`](../sim/solve/records/2026-12-26-offgrid-tt.md),
+  [`sim/solve/records/2026-12-26-offgrid-ss-ff.md`](../sim/solve/records/2026-12-26-offgrid-ss-ff.md) and
+  [`sim/solve/records/2026-12-26-offgrid-ff-complete.md`](../sim/solve/records/2026-12-26-offgrid-ff-complete.md),
   **SIMULATED**). That is a recorded property of the model at those points, not
   a bound, and **no accuracy between grid points is quoted** anywhere.
 - Conditioning that bears on this row is in §2 above (absolute κ 27.8–67.9,
@@ -250,12 +252,12 @@ states the row-4 joint V+T solve was not run.
   estimate by up to 2.5 °C at the worst of twelve sampled points between the
   grid cells, half the ±5 °C target (`osc_nmos` is excluded from this row anyway;
   it has no tt surface)
-  ([`sim/solve/records/2026-12-26-offgrid-tt.md`](sim/solve/records/2026-12-26-offgrid-tt.md),
+  ([`sim/solve/records/2026-12-26-offgrid-tt.md`](../sim/solve/records/2026-12-26-offgrid-tt.md),
   **SIMULATED**); `osc_subth`, nearly weightless here, is interpolated in T to
   within only −22 to +55 log points (100 × Δ ln f). A recorded property of the model at those
   points, not a bound and not a graded accuracy.
 - Off-grid, ss and ff, without noise
-  ([`sim/solve/records/2026-12-26-offgrid-ss-ff.md`](sim/solve/records/2026-12-26-offgrid-ss-ff.md),
+  ([`sim/solve/records/2026-12-26-offgrid-ss-ff.md`](../sim/solve/records/2026-12-26-offgrid-ss-ff.md),
   **SIMULATED**): the same twelve points give |dT| up to 38 °C at ss (one
   reduced-bank point; 37.5 °C on the full bank) and 24.5 °C at ff, with 9 of
   12 ss points and 5 of 12 ff points above the ±10 °C fallback. Row 4's model is the tt surface for every die, so
@@ -621,8 +623,9 @@ frequencies.
   off-grid truth sets (`sim/solve/records/2026-12-26-offgrid-tt.md`,
   `sim/solve/records/2026-12-26-offgrid-ss-ff.md` and
   `sim/solve/records/2026-12-26-offgrid-ff-complete.md`: tt, ss and ff, without
-  noise, all five oscillators at every corner) measure the estimators' interpolation
-  error at twelve sampled points per corner, not an accuracy, and no
+  noise, all five oscillators at every corner) measure the estimators' residual at
+  twelve sampled points per corner, with the environment contribution away from the
+  control cell not isolated. That is not an accuracy, and no
   between-grid result exists with noise or for sf or fs.
 - **No whole-block verdict** is formed for spec §8 or §9; each is recorded as a
   partition share, and §8 has no recorded verdict at all.

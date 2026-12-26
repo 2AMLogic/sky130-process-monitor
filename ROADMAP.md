@@ -132,8 +132,10 @@ is stale against the graded record and is itself a `loom:important` item. For wh
   (tt, five oscillators; the partial `2026-12-25-offgrid-tt.md` is kept as history),
   `sim/solve/records/2026-12-26-offgrid-ss-ff.md` (ss and ff; its ff column is on four oscillators, the
   `osc_nmos` job being still queued when it closed) and `sim/solve/records/2026-12-26-offgrid-ff-complete.md`
-  (ff on all five, once that report landed). With no noise, the estimators' own interpolation moves V by
-  up to 6 mV at each of tt, ss and ff at the worst sampled points, a visible part of the row 3 budget. Row 4's
+  (ff on all five, once that report landed). With no noise, the largest observed row 3 residual across the six
+  sampled points of each corner is 6 mV at tt, ss and ff, a visible part of the row 3 budget. The truth and
+  model runs used different PDK and ngspice builds and share only the 1.80 V / 27 °C control cell per
+  oscillator, so the environment contribution away from it was not isolated. Row 4's
   off-grid residual is 2.5 °C at tt, 38 °C at ss and 24.5 °C at ff: at ss and ff it combines the tt-surface
   model's corner error with interpolation, and the set does not separate the two. At ss the `osc_subth` control cell
   is out of tolerance (its period is not stationary), so every ss estimate that uses that ring is flagged
