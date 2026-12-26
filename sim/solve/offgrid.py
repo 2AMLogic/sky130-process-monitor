@@ -238,7 +238,7 @@ def main(argv):
         del a[i:i + 2]
     if not a:
         sys.exit(__doc__)
-    ex = A.extract(a)
+    ex = A.extract(a, netlist=True)
     try:
         proc = single_corner(ex["rows"])
     except ValueError as e:
@@ -247,7 +247,7 @@ def main(argv):
     r = compare(tab, mc, ex["rows"], proc=proc)
     r["model_reports"] = GRID_REPORTS + MC_REPORTS
     r["truth_reports"] = [os.path.basename(p) for p in a]
-    r["benches"] = {A._osc_of(rep): rep["netlist"]["path"] for rep in (A._load(p) for p in a)}
+    r["benches"] = {e["oscillator"]: e["netlist"] for e in ex["environment"]}
     r["environment"] = environment_report(menv, ex["environment"])
     r["recorded"] = recorded_reference(proc)
     clean = r["control_all_within_tol"]

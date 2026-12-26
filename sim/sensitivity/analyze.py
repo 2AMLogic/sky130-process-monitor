@@ -90,12 +90,18 @@ def _env(report):
             "runner_ngspice": ((wk.get("simulator") or {}).get("version_banner") or "").split("\n")[1:2]}
 
 
-def extract(paths):
+def extract(paths, netlist=False):
+    """Frequency table of the reports in `paths`, with one `environment` entry per report. With
+    `netlist` each entry also carries the report's source netlist path (`netlist`), taken from the
+    same decode as its frequencies; opt-in, so the default result is unchanged for every other caller."""
     rows, envs = [], []
     for p in paths:
         rep = _load(p)
         osc = _osc_of(rep)
-        envs.append(dict(_env(rep), oscillator=osc, report=p))
+        env = dict(_env(rep), oscillator=osc, report=p)
+        if netlist:
+            env["netlist"] = rep["netlist"]["path"]
+        envs.append(env)
         for c in rep["corners"]:
             m = c["measurements"][0]
             times = (m.get("crossings") or {}).get("times") or []
