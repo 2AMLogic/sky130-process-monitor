@@ -160,8 +160,7 @@ is stale against the graded record and is itself a `loom:important` item. For wh
 ## Open direction questions
 
 1. PRs #297 and #299 opened on 2026-11-21 and received `loom:operator` on 2026-11-23. Should they
-   merge, go back for changes, or close? (#299 also adds a proposed decision numbered 0004, which
-   `main` has since used for the active-power proposal.)
+   merge, go back for changes, or close? The cold-corner header proposal on #299 is now [decision 0007](spec/decisions/0007-osc-subth-header-l035.md).
 2. Decisions 0002 and 0003 gate the failing estimate rows and the `osc_hd` readout change: what margin
    threshold is ratified, and which decision-0003 option is taken?
 3. With #31 closed and row 2 tt, fs and row 3 `insufficient`, is `6.analog` accepted as `unmet` at T1, or

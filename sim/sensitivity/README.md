@@ -19,7 +19,7 @@ quoted**: the margin below is a discrimination statistic, not an accuracy.
 | `requests/offgrid_tt_<osc>.json` | tt off-grid truth set for the interpolation-error record of rows 3 and 4 (issue #462): 12 (V,T) points between the grid cells plus the 1.80 V/27 °C control cell, nominal (no Monte Carlo), same `tran` settings and window as `grid_<osc>.json`; results in `sim/solve/records/2026-12-25-offgrid-tt.md` |
 | `analyze.py` | frequency extraction, sensitivity matrix, SVD / κ / rank, margin, counter-gate sweep (stdlib only) |
 | `test_analyze.py` | unit tests on synthetic data: `python3 -I sim/sensitivity/test_analyze.py` |
-| `records/` | dated, append-only result records (never edited; a re-run is a new dated file). `2026-11-14-osc-subth-gate-sizing.md` sizes the `osc_subth` counter gate: counts and cold-cell (1.98 V / −40 °C) margin versus gate exponent `k`, and the result against spec §6 conversion time |
+| `records/` | dated, append-only result records (never edited; a re-run is a new dated file). `2026-11-14-osc-subth-gate-sizing.md` sizes the `osc_subth` counter gate: counts and cold-cell (1.98 V / −40 °C) margin versus gate exponent `k`, and the result against spec §6 conversion time. `2026-11-21-osc-subth-cold-iteration.md` (issue #278) sweeps the oscillator-side levers (divider ratio, header W/L, stage count) against the five cold cells, using the variant decks under `sim/subthreshold/variants/` |
 
 ## Running
 
