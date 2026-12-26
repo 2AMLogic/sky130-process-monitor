@@ -1692,6 +1692,76 @@
    }
   },
   {
+   "path": "sim/sensitivity/requests/offgrid_tt_osc_hd.json",
+   "cold_start": {
+    "argv": [
+     "klt",
+     "sim",
+     "offgrid_tt_osc_hd.json",
+     "--dry-run"
+    ],
+    "cwd": "sim/sensitivity/requests",
+    "local_only": true,
+    "timeout_s": 600
+   }
+  },
+  {
+   "path": "sim/sensitivity/requests/offgrid_tt_osc_nmos.json",
+   "cold_start": {
+    "argv": [
+     "klt",
+     "sim",
+     "offgrid_tt_osc_nmos.json",
+     "--dry-run"
+    ],
+    "cwd": "sim/sensitivity/requests",
+    "local_only": true,
+    "timeout_s": 600
+   }
+  },
+  {
+   "path": "sim/sensitivity/requests/offgrid_tt_osc_pmos.json",
+   "cold_start": {
+    "argv": [
+     "klt",
+     "sim",
+     "offgrid_tt_osc_pmos.json",
+     "--dry-run"
+    ],
+    "cwd": "sim/sensitivity/requests",
+    "local_only": true,
+    "timeout_s": 600
+   }
+  },
+  {
+   "path": "sim/sensitivity/requests/offgrid_tt_osc_subth.json",
+   "cold_start": {
+    "argv": [
+     "klt",
+     "sim",
+     "offgrid_tt_osc_subth.json",
+     "--dry-run"
+    ],
+    "cwd": "sim/sensitivity/requests",
+    "local_only": true,
+    "timeout_s": 600
+   }
+  },
+  {
+   "path": "sim/sensitivity/requests/offgrid_tt_osc_wire.json",
+   "cold_start": {
+    "argv": [
+     "klt",
+     "sim",
+     "offgrid_tt_osc_wire.json",
+     "--dry-run"
+    ],
+    "cwd": "sim/sensitivity/requests",
+    "local_only": true,
+    "timeout_s": 600
+   }
+  },
+  {
    "path": "sim/sensitivity/requests/probe_wire_sf.json",
    "cold_start": {
     "argv": [
@@ -4526,6 +4596,9 @@
    }
   },
   {
+   "path": "sim/solve/offgrid.py"
+  },
+  {
    "path": "sim/solve/solve.py"
   },
   {
@@ -4535,6 +4608,19 @@
      "python3",
      "-I",
      "sim/solve/test_gen_binding_mc.py"
+    ],
+    "cwd": ".",
+    "local_only": true,
+    "timeout_s": 600
+   }
+  },
+  {
+   "path": "sim/solve/test_offgrid.py",
+   "cold_start": {
+    "argv": [
+     "python3",
+     "-I",
+     "sim/solve/test_offgrid.py"
     ],
     "cwd": ".",
     "local_only": true,

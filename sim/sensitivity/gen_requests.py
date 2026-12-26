@@ -168,11 +168,35 @@ def cold_sf_requests():
             "mc_offnom_osc_subth_sf_1.98V_-40C.json": m_sub}
 
 
+# Off-grid truth points (issue #462): mid-interval (V,T) points BETWEEN the grid cells the row 3 / row 4
+# estimators are built from, tt only, nominal (no Monte Carlo), same tran settings and window as the coarse
+# grid_<osc>.json reports the model is built from (so a step-size difference is not read as interpolation
+# error). Written under NEW names, deliberately not matching the `grid_*` glob of the recorded reproduce lines.
+V_MID = [round((a + b) / 2, 3) for a, b in zip(VDD, VDD[1:])]     # 1.71, 1.89 V
+T_MID = [(a + b) / 2 for a, b in zip(TEMP, TEMP[1:])]             # -6.5, 76 C
+OFFGRID_CONTROL = (VDD[1], TEMP[1])                               # one grid cell, re-run as the control
+OFFGRID_VT = ([(v, t) for v in V_MID for t in T_MID]             # cell centres
+              + [(VDD[1], t) for t in T_MID]                     # 1.80 V line, T only
+              + [(v, t) for v in V_MID for t in TEMP])           # off-grid V at grid T (row 3)
+
+
+def offgrid_requests():
+    """name -> request for the tt off-grid points plus the control cell, one request per oscillator."""
+    out = {}
+    for osc, (tran, cap) in OSCS.items():
+        r = base(osc, tran, cap)
+        r["corners"] = {"units": [{"process": "tt", "temperature_c": t, "supply_v": {"vdd": v}}
+                                  for v, t in OFFGRID_VT + [OFFGRID_CONTROL]]}
+        out["offgrid_tt_%s.json" % osc] = r
+    return out
+
+
 def all_requests():
-    """name -> request for the full generated set (22 files; the two hand-written probe_*.json are not ours)."""
+    """name -> request for the full generated set (27 files; the two hand-written probe_*.json are not ours)."""
     out = {}
     out.update(hd_5p_requests())
     out.update(cold_sf_requests())
+    out.update(offgrid_requests())
     for osc, (tran, cap) in OSCS.items():
         out["grid_%s.json" % osc] = grid(osc, tran, cap)
         out["mc_%s.json" % osc] = mc(osc, tran, cap)

@@ -196,10 +196,10 @@ Two inventories, one per partition (item 9 is graded per partition):
   procedure's own Python bench under `sim/solve/`, the PEX grader behind the item-8 derived grade,
   the shared sibling-module loader those benches import at run time, and the owner data files
   those benches load
-  (457 files: 108 SPICE decks and testbench bodies, 328 requests including 198 under
-  `sim/solve/mc/`, 14 Python modules, four shell scripts and the three owner data files).
+  (464 files in total, including 108 SPICE decks and testbench bodies, 333 requests (198 under
+  `sim/solve/mc/`), 16 Python modules, four shell scripts and three owner data files).
   The 34 files under `sim/subthreshold/variants/` for issue #278 include five variant decks,
-  five testbench bodies, the header probe deck, 21 requests and two Python post-processors.
+  five testbench bodies, the header probe deck, 21 requests, the generator and the comparison script.
 - `attest/item9_digital.json` -> `evidence/item9_digital.json`, cited as `9.digital`. It pins the
   readout cocotb bench, its two `klt functional-verification` requests, and the 3 environment
   files the bench's cold start reads through `sim/check_env.sh` (`sim/check_env.sh` itself, plus
