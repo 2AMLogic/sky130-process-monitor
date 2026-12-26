@@ -3,7 +3,17 @@
 LVS pairs each resistor by connectivity. The schematic gives ideal resistance, while
 the layout conversion supplies a placeholder R. Check the extracted terminals and
 length/width against the divider geometry sized with the tt PDK model.
+
+The drawn width must also select a sky130_fd_pr__res_high_po variant the pinned PDK
+models (issue #208). RES_HIGH_PO_NM lists them, nm -> model-file suffix: each is
+libs.ref/sky130_fd_pr/spice/sky130_fd_pr__res_high_po_<suffix>.model.spice with `.param w`
+its width in um. The reduced-reference generator that used to reject any other width was
+retired with its drift check (issue #463), so this suite carries the check. When the
+pinned PDK (sim/pdk.json) is installed, the table is compared with those model files;
+without the PDK that one check is skipped, never passed silently.
+Run: python3 -I lvs/test_osc_subth_item1.py
 """
+import glob
 import hashlib
 import json
 import os
@@ -18,6 +28,9 @@ REQUEST = os.path.join(HERE, "osc_subth.item1.request.json")
 REPORT = os.path.join(HERE, "osc_subth.item1.report.json")
 DIVIDER = os.path.join(REPO, "layout", "gen", "osc_subth_divider.json")
 WORKFLOW = os.path.join(REPO, ".github", "workflows", "signoff.yml")
+PDK = os.path.join(REPO, "sim", "pdk.json")
+RES_HIGH_PO_NM = {350: "0p35", 690: "0p69", 1410: "1p41", 2850: "2p85", 5730: "5p73"}
+RES_HIGH_PO_DIR = os.path.join("libs.ref", "sky130_fd_pr", "spice")
 PINS = ("en", "out", "vdd", "vss")
 RES_CLASS = "RES"
 LAYOUT_DEVICE_MAP = {"res_high_po": {"kind": "resistor", "class": RES_CLASS}}
@@ -36,6 +49,22 @@ def sha256(path):
 def text(path):
     with open(path) as f:
         return f.read()
+
+
+def pdk_root():
+    """Root of the pinned PDK: its `root_override_env` when set, else its `default_root` (sim/pdk.json)."""
+    pdk = json.loads(text(PDK))
+    return os.path.realpath(os.path.expanduser(os.environ.get(pdk["root_override_env"], pdk["default_root"])))
+
+
+def pdk_res_high_po_nm(root):
+    """{width nm -> suffix} read from the PDK's sky130_fd_pr__res_high_po_<suffix>.model.spice files."""
+    out = {}
+    for path in sorted(glob.glob(os.path.join(root, RES_HIGH_PO_DIR, "sky130_fd_pr__res_high_po_*.model.spice"))):
+        suffix = re.search(r"res_high_po_(.+)\.model\.spice$", path).group(1)
+        w = re.search(r"^\.param\s+w\s*=\s*([\d.]+)", text(path), re.MULTILINE)
+        out[round(float(w.group(1)) * 1000)] = suffix
+    return out
 
 
 def pinned_klt():
@@ -165,6 +194,19 @@ class Item1Comparison(unittest.TestCase):
                 self.assertEqual(resistor["body"], BULK[RES_CLASS])
                 self.assertAlmostEqual(resistor["l"], divider["resistors"][name]["L_um"], delta=0.1)
                 self.assertAlmostEqual(resistor["w"], divider["poly_w_nm"] / 1000, places=5)
+
+    def test_divider_width_selects_a_pdk_res_high_po_variant(self):
+        divider = json.loads(text(DIVIDER))
+        self.assertIn(divider["poly_w_nm"], RES_HIGH_PO_NM,
+                      f"poly_w_nm={divider['poly_w_nm']} nm matches no sky130_fd_pr__res_high_po variant "
+                      f"(have {sorted(RES_HIGH_PO_NM)} nm)")
+
+    def test_width_table_matches_pinned_pdk(self):
+        root = pdk_root()
+        variants = pdk_res_high_po_nm(root)
+        if not variants:
+            self.skipTest(f"pinned PDK not installed under {root} (no sky130_fd_pr__res_high_po_*.model.spice)")
+        self.assertEqual(RES_HIGH_PO_NM, variants)
 
 
 if __name__ == "__main__":
