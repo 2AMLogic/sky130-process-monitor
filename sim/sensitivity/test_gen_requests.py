@@ -57,8 +57,9 @@ class SensitivityRequestsDrift(unittest.TestCase):
 
     def test_covers_full_generated_set(self):
         # 22 generated files: the 6 import-reachable before issue #183 plus the 16 that
-        # were only written by __main__ (curator correction, verified against the committed dir).
-        self.assertEqual(len(self.fresh), 22)
+        # were only written by __main__ (curator correction, verified against the committed dir),
+        # plus the 5 off-grid tt requests of issue #462.
+        self.assertEqual(len(self.fresh), 27)
 
     def test_nonempty(self):
         self.assertGreater(len(self.fresh), 0)
