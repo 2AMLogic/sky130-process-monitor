@@ -1,6 +1,6 @@
 """Drift check: the committed sim/sensitivity/requests/ set must equal what
 `gen_requests.py` generates (byte-for-byte; no missing, extra or altered files).
-The two hand-written probe_*.json are not generator output; they are excluded by
+The three hand-written probe_*.json are not generator output; they are excluded by
 explicit name, so a new unexplained file still fails the check. Recorded evidence
 cites these request files as inputs (issue #183). Generates into a temp dir;
 never touches the working tree.
@@ -56,9 +56,8 @@ class SensitivityRequestsDrift(unittest.TestCase):
                          "regenerate with: python3 -I sim/sensitivity/gen_requests.py")
 
     def test_covers_full_generated_set(self):
-        # 27 generated files: the 22 through issue #48 plus the four single-cell osc_subth
-        # cold completions of issue #277 (COLD2_SUBTH in gen_requests.py) and the settled-window re-run of one of them.
-        self.assertEqual(len(self.fresh), 27)
+        # 22 baseline requests, five cold-window requests (#277), five off-grid requests (#462).
+        self.assertEqual(len(self.fresh), 32)
 
     def test_nonempty(self):
         self.assertGreater(len(self.fresh), 0)

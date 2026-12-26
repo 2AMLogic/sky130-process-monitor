@@ -3,14 +3,14 @@
   "kind": "generic",
   "status": "pass",
   "t1_item": 9,
-  "summary": "T1 item 9 (Testbenches shipped): 1185/1185 attestation checks passed (klt signoff --attest)",
+  "summary": "T1 item 9 (Testbenches shipped): 1205/1205 attestation checks passed (klt signoff --attest)",
   "source": "attest/item9_analog.json",
   "attestation": {
     "producer": "klt signoff --attest",
     "inventory_schema_version": 1,
     "hash_algorithm": "sha256-raw-bytes",
-    "check_count": 1185,
-    "passed_count": 1185,
+    "check_count": 1205,
+    "passed_count": 1205,
     "checks": [
       {
         "check": "present",
@@ -1193,14 +1193,14 @@
         "role": "testbench",
         "path": "sim/sensitivity/analyze.py",
         "passed": true,
-        "content_hash": "sha256:74df513d45bffa793770433985bb7af28ae30375506b772cb6587aeaaa01cfa4"
+        "content_hash": "sha256:30404a201162af4962de09eeedbe8048bcf248b45d146b39a38ba141982c06f8"
       },
       {
         "check": "present",
         "role": "testbench",
         "path": "sim/sensitivity/gen_requests.py",
         "passed": true,
-        "content_hash": "sha256:43a6878c53fb4cac68591dad0e6fad55090fe975d77e3c3b776b2af17dc3bef4"
+        "content_hash": "sha256:1a7345e41dfed9506b2b0a7ca42b8124a61bbfb529451a1db940112208f2900e"
       },
       {
         "check": "present",
@@ -1443,6 +1443,41 @@
       {
         "check": "present",
         "role": "testbench",
+        "path": "sim/sensitivity/requests/offgrid_tt_osc_hd.json",
+        "passed": true,
+        "content_hash": "sha256:54d768e8152fefef55547a458f721223d0bf714afeff736f154d5bab3c96631b"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/sensitivity/requests/offgrid_tt_osc_nmos.json",
+        "passed": true,
+        "content_hash": "sha256:2bacb69d0178712353c376f9de5aff03f4a9c6051d865761929df1bd7f64d236"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/sensitivity/requests/offgrid_tt_osc_pmos.json",
+        "passed": true,
+        "content_hash": "sha256:603066bd3b88a5f27c575b3d6082892534eba20779133aae2720f043901f6a34"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/sensitivity/requests/offgrid_tt_osc_subth.json",
+        "passed": true,
+        "content_hash": "sha256:d0a1fa720e03a9e451dbbd9889e777e55b699e0fb08e2ddf93784ba8c0ad626e"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/sensitivity/requests/offgrid_tt_osc_wire.json",
+        "passed": true,
+        "content_hash": "sha256:4e24c31c47e29e7236ec94bef76f5614e5d788ef25ba3ef073ee5abbb4e127f4"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
         "path": "sim/sensitivity/requests/probe_nmos_tt_1.8V_-40C.json",
         "passed": true,
         "content_hash": "sha256:17d8411e06d115a0285fe155eae68f5f745532d0e8d346331642a61c80ffbf34"
@@ -1494,7 +1529,7 @@
         "role": "testbench",
         "path": "sim/solve/make_envelope.py",
         "passed": true,
-        "content_hash": "sha256:3b61688dab2f99f4bce7c38a4b61cea0a050f139e4e384d3b40bf49078b9de2f"
+        "content_hash": "sha256:1b853c8693a245a125cf9eb97197c6c2482a3bcf3f4e0a055b6a7aabac40ca31"
       },
       {
         "check": "present",
@@ -2885,6 +2920,13 @@
       {
         "check": "present",
         "role": "testbench",
+        "path": "sim/solve/offgrid.py",
+        "passed": true,
+        "content_hash": "sha256:58070f7b0c6eee9955959bb001cdbad2c97b4b14d026cab1fcb01cce03d5bc33"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
         "path": "sim/solve/solve.py",
         "passed": true,
         "content_hash": "sha256:a84a8916a461a82a2b1e044b57fe5b3225b941ab0484c6190cefdab5dc936c75"
@@ -2899,9 +2941,16 @@
       {
         "check": "present",
         "role": "testbench",
+        "path": "sim/solve/test_offgrid.py",
+        "passed": true,
+        "content_hash": "sha256:d6d28c6d97e95b13dadb8266566eab55bf4c2d12f312518efa73f67d2b72b586"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
         "path": "sim/solve/test_solve.py",
         "passed": true,
-        "content_hash": "sha256:b715073cc143e295fa427a1a7b470550913f61f16446f782335ca30aa024fb63"
+        "content_hash": "sha256:24965bf14b04f7043df28061f69e9b386fd84b4305baa4f5be7a77c9b4bc35b1"
       },
       {
         "check": "present",
@@ -4582,6 +4631,81 @@
           "klt",
           "sim",
           "mc_osc_wire.json",
+          "--dry-run"
+        ],
+        "cwd": "sim/sensitivity/requests",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "sim/sensitivity/requests/offgrid_tt_osc_hd.json",
+        "argv": [
+          "klt",
+          "sim",
+          "offgrid_tt_osc_hd.json",
+          "--dry-run"
+        ],
+        "cwd": "sim/sensitivity/requests",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "sim/sensitivity/requests/offgrid_tt_osc_nmos.json",
+        "argv": [
+          "klt",
+          "sim",
+          "offgrid_tt_osc_nmos.json",
+          "--dry-run"
+        ],
+        "cwd": "sim/sensitivity/requests",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "sim/sensitivity/requests/offgrid_tt_osc_pmos.json",
+        "argv": [
+          "klt",
+          "sim",
+          "offgrid_tt_osc_pmos.json",
+          "--dry-run"
+        ],
+        "cwd": "sim/sensitivity/requests",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "sim/sensitivity/requests/offgrid_tt_osc_subth.json",
+        "argv": [
+          "klt",
+          "sim",
+          "offgrid_tt_osc_subth.json",
+          "--dry-run"
+        ],
+        "cwd": "sim/sensitivity/requests",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "sim/sensitivity/requests/offgrid_tt_osc_wire.json",
+        "argv": [
+          "klt",
+          "sim",
+          "offgrid_tt_osc_wire.json",
           "--dry-run"
         ],
         "cwd": "sim/sensitivity/requests",
@@ -7648,6 +7772,20 @@
       {
         "check": "command",
         "role": "cold_start",
+        "testbench": "sim/solve/test_offgrid.py",
+        "argv": [
+          "python3",
+          "-I",
+          "sim/solve/test_offgrid.py"
+        ],
+        "cwd": ".",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
         "testbench": "sim/solve/test_solve.py",
         "argv": [
           "python3",
@@ -9285,6 +9423,41 @@
       {
         "check": "dependency_binding",
         "role": "testbench",
+        "testbench": "sim/sensitivity/requests/offgrid_tt_osc_hd.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/sensitivity/requests/offgrid_tt_osc_nmos.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/sensitivity/requests/offgrid_tt_osc_pmos.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/sensitivity/requests/offgrid_tt_osc_subth.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/sensitivity/requests/offgrid_tt_osc_wire.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
         "testbench": "sim/sensitivity/requests/probe_nmos_tt_1.8V_-40C.json",
         "declared": 0,
         "passed": true
@@ -10727,6 +10900,13 @@
       {
         "check": "dependency_binding",
         "role": "testbench",
+        "testbench": "sim/solve/offgrid.py",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
         "testbench": "sim/solve/solve.py",
         "declared": 0,
         "passed": true
@@ -10735,6 +10915,13 @@
         "check": "dependency_binding",
         "role": "testbench",
         "testbench": "sim/solve/test_gen_binding_mc.py",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/solve/test_offgrid.py",
         "declared": 0,
         "passed": true
       },
@@ -10897,7 +11084,7 @@
         "path": "attest/item9_analog.json",
         "scope": "repo"
       },
-      "content_hash": "sha256:c99559ddf13208268bd112263ee24512e43cc9de74f1636052495a0b90a9fd81"
+      "content_hash": "sha256:84abe856d9b38acc856cab66b29ee1038f1c3cacab5f4ab0abe8e3e4b0b8b85e"
     }
   }
 }

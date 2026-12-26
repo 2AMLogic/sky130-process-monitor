@@ -4,18 +4,18 @@
 simulation is run for the grade itself; every input is a committed `klt sim` report. This record supersedes
 `2026-11-05-rows1-4.md` for T1 item 5 (analog) — that record graded with 7 of 225 oscillator cells missing and
 **is not edited** (append-only; it remains the grading of the reduced table). The difference here: the seven
-cold cells now carry frequencies from five new single-cell runs (four fleet and one local) plus the two
+cold cells now carry frequencies from five new single-cell fleet runs plus the two
 2026-11-06 cold fills. All 225 coordinates resolve, and rows 1-4 are graded on the full five-oscillator bank at
-every (V,T) cell. Reproduce (byte-identical, CPython >= 3.12 — same `sum()` caveat as the 2026-11-05 record, identical
-`mc_pooled_sigma_lnf` values): the pinned commands in `sim/solve/test_records_reproduce.py`
-(`test_full_table_grade`); `solve.py grade` takes ~27 s.
+every (V,T) cell. To reproduce the grade byte-for-byte from the repository root on CPython 3.12,
+run `python3 -I sim/solve/test_records_reproduce.py ReproducePinnedRecords.test_full_table_grade`.
+The historical record uses the same interpreter floor and pooled MC sigmas.
 
 ## Inputs — explicit, ordered, no glob
 
 `analyze.table()` is last-wins, so the input order decides the frequency table (the #140 lesson). The list is
 the nine reports of `records/2026-11-14-osc-subth-gate-sizing.md` §1 — which keeps `grid_osc_hd_5p` before
 `grid_osc_hd` so the default-step `osc_hd` value wins, and carries `probe_wire_sf_relaxed` after both
-`grid_osc_wire*` — followed by the five new single-cell reports of this issue:
+`grid_osc_wire*` — followed by the five new single-cell reports of this issue. Paths below are relative to `sim/sensitivity/`:
 
 ```
 records/reports/grid_osc_hd_5p.json.gz
@@ -30,7 +30,7 @@ records/reports/probe_wire_sf_relaxed.json.gz
 records/reports/grid_osc_subth_ss_1.8V_-40C.json.gz
 records/reports/grid_osc_subth_ss_1.62V_-40C.json.gz
 records/reports/grid_osc_subth_sf_1.8V_-40C.json.gz
-records/reports/grid_osc_subth_sf_1.62V_-40C_settled.json.gz
+records/reports/grid_osc_subth_sf_1.62V_-40C.json.gz
 records/reports/probe_nmos_tt_relaxed.json.gz
 ```
 
@@ -51,11 +51,10 @@ reports take coverage to 225/225.
 | `osc_subth` ss / 1.80 V / -40 C | `grid_osc_subth_ss_1.8V_-40C` (this issue) | 3043.81 Hz | longer window (10 ms, 10 ns max step), fleet job klt-sim-2a87a76bfba6 |
 | `osc_subth` ss / 1.62 V / -40 C | `grid_osc_subth_ss_1.62V_-40C` (this issue) | 1251.87 Hz | longer window (20 ms, 20 ns max step), fleet job klt-sim-20fe1964e087 |
 | `osc_subth` sf / 1.80 V / -40 C | `grid_osc_subth_sf_1.8V_-40C` (this issue) | 586.21 Hz | longer window (40 ms, 40 ns max step), fleet job klt-sim-2b166cd03834 |
-| `osc_subth` sf / 1.62 V / -40 C | `grid_osc_subth_sf_1.62V_-40C_settled` (this issue) | 404.46 Hz | longer window (80 ms, 80 ns max step), crossings saved from 2 ms to exclude the start-up burst (below); **local** single-unit run |
+| `osc_subth` sf / 1.62 V / -40 C | `grid_osc_subth_sf_1.62V_-40C` (this issue) | 404.46 Hz | fleet job klt-sim-a8f52ea96150, 80 ms transient with 80 ns max step. Extraction uses crossings at or after 2 ms (below). |
 
-Four of the five new reports used here are ngspice 47 fleet runs; the sf / 1.62 V run is a local one (below). All are on open_pdks `f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7` (the runner's own
-install for the fleet runs, the same version stamp on the worker for the local one), each a single-cell `klt sim`
-request (`--wait-for-capacity 600` for the batch jobs, no hand-launched ngspice).
+All five new reports used for the grade came from single-cell `klt sim` fleet jobs on ngspice 47.
+The workers report open_pdks `f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7`.
 Window sizes follow the #44 2 ms edge-spacing runs (`sim/subthreshold/README.md`) with >= 2x margin over the
 nine edges the estimator needs; the max step is sized per window so each job stays ~1M internal steps, inside
 the fleet whole-job ceiling. Edge counts: 202 / 30 / 25 / 23 / 32 rising edges — all well above the five-cycle
@@ -64,14 +63,13 @@ nothing is interpolated or taken from edge spacing.
 
 ### Start-up burst at `osc_subth` sf / 1.62 V / -40 C
 
-The first run of this cell (`grid_osc_subth_sf_1.62V_-40C`, fleet job klt-sim-a8f52ea96150, kept as evidence,
-**not** an input here) has six rising edges 177 ns apart near 1.307 ms, a 1.18 ms gap, then a steady 2.47 ms
-period. The estimator's fixed three-edge start-up skip leaves three burst edges in the mean, giving 436.93 Hz,
-about 8 % high. The input used here is a re-run of the same deck, models, PDK version and step with
-`tran 80n 80m 2m` (`grid_osc_subth_sf_1.62V_-40C_settled.json`): 32 edges, all intervals after the skip
-between 2.471 and 2.475 ms, f = 404.46 Hz. It ran with `--backend local` (ngspice 47 on the worker, 268 s)
-because the batch job klt-sim-4613e05b90c6 was refused for lack of fleet vCPU capacity. `SKIP_EDGES` is
-unchanged, so no other record is re-derived.
+Fleet job `klt-sim-a8f52ea96150` recorded six rising edges 177 ns apart near 1.307 ms, a 1.18 ms gap,
+then a steady 2.47 ms period. Applying the usual three-edge skip to the whole trace gives 436.93 Hz.
+For this report alone, the pinned `analyze.py extract` command uses
+`--window-start records/reports/grid_osc_subth_sf_1.62V_-40C.json.gz 0.002` with the paths listed above.
+This retains the 32 rising edges at or after 2 ms. Skipping the first three of those leaves 28 complete
+periods and gives 404.4607878228849 Hz. The local `_settled` cross-check, recorded after fleet capacity
+refusal `klt-sim-4613e05b90c6`, contains the same 32 timestamps. The grade reads the original fleet report.
 
 ## Verdicts (target / fallback)
 

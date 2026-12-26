@@ -95,10 +95,10 @@ GRID_8 = ["%s/grid_osc_%s.json.gz" % (R, o) for o in
 # The nine reports of records/2026-11-14-osc-subth-gate-sizing.md section 1 (in that record's order:
 # hd_5p BEFORE hd so the default-step osc_hd value wins; probe_wire_sf_relaxed after both wire grids),
 # then the five single-cell cold reports of issue #277 (four long-window osc_subth grids -- sf/1.62 V
-# from the settled-window re-run, not the burst-contaminated first run -- and the relaxed-options
+# with a 2 ms extraction window start on the fleet report -- and the relaxed-options
 # osc_nmos probe). 225 of 225 coordinates resolve on this list, in the order of the full-table
 # record's Inputs block. NOTE the order is neither GRID_5's nor GRID_8's.
-_COLD2 = ("subth_ss_1.8V_-40C", "subth_ss_1.62V_-40C", "subth_sf_1.8V_-40C", "subth_sf_1.62V_-40C_settled")
+_COLD2 = ("subth_ss_1.8V_-40C", "subth_ss_1.62V_-40C", "subth_sf_1.8V_-40C", "subth_sf_1.62V_-40C")
 GRID_14 = (["%s/grid_osc_%s.json.gz" % (R, o) for o in
             ("hd_5p", "hd", "nmos", "pmos", "subth", "subth_sf_cold", "wire", "wire_sf_cold")]
            + ["%s/probe_wire_sf_relaxed.json.gz" % R]
@@ -156,8 +156,9 @@ _ROWS14 = [
     (ANALYZE, ["extract-mc"] + MCNOM_5 + ["-o", "@mcnom_5.json"]),
     (SOLVE, ["grade", "@freq_5.json", "@mcnom_5.json", "--json", "@rows1-4.json"]),
 ]
+_SF_COLD_REPORT = "%s/grid_osc_subth_sf_1.62V_-40C.json.gz" % R
 _ROWS14_FULL = [
-    (ANALYZE, ["extract"] + GRID_14 + ["-o", "@freq_14.json"]),
+    (ANALYZE, ["extract"] + GRID_14 + ["--window-start", _SF_COLD_REPORT, "0.002", "-o", "@freq_14.json"]),
     (ANALYZE, ["extract-mc"] + MCNOM_5 + ["-o", "@mcnom_5.json"]),
     (SOLVE, ["grade", "@freq_14.json", "@mcnom_5.json", "--json", "@rows1-4-fulltable.json"]),
 ]
@@ -336,6 +337,17 @@ class ReproducePinnedRecords(unittest.TestCase):
 
     def test_rows1_4_grade(self):
         self._check("sim/solve/records/2026-11-05-rows1-4.json")
+
+    def test_settled_frequency_comes_from_the_windowed_fleet_report(self):
+        with open(self.pipelines.run(_ROWS14_FULL[:1])) as f:
+            frequency = json.load(f)
+        windowed = [env for env in frequency["environment"] if "window_start_s" in env]
+        self.assertEqual([(env["job_id"], env["window_start_s"]) for env in windowed],
+                         [("klt-sim-a8f52ea96150", 0.002)])
+        cell = [r for r in frequency["rows"] if (r["osc"], r["process"], r["vdd"], r["temp_c"])
+                == ("osc_subth", "sf", 1.62, -40)][-1]
+        self.assertEqual(cell["n_edges"], 32)
+        self.assertEqual(cell["f_hz"], 404.4607878228849)
 
     def test_full_table_grade(self):
         self._check("sim/solve/records/2026-11-21-rows1-4-fulltable.json")

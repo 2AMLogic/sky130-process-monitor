@@ -24,7 +24,7 @@
     "max": 0
    },
    "name": "row2_unidentified_vt_cells",
-   "note": "spec row 2 target: five-corner identification; fallback (slow/fast) passes",
+   "note": "spec row 2 target: five-corner identification; fallback (slow/fast) PASS",
    "status": "fail",
    "unit": "cells",
    "worst_case": {

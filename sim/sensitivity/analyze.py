@@ -90,15 +90,28 @@ def _env(report):
             "runner_ngspice": ((wk.get("simulator") or {}).get("version_banner") or "").split("\n")[1:2]}
 
 
-def extract(paths):
+def extract(paths, window_start=None):
+    """Extract grid frequencies, optionally using crossings at or after a given time in one report."""
+    if window_start is not None:
+        report, seconds = window_start
+        if report not in paths:
+            raise ValueError("window-start report must be listed among the inputs: %s" % report)
+        seconds = float(seconds)
+        if not math.isfinite(seconds) or seconds < 0:
+            raise ValueError("window-start seconds must be finite and non-negative")
     rows, envs = [], []
     for p in paths:
         rep = _load(p)
         osc = _osc_of(rep)
-        envs.append(dict(_env(rep), oscillator=osc, report=p))
+        env = dict(_env(rep), oscillator=osc, report=p)
+        if window_start is not None and p == report:
+            env["window_start_s"] = seconds
+        envs.append(env)
         for c in rep["corners"]:
             m = c["measurements"][0]
             times = (m.get("crossings") or {}).get("times") or []
+            if "window_start_s" in env:
+                times = [t for t in times if t >= env["window_start_s"]]
             rows.append({"osc": osc, "process": c["process"], "vdd": c["supply_v"]["vdd"],
                          "temp_c": c["temperature_c"], "n_edges": len(times),
                          "f_hz": freq_from_crossings(times), "unit_status": c["status"]})
@@ -561,6 +574,8 @@ def _command_parsers():
         # recognized but rejected in main(): extraction records f_osc, not counts, so no gate applies
         p.add_argument("--gate-exp", type=int, help=argparse.SUPPRESS)
         ps[name] = p
+    ps["extract"].add_argument("--window-start", nargs=2, metavar=("REPORT", "SECONDS"),
+                               help="use crossings at or after SECONDS in this input report before the startup skip")
     r = argparse.ArgumentParser(prog="analyze.py report", allow_abbrev=False,
                                 description="report: sensitivity matrix, conditioning and margin.")
     r.add_argument("freq", metavar="freq_table.json", help="analyze.py extract output")
@@ -597,7 +612,13 @@ def main(argv):
         if args.gate_exp is not None:   # meaningless here: extraction records frequencies, not counts
             sys.exit("analyze.py %s: --gate-exp is not accepted (the gate applies to `report`"
                      " and `gate-sweep`, which compute counts; extraction records f_osc)" % command)
-        data = (extract if command == "extract" else extract_mc)(args.reports)
+        if command == "extract":
+            try:
+                data = extract(args.reports, args.window_start)
+            except ValueError as exc:
+                parsers[command].error(str(exc))
+        else:
+            data = extract_mc(args.reports)
         with open(args.out, "w") as f:
             json.dump(data, f, indent=1, sort_keys=True)
             f.write("\n")

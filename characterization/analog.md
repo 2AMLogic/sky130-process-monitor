@@ -73,14 +73,14 @@ surfaces, five oscillators, so 225 oscillator cells.
 Testbenches `sim/sensitivity/osc/` (reusing `design/osc_bank/`), requests
 `sim/sensitivity/requests/`, driven by `klt sim`. The base fleet grid used ngspice-46 on sky130A
 open_pdks `c6d73a35` (`sim/pdk.json`). The new cold-cell fills used ngspice-47 on open_pdks
-`f6eeac7`, including the local settled re-run.
+`f6eeac7` on the fleet.
 
 - **All 225 oscillator cells resolve a frequency** on the full table. The seven
   formerly missing cells (all at −40 °C) were filled by five new single-cell
-  runs (four on the fleet, one local) plus the two 2026-11-06 cold fills
+  fleet runs plus the two 2026-11-06 cold fills
   (`sim/solve/records/2026-11-21-rows1-4-fulltable.md` tabulates which report
   filled which cell). Lowest frequency on the table: `osc_subth` sf /
-  1.62 V / −40 °C, 404.46 Hz.
+  1.62 V / −40 °C, 404.46 Hz from the 32 fleet crossings at or after 2 ms.
 - **Two of the fills rest on relaxed-solver values** (`osc_wire` sf /
   1.98 V / −40 °C and `osc_nmos` tt / 1.80 V / −40 °C, options
   `reltol=0.01 gmin=1e-10 method=gear`): the bias at those cells themselves is
@@ -221,8 +221,12 @@ before the target closes.
   the reduced-bank binding cell of the 2026-11-05 record.)
 - Disclosed, not relaxed: only the 1.80 V cells are held out — the 1.62 V and
   1.98 V cells are in-sample (noise-only). Grading is on the 3×3 (V,T) grid
-  points only; no off-grid truth was simulated, so **no accuracy between grid
-  points is quoted** anywhere.
+  points only. Between them one off-grid truth set exists, tt only, without
+  noise and without `osc_nmos`: the estimator's own V interpolation moves the
+  estimate by up to 6 mV at the worst of six sampled points
+  ([`sim/solve/records/2026-12-25-offgrid-tt.md`](sim/solve/records/2026-12-25-offgrid-tt.md),
+  **SIMULATED**). That is a recorded property of the model at those points, not
+  a bound, and **no accuracy between grid points is quoted** anywhere.
 - Conditioning that bears on this row is in §2 above (absolute κ 27.8–67.9,
   rank 4/4 as recorded in the 2026-11-05 sensitivity record, whose matrix
   formed in 5 of 9 (V,T) cells on the then-available table).
@@ -254,6 +258,14 @@ a joint P/V/T solve, which has no recorded result.
   `CLAUDE.md`, the sibling block builds a PTAT/CTAT sensor; this row is an
   oscillator-frequency-derived estimate and nothing here is copied from or
   depends on that sibling.
+- Off-grid, tt, without noise: the estimator's own T interpolation moves the
+  estimate by up to 2.5 °C at the worst of twelve sampled points between the
+  grid cells, half the ±5 °C target (`osc_nmos` is excluded from this row anyway;
+  it was not run off-grid)
+  ([`sim/solve/records/2026-12-25-offgrid-tt.md`](sim/solve/records/2026-12-25-offgrid-tt.md),
+  **SIMULATED**); `osc_subth`, nearly weightless here, is interpolated in T to
+  within only −22 % to +55 % of f. A recorded property of the model at those
+  points, not a bound and not a graded accuracy; ss and ff were not run off-grid.
 
 **Numerical coverage versus the stored `cells_graded`.** `sim/solve/solve.py`
 marks each process corner whose surface is incomplete with one
@@ -606,8 +618,11 @@ frequencies.
 - **Nothing here is measured.** Every figure is simulated or a
   simulated-flow/tool output, at the corner and testbench named beside it.
 - **No estimate accuracy is quoted.** The §3 and §4 numbers are recorded graded
-  failures against those rows' limits, on the 3×3 (V,T) grid points only; no
-  off-grid truth was simulated and no between-grid accuracy exists.
+  failures against those rows' limits, on the 3×3 (V,T) grid points only. The one
+  off-grid truth set (`sim/solve/records/2026-12-25-offgrid-tt.md`: tt, without
+  noise, four of the five oscillators) measures the estimators' interpolation
+  error at twelve sampled points, not an accuracy, and no between-grid result
+  exists for `osc_nmos`, for any other corner, or with noise.
 - **No whole-block verdict** is formed for spec §8 or §9; each is recorded as a
   partition share, and §8 has no recorded verdict at all.
 - **No new simulation, extraction or Monte Carlo was run for this report.** It
