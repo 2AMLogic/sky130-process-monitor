@@ -4,9 +4,9 @@
 simulation is run for the grade itself; every input is a committed `klt sim` report. This record supersedes
 `2026-11-05-rows1-4.md` for T1 item 5 (analog) — that record graded with 7 of 225 oscillator cells missing and
 **is not edited** (append-only; it remains the grading of the reduced table). The difference here: the seven
-cold cells now carry frequencies from five new single-cell fleet runs plus the two 2026-11-06 cold fills, so the
-table has 225 of 225 coordinates resolved and rows 1-4 are graded on the full five-oscillator bank at every
-(V,T) cell. Reproduce (byte-identical, CPython >= 3.12 — same `sum()` caveat as the 2026-11-05 record, identical
+cold cells now carry frequencies from five new single-cell runs (four fleet and one local) plus the two
+2026-11-06 cold fills. All 225 coordinates resolve, and rows 1-4 are graded on the full five-oscillator bank at
+every (V,T) cell. Reproduce (byte-identical, CPython >= 3.12 — same `sum()` caveat as the 2026-11-05 record, identical
 `mc_pooled_sigma_lnf` values): the pinned commands in `sim/solve/test_records_reproduce.py`
 (`test_full_table_grade`); `solve.py grade` takes ~27 s.
 

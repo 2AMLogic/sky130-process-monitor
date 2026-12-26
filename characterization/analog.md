@@ -23,9 +23,10 @@ the subthreshold sensing path, per `manifests/sky130-process-monitor.json`'s
 partition's share; neither report claims a whole-block verdict for them.
 
 **Status of this report: `fail`** (`evidence/item8_analog.json`). Spec §2 fails its five-corner target
-and passes the slow/fast fallback; spec §3 fails its target and passes its fallback; spec §1, §4 and §7
-fail at both levels (§7 on both the active and the idle figure); the analog share of spec §9 fails
-target and fallback. The §1–§4 verdicts are re-graded on the fullest frequency table `main` supports
+and passes the slow/fast fallback; spec §3 fails its target and passes its fallback. Spec §1 passes
+its schematic target and fallback. The extracted evidence leaves §1 open. Spec §4 fails target and
+fallback, §7 fails all three levels for both active and idle power, and the analog share of spec §9
+fails target and fallback. The schematic §1–§4 verdicts use the full frequency table
 (all 225 oscillator cells resolved; the reduced-table grading remains recorded, unedited, in
 `sim/solve/records/2026-11-05-rows1-4.md`).
 
@@ -70,9 +71,9 @@ surfaces, five oscillators, so 225 oscillator cells.
 
 **SIMULATED**, schematic-level netlists, no layout and no parasitics.
 Testbenches `sim/sensitivity/osc/` (reusing `design/osc_bank/`), requests
-`sim/sensitivity/requests/`, run as `klt sim` batch jobs on the fleet;
-base grid ngspice-46 on sky130A open_pdks `c6d73a35` (`sim/pdk.json`),
-cold-cell fills ngspice-47 on open_pdks `f6eeac7`.
+`sim/sensitivity/requests/`, driven by `klt sim`. The base fleet grid used ngspice-46 on sky130A
+open_pdks `c6d73a35` (`sim/pdk.json`). The new cold-cell fills used ngspice-47 on open_pdks
+`f6eeac7`, including the local settled re-run.
 
 - **All 225 oscillator cells resolve a frequency** on the full table. The seven
   formerly missing cells (all at −40 °C) were filled by five new single-cell
@@ -85,7 +86,7 @@ cold-cell fills ngspice-47 on open_pdks `f6eeac7`.
   `reltol=0.01 gmin=1e-10 method=gear`): the bias at those cells themselves is
   not bounded (the 2026-11-06 cold-margin record's caveat, carried unchanged).
   The other five fills are longer-window default-solver runs (10–80 ms,
-  23–30 rising edges plus the 10 ms `osc_subth` sf/1.98 V fill).
+  23–32 rising edges plus the 10 ms `osc_subth` sf/1.98 V fill).
 - **Fallback bank** (`osc_hd`, `osc_nmos`, `osc_pmos`) also passes: the
   formerly binding `osc_nmos` tt / 1.80 V / −40 °C cell now resolves (on the
   relaxed-solver value, with the caveat above).

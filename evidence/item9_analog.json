@@ -3,14 +3,14 @@
   "kind": "generic",
   "status": "pass",
   "t1_item": 9,
-  "summary": "T1 item 9 (Testbenches shipped): 1182/1182 attestation checks passed (klt signoff --attest)",
+  "summary": "T1 item 9 (Testbenches shipped): 1185/1185 attestation checks passed (klt signoff --attest)",
   "source": "attest/item9_analog.json",
   "attestation": {
     "producer": "klt signoff --attest",
     "inventory_schema_version": 1,
     "hash_algorithm": "sha256-raw-bytes",
-    "check_count": 1182,
-    "passed_count": 1182,
+    "check_count": 1185,
+    "passed_count": 1185,
     "checks": [
       {
         "check": "present",
@@ -1200,7 +1200,7 @@
         "role": "testbench",
         "path": "sim/sensitivity/gen_requests.py",
         "passed": true,
-        "content_hash": "sha256:6557b87d75f9a6c5169d4a03028eb39adc455c7a375727bcb5e178ac9d702692"
+        "content_hash": "sha256:43a6878c53fb4cac68591dad0e6fad55090fe975d77e3c3b776b2af17dc3bef4"
       },
       {
         "check": "present",
@@ -1292,6 +1292,13 @@
         "path": "sim/sensitivity/requests/grid_osc_subth_sf_1.62V_-40C.json",
         "passed": true,
         "content_hash": "sha256:3c264bff53a6f3c091e736a356c69db02cb29c072237fa9e0c7a0dd6f76cdc92"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/sensitivity/requests/grid_osc_subth_sf_1.62V_-40C_settled.json",
+        "passed": true,
+        "content_hash": "sha256:003285a04dc93e831641c41808feedd491e9c5ab14a968bd5f4b26dd5121fe49"
       },
       {
         "check": "present",
@@ -1487,7 +1494,7 @@
         "role": "testbench",
         "path": "sim/solve/make_envelope.py",
         "passed": true,
-        "content_hash": "sha256:ea0000eadb06872a670f2ed0ce67bd8d6d660954342280991c6f8ffa48d3d80c"
+        "content_hash": "sha256:3b61688dab2f99f4bce7c38a4b61cea0a050f139e4e384d3b40bf49078b9de2f"
       },
       {
         "check": "present",
@@ -4260,6 +4267,21 @@
           "klt",
           "sim",
           "grid_osc_subth_sf_1.62V_-40C.json",
+          "--dry-run"
+        ],
+        "cwd": "sim/sensitivity/requests",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "sim/sensitivity/requests/grid_osc_subth_sf_1.62V_-40C_settled.json",
+        "argv": [
+          "klt",
+          "sim",
+          "grid_osc_subth_sf_1.62V_-40C_settled.json",
           "--dry-run"
         ],
         "cwd": "sim/sensitivity/requests",
@@ -9116,6 +9138,13 @@
       {
         "check": "dependency_binding",
         "role": "testbench",
+        "testbench": "sim/sensitivity/requests/grid_osc_subth_sf_1.62V_-40C_settled.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
         "testbench": "sim/sensitivity/requests/grid_osc_subth_sf_1.8V_-40C.json",
         "declared": 0,
         "passed": true
@@ -10868,7 +10897,7 @@
         "path": "attest/item9_analog.json",
         "scope": "repo"
       },
-      "content_hash": "sha256:26cfaa42260ed4a272d6d185397532b5d8caf5dd9ea77102012c174bdcee1590"
+      "content_hash": "sha256:c99559ddf13208268bd112263ee24512e43cc9de74f1636052495a0b90a9fd81"
     }
   }
 }

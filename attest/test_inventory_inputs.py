@@ -7,7 +7,8 @@ Run: python3 -I attest/test_inventory_inputs.py
 Standard library only -- no simulator, no PDK, no `klt`, nothing simulated and nothing
 regenerated. This module reads the `attest/item9_*.json` inventories and
 `attest/item2_analog.json`, the bytes of the files they list and of the scripts their
-declared commands run, and the repository tree, and nothing else.
+declared commands run, and the repository tree. It also checks the item-9
+inventory digests cited by the manifest, envelopes and signoff record.
 
 Why this exists
 ---------------
@@ -60,6 +61,7 @@ What it checks
    pins (both entrypoints and the files they load, pinned by shape), and an inventory
    with any one required path dropped from `inputs` must be reported as missing exactly
    that path.
+6. Each item-9 inventory's digest matches the manifest pin, envelope and signoff citation.
 
 How the required set is derived
 -------------------------------
@@ -84,6 +86,7 @@ too, since it runs as part of the command. A read shape outside these two (pathl
 Docstring conventions follow `characterization/test_citations.py`.
 """
 import ast
+import hashlib
 import json
 import os
 import re
@@ -509,6 +512,36 @@ class TestInventoriedPathsExist(unittest.TestCase):
                     "would make the attestation hash nothing while appearing to "
                     "pin the file",
                 )
+
+
+class TestItem9EvidencePins(unittest.TestCase):
+    def test_item9_inventory_digest_matches_all_citations(self):
+        manifest = _load("manifests/sky130-process-monitor.json")["evidence"]
+        signoff = _load("manifests/sky130-process-monitor.signoff.json")
+        signoff_items = {
+            item["partition"]: item for item in signoff["items"] if item["id"] == 9
+        }
+
+        for inventory in _inventories():
+            partition = os.path.basename(inventory).removeprefix("item9_").removesuffix(".json")
+            evidence = manifest[f"9.{partition}"]
+            envelope = _load(evidence["file"])["provenance"]["input"]
+            citation = signoff_items[partition]["citation"] or {}
+            with open(os.path.join(REPO, inventory), "rb") as fh:
+                digest = "sha256:" + hashlib.sha256(fh.read()).hexdigest()
+
+            pins = {
+                "manifest": evidence["content_hash"],
+                "envelope": envelope["content_hash"],
+                "signoff record": citation.get("content_hash"),
+            }
+            for source, pin in pins.items():
+                with self.subTest(partition=partition, source=source):
+                    self.assertEqual(
+                        digest, pin,
+                        f"{source} has a stale {inventory} digest. "
+                        f"Run attest/regen-item9.sh {partition} and sync the manifest and signoff record.",
+                    )
 
 
 if __name__ == "__main__":
