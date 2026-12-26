@@ -9,6 +9,21 @@ role. Newest first.
 
 - [2026-10](work_log/WORK_LOG_2026-10.md)
 
+### 2026-12-26
+
+- **PR #299**: feat(sim): sweep osc_subth cold-corner levers; propose the L=0.35 header
+- **PR #470**: chore(loom): resync installed Loom to v0.20.186
+- **PR #469**: feat(sim): record the tt off-grid interpolation error of rows 3 and 4 (#462, partial)
+- **Issue #278** (closed): osc_subth design iteration: at the slow corners and -40 C it runs at about 1-3 kHz or does not resolve, below one count in the default gate
+
+### 2026-12-25
+
+- **PR #468**: chore(loom): resync installed Loom to v0.20.184
+- **PR #466**: Remove the unused nested-audit klt PATH shim from attest/regen-item10.sh
+- **PR #465**: drc: PDK-native deck verdict with known coverage on the readout layout
+- **Issue #448** (closed): Remove the dead nested-audit klt PATH shim from attest/regen-item10.sh: at the 0.10.0 pin the audit never resolves through it
+- **Issue #461** (closed): Get a DRC verdict with known coverage from the PDK's own deck on the readout layout
+
 ### 2026-12-24
 
 - **PR #457**: chore(loom): resync installed Loom to v0.20.176
