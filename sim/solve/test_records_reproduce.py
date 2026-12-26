@@ -49,7 +49,9 @@ supplies it). Their nominal arms and their rows 2/3 control arms are byte-identi
 """
 import filecmp
 import json
+import math
 import os
+import random
 import re
 import subprocess
 import sys
@@ -58,6 +60,8 @@ import unittest
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(HERE))
+sys.path.insert(0, os.path.dirname(HERE))
+import _siblings  # noqa: E402
 
 ANALYZE = "sim/sensitivity/analyze.py"
 SOLVE = "sim/solve/solve.py"
@@ -351,6 +355,35 @@ class ReproducePinnedRecords(unittest.TestCase):
 
     def test_full_table_grade(self):
         self._check("sim/solve/records/2026-11-21-rows1-4-fulltable.json")
+
+    def test_row3_binding_holdout_without_subthreshold(self):
+        """Replay the same five-channel draws, dropping only osc_subth from the fit."""
+        solve = _siblings.load("solve", "solve")
+        with open(self.pipelines.run(_ROWS14_FULL[:1])) as f:
+            table = solve.A.table(json.load(f)["rows"])
+        with open(os.path.join(REPO, "sim/solve/records/2026-11-21-rows1-4-fulltable.json")) as f:
+            grade = json.load(f)
+
+        corner, voltage, temp = "ff", 1.8, 125
+        cell = grade["row3"]["cells"]["125|ff|1.80"]
+        bank = cell["oscillators"]
+        self.assertEqual(bank, solve.OSCS)
+        models = {(o, p): solve.vmodel(table, o, p, temp, voltage if p == corner else None, solve.VGRID)
+                  for o in bank for p in solve.PROC}
+        truth = {o: math.log(table[o, corner, voltage, temp]) for o in bank}
+        sigma = solve.sigmas(table, grade["mc_pooled_sigma_lnf"], bank, corner, voltage, temp)
+        rng = random.Random(f"{grade['seed']}|r3|{temp}|{corner}|{voltage}")
+        draws = [{o: truth[o] + rng.gauss(0, sigma[o]) for o in bank}
+                 for _ in range(grade["draws"] // 10)]
+
+        for readings in (bank, [o for o in bank if o != "osc_subth"]):
+            with self.subTest(readings=readings):
+                _, estimate, fitted_corner = solve.solve_v(truth, models, sigma, readings, solve.VGRID)
+                self.assertEqual(fitted_corner, corner)
+                self.assertAlmostEqual(estimate - voltage, 0.028)
+                errors = sorted(abs(solve.solve_v(draw, models, sigma, readings, solve.VGRID)[1] - voltage)
+                                for draw in draws)
+                self.assertAlmostEqual(errors[int(0.99 * len(errors))], 0.034)
 
     def test_samples_binding_cells(self):
         self._check("sim/solve/mc/samples-binding-cells-2026-11-23.json")

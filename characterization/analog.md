@@ -194,9 +194,10 @@ The ss and sf cells were topped up to n ≥ 368 under the operator ruling of
 2026-12-06 on #31; tt, fs and row 3 receive no further draws under that ruling
 and stay `insufficient`, with their shortfalls stated in the record. As the
 record states: spec rows 2 (tt, ff, fs), 3 and 4 fail the ratified
-limits; **none is a pass**. The `osc_subth` σ(ln f) = 0.27 remains
-**UNVALIDATED** and dominates every solve it enters
-(`sim/solve/records/2026-11-05-rows1-4.md`).
+limits; **none is a pass**. In the full-table solve, `osc_subth` has the largest
+pooled per-oscillator mismatch estimate, σ(ln f) ≈ 0.27. Its physical spread
+remains unvalidated. The §3 holdout still exceeds the voltage target when the
+fit omits that reading (`sim/solve/records/2026-11-21-rows1-4-fulltable.md`).
 
 **Stretch** (continuous NMOS/PMOS skew as values): **not recorded**. No record
 grades it, and per `CLAUDE.md` the stretch does not drive the bank architecture
@@ -219,14 +220,13 @@ before the target closes.
   6147 draws; short by 6117, and no further draws are funded for it). The record states the shortfall rather than imputing it; σ is not
   pooled across cells. (That yield record predates the full table and grades
   the reduced-bank binding cell of the 2026-11-05 record.)
-- Disclosed, not relaxed: only the 1.80 V cells are held out — the 1.62 V and
-  1.98 V cells are in-sample (noise-only). Grading is on the 3×3 (V,T) grid
-  points only. Between them one off-grid truth set exists, tt only, without
-  noise and without `osc_nmos`: the estimator's own V interpolation moves the
-  estimate by up to 6 mV at the worst of six sampled points
-  ([`sim/solve/records/2026-12-25-offgrid-tt.md`](sim/solve/records/2026-12-25-offgrid-tt.md),
-  **SIMULATED**). That is a recorded property of the model at those points, not
-  a bound, and **no accuracy between grid points is quoted** anywhere.
+- The five-oscillator grade covers the 3×3 (V,T) grid. Only the 1.80 V
+  cells are held out. The in-sample errors at 1.62 V and 1.98 V reflect noise alone.
+- **Simulated off-grid interpolation, tt, without added noise.** Of six voltage
+  estimates, the largest absolute error occurred at 1.89 V / −40 °C. Using
+  only `osc_hd` and `osc_pmos`, the estimator returned 1.884 V (−6 mV).
+  The five-oscillator estimator has no recorded off-grid grade.
+  [December 25 off-grid study, §5](../sim/solve/records/2026-12-25-offgrid-tt.md)
 - Conditioning that bears on this row is in §2 above (absolute κ 27.8–67.9,
   rank 4/4 as recorded in the 2026-11-05 sensitivity record, whose matrix
   formed in 5 of 9 (V,T) cells on the then-available table).
@@ -256,14 +256,14 @@ a joint P/V/T solve, which has no recorded result.
   `CLAUDE.md`, the sibling block builds a PTAT/CTAT sensor; this row is an
   oscillator-frequency-derived estimate and nothing here is copied from or
   depends on that sibling.
-- Off-grid, tt, without noise: the estimator's own T interpolation moves the
-  estimate by up to 2.5 °C at the worst of twelve sampled points between the
-  grid cells, half the ±5 °C target (`osc_nmos` is excluded from this row anyway;
-  it was not run off-grid)
-  ([`sim/solve/records/2026-12-25-offgrid-tt.md`](sim/solve/records/2026-12-25-offgrid-tt.md),
-  **SIMULATED**); `osc_subth`, nearly weightless here, is interpolated in T to
-  within only −22 % to +55 % of f. A recorded property of the model at those
-  points, not a bound and not a graded accuracy; ss and ff were not run off-grid.
+- **Simulated off-grid interpolation, tt, without added noise.** Of twelve
+  temperature estimates, the largest absolute error occurred at 1.71 V / 76 °C.
+  Using `osc_hd`, `osc_pmos`, `osc_wire` and `osc_subth`, the estimator
+  returned 73.5 °C (−2.5 °C), half the 5 °C error budget. The study
+  recorded no off-grid frequencies for `osc_nmos`. Across the sampled points
+  the interpolation error for the subthreshold ring ranged from −22 % to +55 %
+  of frequency. Its weight in this temperature fit was small.
+  [December 25 off-grid study, §§3–4](../sim/solve/records/2026-12-25-offgrid-tt.md)
 
 **Numerical coverage versus the stored `cells_graded`.** `sim/solve/solve.py`
 marks each process corner whose surface is incomplete with one
@@ -617,10 +617,10 @@ frequencies.
   simulated-flow/tool output, at the corner and testbench named beside it.
 - **No estimate accuracy is quoted.** The §3 and §4 numbers are recorded graded
   failures against those rows' limits, on the 3×3 (V,T) grid points only. The one
-  off-grid truth set (`sim/solve/records/2026-12-25-offgrid-tt.md`: tt, without
-  noise, four of the five oscillators) measures the estimators' interpolation
-  error at twelve sampled points, not an accuracy, and no between-grid result
-  exists for `osc_nmos`, for any other corner, or with noise.
+  off-grid study simulated interpolation error at tt without added noise, using
+  reduced banks for six voltage estimates and twelve temperature estimates.
+  A five-oscillator off-grid grade is still open. See
+  `sim/solve/records/2026-12-25-offgrid-tt.md`.
 - **No whole-block verdict** is formed for spec §8 or §9; each is recorded as a
   partition share, and §8 has no recorded verdict at all.
 - **No new simulation, extraction or Monte Carlo was run for this report.** It

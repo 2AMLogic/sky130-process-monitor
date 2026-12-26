@@ -89,7 +89,13 @@ on this draw. A redesign would require evidence across draws and cells.
 
 For row 3, the fit holds out the true ff / 1.80 V / 125 C point and linearly
 interpolates each oscillator's log frequency between 1.62 and 1.98 V. On the noiseless vector the solver selects ff at 1.828 V, a systematic
-error of +28 mV before noise brings the p99 to 34 mV. For row 4, the one-point-calibrated tt model
+error of +28 mV before noise brings the p99 to 34 mV. Replaying this cell with
+the same 200 five-oscillator noise draws (seed 20261105) and omitting only the
+`osc_subth` reading from the fit gives the same +28 mV noiseless error and
+34 mV p99. The ±20 mV target still fails at this cell. Reproduce the comparison
+with `python3 -I sim/solve/test_records_reproduce.py ReproducePinnedRecords.test_row3_binding_holdout_without_subthreshold`.
+
+For row 4, the one-point-calibrated tt model
 has a systematic error of −31.5 C at the newly graded sf / 1.62 V / 125 C cell. Its p99 of 36.0 C
 also fails the ±2 C stretch. The older row-4 map stored 29 entries, including two skipped-corner
 markers (sf and ss) alongside the 27 numerical results.
@@ -100,12 +106,12 @@ markers (sf and ss) alongside the 27 numerical results.
   values whose bias at the filled cell itself is not bounded (the 2026-11-06 caveat, carried unchanged); the
   other five rest on longer-window runs with the default solver. Row 1's PASS therefore rests on two
   relaxed-solver cells.
-- Noise = counter quantization + the pooled MC sigma applied to every cell; MC exists only at 1.80 V/27 C.
-  `osc_subth`'s sigma(ln f)=0.27 is UNVALIDATED and dominates every solve it is in — unchanged from the
-  2026-11-05 record (the MC inputs are byte-identical).
-- Rows 3 and 4 are graded on the 3x3 (V,T) grid points only; no off-grid truth was simulated, so no accuracy
-  between grid points is quoted, and **no estimate accuracy is quoted anywhere here**: the row 3/4 figures are
-  graded failures against those rows' limits, not an accuracy claim.
+- The noise model combines counter quantization with a per-oscillator mismatch
+  estimate pooled over corners at 1.80 V / 27 C and applied at every cell.
+  `osc_subth` has the largest pooled σ(ln f), approximately 0.27. Its physical
+  spread remains unvalidated.
+- This five-oscillator grade evaluates rows 3 and 4 only on the 3×3 (V,T) grid.
+  Between-grid accuracy remains ungraded for the full bank.
 - Row 4 joint V+T solve: not run. Row 2 absolute-ln f variant: not run. Mismatch MC beyond the pooled noise
   term is #31.
 - The synthetic negative controls (`test_solve.py`) still show the estimators recover a known V/T and fail under
