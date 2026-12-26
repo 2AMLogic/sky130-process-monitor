@@ -9,18 +9,23 @@
 Advance L = 0.35 µm for the 14 `pfet_01v8_lvt` headers in `osc_subth`, retaining
 W = 0.42 µm and the 300 kΩ / 1.5 MΩ divider. This is the shortest length in the
 fleet PDK's model bins. All oscillator results below are **simulated** with the
-schematic-level sensitivity bench, ngspice 47 and sky130A open_pdks `f6eeac7d`.
+schematic-level sensitivity bench on sky130A. The variant reports used ngspice 47
+and open_pdks `f6eeac7d`. The baseline grid and nominal mismatch MC used ngspice 46
+and `c6d73a35` (the sf / 1.98 V cold fill: ngspice 46, `f6eeac7d`), so comparisons
+with the baseline also carry that difference.
 The per-cell frequencies, noise inputs and comparison procedure are in the
 [iteration record](../../sim/sensitivity/records/2026-11-21-osc-subth-cold-iteration.md).
 
-At the five cold slow cells the baseline yields 0.045–0.312 expected counts
-at k = 10 (four baseline frequencies are quoted from PR #297). The shorter
+At the five cold slow cells the baseline yields 0.041–0.312 expected counts
+at k = 10 (four baseline frequencies are quoted from PR #297 at `71950612d64a`). The shorter
 header (`hl35`) spans 12.4–277 kHz there and clears one expected count in
 all five, with a minimum of **1.271 at sf / 1.62 V / −40 °C**. All 45
 schematic cells resolve. Refining the limiting cell from a 20 ns timestep to
-10 and 5 ns gives 1.273 and 1.270 expected counts. The header DC probe at 0.30 V drive and 0.90 V
-drain-source bias gives 120× the baseline current at sf / −40 °C and 8.8×
-at tt / 27 °C.
+10 and 5 ns gives 1.273 and 1.270 expected counts. The header DC probe at the
+divider's drives (|Vgs| = 0.27 / 0.30 / 0.33 V, |Vds| = 0.90 V) is tabulated in
+§3 of the record. At sf / −40 °C `hl35` draws 0.238 / 0.606 / 1.46 nA against
+0.0018 / 0.0050 / 0.0140 nA for the baseline (105–132×). Endpoint drives at ss / −40 °C
+and tt / 27 °C are not measured, and per-stage load was not varied on its own.
 
 Both divider variants also clear one expected count everywhere in the five-cell
 set. Their minima at k = 10 are 30.825 (2/3 VDD) and 1,827.795 (1/2 VDD).
@@ -38,11 +43,10 @@ provisional pending timestep refinement of the fast cells feeding the comparison
   0.20416 to 0.31384. These are the populations used for all sizing comparisons.
   The full 30-draw candidate spread is 0.31648. The historical baseline spread
   of 0.26613 pools five process corners.
-- At 1.98 V / −40 °C the **§2 calibrated ratio margin falls from 0.826 to
-  0.596** while the absolute log-frequency margin rises from 0.762 to 1.338.
-  At 1.62 V / 125 °C both fall, from 2.111 to 0.726 in ratio space and from
-  3.355 to 0.632 in absolute space. A larger cold count therefore comes with
-  reduced discrimination at several cells.
+- The **§2 calibrated ratio margin falls in five of the six cells valid for both**.
+  At 1.62 V / 125 °C it falls from 2.111 to 0.726 (absolute log-frequency margin
+  3.355 to 0.632). No comparison is made at 1.98 V / −40 °C: the baseline is under
+  one count there, outside the counter model's range.
 - The reported fastest cell rises from 151 to 351 MHz at ff / 1.98 V / 125 °C.
   The grid maxima and rankings derived from fast cells are provisional. For
   example, the 1/2-divider grid reports 795 MHz at ff / 1.98 V / 27 °C. A
@@ -54,10 +58,11 @@ provisional pending timestep refinement of the fast cells feeding the comparison
   for that cell. Other PVT cells, phases and the SDF leg still require timing
   verification.
 
-Increasing header width threefold improves the simulated ratio margin at every
-shared gradable cell and gives a matched σ(ln f) of 0.08416. Its scaled dT
+Increasing header width threefold improves the simulated ratio margin at all six
+valid shared cells and gives a matched σ(ln f) of 0.08416. Its scaled dT
 falls from 4.134 to 2.313 at 1.98 V / −40 °C, and four cold cells remain
-below one count at k = 10. Eleven stages leave all five below one. Either
+below one count at k = 10. Eleven stages leave all five below one (its k = 14
+headroom at sf / 1.62 V is provisional). Either
 alternative needs k = 14 on `osc_subth`, for which the five gate windows
 alone occupy 2.048 ms.
 
