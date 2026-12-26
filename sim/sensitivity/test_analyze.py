@@ -1,5 +1,6 @@
 """Unit tests with synthetic data (no simulator). Run: python3 -I sim/sensitivity/test_analyze.py"""
 import filecmp
+import gzip
 import io
 import json
 import math
@@ -8,9 +9,17 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import analyze as A  # noqa: E402
+
+
+def report(netlist):
+    """A minimal synthetic `klt sim` report: one tt 1.80 V / 27 C cell that oscillates."""
+    return {"netlist": {"path": netlist, "scope": "repo"}, "environment": {},
+            "corners": [{"process": "tt", "supply_v": {"vdd": 1.80}, "temperature_c": 27, "status": "pass",
+                         "measurements": [{"crossings": {"times": [1e-9 * k for k in range(1, 30)]}}]}]}
 
 
 def synth(model, drop=()):
@@ -108,6 +117,27 @@ class Tests(unittest.TestCase):
         self.assertAlmostEqual(A.freq_from_crossings(times), 1e9, delta=1.0)
         self.assertIsNone(A.freq_from_crossings(times[:8]))   # too few cycles after skipping start-up
         self.assertIsNone(A.freq_from_crossings([]))
+
+    def test_extract_netlist_is_opt_in_and_comes_from_the_one_decode(self):
+        """`netlist=True` adds each report's source netlist path to its environment entry, from the
+        decode that produced its frequencies; the default result carries no such key (issue #477)."""
+        benches = ["sim/x/tb_osc_hd.spice", "sim/x/tb_osc_nmos.spice"]
+        with tempfile.TemporaryDirectory() as d:
+            plain, gz = os.path.join(d, "a.json"), os.path.join(d, "b.json.gz")
+            with open(plain, "w") as f:
+                json.dump(report(benches[0]), f)
+            with gzip.open(gz, "wt") as f:
+                json.dump(report(benches[1]), f)
+            default = A.extract([plain, gz])
+            with mock.patch.object(A, "_load", wraps=A._load) as load:
+                opt_in = A.extract([plain, gz], netlist=True)
+        self.assertEqual(load.call_count, 2)
+        self.assertEqual([e["oscillator"] for e in default["environment"]], ["osc_hd", "osc_nmos"])
+        self.assertEqual([e.get("netlist") for e in default["environment"]], [None, None])
+        self.assertEqual([e["netlist"] for e in opt_in["environment"]], benches)
+        self.assertEqual(opt_in["rows"], default["rows"])
+        self.assertEqual([{k: v for k, v in e.items() if k != "netlist"} for e in opt_in["environment"]],
+                         default["environment"])
 
     def test_margin_scales_with_noise(self):
         tab = synth(linear(COEF_WELL))
@@ -373,6 +403,16 @@ class CommandLineTests(unittest.TestCase):
         with open(self._out("b_only.json")) as f:
             rows_b = json.load(f)["rows"]
         self.assertEqual(len(combined["rows"]), len(rows_a) + len(rows_b))
+
+    def test_extract_cli_output_carries_no_netlist(self):
+        """The standalone CLI is the default extraction: its environment entries keep exactly the six
+        keys they had before `netlist` was added to extract() (issue #477)."""
+        rc, out = _run_cli("extract", self._committed("grid_osc_hd.json.gz"), "-o", self._out("no_netlist.json"))
+        self.assertEqual(rc, 0, out)
+        with open(self._out("no_netlist.json")) as f:
+            env = json.load(f)["environment"]
+        self.assertEqual([sorted(e) for e in env],
+                         [["engine_version", "job_id", "oscillator", "report", "runner_ngspice", "runner_pdk"]])
 
     def test_extract_mc_report_after_the_output_option_contributes(self):
         a = self._committed("mc_osc_hd.json.gz")

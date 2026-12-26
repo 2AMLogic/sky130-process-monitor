@@ -1,10 +1,16 @@
 #!/usr/bin/env python3
-"""Hermetic tests for the off-grid comparison (issue #462): synthetic surfaces only, no report, no
+"""Hermetic tests for the off-grid comparison (issue #462): synthetic surfaces only, no fleet report, no
 simulator, no PDK. Run: python3 -I sim/solve/test_offgrid.py"""
+import contextlib
+import gzip
+import io
+import json
 import math
 import os
 import sys
+import tempfile
 import unittest
+from unittest import mock
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
 import _siblings  # noqa: E402
@@ -220,6 +226,90 @@ class NonTtCorner(unittest.TestCase):
             O.single_corner([{"process": "ss"}, {"process": "ff"}])
         with self.assertRaises(ValueError):
             O.single_corner([])
+
+
+def truth_report(rows, bench):
+    """A synthetic `klt sim` report of the off-grid cells of one oscillator on bench `bench`."""
+    corners = [{"process": r["process"], "supply_v": {"vdd": r["vdd"]}, "temperature_c": r["temp_c"],
+                "status": "pass",
+                "measurements": [{"crossings": {"times": [(k + 1) / r["f_hz"] for k in range(30)]}}]}
+               for r in rows]
+    return {"netlist": {"path": bench, "scope": "repo"}, "corners": corners, "environment": {}}
+
+
+def write_report(path, rep):
+    """Write `rep` as plain JSON, or gzip-compressed when the name ends in .gz."""
+    with (gzip.open(path, "wt") if path.endswith(".gz") else open(path, "w")) as f:
+        json.dump(rep, f)
+
+
+class TruthProvenance(unittest.TestCase):
+    """The driver takes each truth report's frequencies and its bench path from ONE decode (issue #477):
+    a report replaced during a run cannot pair one version's frequencies with the other's path."""
+
+    BENCH = "sim/sensitivity/osc/tb_%s.spice"
+    LATER = "sim/sensitivity/osc/rerun/tb_osc_hd.spice"
+
+    def _main(self, tmp, after_decode=None):
+        """O.main over synthetic reports of the quadratic surface: one per oscillator in S.OSCS order
+        (osc_hd plain JSON, the rest gzipped), then a second, later osc_hd report. `after_decode(path,
+        report)` runs after each real decode. Returns (exit status, JSON written, paths decoded, paths
+        supplied)."""
+        tab, rows = synth(quadratic)
+        cells = {}
+        for r in rows:
+            cells.setdefault(r["osc"], []).append(r)
+        hd, *rest = S.OSCS
+        spec = [(os.path.join(tmp, "offgrid_tt_osc_%s.json" % hd), hd, self.BENCH % hd)]
+        spec += [(os.path.join(tmp, "offgrid_tt_osc_%s.json.gz" % o), o, self.BENCH % o) for o in rest]
+        spec.append((os.path.join(tmp, "offgrid_tt_osc_%s.json.gz" % hd), hd, self.LATER))
+        for p, o, b in spec:
+            write_report(p, truth_report(cells[o], b))
+
+        real, decodes = O.A._load, []
+
+        def load(p):
+            rep = real(p)
+            decodes.append(p)
+            if after_decode:
+                after_decode(p, rep)
+            return rep
+
+        paths = [p for p, _, _ in spec]
+        out = os.path.join(tmp, "out.json")
+        with mock.patch.object(O, "pinned_model", return_value=(tab, MC, [])), \
+                mock.patch.object(O.A, "_load", load), contextlib.redirect_stdout(io.StringIO()):
+            rc = O.main(["offgrid.py"] + paths + ["--json", out])
+        with open(out) as f:
+            return rc, json.load(f), decodes, paths
+
+    def test_each_truth_report_is_decoded_once_and_the_later_report_keeps_its_bench(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            rc, r, decodes, paths = self._main(tmp)
+        self.assertEqual(rc, 0)
+        self.assertEqual(decodes, paths)
+        self.assertEqual(r["truth_reports"], [os.path.basename(p) for p in paths])
+        self.assertEqual(r["benches"], {**{o: self.BENCH % o for o in S.OSCS}, "osc_hd": self.LATER})
+        self.assertEqual([e["report"] for e in r["environment"]["truth"]], r["truth_reports"])
+        for e in r["environment"]["truth"]:
+            self.assertNotIn("netlist", e)
+
+    def test_bench_path_is_the_one_of_the_decode_the_frequencies_came_from(self):
+        """The later osc_hd report replaced on disk right after its decode: the published bench is the
+        path decoded together with the frequencies, never the replacement's."""
+        replaced = "sim/sensitivity/osc/replaced/tb_osc_hd.spice"
+
+        def replace(p, rep):
+            if rep["netlist"]["path"] == self.LATER:
+                write_report(p, dict(rep, netlist={"path": replaced, "scope": "repo"}))
+
+        with tempfile.TemporaryDirectory() as tmp:
+            rc, r, decodes, paths = self._main(tmp, after_decode=replace)
+            with gzip.open(paths[-1]) as f:
+                self.assertEqual(json.load(f)["netlist"]["path"], replaced)
+        self.assertEqual(rc, 0)
+        self.assertEqual(decodes, paths)
+        self.assertEqual(r["benches"]["osc_hd"], self.LATER)
 
 
 if __name__ == "__main__":
