@@ -13,8 +13,9 @@ missing report prints as missing and nothing else is invented for it.
 Statistics. Every spread is a sample standard deviation over the samples that produced a
 value; its 95 % confidence interval is the exact chi-square interval for a normal sample,
 sigma * sqrt((n-1) / chi2_{1-a/2}) .. sigma * sqrt((n-1) / chi2_{a/2}) with n-1 degrees of
-freedom. A ratio of two spreads carries a normal-approximation interval on the log scale, the
-two log-variance terms (2/(n-1) each) added in quadrature.
+freedom. A ratio of two spreads uses a normal approximation for the log standard deviation
+ratio, treating the samples as independent. Each log standard deviation contributes variance
+1/(2(n-1)), one quarter of the log-variance approximation.
 
 PDK parameters. For each probed geometry the script reads, from the installed sky130A (the
 root `sim/pdk.json` declares), the model bin the geometry falls in and the mismatch slopes that
@@ -133,26 +134,9 @@ def ratio_ci(s1, n1, s2, n2, alpha=0.05):
     if n1 < 2 or n2 < 2 or s2 == 0:
         return NAN3
     r = s1 / s2
-    z = _norm_ppf(1 - alpha / 2) * math.sqrt(2.0 / (n1 - 1) + 2.0 / (n2 - 1))
+    se = math.sqrt(0.5 / (n1 - 1) + 0.5 / (n2 - 1))
+    z = st.NormalDist().inv_cdf(1 - alpha / 2) * se
     return r, r * math.exp(-z), r * math.exp(z)
-
-
-def _norm_ppf(p):
-    """Standard-normal quantile (Acklam's rational approximation)."""
-    a = (-3.969683028665376e+01, 2.209460984245205e+02, -2.759285104469687e+02, 1.383577518672690e+02, -3.066479806614716e+01, 2.506628277459239e+00)
-    b = (-5.447609879822406e+01, 1.615858368580409e+02, -1.556989798598866e+02, 6.680131188771972e+01, -1.328068155288572e+01)
-    c = (-7.784894002430293e-03, -3.223964580411365e-01, -2.400758277161838e+00, -2.549732539343734e+00, 4.374664141464968e+00, 2.938163982698783e+00)
-    d = (7.784695709041462e-03, 3.224671290700398e-01, 2.445134137142996e+00, 3.754408661907416e+00)
-    if p <= 0 or p >= 1:
-        raise ValueError("p must be inside (0, 1)")
-    if p < 0.02425:
-        q = math.sqrt(-2 * math.log(p))
-        return (((((c[0] * q + c[1]) * q + c[2]) * q + c[3]) * q + c[4]) * q + c[5]) / ((((d[0] * q + d[1]) * q + d[2]) * q + d[3]) * q + 1)
-    if p > 0.97575:
-        return -_norm_ppf(1 - p)
-    q = p - 0.5
-    r = q * q
-    return (((((a[0] * r + a[1]) * r + a[2]) * r + a[3]) * r + a[4]) * r + a[5]) * q / (((((b[0] * r + b[1]) * r + b[2]) * r + b[3]) * r + b[4]) * r + 1)
 
 
 def lognorm_sum_sigma(sigma_stage, n_stage=N_STAGES, draws=100000, seed=20261226):
@@ -402,7 +386,8 @@ def osc_run(temp, group, stem=None):
     f = dict(series(rep, "f_osc_hz", temp))
     fa = dict(series(rep, "f_avg_hz", temp))
     lf = {k: math.log(x) for k, x in f.items()}
-    return {"path": path, "f": f, "f_avg": fa, "lf": lf, "sigma": sigma_ci(list(lf.values())),
+    draws = {sample_index(c): c["monte_carlo"] for c in rep["corners"] if sample_index(c) in f}
+    return {"path": path, "draws": draws, "f": f, "f_avg": fa, "lf": lf, "sigma": sigma_ci(list(lf.values())),
             "sigma_avg": sigma_ci([math.log(x) for x in fa.values()]), "n": len(rep["corners"]), "env": report_env(rep),
             "median_hz": st.median(f.values()) if f else None,
             "runtime_s": st.mean(c["runtime_s"] for c in rep["corners"] if c.get("runtime_s"))}
@@ -455,12 +440,21 @@ def md_contributions(temp, osc):
     pair = ""
     if hdr is not None:
         common = sorted(set(full["lf"]) & set(hdr["lf"]))
-        s = sigma_ci([full["lf"][k] - hdr["lf"][k] for k in common])
+        headers = [hdr["lf"][k] for k in common]
+        residual = [full["lf"][k] - hdr["lf"][k] for k in common]
+        s = sigma_ci(residual)
         out["paired_pn"] = {"n": len(common), "sigma": s}
         pair = "%s (n = %d)" % (fmt(s), len(common))
     print("| %.5f [%.5f, %.5f] | %s | %.5f | %+.5f | %s |" % (
         v, out["full_ci"][0], out["full_ci"][1],
         " | ".join(("%.5f" % parts[g]) if g in parts else "not run" for g in GROUPS[1:]), tot, v - tot, pair))
+    if hdr is not None and len(common) >= 2:
+        variance = st.variance(residual)
+        twice_cov = 2 * st.covariance(headers, residual)
+        out["paired_pn"].update(variance=variance, twice_covariance=twice_cov)
+        print()
+        print("On the %d shared draws, Var(ln f_full − ln f_header) = %.6f and twice its covariance "
+              "with ln f_header = %+.6f." % (len(common), variance, twice_cov))
     if all(g in osc for g in GROUPS[1:]) and nominal_hz(temp):
         common = sorted(set.intersection(*(set(osc[g]["f"]) for g in GROUPS)))
         ln0 = math.log(nominal_hz(temp))
@@ -474,6 +468,30 @@ def md_contributions(temp, osc):
     return out
 
 
+def control_verdict(rep, request):
+    """Check every requested measurement on every zero-mismatch draw before testing equality."""
+    names = {m["name"] for m in request["measurements"]}
+    n = request["monte_carlo"]["n"]
+    corners = rep["corners"]
+    if len(corners) != n or {sample_index(c) for c in corners} != set(range(n)):
+        return "FAIL: expected %d distinct samples" % n
+    values = {name: set() for name in names}
+    for c in corners:
+        if c["monte_carlo"]["mismatch_scale"] != 0 or c["status"] != "pass":
+            return "FAIL: invalid control sample %s" % c["corner_id"]
+        measurements = c["measurements"]
+        if len(measurements) != len(names) or {m["name"] for m in measurements} != names:
+            return "FAIL: incomplete measurement set in %s" % c["corner_id"]
+        for m in measurements:
+            value = m.get("value")
+            if m["status"] != "pass" or type(value) not in (int, float) or not math.isfinite(value):
+                return "FAIL: invalid %s in %s" % (m["name"], c["corner_id"])
+            values[m["name"]].add(value)
+    if any(len(v) != 1 for v in values.values()):
+        return "FAIL: nonzero spread"
+    return "all %d measurements are identical across the samples: PASS" % len(names)
+
+
 def control_checks():
     for stem, label in (("dev_mc_control0", "device"), ("osc_mc_control0_t27", "oscillator")):
         path, rep = get_report(stem)
@@ -481,16 +499,10 @@ def control_checks():
             print("**%s control** (`%s`, `mismatch_scale 0`): report missing." % (label, stem))
             print()
             continue
-        cs = rep["corners"]
+        request = load(os.path.join(HERE, "requests", stem + ".request.json"))
         env = report_env(rep)
-        worst = 0
-        for n in (m["name"] for m in cs[0]["measurements"]):
-            worst = max(worst, len({next((m.get("value") for m in c["measurements"] if m["name"] == n), None) for c in cs}))
-        f0 = sorted({next((m.get("value") for m in c["measurements"] if m["name"] == "f_osc_hz"), None) for c in cs} - {None})
-        verdict = "the spread is exactly zero: PASS" if worst == 1 else "the spread is not zero: FAIL"
-        extra = ("; f_osc = %s Hz" % ", ".join("%.4g" % x for x in f0)) if f0 else ""
-        print("**%s control** (`%s`, `mismatch_scale 0`, %d samples, ngspice %s, job %s): the largest number of distinct values over "
-              "any measurement is %d, so %s%s." % (label, stem, len(cs), env["ngspice"], env["job"] or "-", worst, verdict, extra))
+        print("**%s control** (`%s`, `mismatch_scale 0`, %d samples, ngspice %s, job %s): %s." % (
+            label, stem, len(rep["corners"]), env["ngspice"], env["job"] or "-", control_verdict(rep, request)))
         print()
 
 
@@ -502,18 +514,30 @@ def step_check(osc27):
         return None
     a = osc27["full"]
     common = sorted(set(a["f"]) & set(b["f"]))
+    if not common:
+        print("**Step check, 27 °C**: no shared draws with frequencies (0 pairs).")
+        print()
+        return None
+    for k in common:
+        first, second = a["draws"][k], b["draws"][k]
+        if (first["mismatch_scale"] != 1 or second["mismatch_scale"] != 1
+                or first["mismatch_seed"] != second["mismatch_seed"]):
+            print("**Step check, 27 °C**: mismatch settings or seeds differ at draw %d." % k)
+            print()
+            return None
     d = [b["lf"][k] - a["lf"][k] for k in common]
     print("**Step check, 27 °C, same seed**: `2n 80u` against the `sim/sensitivity` step `10n 500u`, over the %d samples common to both." % len(common))
     print()
     print("| quantity | value |")
     print("|---|---|")
     print("| sd(ln f_10n / f_2n), paired | %s |" % fmt(sigma_ci(d)))
-    print("| mean(ln f_10n / f_2n) | %+.4f |" % st.mean(d))
+    mean = st.mean(d)
+    print("| mean(ln f_10n / f_2n) | %+.4f |" % mean)
     print("| largest abs(ln f_10n / f_2n) | %.4f |" % max(abs(x) for x in d))
     print("| σ(ln f), 2n/80u, common samples | %s |" % fmt(sigma_ci([a["lf"][k] for k in common])))
     print("| σ(ln f), 10n/500u, common samples | %s |" % fmt(sigma_ci([b["lf"][k] for k in common])))
     print()
-    return {"n": len(common), "sigma_ratio": sigma_ci(d), "mean": st.mean(d)}
+    return {"n": len(common), "sigma_ratio": sigma_ci(d), "mean": mean}
 
 
 def earlier():
@@ -568,19 +592,20 @@ def md_prediction(dev, osc):
     print("**First-order prediction.** The header is wired source-at-vdd, so its in-circuit bias is Vsb = 0 and |Vsg| = 0.30 V, the `h042` probe.")
     print("Linear: σ(ln f) = σ(ln I) / √14. Lognormal sum: σ of ln(Σ of 14 iid lognormal delays with that σ, 100 000 draws).")
     print()
-    print("| T °C | σ(ln I) h042 [95 % CI] | linear σ/√14 | lognormal sum | measured, header-only [95 % CI] | measured, full [95 % CI] | full / linear |")
+    print("| T °C | σ(ln I) h042 [95 % CI] | linear σ/√14 | lognormal sum | simulated, header-only [95 % CI] | simulated, full [95 % CI] | full / linear |")
     print("|---|---|---|---|---|---|---|")
     out = {}
     for temp in TEMPS:
-        if not dev.get(temp) or not osc.get(temp) or osc[temp].get("header") is None or osc[temp].get("full") is None:
-            print("| %d | report missing | | | | | |" % temp)
-            continue
-        ci = dev[temp][0]["h042"]["ln_i300"]
-        s = ci[0]
-        lin, lns = s / math.sqrt(N_STAGES), lognorm_sum_sigma(s)
-        h, f = osc[temp]["header"]["sigma"], osc[temp]["full"]["sigma"]
+        runs = osc.get(temp) or {}
+        h = runs.get("header", {}).get("sigma")
+        f = runs.get("full", {}).get("sigma")
+        ci = dev[temp][0]["h042"]["ln_i300"] if dev.get(temp) else None
+        lin = ci[0] / math.sqrt(N_STAGES) if ci else None
+        lns = lognorm_sum_sigma(ci[0]) if ci else None
         out[temp] = {"sigma_lni": ci, "linear": lin, "lognormal": lns, "header": h, "full": f}
-        print("| %d | %s | %.4f | %.4f | %s | %s | %.2f |" % (temp, fmt(ci), lin, lns, fmt(h), fmt(f), f[0] / lin))
+        print("| %d | %s | %s | %s | %s | %s | %s |" % (
+            temp, fmt(ci), "%.4f" % lin if ci else "n/a", "%.4f" % lns if ci else "n/a",
+            fmt(h), fmt(f), "%.2f" % (f[0] / lin) if f and lin else "n/a"))
     print()
     print("Bias dependence of the same header: σ(ln I at 0.30 V) at Vsb 0.9 V / Vds 0.9 V and at Vsb 1.35 V / Vds 0.45 V, for reference only.")
     print()
@@ -654,10 +679,9 @@ def selftest():
         got = chi2_ppf(p, k)
         if abs(got - want) > 2e-3 * want:
             bad.append("chi2_ppf(%g, %d) = %g, want %g" % (p, k, got, want))
-    for p, want in ((0.975, 1.959964), (0.5, 0.0), (0.999, 3.090232)):
-        got = _norm_ppf(p)
-        if abs(got - want) > 1e-5:
-            bad.append("norm_ppf(%g) = %g, want %g" % (p, got, want))
+    _, lo, hi = ratio_ci(0.21600684, 100, 0.24957263, 100)
+    if abs(lo - 0.711) > 0.001 or abs(hi - 1.054) > 0.001:
+        bad.append("ratio_ci for the 125 °C inverter pfet current")
     rng = random.Random(7)
     inside = 0
     trials = 400

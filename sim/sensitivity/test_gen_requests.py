@@ -5,6 +5,7 @@ explicit name, so a new unexplained file still fails the check. Recorded evidenc
 cites these request files as inputs (issue #183). Generates into a temp dir;
 never touches the working tree.
 Run: python3 -I sim/sensitivity/test_gen_requests.py"""
+import json
 import os
 import shutil
 import sys
@@ -56,10 +57,26 @@ class SensitivityRequestsDrift(unittest.TestCase):
                          "regenerate with: python3 -I sim/sensitivity/gen_requests.py")
 
     def test_covers_full_generated_set(self):
-        # 22 generated files: the 6 import-reachable before issue #183 plus the 16 that
+        # 37 generated files: the 6 import-reachable before issue #183 plus the 16 that
         # were only written by __main__ (curator correction, verified against the committed dir),
-        # plus the 5 off-grid tt requests of issue #462.
-        self.assertEqual(len(self.fresh), 27)
+        # plus the 15 off-grid requests of issue #462 (tt, ss and ff x five oscillators).
+        self.assertEqual(len(self.fresh), 37)
+
+    def test_offgrid_requests_cover_three_corners_with_identical_points(self):
+        """Each corner's request carries the same 12 points plus the control, and differs from the tt
+        request of its oscillator only in the process corner."""
+        names = sorted(n for n in self.fresh if n.startswith("offgrid_"))
+        self.assertEqual(len(names), 15)
+        for osc in ("hd", "nmos", "pmos", "wire", "subth"):
+            tt = json.loads(self.fresh["offgrid_tt_osc_%s.json" % osc])
+            for proc in ("ss", "ff"):
+                r = json.loads(self.fresh["offgrid_%s_osc_%s.json" % (proc, osc)])
+                self.assertEqual(len(r["corners"]["units"]), 13)
+                self.assertEqual({u["process"] for u in r["corners"]["units"]}, {proc})
+                self.assertEqual(r["analysis"], tt["analysis"])
+                self.assertEqual(r["measurements"], tt["measurements"])
+                self.assertEqual([(u["supply_v"]["vdd"], u["temperature_c"]) for u in r["corners"]["units"]],
+                                 [(u["supply_v"]["vdd"], u["temperature_c"]) for u in tt["corners"]["units"]])
 
     def test_nonempty(self):
         self.assertGreater(len(self.fresh), 0)

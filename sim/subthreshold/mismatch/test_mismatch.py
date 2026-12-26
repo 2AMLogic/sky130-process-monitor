@@ -10,11 +10,15 @@ and the group requests randomise exactly their group; the confidence-interval an
 statistics agree with textbook values; and the spreads the record quotes from the two earlier
 benches reproduce from the committed reports.
 """
+import contextlib
+import io
 import json
 import math
 import os
+import statistics
 import sys
 import unittest
+from unittest.mock import patch
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -87,9 +91,14 @@ class Generator(unittest.TestCase):
             self.assertEqual(d["corners"]["temperature_c"], [temp])
         self.assertEqual(gen.osc_request(27, "full", n=5, scale=0)["monte_carlo"]["mismatch_scale"], 0)
         self.assertEqual(gen.dev_request(27, n=5, scale=0)["monte_carlo"]["mismatch_scale"], 0)
-        step = gen.osc_request(27, "full", n=gen.N_GROUP, tran="10n 500u")
-        self.assertEqual((step["analysis"]["args"], step["monte_carlo"]["n"], step["options"]["timeout_s"]), ("10n 500u", 50, 150))
-        self.assertEqual(step["measurements"], gen.osc_measurements(27))
+
+    def test_step_request_changes_only_the_transient_settings(self):
+        full = amod.load(os.path.join(gen.REQ_DIR, "osc_mc_full_t27.request.json"))
+        step = amod.load(os.path.join(gen.REQ_DIR, "osc_mc_full_t27_step10n.request.json"))
+        self.assertEqual(step["monte_carlo"], {"seed": 20261105, "vary": "mismatch", "mismatch_scale": 1, "n": 100})
+        self.assertEqual(step, dict(full, analysis={"kind": "tran", "args": "10n 500u"}))
+        draws = amod.osc_run(27, "full")["f"]
+        self.assertEqual(set(draws), set(range(50, step["monte_carlo"]["n"])))
 
     def test_measurement_definitions(self):
         names = [m["name"] for m in gen.dev_measurements()]
@@ -146,19 +155,75 @@ class Statistics(unittest.TestCase):
         self.assertEqual(amod.bin_for(models, order, 0.18, 1.5), None)      # no bin has this W
         self.assertEqual(amod.GEOM["h042"][1:], (0.5, 0.42, 1))
 
-    def test_ratio_interval_brackets_the_point_estimate(self):
-        r, lo, hi = amod.ratio_ci(2.0, 50, 2.8, 50)
-        self.assertLess(lo, r)
-        self.assertGreater(hi, r)
+    def test_ratio_interval_for_hot_pfet_current(self):
+        _, report = amod.get_report("dev_mc_t125")
+
+        def spread(device):
+            values = [math.log(abs(x)) for _, x in amod.series(report, "i300_" + device)]
+            return statistics.stdev(values), len(values)
+
+        r, lo, hi = amod.ratio_ci(*spread("p084x2"), *spread("p084"))
+        self.assertEqual(tuple(round(x, 3) for x in (r, lo, hi)), (0.866, 0.711, 1.054))
+        self.assertGreater(lo, 1 / math.sqrt(2))
         self.assertEqual(amod.ratio_ci(2.0, 50, 0.0, 50), amod.NAN3)
+
+
+class ReportChecks(unittest.TestCase):
+    def test_control_requires_all_finite_measurements(self):
+        request = amod.load(os.path.join(gen.REQ_DIR, "dev_mc_control0.request.json"))
+        _, report = amod.get_report("dev_mc_control0")
+        self.assertIn("PASS", amod.control_verdict(report, request))
+        for value in (None, math.nan, math.inf):
+            for corner in report["corners"]:
+                for measurement in corner["measurements"]:
+                    measurement["value"] = value
+            self.assertIn("FAIL", amod.control_verdict(report, request))
+
+    def test_control_rejects_missing_measurements_and_samples(self):
+        request = amod.load(os.path.join(gen.REQ_DIR, "dev_mc_control0.request.json"))
+        _, report = amod.get_report("dev_mc_control0")
+        for corner in report["corners"]:
+            corner["measurements"].pop()
+        self.assertIn("FAIL", amod.control_verdict(report, request))
+        _, report = amod.get_report("dev_mc_control0")
+        report["corners"].pop()
+        self.assertIn("FAIL", amod.control_verdict(report, request))
+
+    def test_step_check_pairs_only_matching_draws(self):
+        full = amod.osc_run(27, "full")
+        with contextlib.redirect_stdout(io.StringIO()) as output:
+            with patch.object(amod, "osc_run", return_value=amod.osc_run(27, "nfet")):
+                self.assertIsNone(amod.step_check({"full": full}))
+                self.assertIn("0 pairs", output.getvalue())
+            step = amod.osc_run(27, "full")
+            with patch.object(amod, "osc_run", return_value=step):
+                result = amod.step_check({"full": full})
+                self.assertEqual(result["n"], 50)
+                self.assertEqual(result["mean"], 0)
+                step["draws"][50]["mismatch_scale"] = 0
+                self.assertIsNone(amod.step_check({"full": full}))
+                step["draws"][50]["mismatch_scale"] = 1
+                step["draws"][50]["mismatch_seed"] += 1
+                self.assertIsNone(amod.step_check({"full": full}))
+
+    def test_cold_prediction_survives_missing_header_report(self):
+        _, report = amod.get_report("dev_mc_tm40")
+        rows = {}
+        for device in ("h042", "h042b09", "h042b13"):
+            current = [math.log(abs(x)) for _, x in amod.series(report, "i300_" + device)]
+            rows[device] = {"ln_i300": amod.sigma_ci(current)}
+        devices = {-40: (rows,)}
+        runs = {-40: {"full": amod.osc_run(-40, "full")}}
+        with contextlib.redirect_stdout(io.StringIO()) as output:
+            prediction = amod.md_prediction(devices, runs)[-40]
+        self.assertIsNone(prediction["header"])
+        self.assertIn("| 0.2321 | 0.2700 | n/a | 0.2825", output.getvalue())
 
 
 class EarlierRecords(unittest.TestCase):
     """The spreads the issue quotes from the two earlier benches, recomputed from the committed reports."""
 
     def test_quoted_spreads_reproduce(self):
-        import contextlib
-        import io
         with contextlib.redirect_stdout(io.StringIO()):
             old = amod.earlier()
         for temp, want in ((-40, 0.2827), (27, 0.134), (125, 0.0991)):

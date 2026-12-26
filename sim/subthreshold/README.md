@@ -156,21 +156,22 @@ at 1–3 kHz edge spacing, 1 with a single edge, 1 (sf 1.62 V/−40 °C) still u
 (header pfet_lvt Id ≈ 4.0e-8 A at \|Vsg\| 0.30 V, 27 °C, tt, W=0.42, Vds 0.9 V). No spec row or oscillator definition is changed by this verdict, so no decision
 record is raised; the unresolved cold cells and the 5 MHz bench limit are for follow-up issues.
 
-## Issue #460: the mismatch spread is the model's own (simulated)
+## Issue #460: simulated mismatch spread and the PDK model
 
 Record: [`records/2026-12-26-mismatch-model-check.md`](records/2026-12-26-mismatch-model-check.md). ngspice-47 on the batch
 fleet, tt / 1.80 V at −40 / 27 / 125 °C, the design netlist and the PDK unchanged. **Verdict: consistent with the model.**
 
-- Per device, the mismatch Monte Carlo delivers the model's own numbers: each geometry's threshold spread is the quadrature
-  sum of the `vth0`, `toxe`, `voff` and `nfactor` terms its model bin names (the minimum-size LVT header: σ(Vth) = 36 mV at every
-  temperature, of which `vth0` alone is 21 mV), twice the area lowers it by 1/√2 in all eighteen controls, and `mismatch_scale 0`
-  gives exactly zero spread.
+- The LVT header's constant-current threshold spread is about 36 mV. The model varies `vth0` and oxide thickness together.
+  All 18 threshold-spread ratios for twice the area have 95 % intervals containing 1/√2. For current spread, 17 of 18
+  intervals contain it. The parallel inverter pfet at 125 °C gives 0.866 [0.711, 1.054]. The five device samples at
+  `mismatch_scale 0` agree on all 66 measurements.
 - The oscillator's σ(ln f) follows from the header's own σ(ln I) to first order, σ(ln f) = σ(ln I)/√14 for the 14 starved
-  stages: 0.28 at −40 °C, 0.18 at 27 °C, 0.10 at 125 °C, simulated against 0.23 / 0.16 / 0.09 predicted linear (n = 50 to 100 each).
-- The 14 headers carry the spread (headers only: 0.17 against 0.18 at 27 °C, 0.09 against 0.10 at 125 °C; nfets only 0.008 at
-  27 °C); the other MOSFETs barely move it. The divider resistors are ideal and carry no mismatch.
-- The 0.134 (N = 30) and 0.204 (n = 20) at 27 °C are consistent with sampling; their intervals overlap and a 50-draw rerun
-  at the committed step (0.18) lands between.
+  stages: 0.28 at −40 °C, 0.18 at 27 °C, 0.10 at 125 °C, simulated against 0.23 / 0.16 / 0.09 predicted linear (n = 50 each).
+- The header-only runs give 0.17 against 0.18 at 27 °C and 0.09 against 0.10 at 125 °C. At 27 °C the nfets alone give 0.008.
+  The paired full-minus-header difference has a spread of 0.016. The isolated pfet contribution remains open.
+  The divider resistors are ideal and carry no mismatch.
+- The cause of the 0.134 (N = 30) versus 0.204 (n = 20) difference at 27 °C remains open. The historical benches differ in
+  step, window and frequency extraction. The corrected 10 ns request uses the same 100 mismatch draws as the 2 ns request.
 - Not every request was admitted by the fleet: the header-only run at −40 °C, four of the six single-group runs, the
   oscillator control and the paired step check did not run; the record says which number rests on which samples.
 

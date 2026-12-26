@@ -26,7 +26,7 @@ randomise one device group at a time: `header` (the 14 `pfet_01v8_lvt` headers),
 temperature are the committed `sim/subthreshold/osc_mc*.request.json` ones, and f_osc is the
 same 8 cycles between rising edges 3 and 11 of v(out) = 0.9 V. A second, later window gives an
 average frequency per sample. `osc_mc_full_t27_step10n` repeats the 27 C run at the
-`sim/sensitivity` step (`10n 500u`) with the same seed; `osc_mc_control0_t27` and `dev_mc_control0` are `mismatch_scale 0`.
+`sim/sensitivity` step (`10n 500u`) with the same 100 mismatch draws; `osc_mc_control0_t27` and `dev_mc_control0` are `mismatch_scale 0`.
 The pfet and nfet runs take 50 draws (their shares are small), the full and header runs 100.
 
 Multi-unit runs go to the batch fleet through `klt sim` (never hand-launched ngspice).
@@ -219,7 +219,7 @@ def all_files():
     out["requests/osc_mc_control0_t27.request.json"] = \
         json.dumps(osc_request(27, "full", n=N_CTL, scale=0), indent=2) + "\n"
     out["requests/dev_mc_control0.request.json"] = json.dumps(dev_request(27, n=N_CTL, scale=0), indent=2) + "\n"
-    step = osc_request(27, "full", n=N_GROUP, scale=0, tran="10n 500u")
+    step = osc_request(27, tran="10n 500u")
     out["requests/osc_mc_full_t27_step10n.request.json"] = json.dumps(step, indent=2) + "\n"
     return out
 

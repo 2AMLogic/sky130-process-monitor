@@ -48,6 +48,7 @@ supplies it). Their nominal arms and their rows 2/3 control arms are byte-identi
 `sim/solve/mc/RECORD-2026-11-23-row4-negative-control.md` records that measured identity.
 """
 import filecmp
+import gzip
 import json
 import os
 import re
@@ -62,6 +63,7 @@ REPO = os.path.dirname(os.path.dirname(HERE))
 ANALYZE = "sim/sensitivity/analyze.py"
 SOLVE = "sim/solve/solve.py"
 YIELD_SAMPLES = "sim/solve/yield_samples.py"
+OFFGRID = "sim/solve/offgrid.py"
 
 R = "sim/sensitivity/records/reports"          # #8 grid / nominal-MC reports
 B = "sim/solve/mc/reports"                     # #31 binding-cell MC reports
@@ -130,6 +132,21 @@ def _topup(oscs):
 MCTOPUP_40 = _topup(("hd", "nmos", "pmos", "subth", "wire"))
 # The two funded cells' bank draws are joined on the per-draw mismatch seed, not by pooled position.
 _PAIR_FUNDED = "sf:1.98:27,ss:1.98:27"
+
+# `offgrid_tt_osc_*.json.gz` at 8c53746 (2026-12-25), the PARTIAL tt off-grid record of issue #462: four
+# oscillators, because the osc_nmos request was never admitted by the fleet. `offgrid.py` reads the model
+# side (the ten GRID_5 / MCNOM_5 reports) itself by name; only the truth reports are its arguments. Its
+# exit status is part of the evidence: 2, because osc_nmos has no control cell -- not because a control
+# failed. The order is the record's own (hd, pmos, wire, subth).
+_OFFGRID_TT_4 = ["%s/offgrid_tt_osc_%s.json.gz" % (R, o) for o in ("hd", "pmos", "wire", "subth")]
+# The same tt set completed (issue #462, 2026-12-26): five reports once osc_nmos landed, exit 0.
+_OFFGRID_TT_5 = ["%s/offgrid_tt_osc_%s.json.gz" % (R, o) for o in ("hd", "nmos", "pmos", "wire", "subth")]
+# The ss and ff extension (issue #462, 2026-12-26), one corner per invocation; the order is the records'.
+_OFFGRID_SS_5 = ["%s/offgrid_ss_osc_%s.json.gz" % (R, o) for o in ("hd", "nmos", "pmos", "wire", "subth")]
+_OFFGRID_FF_5 = ["%s/offgrid_ff_osc_%s.json.gz" % (R, o) for o in ("hd", "nmos", "pmos", "wire", "subth")]
+# The four-oscillator ff record, closed while the osc_nmos job was still queued for fleet capacity. It stays
+# pinned beside its successor with its own command and exit status; the order is that record's.
+_OFFGRID_FF_4 = ["%s/offgrid_ff_osc_%s.json.gz" % (R, o) for o in ("hd", "pmos", "wire", "subth")]
 
 # ---------------------------------------------------------------- pinned outputs
 #
@@ -233,6 +250,40 @@ PINNED = {
                              "-o", "@samples-sized-bank-topup-negctl-hd0.3-2026-12-06.json"]),
         ],
     },
+    # The PARTIAL tt off-grid record (issue #462), kept as historical evidence next to its dated
+    # successor. offgrid.py exits 2 on these four reports because osc_nmos has no control cell; the
+    # JSON it writes on the way out is what is compared.
+    "sim/solve/records/2026-12-25-offgrid-tt.json": {
+        "record": "sim/solve/records/2026-12-25-offgrid-tt.md",
+        "steps": [(OFFGRID, _OFFGRID_TT_4 + ["--json", "@offgrid-tt-partial.json"])],
+        "exit": 2,
+    },
+    # The completed tt off-grid record (issue #462): the same four reports plus osc_nmos, exit 0.
+    "sim/solve/records/2026-12-26-offgrid-tt.json": {
+        "record": "sim/solve/records/2026-12-26-offgrid-tt.md",
+        "steps": [(OFFGRID, _OFFGRID_TT_5 + ["--json", "@offgrid-tt-5.json"])],
+    },
+    # The ss and ff extension (issue #462). ss exits 2: the osc_subth control cell is out of tolerance
+    # (the JSON carries `unvalidated` on every estimate that uses that ring). The four-report ff record
+    # exits 2 only because osc_nmos has no control cell in those reports; its row 4 column is complete
+    # (osc_nmos has no tt surface).
+    "sim/solve/records/2026-12-26-offgrid-ss.json": {
+        "record": "sim/solve/records/2026-12-26-offgrid-ss-ff.md",
+        "steps": [(OFFGRID, _OFFGRID_SS_5 + ["--json", "@offgrid-ss.json"])],
+        "exit": 2,
+    },
+    "sim/solve/records/2026-12-26-offgrid-ff.json": {
+        "record": "sim/solve/records/2026-12-26-offgrid-ss-ff.md",
+        "steps": [(OFFGRID, _OFFGRID_FF_4 + ["--json", "@offgrid-ff.json"])],
+        "exit": 2,
+    },
+    # The completed ff record (issue #462): the same four reports plus osc_nmos once its report landed,
+    # exit 0 -- every control cell is present and within tolerance. The four-report entry above is the
+    # historical record and is not replaced by it.
+    "sim/solve/records/2026-12-26-offgrid-ff-complete.json": {
+        "record": "sim/solve/records/2026-12-26-offgrid-ff-complete.md",
+        "steps": [(OFFGRID, _OFFGRID_FF_5 + ["--json", "@offgrid-ff-complete.json"])],
+    },
 }
 
 
@@ -261,8 +312,9 @@ class _Pipelines:
                 return argv[argv.index(flag) + 1]
         raise AssertionError("step names no output artifact: %r" % (argv,))
 
-    def run(self, steps):
-        """Run every step; return the path of the artifact the last step writes."""
+    def run(self, steps, expect=0):
+        """Run every step; return the path of the artifact the last step writes. `expect` is the exit status
+        every step must return (0 unless a record's own command exits otherwise on its pinned inputs)."""
         for script, argv in steps:
             key = (script, tuple(argv))
             if key in self.done:
@@ -270,8 +322,9 @@ class _Pipelines:
             cmd = [sys.executable, "-I", os.path.join(REPO, script)] + [self._resolve(a) for a in argv]
             p = subprocess.run(cmd, cwd=REPO, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
                                universal_newlines=True)
-            if p.returncode != 0:
-                raise AssertionError("step failed (%d): %s\n%s" % (p.returncode, " ".join(cmd), p.stdout))
+            if p.returncode != expect:
+                raise AssertionError("step exited %d (expected %d): %s\n%s"
+                                     % (p.returncode, expect, " ".join(cmd), p.stdout))
             self.done.add(key)
         return self._resolve(self._output_token(steps[-1][1]))
 
@@ -298,7 +351,7 @@ class ReproducePinnedRecords(unittest.TestCase):
                 "record's full-precision mc_pooled_sigma_lnf by 1 ULP. See the note in %s. CI "
                 "runs the required version, so this check is never skipped there."
                 % ((committed,) + need + sys.version_info[:2] + (spec["record"],)))
-        got = self.pipelines.run(spec["steps"])
+        got = self.pipelines.run(spec["steps"], spec.get("exit", 0))
         want = os.path.join(REPO, committed)
         self.assertTrue(
             filecmp.cmp(got, want, shallow=False),
@@ -330,6 +383,126 @@ class ReproducePinnedRecords(unittest.TestCase):
 
     def test_samples_sized_bank_topup_negative_control(self):
         self._check("sim/solve/mc/samples-sized-bank-topup-negctl-hd0.3-2026-12-06.json")
+
+    def test_partial_offgrid_tt_four_report_command_exits_2_with_identical_json(self):
+        """The historical partial record (osc_nmos never run) still comes out byte-identical from its own
+        four-report command, and that command still exits 2: the missing control cell, not a failed one."""
+        self._check("sim/solve/records/2026-12-25-offgrid-tt.json")
+
+    def test_offgrid_tt_five_reports(self):
+        """The completed tt record: the same post-processing on all five oscillator reports, exit 0."""
+        self._check("sim/solve/records/2026-12-26-offgrid-tt.json")
+
+    def test_offgrid_ss_exits_2_on_the_out_of_tolerance_control(self):
+        """The ss record: five reports, exit 2 because the osc_subth control cell is out of tolerance."""
+        self._check("sim/solve/records/2026-12-26-offgrid-ss.json")
+
+    def test_offgrid_ff_four_reports(self):
+        """The four-oscillator ff record (osc_nmos not run): exit 2 for its one missing control cell, and the same
+        bytes as before the osc_nmos report landed."""
+        self._check("sim/solve/records/2026-12-26-offgrid-ff.json")
+
+    def test_offgrid_ff_five_reports(self):
+        """The completed ff record: the same post-processing once the osc_nmos report landed, exit 0 on five
+        controls that are all present and within tolerance."""
+        self._check("sim/solve/records/2026-12-26-offgrid-ff-complete.json")
+
+    @staticmethod
+    def _offgrid_record(name):
+        with open(os.path.join(REPO, "sim/solve/records/2026-12-26-offgrid-%s.json" % name)) as f:
+            return json.load(f)
+
+    def test_tt_row4_worst_residual_is_outside_the_shared_control(self):
+        """The two tt environments overlap only at the control, away from the largest residual."""
+        def tt_points(report):
+            with gzip.open(os.path.join(REPO, report)) as f:
+                return {(c["supply_v"]["vdd"], c["temperature_c"]) for c in json.load(f)["corners"]
+                        if c["process"] == "tt"}
+
+        for grid, truth in zip(GRID_5, _OFFGRID_TT_5):
+            self.assertEqual(tt_points(grid) & tt_points(truth), {(1.80, 27)}, truth)
+
+        tt = self._offgrid_record("tt")
+        self.assertFalse(tt["environment"]["consistent"])
+        self.assertEqual([control["dlnf"] for control in tt["control"].values()], [0.0] * 5)
+        self.assertEqual(len(tt["points"]), 12)
+        worst = max(tt["points"], key=lambda p: abs(p["row4"]["dt_c"]))
+        self.assertEqual((worst["vdd"], worst["temp_c"], worst["row4"]["dt_c"]), (1.71, 76, -2.5))
+
+    def test_offgrid_ff_completion_moves_row_3_only(self):
+        """Read from the two committed ff JSONs: adding the osc_nmos report fills its twelve cells and puts all
+        five oscillators in the row 3 sets at 27 and 125 C, where two estimates move by one 2 mV search step and
+        two do not. Nothing else moves: row 4 has no tt surface for osc_nmos, and at -40 C the row 3 set stays
+        hd, pmos because osc_nmos lacks its tt 1.80 V / -40 C grid cell, so those entries equal the four-report
+        record's."""
+        four = self._offgrid_record("ff")
+        five = self._offgrid_record("ff-complete")
+        self.assertEqual(five["corner"], "ff")
+        self.assertEqual(five["truth_reports"], [os.path.basename(p) for p in _OFFGRID_FF_5])
+        self.assertEqual(five["model_reports"], four["model_reports"])
+        self.assertTrue(five["control_all_within_tol"])
+        for osc, c in five["control"].items():
+            self.assertTrue(c["within_tol"], osc)
+            self.assertLessEqual(abs(c["dlnf"]), five["control_tol_lnf"], osc)
+        self.assertEqual(five["missing_cells"], [])
+        nmos = [c for c in five["cells"] if c["osc"] == "osc_nmos"]
+        self.assertEqual(len(nmos), 12)
+        self.assertTrue(all(c["unit_status"] == "pass" and c["sim_lnf"] for c in nmos))
+        self.assertEqual([(p["vdd"], p["temp_c"]) for p in five["points"]],
+                         [(p["vdd"], p["temp_c"]) for p in four["points"]])
+
+        def dv_mv(p):
+            return round(1e3 * p["row3"]["dv_v"])
+
+        moved = {}
+        for p4, p5 in zip(four["points"], five["points"]):
+            where = (p5["vdd"], p5["temp_c"])
+            self.assertEqual(p4["row4"], p5["row4"], where)
+            self.assertNotIn("unvalidated", p5["row4"], where)
+            self.assertNotIn("unvalidated", p5["row3"], where)
+            if p5["temp_c"] in (27, 125):
+                self.assertEqual(p4["row3"]["oscillators"], ["osc_hd", "osc_pmos", "osc_wire", "osc_subth"], where)
+                self.assertEqual(p5["row3"]["oscillators"],
+                                 ["osc_hd", "osc_nmos", "osc_pmos", "osc_wire", "osc_subth"], where)
+                self.assertEqual(p5["row3"]["corner_est"], "ff", where)
+                self.assertAlmostEqual(p5["row3"]["dv_ff_known_v"], p5["row3"]["dv_v"], places=12, msg=where)
+                moved[where] = (dv_mv(p4), dv_mv(p5))
+            else:
+                self.assertEqual(p4["row3"], p5["row3"], where)
+        self.assertEqual(moved, {(1.71, 27): (-2, -2), (1.71, 125): (2, 2),
+                                 (1.89, 27): (6, 4), (1.89, 125): (-8, -6)})
+        self.assertEqual(four["control_row4"], five["control_row4"])
+        self.assertEqual(four["row4_worst_dt_c"], five["row4_worst_dt_c"])
+        self.assertAlmostEqual(five["row3_worst_dv_v"]["max_abs"], 0.006, places=12)
+        self.assertEqual((five["row3_worst_dv_v"]["at"], five["row3_worst_dv_v"]["points"]), ("1.89 V 125 C", 6))
+        self.assertEqual(five["recorded"], four["recorded"])
+
+    def test_offgrid_records_flag_what_is_unvalidated_and_what_has_no_grid_baseline(self):
+        """Read from the committed JSONs: the ss osc_subth control is out of tolerance and every ss estimate that
+        uses that ring says so; the ss row 4 grid baseline is absent (the rows 1-4 record grades no ss cell); the
+        tt and ff records carry no such flag."""
+        load = self._offgrid_record
+        ss = load("ss")
+        self.assertFalse(ss["control"]["osc_subth"]["within_tol"])
+        self.assertTrue(all(c["within_tol"] for o, c in ss["control"].items() if o != "osc_subth"))
+        self.assertFalse(ss["control_all_within_tol"])
+        self.assertEqual(ss["recorded"]["row4_systematic_err_c_ss"], {})
+        self.assertIsNone(ss["recorded"]["row4_worst_systematic_err_c_ss"])
+        self.assertEqual(len(ss["recorded"]["row3_systematic_err_v_ss"]), 9)
+        reduced = [p for p in ss["points"] if p["temp_c"] == -40 and p["vdd"] == 1.71][0]["row4"]
+        self.assertEqual(reduced["oscillators"], ["osc_hd", "osc_pmos", "osc_wire"])
+        for p in ss["points"]:
+            for row in ("row3", "row4"):
+                uses = "osc_subth" in p[row].get("oscillators", [])
+                self.assertEqual(p[row].get("unvalidated"), ["osc_subth"] if uses else None, (p["vdd"], p["temp_c"], row))
+        self.assertEqual([(m["osc"], m["vdd"], m["temp_c"]) for m in ss["missing_cells"]], [("osc_subth", 1.71, -40)])
+        for name in ("tt", "ff", "ff-complete"):
+            r = load(name)
+            for p in r["points"]:
+                for row in ("row3", "row4"):
+                    self.assertNotIn("unvalidated", p[row], (name, p["vdd"], p["temp_c"], row))
+            self.assertNotIn("unvalidated", r["control_row4"])
+        self.assertEqual(load("ff")["recorded"]["row4_worst_systematic_err_c_ff"], 16.0)
 
     @staticmethod
     def _measurements(committed):

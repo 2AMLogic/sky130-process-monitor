@@ -59,9 +59,9 @@
     "keep_artifacts": false
   },
   "monte_carlo": {
-    "n": 50,
+    "n": 100,
     "seed": 20261105,
     "vary": "mismatch",
-    "mismatch_scale": 0
+    "mismatch_scale": 1
   }
 }

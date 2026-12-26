@@ -127,17 +127,23 @@ is stale against the graded record and is itself a `loom:important` item. For wh
 - **Trust in the subthreshold oscillator.** First question: is its mismatch σ(ln f) ≈ 0.27 a real spread
   or a model artefact? **Answered against the model on 2026-12-26: consistent**
   ([`sim/subthreshold/records/2026-12-26-mismatch-model-check.md`](sim/subthreshold/records/2026-12-26-mismatch-model-check.md)).
-  The spread is the open PDK's own mismatch for the minimum-size LVT header (σ(Vth) = 36 mV), the Monte Carlo reproduces it
-  device by device and stage by stage, and the 14 headers carry it. Still open: whether those magnitudes match silicon, since
-  no measured or published sky130 matching figure is available, and the corners other than tt. Until then the oscillator's
-  σ enters every solve as model-derived, not silicon-validated.
+  At tt / 1.80 V the header-current prediction tracks the simulated spread at all three temperatures. Header-only runs
+  account for most of the spread at 27 and 125 °C. The isolated pfet contribution at 27 °C, the timestep effect and
+  other process corners remain open. The oscillator's σ in the solve is model-derived. Silicon validation awaits matching data.
 - **Off-grid accuracy.** Rows 3 and 4 are graded on the 3×3 (V,T) grid points only. The first question, what
-  off-grid truth set is affordable, is answered for tt (#462): twelve points per oscillator, 65 fleet units,
-  recorded in `sim/solve/records/2026-12-25-offgrid-tt.md` (partial: the `osc_nmos` request, 13 units, was
-  never admitted by the fleet). There the estimators' own interpolation, with no noise, moves V by up to 6 mV
-  and T by up to 2.5 °C at the worst sampled points, a visible part of both budgets. Next: finish `osc_nmos`,
-  then the ss and ff off-grid set (120 units), which that result warrants and which has not been run. A
-  between-grid accuracy claim still needs noise and the other corners.
+  off-grid truth set is affordable, is answered for tt, ss and ff (#462): twelve points per oscillator per
+  corner plus a control cell, 195 fleet units requested and 195 run, recorded in `sim/solve/records/2026-12-26-offgrid-tt.md`
+  (tt, five oscillators; the partial `2026-12-25-offgrid-tt.md` is kept as history),
+  `sim/solve/records/2026-12-26-offgrid-ss-ff.md` (ss and ff; its ff column is on four oscillators, the
+  `osc_nmos` job being still queued when it closed) and `sim/solve/records/2026-12-26-offgrid-ff-complete.md`
+  (ff on all five, once that report landed). With no noise, the largest observed row 3 residual across the six
+  sampled points of each corner is 6 mV at tt, ss and ff, a visible part of the row 3 budget. The truth and
+  model runs used different PDK and ngspice builds and share only the 1.80 V / 27 °C control cell per
+  oscillator, so the environment contribution away from it was not isolated. Row 4's
+  off-grid residual is 2.5 °C at tt, 38 °C at ss and 24.5 °C at ff: at ss and ff it combines the tt-surface
+  model's corner error with interpolation, and the set does not separate the two. At ss the `osc_subth` control cell
+  is out of tolerance (its period is not stationary), so every ss estimate that uses that ring is flagged
+  unvalidated. Next: a between-grid accuracy claim still needs noise and the sf / fs corners.
 - **Shuttle seat, measured silicon.** The last two rungs of the README ladder; not reached, and not
   scheduled here.
 
