@@ -79,15 +79,16 @@ unchanged, so no other record is re-derived.
 |---|---|---|---|
 | 1 oscillates at all 45 cells | **PASS** (225/225) | **PASS** (135/135) | was FAIL/FAIL with 7 missing cells; the full bank oscillates everywhere. Lowest f is the new `osc_subth` sf / 1.62 V / -40 C cell, 404.46 Hz |
 | 2 five-corner ID at known V,T (ratio space) | **FAIL** (8 of 9 (V,T) cells identified) | **PASS** (slow/fast, 9 of 9) | 1.98 V / 27 C: 1 fs->tt error in 2000 draws — unchanged from the reduced-table grade. **Every (V,T) cell now grades on the full 5-oscillator bank** (the three -40 C cells used 3-4 oscillators before) |
-| 3 V solve, T known, corner unknown | **FAIL** | **PASS** | worst p99 \|dV\| = 34 mV at 125 C, ff, 1.80 V (the held-out interior cell; systematic 28 mV). Was FAIL/FAIL with 62 mV at -40 C, tt, 1.62 V on the reduced -40 C bank. 45/45 cells graded, five oscillators everywhere |
-| 4 T solve, one-point cal at 27 C/1.80 V, V known | **FAIL** | **FAIL** | worst p99 \|dT\| = 36.0 C at sf, 1.62 V, 125 C (systematic -31.5 C). **Worse than the recorded 19.0 C** because 45/45 cells are now graded with all five oscillators (was 29/45, `osc_nmos` excluded): the previously ungradable cells fail harder than the old binding cell (ff, 1.62 V, 27 C). tt-model, corner-agnostic; the tt die is in-sample |
+| 3 V solve, T known, corner unknown | **FAIL** | **PASS** | worst p99 \|dV\| = 34 mV at 125 C, ff, 1.80 V (the held-out interior cell, systematic +28 mV). Was FAIL/FAIL with 62 mV at -40 C, tt, 1.62 V on the reduced -40 C bank. 45/45 cells graded, five oscillators everywhere |
+| 4 T solve, one-point cal at 27 C/1.80 V, V known | **FAIL** | **FAIL** | worst p99 \|dT\| = 36.0 C at sf, 1.62 V, 125 C (systematic -31.5 C). **Worse than the recorded 19.0 C** because 45/45 cells are now graded with all five oscillators (previously 27/45 numerical results, `osc_nmos` excluded): the previously ungradable cells fail harder than the old binding cell (ff, 1.62 V, 27 C). tt-model, corner-agnostic; the tt die is in-sample |
 
-Row 2's five-corner target remains limited by the 1.98 V / 27 C fs/tt confusion, not by cold-cell coverage. Rows
-3 and 4 remain limited by the model shape (row 3: corner-unknown quadratic; row 4: corner-agnostic tt
-tensor-product), now exposed at the hot cells rather than masked by missing -40 C data. What limits each failing
-row, as input to follow-on design iteration: row 2 target — `osc_hd`/`osc_subth` ratio separation between fs and
-tt at 1.98 V / 27 C under the pooled noise; row 3 target — the ff quadratic in V at 125 C (systematic, not
-noise); row 4 — the single-point-cal tt model's systematic error at sf / 1.62 V / 125 C.
+Row 2 remains limited by the `osc_hd`/`osc_subth` ratio separation between fs and tt at 1.98 V / 27 C
+under the pooled noise. For row 3, the fit holds out the true ff / 1.80 V / 125 C point and linearly
+interpolates each oscillator's log frequency between 1.62 and 1.98 V. On the noiseless vector the solver selects ff at 1.828 V, a systematic
+error of +28 mV before noise brings the p99 to 34 mV. For row 4, the one-point-calibrated tt model
+has a systematic error of −31.5 C at the newly graded sf / 1.62 V / 125 C cell. Its p99 of 36.0 C
+also fails the ±2 C stretch. The older row-4 map stored 29 entries, including two skipped-corner
+markers (sf and ss) alongside the 27 numerical results.
 
 ## Caveats (not hidden)
 

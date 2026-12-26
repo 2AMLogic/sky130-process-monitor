@@ -24,8 +24,8 @@ partition's share; neither report claims a whole-block verdict for them.
 
 **Status of this report: `fail`** (`evidence/item8_analog.json`). Spec §2 fails its five-corner target
 and passes the slow/fast fallback; spec §3 fails its target and passes its fallback. Spec §1 passes
-its schematic target and fallback. The extracted evidence leaves §1 open. Spec §4 fails target and
-fallback, §7 fails all three levels for both active and idle power, and the analog share of spec §9
+its schematic target and fallback. The extracted evidence leaves §1 open. Spec §4 fails target, fallback and
+stretch, §7 fails all three levels for both active and idle power, and the analog share of spec §9
 fails target and fallback. The schematic §1–§4 verdicts use the full frequency table
 (all 225 oscillator cells resolved; the reduced-table grading remains recorded, unedited, in
 `sim/solve/records/2026-11-05-rows1-4.md`).
@@ -46,7 +46,7 @@ conditioning are shown (spec §2) before any of those rows is discussed.
 | §1 Oscillator bank composition | **PASS** (225 of 225 cells) | **PASS** | not recorded | two fills rest on relaxed-solver values | `sim/solve/records/2026-11-21-rows1-4-fulltable.md` |
 | §2 Process discrimination | **FAIL** (8 of 9 (V,T) cells) | **PASS** (slow/fast, 9 of 9) | not recorded | 1.98 V / 27 °C | `sim/solve/records/2026-11-21-rows1-4-fulltable.md` |
 | §3 Supply estimate | **FAIL** | **PASS** | not recorded | ff / 1.80 V / 125 °C | `sim/solve/records/2026-11-21-rows1-4-fulltable.md` |
-| §4 Temperature estimate | **FAIL** | **FAIL** | not recorded | sf / 1.62 V / 125 °C | `sim/solve/records/2026-11-21-rows1-4-fulltable.md` |
+| §4 Temperature estimate | **FAIL** | **FAIL** | **FAIL** (±2 °C) | sf / 1.62 V / 125 °C | `sim/solve/records/2026-11-21-rows1-4-fulltable.md` |
 | §7 Active power | **FAIL** | **FAIL** | **FAIL** | osc_wire / ff / 1.98 V / −40 °C | `sim/power/records/2026-11-05-power-complete.md` (idle half superseded by `2026-11-21-idle-settle.md`) |
 | §7 Idle power | **FAIL** | **FAIL** | **FAIL** | fs / 1.98 V / 125 °C = 125.9 µW (settled, no suspect point) | `sim/power/records/2026-11-21-idle-settle.md` |
 | §8 Area (analog share) | **not recorded** | **not recorded** | **not recorded** | — | `layout/README.md` |
@@ -209,13 +209,11 @@ before the target closes.
 **Verdict: target FAIL (±20 mV), fallback PASS (±50 mV).** Recorded in
 `sim/solve/records/2026-11-21-rows1-4-fulltable.md`.
 
-- **Recorded worst-case graded error: p99 |ΔV| = 34 mV**, binding cell
-  **ff / 1.80 V / 125 °C**, the held-out interior cell (systematic 28 mV)
-  (**SIMULATED**; post-processing of the committed grid and MC reports by
-  `sim/solve/solve.py`; 45/45 cells graded, five oscillators everywhere — the
-  reduced-table grading had 62 mV at tt / 1.62 V / −40 °C on a reduced −40 °C
-  bank). This is the failure the grader recorded against the row's limits, not
-  a quoted accuracy for the block.
+- **Worst simulated p99 |ΔV| is 34 mV at ff / 1.80 V / 125 °C.** With 1.80 V held out,
+  the noiseless solve selects ff at 1.828 V using linear interpolation of log frequency between
+  the two ff endpoints. That accounts for +28 mV before adding noise. `sim/solve/solve.py`
+  graded all 45 cells with five oscillators. The reduced table's worst p99 was 62 mV at
+  tt / 1.62 V / −40 °C on the reduced cold bank.
 - Yield half, `sim/solve/mc/yield-sized-bank-topup-2026-12-06.json`: at tt / 1.62 V / −40 °C,
   n = 30, empirical yield 0.200 [0.077, 0.386], verdict **insufficient** (needs
   6147 draws; short by 6117, and no further draws are funded for it). The record states the shortfall rather than imputing it; σ is not
@@ -229,26 +227,23 @@ before the target closes.
   rank 4/4 as recorded in the 2026-11-05 sensitivity record, whose matrix
   formed in 5 of 9 (V,T) cells on the then-available table).
 
-**Stretch** (±10 mV, and the joint P/V/T solve): **not recorded** — the record
-states the row-4 joint V+T solve was not run.
+The known-temperature solve also fails the ±10 mV bound. The spec §3 stretch requires
+a joint P/V/T solve, which has no recorded result.
 
 ---
 
 ## Spec §4 — Temperature estimate
 
-**Verdict: target FAIL (±5 °C), fallback FAIL (±10 °C).** Recorded in
+**Verdict: target FAIL (±5 °C), fallback FAIL (±10 °C), stretch FAIL (±2 °C).** Recorded in
 `sim/solve/records/2026-11-21-rows1-4-fulltable.md`.
 
 - **Recorded worst-case graded error: p99 |ΔT| = 36.0 °C**, binding cell
   **sf / 1.62 V / 125 °C** (systematic −31.5 °C) (**SIMULATED**; one-point
   calibration at 27 °C / 1.80 V, V known; tt-model and corner-agnostic;
-  `sim/solve/solve.py`). This is **worse than the reduced-table 19.0 °C**
-  (binding ff / 1.62 V / 27 °C) because the full table grades **45 of 45 cells
-  with all five oscillators** — the reduced-table grading covered 29 of 45 and
-  excluded `osc_nmos`; the newly gradable cells fail harder than the old
-  binding cell. No spec bound is changed by the re-grade.
-- Coverage disclosed in the record: 45 of 45 cells graded, five oscillators
-  everywhere; the tt die is in-sample.
+  `sim/solve/solve.py`). The full table grades **45 of 45 cells with all five oscillators**.
+  The reduced table excluded `osc_nmos` and had numerical results for 27 of 45 cells.
+  Its worst p99 was 19.0 °C at ff / 1.62 V / 27 °C. The sf cell now setting the worst
+  error had no numerical result in that run. The tt die is in-sample.
 - Yield half, `sim/solve/mc/yield-sized-bank-topup-2026-12-06.json`: at ff / 1.62 V / 27 °C,
   n = 210, empirical yield **0.000** [0.000, 0.017], verdict **sufficient**
   (183) — i.e. that cell fails its ±5 °C limit *with confidence*, which is the
@@ -288,7 +283,7 @@ their `osc_subth` −40 °C cells do not resolve; the 2026-11-22 schematic repla
 numerical coverage alters no recorded verdict: the worst errors and the FAIL
 verdicts quoted above and in §9 are the records' own.
 
-**Stretch** (±2 °C): **not recorded**.
+The recorded ±2 °C stretch grade uses the known-supply solve. The separate joint V+T variant was not run.
 
 ---
 
