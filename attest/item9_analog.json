@@ -5187,6 +5187,305 @@
    "path": "sim/subthreshold/variants/tb_osc_subth_vbp_2_3.spice"
   },
   {
+   "path": "sim/subthreshold/mismatch/dev_tb.spice"
+  },
+  {
+   "path": "sim/subthreshold/mismatch/osc_flat_tb.spice"
+  },
+  {
+   "path": "sim/subthreshold/mismatch/requests/dev_mc_control0.request.json",
+   "cold_start": {
+    "argv": [
+     "klt",
+     "sim",
+     "dev_mc_control0.request.json",
+     "--dry-run"
+    ],
+    "cwd": "sim/subthreshold/mismatch/requests",
+    "local_only": true,
+    "timeout_s": 600
+   }
+  },
+  {
+   "path": "sim/subthreshold/mismatch/requests/dev_mc_t125.request.json",
+   "cold_start": {
+    "argv": [
+     "klt",
+     "sim",
+     "dev_mc_t125.request.json",
+     "--dry-run"
+    ],
+    "cwd": "sim/subthreshold/mismatch/requests",
+    "local_only": true,
+    "timeout_s": 600
+   }
+  },
+  {
+   "path": "sim/subthreshold/mismatch/requests/dev_mc_t27.request.json",
+   "cold_start": {
+    "argv": [
+     "klt",
+     "sim",
+     "dev_mc_t27.request.json",
+     "--dry-run"
+    ],
+    "cwd": "sim/subthreshold/mismatch/requests",
+    "local_only": true,
+    "timeout_s": 600
+   }
+  },
+  {
+   "path": "sim/subthreshold/mismatch/requests/dev_mc_tm40.request.json",
+   "cold_start": {
+    "argv": [
+     "klt",
+     "sim",
+     "dev_mc_tm40.request.json",
+     "--dry-run"
+    ],
+    "cwd": "sim/subthreshold/mismatch/requests",
+    "local_only": true,
+    "timeout_s": 600
+   }
+  },
+  {
+   "path": "sim/subthreshold/mismatch/requests/osc_mc_control0_t27.request.json",
+   "cold_start": {
+    "argv": [
+     "klt",
+     "sim",
+     "osc_mc_control0_t27.request.json",
+     "--dry-run"
+    ],
+    "cwd": "sim/subthreshold/mismatch/requests",
+    "local_only": true,
+    "timeout_s": 600
+   }
+  },
+  {
+   "path": "sim/subthreshold/mismatch/requests/osc_mc_full_t125.request.json",
+   "cold_start": {
+    "argv": [
+     "klt",
+     "sim",
+     "osc_mc_full_t125.request.json",
+     "--dry-run"
+    ],
+    "cwd": "sim/subthreshold/mismatch/requests",
+    "local_only": true,
+    "timeout_s": 600
+   }
+  },
+  {
+   "path": "sim/subthreshold/mismatch/requests/osc_mc_full_t27.request.json",
+   "cold_start": {
+    "argv": [
+     "klt",
+     "sim",
+     "osc_mc_full_t27.request.json",
+     "--dry-run"
+    ],
+    "cwd": "sim/subthreshold/mismatch/requests",
+    "local_only": true,
+    "timeout_s": 600
+   }
+  },
+  {
+   "path": "sim/subthreshold/mismatch/requests/osc_mc_full_t27_step10n.request.json",
+   "cold_start": {
+    "argv": [
+     "klt",
+     "sim",
+     "osc_mc_full_t27_step10n.request.json",
+     "--dry-run"
+    ],
+    "cwd": "sim/subthreshold/mismatch/requests",
+    "local_only": true,
+    "timeout_s": 600
+   }
+  },
+  {
+   "path": "sim/subthreshold/mismatch/requests/osc_mc_full_tm40.request.json",
+   "cold_start": {
+    "argv": [
+     "klt",
+     "sim",
+     "osc_mc_full_tm40.request.json",
+     "--dry-run"
+    ],
+    "cwd": "sim/subthreshold/mismatch/requests",
+    "local_only": true,
+    "timeout_s": 600
+   }
+  },
+  {
+   "path": "sim/subthreshold/mismatch/requests/osc_mc_header_t125.request.json",
+   "cold_start": {
+    "argv": [
+     "klt",
+     "sim",
+     "osc_mc_header_t125.request.json",
+     "--dry-run"
+    ],
+    "cwd": "sim/subthreshold/mismatch/requests",
+    "local_only": true,
+    "timeout_s": 600
+   }
+  },
+  {
+   "path": "sim/subthreshold/mismatch/requests/osc_mc_header_t27.request.json",
+   "cold_start": {
+    "argv": [
+     "klt",
+     "sim",
+     "osc_mc_header_t27.request.json",
+     "--dry-run"
+    ],
+    "cwd": "sim/subthreshold/mismatch/requests",
+    "local_only": true,
+    "timeout_s": 600
+   }
+  },
+  {
+   "path": "sim/subthreshold/mismatch/requests/osc_mc_header_tm40.request.json",
+   "cold_start": {
+    "argv": [
+     "klt",
+     "sim",
+     "osc_mc_header_tm40.request.json",
+     "--dry-run"
+    ],
+    "cwd": "sim/subthreshold/mismatch/requests",
+    "local_only": true,
+    "timeout_s": 600
+   }
+  },
+  {
+   "path": "sim/subthreshold/mismatch/requests/osc_mc_nfet_t125.request.json",
+   "cold_start": {
+    "argv": [
+     "klt",
+     "sim",
+     "osc_mc_nfet_t125.request.json",
+     "--dry-run"
+    ],
+    "cwd": "sim/subthreshold/mismatch/requests",
+    "local_only": true,
+    "timeout_s": 600
+   }
+  },
+  {
+   "path": "sim/subthreshold/mismatch/requests/osc_mc_nfet_t27.request.json",
+   "cold_start": {
+    "argv": [
+     "klt",
+     "sim",
+     "osc_mc_nfet_t27.request.json",
+     "--dry-run"
+    ],
+    "cwd": "sim/subthreshold/mismatch/requests",
+    "local_only": true,
+    "timeout_s": 600
+   }
+  },
+  {
+   "path": "sim/subthreshold/mismatch/requests/osc_mc_nfet_tm40.request.json",
+   "cold_start": {
+    "argv": [
+     "klt",
+     "sim",
+     "osc_mc_nfet_tm40.request.json",
+     "--dry-run"
+    ],
+    "cwd": "sim/subthreshold/mismatch/requests",
+    "local_only": true,
+    "timeout_s": 600
+   }
+  },
+  {
+   "path": "sim/subthreshold/mismatch/requests/osc_mc_pfet_t125.request.json",
+   "cold_start": {
+    "argv": [
+     "klt",
+     "sim",
+     "osc_mc_pfet_t125.request.json",
+     "--dry-run"
+    ],
+    "cwd": "sim/subthreshold/mismatch/requests",
+    "local_only": true,
+    "timeout_s": 600
+   }
+  },
+  {
+   "path": "sim/subthreshold/mismatch/requests/osc_mc_pfet_t27.request.json",
+   "cold_start": {
+    "argv": [
+     "klt",
+     "sim",
+     "osc_mc_pfet_t27.request.json",
+     "--dry-run"
+    ],
+    "cwd": "sim/subthreshold/mismatch/requests",
+    "local_only": true,
+    "timeout_s": 600
+   }
+  },
+  {
+   "path": "sim/subthreshold/mismatch/requests/osc_mc_pfet_tm40.request.json",
+   "cold_start": {
+    "argv": [
+     "klt",
+     "sim",
+     "osc_mc_pfet_tm40.request.json",
+     "--dry-run"
+    ],
+    "cwd": "sim/subthreshold/mismatch/requests",
+    "local_only": true,
+    "timeout_s": 600
+   }
+  },
+  {
+   "path": "sim/subthreshold/mismatch/gen_mismatch.py",
+   "cold_start": {
+    "argv": [
+     "python3",
+     "-I",
+     "sim/subthreshold/mismatch/gen_mismatch.py",
+     "--check"
+    ],
+    "cwd": ".",
+    "local_only": true,
+    "timeout_s": 300
+   }
+  },
+  {
+   "path": "sim/subthreshold/mismatch/analyze_mismatch.py",
+   "cold_start": {
+    "argv": [
+     "python3",
+     "-I",
+     "sim/subthreshold/mismatch/analyze_mismatch.py",
+     "--selftest"
+    ],
+    "cwd": ".",
+    "local_only": true,
+    "timeout_s": 300
+   }
+  },
+  {
+   "path": "sim/subthreshold/mismatch/test_mismatch.py",
+   "cold_start": {
+    "argv": [
+     "python3",
+     "-I",
+     "sim/subthreshold/mismatch/test_mismatch.py"
+    ],
+    "cwd": ".",
+    "local_only": true,
+    "timeout_s": 600
+   }
+  },
+  {
    "path": "sim/toolchain.json"
   }
  ],

@@ -18,6 +18,7 @@ Each result names its corner, supply, temperature and testbench. Records: `measu
 | `gen_probe.py` → `probe_tb.spice`, `probe.request.json` | device probe: Id vs \|Vgs\| for the oscillator's devices and W-bin neighbours; 15 cells (5 corners × 3 T), `gmin=1e-15` |
 | `osc_mc*.request.json` | `mc_mm_switch` Monte Carlo (`monte_carlo.vary: mismatch, mismatch_scale: 1`, N=30, seed 20261105), tt 1.80 V × −40/27/125 °C; `osc_mc_control0` is `mismatch_scale 0` (N=5) |
 | `variants/` | issue #278 cold-corner design iteration: one-factor `osc_subth` variant decks (divider ratio, header W/L, stage count) + testbench bodies + `klt sim` requests (`gen_variants.py`), the committed reports under `variants/reports/`, and `compare.py` which post-processes them into the tables of `sim/sensitivity/records/2026-11-21-osc-subth-cold-iteration.md` |
+| `mismatch/` | issue #460: the mismatch spread against the PDK's own parameters. `gen_mismatch.py` (deterministic, `--check`) writes `dev_tb.spice` (single-device DC Monte Carlo: the oscillator's four MOSFET geometries, each with a twice-area control, and the header at two body-biased points) and `osc_flat_tb.spice` (the design netlist with its `.subckt` wrapper removed, so that `klt sim`'s `monte_carlo.instances` gate can randomise one device group at a time) with 18 requests; `runs/` holds the fleet reports; `analyze_mismatch.py` reduces them into the tables of `records/2026-12-26-mismatch-model-check.md`; `test_mismatch.py` covers the generator, the statistics and the quoted spreads |
 | `negative_controls.sh` | a wrong model path / corner name must fail with the matching diagnostic and no measurement value, after a baseline `check_env.sh` pass (`sim/neg_control_common.sh`); both pass |
 
 Grid, probe and Monte Carlo ran through `klt sim --backend batch`; none ran locally. The only local runs were single-unit
@@ -154,3 +155,25 @@ at 1–3 kHz edge spacing, 1 with a single edge, 1 (sf 1.62 V/−40 °C) still u
 (3) *done in part:* the floor is 1.0e-14 A independent of `gmin`/`abstol` plus `gmin`·Vds; its origin is still unidentified, and it does not matter at the oscillator's own currents; original wording: the origin of the 1.09e-14 A floor (model parameter vs ngspice) and whether it matters at the oscillator's own currents
 (header pfet_lvt Id ≈ 4.0e-8 A at \|Vsg\| 0.30 V, 27 °C, tt, W=0.42, Vds 0.9 V). No spec row or oscillator definition is changed by this verdict, so no decision
 record is raised; the unresolved cold cells and the 5 MHz bench limit are for follow-up issues.
+
+## Issue #460: the mismatch spread is the model's own (simulated)
+
+Record: [`records/2026-12-26-mismatch-model-check.md`](records/2026-12-26-mismatch-model-check.md). ngspice-47 on the batch
+fleet, tt / 1.80 V at −40 / 27 / 125 °C, the design netlist and the PDK unchanged. **Verdict: consistent with the model.**
+
+- Per device, the mismatch Monte Carlo delivers the model's own numbers: each geometry's threshold spread is the quadrature
+  sum of the `vth0`, `toxe`, `voff` and `nfactor` terms its model bin names (the minimum-size LVT header: σ(Vth) = 36 mV at every
+  temperature, of which `vth0` alone is 21 mV), twice the area lowers it by 1/√2 in all eighteen controls, and `mismatch_scale 0`
+  gives exactly zero spread.
+- The oscillator's σ(ln f) follows from the header's own σ(ln I) to first order, σ(ln f) = σ(ln I)/√14 for the 14 starved
+  stages: 0.28 at −40 °C, 0.18 at 27 °C, 0.10 at 125 °C, simulated against 0.23 / 0.16 / 0.09 predicted linear (n = 50 to 100 each).
+- The 14 headers carry the spread (headers only: 0.17 against 0.18 at 27 °C, 0.09 against 0.10 at 125 °C; nfets only 0.008 at
+  27 °C); the other MOSFETs barely move it. The divider resistors are ideal and carry no mismatch.
+- The 0.134 (N = 30) and 0.204 (n = 20) at 27 °C are consistent with sampling; their intervals overlap and a 50-draw rerun
+  at the committed step (0.18) lands between.
+- Not every request was admitted by the fleet: the header-only run at −40 °C, four of the six single-group runs, the
+  oscillator control and the paired step check did not run; the record says which number rests on which samples.
+
+Agreement with the PDK model is not agreement with silicon: no measured or published sky130 matching figure is available to
+judge the model's magnitudes. The `UNVALIDATED` wording on the `osc_subth` Monte Carlo should become "validated against the
+PDK model (issue #460); not validated against silicon".

@@ -1,0 +1,85 @@
+{
+  "netlist": "../osc_flat_tb.spice",
+  "engine": "ngspice",
+  "models": {
+    "pdk": "sky130A",
+    "lib": "libs.tech/ngspice/sky130.lib.spice"
+  },
+  "corners": {
+    "process": [
+      "tt"
+    ],
+    "supply_v": {
+      "vdd": [
+        1.8
+      ]
+    },
+    "temperature_c": [
+      27
+    ]
+  },
+  "analysis": {
+    "kind": "tran",
+    "args": "2n 80u"
+  },
+  "measurements": [
+    {
+      "name": "t_a",
+      "unit": "s",
+      "spice": ".meas tran t_a when v(out)=0.9 rise=3"
+    },
+    {
+      "name": "t_b",
+      "unit": "s",
+      "spice": ".meas tran t_b when v(out)=0.9 rise=11"
+    },
+    {
+      "name": "f_osc_hz",
+      "unit": "Hz",
+      "spice": ".meas tran f_osc_hz param='8/(t_b-t_a)'"
+    },
+    {
+      "name": "t_c",
+      "unit": "s",
+      "spice": ".meas tran t_c when v(out)=0.9 rise=30"
+    },
+    {
+      "name": "t_d",
+      "unit": "s",
+      "spice": ".meas tran t_d when v(out)=0.9 rise=70"
+    },
+    {
+      "name": "f_avg_hz",
+      "unit": "Hz",
+      "spice": ".meas tran f_avg_hz param='40/(t_d-t_c)'"
+    }
+  ],
+  "options": {
+    "timeout_s": 150,
+    "keep_artifacts": false
+  },
+  "monte_carlo": {
+    "n": 100,
+    "seed": 20261105,
+    "vary": "mismatch",
+    "mismatch_scale": 1,
+    "instances": {
+      "include": [
+        "XMp31",
+        "XMp46",
+        "XMp61",
+        "XMp76",
+        "XMp91",
+        "XMp106",
+        "XMp121",
+        "XMp136",
+        "XMp151",
+        "XMp166",
+        "XMp181",
+        "XMp196",
+        "XMp211",
+        "XMp226"
+      ]
+    }
+  }
+}

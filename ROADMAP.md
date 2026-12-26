@@ -125,7 +125,12 @@ is stale against the graded record and is itself a `loom:important` item. For wh
   proposes an `osc_wire` / `osc_pmos` re-sizing for active power; it is not ratified, and a re-sized bank
   re-opens layout, LVS and post-layout evidence.
 - **Trust in the subthreshold oscillator.** First question: is its mismatch σ(ln f) ≈ 0.27 a real spread
-  or a model artefact? It is recorded as unvalidated and dominates every solve it enters.
+  or a model artefact? **Answered against the model on 2026-12-26: consistent**
+  ([`sim/subthreshold/records/2026-12-26-mismatch-model-check.md`](sim/subthreshold/records/2026-12-26-mismatch-model-check.md)).
+  The spread is the open PDK's own mismatch for the minimum-size LVT header (σ(Vth) = 36 mV), the Monte Carlo reproduces it
+  device by device and stage by stage, and the 14 headers carry it. Still open: whether those magnitudes match silicon, since
+  no measured or published sky130 matching figure is available, and the corners other than tt. Until then the oscillator's
+  σ enters every solve as model-derived, not silicon-validated.
 - **Off-grid accuracy.** Rows 3 and 4 are graded on the 3×3 (V,T) grid points only. The first question, what
   off-grid truth set is affordable, is answered for tt (#462): twelve points per oscillator, 65 fleet units,
   recorded in `sim/solve/records/2026-12-25-offgrid-tt.md` (partial: the `osc_nmos` request, 13 units, was
