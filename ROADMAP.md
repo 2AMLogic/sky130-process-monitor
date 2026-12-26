@@ -128,13 +128,13 @@ is stale against the graded record and is itself a `loom:important` item. For wh
   or a model artefact? It is recorded as unvalidated and dominates every solve it enters.
 - **Off-grid accuracy.** Rows 3 and 4 are graded on the 3×3 (V,T) grid points only. The first question, what
   off-grid truth set is affordable, is answered for tt, ss and ff (#462): twelve points per oscillator per
-  corner plus a control cell, 195 fleet units, recorded in `sim/solve/records/2026-12-26-offgrid-tt.md`
+  corner plus a control cell, 195 fleet units requested and 182 completed, recorded in `sim/solve/records/2026-12-26-offgrid-tt.md`
   (tt, five oscillators; the partial `2026-12-25-offgrid-tt.md` is kept as history) and
   `sim/solve/records/2026-12-26-offgrid-ss-ff.md` (ss and ff; the ff `osc_nmos` request was still queued
   for fleet capacity when that record closed). With no noise, the estimators' own interpolation moves V by
   up to 6 mV (tt, ss) and 8 mV (ff) at the worst sampled points, a visible part of the row 3 budget. Row 4's
-  off-grid residual is 2.5 °C at tt but 38 °C at ss and 24.5 °C at ff: there the tt-surface model's corner
-  error dominates, and the set does not separate it from interpolation. At ss the `osc_subth` control cell
+  off-grid residual is 2.5 °C at tt, 38 °C at ss and 24.5 °C at ff: at ss and ff it combines the tt-surface
+  model's corner error with interpolation, and the set does not separate the two. At ss the `osc_subth` control cell
   is out of tolerance (its period is not stationary), so every ss estimate that uses that ring is flagged
   unvalidated. Next: land the ff `osc_nmos` report, and a between-grid accuracy claim still needs noise and
   the sf / fs corners.

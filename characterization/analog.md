@@ -252,7 +252,7 @@ states the row-4 joint V+T solve was not run.
   it has no tt surface)
   ([`sim/solve/records/2026-12-26-offgrid-tt.md`](sim/solve/records/2026-12-26-offgrid-tt.md),
   **SIMULATED**); `osc_subth`, nearly weightless here, is interpolated in T to
-  within only −22 % to +55 % of f. A recorded property of the model at those
+  within only −22 to +55 log points (100 × Δ ln f). A recorded property of the model at those
   points, not a bound and not a graded accuracy.
 - Off-grid, ss and ff, without noise
   ([`sim/solve/records/2026-12-26-offgrid-ss-ff.md`](sim/solve/records/2026-12-26-offgrid-ss-ff.md),
@@ -260,9 +260,9 @@ states the row-4 joint V+T solve was not run.
   reduced-bank point; 37.5 °C on the full bank) and 24.5 °C at ff, with 9 of
   12 ss points and 5 of 12 ff points above the ±10 °C fallback. Row 4's model is the tt surface for every die, so
   these residuals combine the corner-model error with interpolation and the set
-  does not separate them; at ff, where the grid baseline exists (recorded
-  noise-free systematic error up to 16 °C at 1.98 V / 27 °C), the two are of the
-  same order. The ss row 4 grid baseline is unavailable (the record grades no
+  does not separate them; the ff grid baseline (recorded noise-free systematic
+  error up to 16 °C at 1.98 V / 27 °C) is at different points and is not a
+  decomposition of them. The ss row 4 grid baseline is unavailable (the record grades no
   ss cell), and the ss `osc_subth` control cell is out of tolerance, so every
   ss estimate that uses that ring is flagged unvalidated in the record. This is
   the recorded row-4 FAIL seen between the grid points, not a new verdict.
