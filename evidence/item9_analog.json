@@ -3020,7 +3020,7 @@
         "role": "testbench",
         "path": "sim/subthreshold/variants/compare.py",
         "passed": true,
-        "content_hash": "sha256:23619d017f73b5ad270dbaad3e03d172cfddc7c460880ded653b0de463c689a7"
+        "content_hash": "sha256:9e539b6e5ed934268f817b3430ae891f33ac596f161ce9c3e61b3d3fa7ec3a94"
       },
       {
         "check": "present",
@@ -4435,8 +4435,7 @@
         "cwd": "sim/sensitivity/requests",
         "exit_status": 0,
         "passed": true,
-        "local_only": true,
-        "ledger_sourced": true
+        "local_only": true
       },
       {
         "check": "command",
@@ -4451,8 +4450,7 @@
         "cwd": "sim/sensitivity/requests",
         "exit_status": 0,
         "passed": true,
-        "local_only": true,
-        "ledger_sourced": true
+        "local_only": true
       },
       {
         "check": "command",
@@ -4467,8 +4465,7 @@
         "cwd": "sim/sensitivity/requests",
         "exit_status": 0,
         "passed": true,
-        "local_only": true,
-        "ledger_sourced": true
+        "local_only": true
       },
       {
         "check": "command",
@@ -4483,8 +4480,7 @@
         "cwd": "sim/sensitivity/requests",
         "exit_status": 0,
         "passed": true,
-        "local_only": true,
-        "ledger_sourced": true
+        "local_only": true
       },
       {
         "check": "command",
@@ -4499,8 +4495,7 @@
         "cwd": "sim/sensitivity/requests",
         "exit_status": 0,
         "passed": true,
-        "local_only": true,
-        "ledger_sourced": true
+        "local_only": true
       },
       {
         "check": "command",
@@ -4515,8 +4510,7 @@
         "cwd": "sim/sensitivity/requests",
         "exit_status": 0,
         "passed": true,
-        "local_only": true,
-        "ledger_sourced": true
+        "local_only": true
       },
       {
         "check": "command",
@@ -4531,8 +4525,7 @@
         "cwd": "sim/sensitivity/requests",
         "exit_status": 0,
         "passed": true,
-        "local_only": true,
-        "ledger_sourced": true
+        "local_only": true
       },
       {
         "check": "command",
@@ -4547,8 +4540,7 @@
         "cwd": "sim/sensitivity/requests",
         "exit_status": 0,
         "passed": true,
-        "local_only": true,
-        "ledger_sourced": true
+        "local_only": true
       },
       {
         "check": "command",
@@ -4563,8 +4555,7 @@
         "cwd": "sim/sensitivity/requests",
         "exit_status": 0,
         "passed": true,
-        "local_only": true,
-        "ledger_sourced": true
+        "local_only": true
       },
       {
         "check": "command",
@@ -4579,8 +4570,7 @@
         "cwd": "sim/sensitivity/requests",
         "exit_status": 0,
         "passed": true,
-        "local_only": true,
-        "ledger_sourced": true
+        "local_only": true
       },
       {
         "check": "command",
@@ -4911,8 +4901,7 @@
         "cwd": ".",
         "exit_status": 0,
         "passed": true,
-        "local_only": true,
-        "ledger_sourced": true
+        "local_only": true
       },
       {
         "check": "command",
@@ -4927,8 +4916,7 @@
         "cwd": "sim/solve/mc/requests-sized",
         "exit_status": 0,
         "passed": true,
-        "local_only": true,
-        "ledger_sourced": true
+        "local_only": true
       },
       {
         "check": "command",
@@ -4943,8 +4931,7 @@
         "cwd": "sim/solve/mc/requests-sized",
         "exit_status": 0,
         "passed": true,
-        "local_only": true,
-        "ledger_sourced": true
+        "local_only": true
       },
       {
         "check": "command",
@@ -4959,8 +4946,7 @@
         "cwd": "sim/solve/mc/requests-sized",
         "exit_status": 0,
         "passed": true,
-        "local_only": true,
-        "ledger_sourced": true
+        "local_only": true
       },
       {
         "check": "command",
@@ -4975,8 +4961,7 @@
         "cwd": "sim/solve/mc/requests-sized",
         "exit_status": 0,
         "passed": true,
-        "local_only": true,
-        "ledger_sourced": true
+        "local_only": true
       },
       {
         "check": "command",
@@ -4991,8 +4976,7 @@
         "cwd": "sim/solve/mc/requests-sized",
         "exit_status": 0,
         "passed": true,
-        "local_only": true,
-        "ledger_sourced": true
+        "local_only": true
       },
       {
         "check": "command",
@@ -5007,8 +4991,7 @@
         "cwd": "sim/solve/mc/requests-sized",
         "exit_status": 0,
         "passed": true,
-        "local_only": true,
-        "ledger_sourced": true
+        "local_only": true
       },
       {
         "check": "command",
@@ -5023,8 +5006,7 @@
         "cwd": "sim/solve/mc/requests-sized",
         "exit_status": 0,
         "passed": true,
-        "local_only": true,
-        "ledger_sourced": true
+        "local_only": true
       },
       {
         "check": "command",
@@ -5039,8 +5021,7 @@
         "cwd": "sim/solve/mc/requests-sized",
         "exit_status": 0,
         "passed": true,
-        "local_only": true,
-        "ledger_sourced": true
+        "local_only": true
       },
       {
         "check": "command",
@@ -5055,8 +5036,7 @@
         "cwd": "sim/solve/mc/requests-sized",
         "exit_status": 0,
         "passed": true,
-        "local_only": true,
-        "ledger_sourced": true
+        "local_only": true
       },
       {
         "check": "command",
@@ -5071,8 +5051,7 @@
         "cwd": "sim/solve/mc/requests-sized",
         "exit_status": 0,
         "passed": true,
-        "local_only": true,
-        "ledger_sourced": true
+        "local_only": true
       },
       {
         "check": "command",
@@ -5087,8 +5066,7 @@
         "cwd": "sim/solve/mc/requests-sized",
         "exit_status": 0,
         "passed": true,
-        "local_only": true,
-        "ledger_sourced": true
+        "local_only": true
       },
       {
         "check": "command",
@@ -5103,8 +5081,7 @@
         "cwd": "sim/solve/mc/requests-sized",
         "exit_status": 0,
         "passed": true,
-        "local_only": true,
-        "ledger_sourced": true
+        "local_only": true
       },
       {
         "check": "command",
@@ -5119,8 +5096,7 @@
         "cwd": "sim/solve/mc/requests-sized",
         "exit_status": 0,
         "passed": true,
-        "local_only": true,
-        "ledger_sourced": true
+        "local_only": true
       },
       {
         "check": "command",
@@ -5135,8 +5111,7 @@
         "cwd": "sim/solve/mc/requests-sized",
         "exit_status": 0,
         "passed": true,
-        "local_only": true,
-        "ledger_sourced": true
+        "local_only": true
       },
       {
         "check": "command",
@@ -5151,8 +5126,7 @@
         "cwd": "sim/solve/mc/requests-sized",
         "exit_status": 0,
         "passed": true,
-        "local_only": true,
-        "ledger_sourced": true
+        "local_only": true
       },
       {
         "check": "command",
@@ -5167,8 +5141,7 @@
         "cwd": "sim/solve/mc/requests-sized",
         "exit_status": 0,
         "passed": true,
-        "local_only": true,
-        "ledger_sourced": true
+        "local_only": true
       },
       {
         "check": "command",
@@ -5183,8 +5156,7 @@
         "cwd": "sim/solve/mc/requests-sized",
         "exit_status": 0,
         "passed": true,
-        "local_only": true,
-        "ledger_sourced": true
+        "local_only": true
       },
       {
         "check": "command",
@@ -5199,8 +5171,7 @@
         "cwd": "sim/solve/mc/requests-sized",
         "exit_status": 0,
         "passed": true,
-        "local_only": true,
-        "ledger_sourced": true
+        "local_only": true
       },
       {
         "check": "command",
@@ -5215,8 +5186,7 @@
         "cwd": "sim/solve/mc/requests-sized",
         "exit_status": 0,
         "passed": true,
-        "local_only": true,
-        "ledger_sourced": true
+        "local_only": true
       },
       {
         "check": "command",
@@ -5231,8 +5201,7 @@
         "cwd": "sim/solve/mc/requests-sized",
         "exit_status": 0,
         "passed": true,
-        "local_only": true,
-        "ledger_sourced": true
+        "local_only": true
       },
       {
         "check": "command",
@@ -5247,8 +5216,7 @@
         "cwd": "sim/solve/mc/requests-sized",
         "exit_status": 0,
         "passed": true,
-        "local_only": true,
-        "ledger_sourced": true
+        "local_only": true
       },
       {
         "check": "command",
@@ -5263,8 +5231,7 @@
         "cwd": "sim/solve/mc/requests-sized",
         "exit_status": 0,
         "passed": true,
-        "local_only": true,
-        "ledger_sourced": true
+        "local_only": true
       },
       {
         "check": "command",
@@ -5279,8 +5246,7 @@
         "cwd": "sim/solve/mc/requests-sized",
         "exit_status": 0,
         "passed": true,
-        "local_only": true,
-        "ledger_sourced": true
+        "local_only": true
       },
       {
         "check": "command",
@@ -5295,8 +5261,7 @@
         "cwd": "sim/solve/mc/requests-sized",
         "exit_status": 0,
         "passed": true,
-        "local_only": true,
-        "ledger_sourced": true
+        "local_only": true
       },
       {
         "check": "command",
@@ -5311,8 +5276,7 @@
         "cwd": "sim/solve/mc/requests-sized",
         "exit_status": 0,
         "passed": true,
-        "local_only": true,
-        "ledger_sourced": true
+        "local_only": true
       },
       {
         "check": "command",
@@ -5327,8 +5291,7 @@
         "cwd": "sim/solve/mc/requests-sized",
         "exit_status": 0,
         "passed": true,
-        "local_only": true,
-        "ledger_sourced": true
+        "local_only": true
       },
       {
         "check": "command",
@@ -5343,8 +5306,7 @@
         "cwd": "sim/solve/mc/requests-sized",
         "exit_status": 0,
         "passed": true,
-        "local_only": true,
-        "ledger_sourced": true
+        "local_only": true
       },
       {
         "check": "command",
@@ -5359,8 +5321,7 @@
         "cwd": "sim/solve/mc/requests-sized",
         "exit_status": 0,
         "passed": true,
-        "local_only": true,
-        "ledger_sourced": true
+        "local_only": true
       },
       {
         "check": "command",
@@ -5390,8 +5351,7 @@
         "cwd": "sim/solve/mc/requests-sized",
         "exit_status": 0,
         "passed": true,
-        "local_only": true,
-        "ledger_sourced": true
+        "local_only": true
       },
       {
         "check": "command",
@@ -5406,8 +5366,7 @@
         "cwd": "sim/solve/mc/requests-sized",
         "exit_status": 0,
         "passed": true,
-        "local_only": true,
-        "ledger_sourced": true
+        "local_only": true
       },
       {
         "check": "command",
@@ -5422,8 +5381,7 @@
         "cwd": "sim/solve/mc/requests-sized",
         "exit_status": 0,
         "passed": true,
-        "local_only": true,
-        "ledger_sourced": true
+        "local_only": true
       },
       {
         "check": "command",
@@ -5453,8 +5411,7 @@
         "cwd": "sim/solve/mc/requests-sized",
         "exit_status": 0,
         "passed": true,
-        "local_only": true,
-        "ledger_sourced": true
+        "local_only": true
       },
       {
         "check": "command",
@@ -5469,8 +5426,7 @@
         "cwd": "sim/solve/mc/requests-sized",
         "exit_status": 0,
         "passed": true,
-        "local_only": true,
-        "ledger_sourced": true
+        "local_only": true
       },
       {
         "check": "command",
@@ -5485,8 +5441,7 @@
         "cwd": "sim/solve/mc/requests-sized",
         "exit_status": 0,
         "passed": true,
-        "local_only": true,
-        "ledger_sourced": true
+        "local_only": true
       },
       {
         "check": "command",
@@ -5501,8 +5456,7 @@
         "cwd": "sim/solve/mc/requests-sized",
         "exit_status": 0,
         "passed": true,
-        "local_only": true,
-        "ledger_sourced": true
+        "local_only": true
       },
       {
         "check": "command",
@@ -5517,8 +5471,7 @@
         "cwd": "sim/solve/mc/requests-sized",
         "exit_status": 0,
         "passed": true,
-        "local_only": true,
-        "ledger_sourced": true
+        "local_only": true
       },
       {
         "check": "command",
@@ -5533,8 +5486,7 @@
         "cwd": "sim/solve/mc/requests-sized",
         "exit_status": 0,
         "passed": true,
-        "local_only": true,
-        "ledger_sourced": true
+        "local_only": true
       },
       {
         "check": "command",
@@ -5564,8 +5516,7 @@
         "cwd": "sim/solve/mc/requests-sized",
         "exit_status": 0,
         "passed": true,
-        "local_only": true,
-        "ledger_sourced": true
+        "local_only": true
       },
       {
         "check": "command",
@@ -5580,8 +5531,7 @@
         "cwd": "sim/solve/mc/requests-sized",
         "exit_status": 0,
         "passed": true,
-        "local_only": true,
-        "ledger_sourced": true
+        "local_only": true
       },
       {
         "check": "command",
@@ -5596,8 +5546,7 @@
         "cwd": "sim/solve/mc/requests-sized",
         "exit_status": 0,
         "passed": true,
-        "local_only": true,
-        "ledger_sourced": true
+        "local_only": true
       },
       {
         "check": "command",
@@ -5612,8 +5561,7 @@
         "cwd": "sim/solve/mc/requests-sized",
         "exit_status": 0,
         "passed": true,
-        "local_only": true,
-        "ledger_sourced": true
+        "local_only": true
       },
       {
         "check": "command",
@@ -5628,8 +5576,7 @@
         "cwd": "sim/solve/mc/requests-sized",
         "exit_status": 0,
         "passed": true,
-        "local_only": true,
-        "ledger_sourced": true
+        "local_only": true
       },
       {
         "check": "command",
@@ -5659,8 +5606,7 @@
         "cwd": "sim/solve/mc/requests-sized",
         "exit_status": 0,
         "passed": true,
-        "local_only": true,
-        "ledger_sourced": true
+        "local_only": true
       },
       {
         "check": "command",
@@ -5675,8 +5621,7 @@
         "cwd": "sim/solve/mc/requests-sized",
         "exit_status": 0,
         "passed": true,
-        "local_only": true,
-        "ledger_sourced": true
+        "local_only": true
       },
       {
         "check": "command",
@@ -5691,8 +5636,7 @@
         "cwd": "sim/solve/mc/requests-sized",
         "exit_status": 0,
         "passed": true,
-        "local_only": true,
-        "ledger_sourced": true
+        "local_only": true
       },
       {
         "check": "command",
@@ -5707,8 +5651,7 @@
         "cwd": "sim/solve/mc/requests-sized",
         "exit_status": 0,
         "passed": true,
-        "local_only": true,
-        "ledger_sourced": true
+        "local_only": true
       },
       {
         "check": "command",
@@ -5723,8 +5666,7 @@
         "cwd": "sim/solve/mc/requests-sized",
         "exit_status": 0,
         "passed": true,
-        "local_only": true,
-        "ledger_sourced": true
+        "local_only": true
       },
       {
         "check": "command",
@@ -5739,8 +5681,7 @@
         "cwd": "sim/solve/mc/requests-sized",
         "exit_status": 0,
         "passed": true,
-        "local_only": true,
-        "ledger_sourced": true
+        "local_only": true
       },
       {
         "check": "command",
@@ -5770,8 +5711,7 @@
         "cwd": "sim/solve/mc/requests-sized",
         "exit_status": 0,
         "passed": true,
-        "local_only": true,
-        "ledger_sourced": true
+        "local_only": true
       },
       {
         "check": "command",
@@ -5786,8 +5726,7 @@
         "cwd": "sim/solve/mc/requests-sized",
         "exit_status": 0,
         "passed": true,
-        "local_only": true,
-        "ledger_sourced": true
+        "local_only": true
       },
       {
         "check": "command",
@@ -5802,8 +5741,7 @@
         "cwd": "sim/solve/mc/requests-sized",
         "exit_status": 0,
         "passed": true,
-        "local_only": true,
-        "ledger_sourced": true
+        "local_only": true
       },
       {
         "check": "command",
@@ -5818,8 +5756,7 @@
         "cwd": "sim/solve/mc/requests-sized",
         "exit_status": 0,
         "passed": true,
-        "local_only": true,
-        "ledger_sourced": true
+        "local_only": true
       },
       {
         "check": "command",
@@ -5834,8 +5771,7 @@
         "cwd": "sim/solve/mc/requests-sized",
         "exit_status": 0,
         "passed": true,
-        "local_only": true,
-        "ledger_sourced": true
+        "local_only": true
       },
       {
         "check": "command",
@@ -5850,8 +5786,7 @@
         "cwd": "sim/solve/mc/requests-sized",
         "exit_status": 0,
         "passed": true,
-        "local_only": true,
-        "ledger_sourced": true
+        "local_only": true
       },
       {
         "check": "command",
@@ -5881,8 +5816,7 @@
         "cwd": "sim/solve/mc/requests-sized",
         "exit_status": 0,
         "passed": true,
-        "local_only": true,
-        "ledger_sourced": true
+        "local_only": true
       },
       {
         "check": "command",
@@ -5897,8 +5831,7 @@
         "cwd": "sim/solve/mc/requests-sized",
         "exit_status": 0,
         "passed": true,
-        "local_only": true,
-        "ledger_sourced": true
+        "local_only": true
       },
       {
         "check": "command",
@@ -5913,8 +5846,7 @@
         "cwd": "sim/solve/mc/requests-sized",
         "exit_status": 0,
         "passed": true,
-        "local_only": true,
-        "ledger_sourced": true
+        "local_only": true
       },
       {
         "check": "command",
@@ -5929,8 +5861,7 @@
         "cwd": "sim/solve/mc/requests-sized",
         "exit_status": 0,
         "passed": true,
-        "local_only": true,
-        "ledger_sourced": true
+        "local_only": true
       },
       {
         "check": "command",
@@ -5945,8 +5876,7 @@
         "cwd": "sim/solve/mc/requests-sized",
         "exit_status": 0,
         "passed": true,
-        "local_only": true,
-        "ledger_sourced": true
+        "local_only": true
       },
       {
         "check": "command",
@@ -5961,8 +5891,7 @@
         "cwd": "sim/solve/mc/requests-sized",
         "exit_status": 0,
         "passed": true,
-        "local_only": true,
-        "ledger_sourced": true
+        "local_only": true
       },
       {
         "check": "command",
@@ -5992,8 +5921,7 @@
         "cwd": "sim/solve/mc/requests-sized",
         "exit_status": 0,
         "passed": true,
-        "local_only": true,
-        "ledger_sourced": true
+        "local_only": true
       },
       {
         "check": "command",
@@ -6008,8 +5936,7 @@
         "cwd": "sim/solve/mc/requests-sized",
         "exit_status": 0,
         "passed": true,
-        "local_only": true,
-        "ledger_sourced": true
+        "local_only": true
       },
       {
         "check": "command",
@@ -6024,8 +5951,7 @@
         "cwd": "sim/solve/mc/requests-sized",
         "exit_status": 0,
         "passed": true,
-        "local_only": true,
-        "ledger_sourced": true
+        "local_only": true
       },
       {
         "check": "command",
@@ -6040,8 +5966,7 @@
         "cwd": "sim/solve/mc/requests-sized",
         "exit_status": 0,
         "passed": true,
-        "local_only": true,
-        "ledger_sourced": true
+        "local_only": true
       },
       {
         "check": "command",
@@ -6056,8 +5981,7 @@
         "cwd": "sim/solve/mc/requests-sized",
         "exit_status": 0,
         "passed": true,
-        "local_only": true,
-        "ledger_sourced": true
+        "local_only": true
       },
       {
         "check": "command",
@@ -6072,8 +5996,7 @@
         "cwd": "sim/solve/mc/requests-sized",
         "exit_status": 0,
         "passed": true,
-        "local_only": true,
-        "ledger_sourced": true
+        "local_only": true
       },
       {
         "check": "command",
@@ -6103,8 +6026,7 @@
         "cwd": "sim/solve/mc/requests-sized",
         "exit_status": 0,
         "passed": true,
-        "local_only": true,
-        "ledger_sourced": true
+        "local_only": true
       },
       {
         "check": "command",
@@ -6119,8 +6041,7 @@
         "cwd": "sim/solve/mc/requests-sized",
         "exit_status": 0,
         "passed": true,
-        "local_only": true,
-        "ledger_sourced": true
+        "local_only": true
       },
       {
         "check": "command",
@@ -6135,8 +6056,7 @@
         "cwd": "sim/solve/mc/requests-sized",
         "exit_status": 0,
         "passed": true,
-        "local_only": true,
-        "ledger_sourced": true
+        "local_only": true
       },
       {
         "check": "command",
@@ -6151,8 +6071,7 @@
         "cwd": "sim/solve/mc/requests-sized",
         "exit_status": 0,
         "passed": true,
-        "local_only": true,
-        "ledger_sourced": true
+        "local_only": true
       },
       {
         "check": "command",
@@ -6278,7 +6197,8 @@
         "cwd": "sim/solve/mc/requests-sized",
         "exit_status": 0,
         "passed": true,
-        "local_only": true
+        "local_only": true,
+        "ledger_sourced": true
       },
       {
         "check": "command",
@@ -6389,7 +6309,8 @@
         "cwd": "sim/solve/mc/requests-sized",
         "exit_status": 0,
         "passed": true,
-        "local_only": true
+        "local_only": true,
+        "ledger_sourced": true
       },
       {
         "check": "command",
@@ -6468,7 +6389,8 @@
         "cwd": "sim/solve/mc/requests-sized",
         "exit_status": 0,
         "passed": true,
-        "local_only": true
+        "local_only": true,
+        "ledger_sourced": true
       },
       {
         "check": "command",
@@ -6563,7 +6485,8 @@
         "cwd": "sim/solve/mc/requests-sized",
         "exit_status": 0,
         "passed": true,
-        "local_only": true
+        "local_only": true,
+        "ledger_sourced": true
       },
       {
         "check": "command",
@@ -6658,7 +6581,8 @@
         "cwd": "sim/solve/mc/requests-sized",
         "exit_status": 0,
         "passed": true,
-        "local_only": true
+        "local_only": true,
+        "ledger_sourced": true
       },
       {
         "check": "command",
@@ -6753,7 +6677,8 @@
         "cwd": "sim/solve/mc/requests-sized",
         "exit_status": 0,
         "passed": true,
-        "local_only": true
+        "local_only": true,
+        "ledger_sourced": true
       },
       {
         "check": "command",
@@ -6848,7 +6773,8 @@
         "cwd": "sim/solve/mc/requests-sized",
         "exit_status": 0,
         "passed": true,
-        "local_only": true
+        "local_only": true,
+        "ledger_sourced": true
       },
       {
         "check": "command",
@@ -6959,7 +6885,8 @@
         "cwd": "sim/solve/mc/requests-sized",
         "exit_status": 0,
         "passed": true,
-        "local_only": true
+        "local_only": true,
+        "ledger_sourced": true
       },
       {
         "check": "command",
@@ -7054,7 +6981,8 @@
         "cwd": "sim/solve/mc/requests-sized",
         "exit_status": 0,
         "passed": true,
-        "local_only": true
+        "local_only": true,
+        "ledger_sourced": true
       },
       {
         "check": "command",
@@ -7165,7 +7093,8 @@
         "cwd": "sim/solve/mc/requests-topup",
         "exit_status": 0,
         "passed": true,
-        "local_only": true
+        "local_only": true,
+        "ledger_sourced": true
       },
       {
         "check": "command",
@@ -7276,7 +7205,8 @@
         "cwd": "sim/solve/mc/requests-topup",
         "exit_status": 0,
         "passed": true,
-        "local_only": true
+        "local_only": true,
+        "ledger_sourced": true
       },
       {
         "check": "command",
@@ -8117,8 +8047,7 @@
         "cwd": "sim/subthreshold",
         "exit_status": 0,
         "passed": true,
-        "local_only": true,
-        "ledger_sourced": true
+        "local_only": true
       },
       {
         "check": "command",
@@ -8133,8 +8062,7 @@
         "cwd": "sim/subthreshold",
         "exit_status": 0,
         "passed": true,
-        "local_only": true,
-        "ledger_sourced": true
+        "local_only": true
       },
       {
         "check": "command",
@@ -8149,8 +8077,7 @@
         "cwd": "sim/subthreshold",
         "exit_status": 0,
         "passed": true,
-        "local_only": true,
-        "ledger_sourced": true
+        "local_only": true
       },
       {
         "check": "command",
@@ -8165,8 +8092,7 @@
         "cwd": "sim/subthreshold",
         "exit_status": 0,
         "passed": true,
-        "local_only": true,
-        "ledger_sourced": true
+        "local_only": true
       },
       {
         "check": "command",
@@ -8181,8 +8107,7 @@
         "cwd": "sim/subthreshold",
         "exit_status": 0,
         "passed": true,
-        "local_only": true,
-        "ledger_sourced": true
+        "local_only": true
       },
       {
         "check": "command",
@@ -8197,8 +8122,7 @@
         "cwd": "sim/subthreshold",
         "exit_status": 0,
         "passed": true,
-        "local_only": true,
-        "ledger_sourced": true
+        "local_only": true
       },
       {
         "check": "command",
@@ -8213,8 +8137,7 @@
         "cwd": "sim/subthreshold",
         "exit_status": 0,
         "passed": true,
-        "local_only": true,
-        "ledger_sourced": true
+        "local_only": true
       },
       {
         "check": "command",
@@ -8229,8 +8152,7 @@
         "cwd": "sim/subthreshold",
         "exit_status": 0,
         "passed": true,
-        "local_only": true,
-        "ledger_sourced": true
+        "local_only": true
       },
       {
         "check": "command",
@@ -8245,8 +8167,7 @@
         "cwd": "sim/subthreshold",
         "exit_status": 0,
         "passed": true,
-        "local_only": true,
-        "ledger_sourced": true
+        "local_only": true
       },
       {
         "check": "command",
@@ -8261,8 +8182,7 @@
         "cwd": "sim/subthreshold",
         "exit_status": 0,
         "passed": true,
-        "local_only": true,
-        "ledger_sourced": true
+        "local_only": true
       },
       {
         "check": "command",
@@ -8277,8 +8197,7 @@
         "cwd": "sim/subthreshold",
         "exit_status": 0,
         "passed": true,
-        "local_only": true,
-        "ledger_sourced": true
+        "local_only": true
       },
       {
         "check": "command",
@@ -8293,8 +8212,7 @@
         "cwd": "sim/subthreshold",
         "exit_status": 0,
         "passed": true,
-        "local_only": true,
-        "ledger_sourced": true
+        "local_only": true
       },
       {
         "check": "command",
@@ -8309,8 +8227,7 @@
         "cwd": "sim/subthreshold",
         "exit_status": 0,
         "passed": true,
-        "local_only": true,
-        "ledger_sourced": true
+        "local_only": true
       },
       {
         "check": "command",
@@ -8355,8 +8272,7 @@
         "cwd": "sim/subthreshold/variants/requests",
         "exit_status": 0,
         "passed": true,
-        "local_only": true,
-        "ledger_sourced": true
+        "local_only": true
       },
       {
         "check": "command",
@@ -8371,8 +8287,7 @@
         "cwd": "sim/subthreshold/variants/requests",
         "exit_status": 0,
         "passed": true,
-        "local_only": true,
-        "ledger_sourced": true
+        "local_only": true
       },
       {
         "check": "command",
@@ -8387,8 +8302,7 @@
         "cwd": "sim/subthreshold/variants/requests",
         "exit_status": 0,
         "passed": true,
-        "local_only": true,
-        "ledger_sourced": true
+        "local_only": true
       },
       {
         "check": "command",
@@ -8403,8 +8317,7 @@
         "cwd": "sim/subthreshold/variants/requests",
         "exit_status": 0,
         "passed": true,
-        "local_only": true,
-        "ledger_sourced": true
+        "local_only": true
       },
       {
         "check": "command",
@@ -8419,8 +8332,7 @@
         "cwd": "sim/subthreshold/variants/requests",
         "exit_status": 0,
         "passed": true,
-        "local_only": true,
-        "ledger_sourced": true
+        "local_only": true
       },
       {
         "check": "command",
@@ -8435,8 +8347,7 @@
         "cwd": "sim/subthreshold/variants/requests",
         "exit_status": 0,
         "passed": true,
-        "local_only": true,
-        "ledger_sourced": true
+        "local_only": true
       },
       {
         "check": "command",
@@ -8451,8 +8362,7 @@
         "cwd": "sim/subthreshold/variants/requests",
         "exit_status": 0,
         "passed": true,
-        "local_only": true,
-        "ledger_sourced": true
+        "local_only": true
       },
       {
         "check": "command",
@@ -8467,8 +8377,7 @@
         "cwd": "sim/subthreshold/variants/requests",
         "exit_status": 0,
         "passed": true,
-        "local_only": true,
-        "ledger_sourced": true
+        "local_only": true
       },
       {
         "check": "command",
@@ -8483,8 +8392,7 @@
         "cwd": "sim/subthreshold/variants/requests",
         "exit_status": 0,
         "passed": true,
-        "local_only": true,
-        "ledger_sourced": true
+        "local_only": true
       },
       {
         "check": "command",
@@ -8499,8 +8407,7 @@
         "cwd": "sim/subthreshold/variants/requests",
         "exit_status": 0,
         "passed": true,
-        "local_only": true,
-        "ledger_sourced": true
+        "local_only": true
       },
       {
         "check": "command",
@@ -8515,8 +8422,7 @@
         "cwd": "sim/subthreshold/variants/requests",
         "exit_status": 0,
         "passed": true,
-        "local_only": true,
-        "ledger_sourced": true
+        "local_only": true
       },
       {
         "check": "command",
@@ -8531,8 +8437,7 @@
         "cwd": "sim/subthreshold/variants/requests",
         "exit_status": 0,
         "passed": true,
-        "local_only": true,
-        "ledger_sourced": true
+        "local_only": true
       },
       {
         "check": "command",
@@ -8547,8 +8452,7 @@
         "cwd": "sim/subthreshold/variants/requests",
         "exit_status": 0,
         "passed": true,
-        "local_only": true,
-        "ledger_sourced": true
+        "local_only": true
       },
       {
         "check": "command",
@@ -8563,8 +8467,7 @@
         "cwd": "sim/subthreshold/variants/requests",
         "exit_status": 0,
         "passed": true,
-        "local_only": true,
-        "ledger_sourced": true
+        "local_only": true
       },
       {
         "check": "command",
@@ -8579,8 +8482,7 @@
         "cwd": "sim/subthreshold/variants/requests",
         "exit_status": 0,
         "passed": true,
-        "local_only": true,
-        "ledger_sourced": true
+        "local_only": true
       },
       {
         "check": "command",
@@ -8595,8 +8497,7 @@
         "cwd": "sim/subthreshold/variants/requests",
         "exit_status": 0,
         "passed": true,
-        "local_only": true,
-        "ledger_sourced": true
+        "local_only": true
       },
       {
         "check": "command",
@@ -8611,8 +8512,7 @@
         "cwd": "sim/subthreshold/variants/requests",
         "exit_status": 0,
         "passed": true,
-        "local_only": true,
-        "ledger_sourced": true
+        "local_only": true
       },
       {
         "check": "command",
@@ -8627,8 +8527,7 @@
         "cwd": "sim/subthreshold/variants/requests",
         "exit_status": 0,
         "passed": true,
-        "local_only": true,
-        "ledger_sourced": true
+        "local_only": true
       },
       {
         "check": "command",
@@ -8643,8 +8542,7 @@
         "cwd": "sim/subthreshold/variants/requests",
         "exit_status": 0,
         "passed": true,
-        "local_only": true,
-        "ledger_sourced": true
+        "local_only": true
       },
       {
         "check": "command",
@@ -8659,8 +8557,7 @@
         "cwd": "sim/subthreshold/variants/requests",
         "exit_status": 0,
         "passed": true,
-        "local_only": true,
-        "ledger_sourced": true
+        "local_only": true
       },
       {
         "check": "command",
@@ -8675,8 +8572,7 @@
         "cwd": "sim/subthreshold/variants/requests",
         "exit_status": 0,
         "passed": true,
-        "local_only": true,
-        "ledger_sourced": true
+        "local_only": true
       },
       {
         "check": "dependency_binding",

@@ -19,6 +19,9 @@ import json
 import math
 import os
 import sys
+from statistics import stdev
+from tempfile import TemporaryDirectory
+from unittest import TestCase
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SENS = os.path.join(HERE, "..", "..", "sensitivity")
@@ -37,7 +40,41 @@ BANK = [
 BANK_MC = ["mc_osc_hd.json.gz", "mc_osc_nmos.json.gz", "mc_osc_pmos.json.gz",
            "mc_osc_wire.json.gz"]
 BASELINE_SUBTH = ["grid_osc_subth.json.gz", "grid_osc_subth_sf_cold.json.gz"]
-VARIANTS = ["vbp_2_3", "vbp_1_2", "hw3", "hl35", "st11"]
+# Each dated grid is followed by exactly the cold fills that override it.
+FREQUENCY_REPORTS = {
+    "vbp_2_3": {
+        "grid_osc_subth_vbp_2_3": "klt-sim-eb406f5eddf5",
+    },
+    "vbp_1_2": {
+        "grid_osc_subth_vbp_1_2": "klt-sim-cca54364a447",
+    },
+    "hw3": {
+        "grid_osc_subth_hw3": "klt-sim-d52979abfb9c",
+        "cold_osc_subth_hw3_ss_1.62V_-40C": "klt-sim-8da0122164e6",
+        "cold_osc_subth_hw3_ss_1.8V_-40C": "klt-sim-811e674ca893",
+        "cold_osc_subth_hw3_sf_1.62V_-40C": "klt-sim-744e3ca506e7",
+        "cold_osc_subth_hw3_sf_1.8V_-40C": "klt-sim-1e4044733a0b",
+        "cold_osc_subth_hw3_sf_1.98V_-40C": "klt-sim-8e10f0ba9b0a",
+    },
+    "hl35": {
+        "grid_osc_subth_hl35": "klt-sim-d8fdb1c61004",
+    },
+    "st11": {
+        "grid_osc_subth_st11": "klt-sim-be45f6c447a9",
+        "cold_osc_subth_st11_ss_1.62V_-40C": "klt-sim-baa7becb956f",
+        "cold_osc_subth_st11_ss_1.8V_-40C": "klt-sim-155a79877575",
+        "cold_osc_subth_st11_sf_1.62V_-40C": "klt-sim-d3aaae864648",
+        "cold_osc_subth_st11_sf_1.8V_-40C": "klt-sim-68fa709fd02a",
+        "cold_osc_subth_st11_sf_1.98V_-40C": "klt-sim-ec3e8785efdc",
+    },
+}
+MC_JOBS = {
+    "vbp_2_3": "klt-sim-4d8ec8943d3d",
+    "vbp_1_2": "klt-sim-13b89fdbdefb",
+    "hw3": "klt-sim-7b3a20cc30c4",
+    "hl35": "klt-sim-1adddabf4b9c",
+    "st11": "klt-sim-07eec9241b4c",
+}
 # The five cold cells of the issue (osc_subth at -40 C: ss 1.62/1.80 V, sf 1.62/1.80/1.98 V).
 COLD = [("ss", 1.62), ("ss", 1.80), ("sf", 1.62), ("sf", 1.80), ("sf", 1.98)]
 # Baseline frequencies at those cells from the committed reports (grid + the 10 ms
@@ -64,21 +101,20 @@ def _report_path(name):
     return os.path.join(SENS, "records", "reports", name)
 
 
-def _var_reports(stem):
-    """Committed variant report paths in this order: grid first, then fills last-wins."""
-    paths = [os.path.join(REPORTS, "grid_osc_subth_%s.json.gz" % stem)]
-    for kind in ("cold", "fast"):
-        for proc, v in COLD if kind == "cold" else []:
-            p = os.path.join(REPORTS, "%s_osc_subth_%s_%s_%gV_-40C.json.gz"
-                             % (kind, stem, proc, v))
-            if os.path.exists(p):
-                paths.append(p)
-    # any cold fill for a non-COLD cell or hot fast fill discovered by glob-free listing
-    for fn in sorted(os.listdir(REPORTS)):
-        if fn.startswith(("cold_osc_subth_%s_" % stem, "fast_osc_subth_%s_" % stem)) \
-                and os.path.join(REPORTS, fn) not in paths:
-            paths.append(os.path.join(REPORTS, fn))
-    return paths
+def _checked_report(name, bench, job, directory):
+    path = os.path.join(directory, name + ".json.gz")
+    rep = _load(path)
+    if rep["netlist"]["path"] != "sim/subthreshold/variants/" + bench + ".spice":
+        raise ValueError(f"{name}: unexpected testbench {rep['netlist']['path']}")
+    if rep["environment"]["remote"]["job_id"] != job:
+        raise ValueError(f"{name}: expected fleet job {job}")
+    return path
+
+
+def _var_reports(stem, directory=REPORTS):
+    bench = "tb_osc_subth_" + stem
+    return [_checked_report(name, bench, job, directory)
+            for name, job in FREQUENCY_REPORTS[stem].items()]
 
 
 def counts(f_hz, k):
@@ -95,25 +131,32 @@ def freq_rows(rep_paths):
             for r in rows if r["osc"] == "osc_subth"}
 
 
-def mc_sigma(rep_paths):
-    mc = analyze.extract_mc(rep_paths)
-    per, pooled = analyze.mc_sigmas(mc)
-    return per.get("osc_subth", {}), pooled.get("osc_subth")
+def nominal_draws(mc):
+    """Return usable nominal frequencies keyed by mismatch seed, independent of report order."""
+    key = "osc_subth|tt|1.80|27"
+    seeds = mc["mismatch_seeds"][key]
+    values = mc["samples"][key]
+    if len(values) != len(seeds) or None in seeds or len(set(seeds)) != len(seeds):
+        raise ValueError("missing or duplicate nominal mismatch seed")
+    return {seed: value for seed, value in zip(seeds, values) if value is not None}
 
 
-def margins(freq_paths, mc_paths):
-    """(absolute, ratio-only) min margins per (V,T) cell; None where ungradable."""
-    freq = extract(freq_paths)
-    tab = analyze.table(freq["rows"])
-    mc = analyze.extract_mc(mc_paths)
-    _per, pooled = analyze.mc_sigmas(mc)
+def matched_sigma(draws, seeds):
+    if not seeds <= draws.keys():
+        raise ValueError("missing a matched nominal mismatch draw")
+    return stdev(math.log(draws[seed]) for seed in sorted(seeds))
+
+
+def margins(freq_paths, sigma):
+    """(absolute, ratio-only) minima with the supplied per-oscillator noise terms."""
+    tab = analyze.table(extract(freq_paths)["rows"])
     out = {}
     for iv in range(len(analyze.VDD)):
         for it in range(len(analyze.TEMP)):
-            a, pa = analyze.margin(tab, iv, it, pooled, ratio=False)
-            r, pr = analyze.margin(tab, iv, it, pooled, ratio=True)
+            a, pa = analyze.margin(tab, iv, it, sigma, ratio=False)
+            r, pr = analyze.margin(tab, iv, it, sigma, ratio=True)
             out[(analyze.VDD[iv], analyze.TEMP[it])] = (a, pa, r, pr)
-    return out, tab, pooled
+    return out, tab
 
 
 def sensitivity_rows(tab):
@@ -125,8 +168,16 @@ def sensitivity_rows(tab):
     return out
 
 
-
-
+def cold_summary(label, cold_hz, sigma):
+    """Summarize all five cells with the other four gates at the default k."""
+    if any(cold_hz[cell] is None for cell in COLD):
+        return f"| {label} | incomplete | — | — | — | — | {sigma:.5f} |"
+    proc, v = min(COLD, key=cold_hz.__getitem__)
+    f = cold_hz[proc, v]
+    k = max(K_DEFAULT, math.ceil(math.log2(REF_HZ / f)))
+    gate_us = (4 * 2**K_DEFAULT + 2**k) / REF_HZ * 1e6
+    return (f"| {label} | {proc} / {v:.2f} | {counts(f, K_DEFAULT):,.3f} | "
+            f"{counts(f, K_LONG):,.3f} | {k} | {gate_us:,.1f} | {sigma:.5f} |")
 
 
 def probe_table():
@@ -134,10 +185,7 @@ def probe_table():
     devices at the |Vgs| drives the levers actually reach, per corner. The probe is the
     gen_probe.py convention: Vdd fixed 1.8 V, |Vds| = 0.90 V -- a device characterization,
     not the ring's operating point."""
-    path = os.path.join(REPORTS, "probe_hdr.json.gz")
-    if not os.path.exists(path):
-        _p("(probe report not present)")
-        return
+    path = _checked_report("probe_hdr", "probe_hdr_tb", "klt-sim-e4146e972028", REPORTS)
     rep = _load(path)
     data = {}
     for c in rep["corners"]:
@@ -180,8 +228,19 @@ def main():
 
     _p("## Baseline bank margins (committed reports only, default gate 2^10 at 10 MHz)")
     base_bank = [_report_path(n) for n in BANK + BASELINE_SUBTH]
-    bm, base_tab, base_pooled = margins(base_bank, [_report_path(n) for n in
-                                                    BANK_MC + ["mc_osc_subth.json.gz"]])
+    bank_mc = analyze.extract_mc([_report_path(n) for n in BANK_MC])
+    _, bank_sigma = analyze.mc_sigmas(bank_mc)
+    base_mc = analyze.extract_mc([_report_path("mc_osc_subth.json.gz")])
+    _, base_historical = analyze.mc_sigmas(base_mc)
+    base_draws = nominal_draws(base_mc)
+    seeds = set(base_draws)
+    if len(seeds) != 20:
+        raise ValueError("expected 20 usable nominal baseline draws")
+    base_sigma = matched_sigma(base_draws, seeds)
+    _p("Baseline osc_subth sigma(ln f): %.5f (five-corner pooled RMS, historical); "
+       "%.5f (20 matched tt seeds, used in margins)." % (base_historical["osc_subth"], base_sigma))
+    _p()
+    bm, base_tab = margins(base_bank, dict(bank_sigma, osc_subth=base_sigma))
     base_sens = sensitivity_rows(base_tab)
     _p("| V | T | abs | pair | ratio | pair |")
     _p("|---|---|-----|------|-------|------|")
@@ -198,7 +257,9 @@ def main():
             _p("| %.2f | %d | %.3f | %.3f | %.3f | %.3f |" % (v, t, *row))
     _p()
 
-    for stem in VARIANTS:
+    base_cold = {cell: base_rows[(*cell, -40)][0] or BASELINE_COLD_QUOTED[cell] for cell in COLD}
+    summary = [cold_summary("baseline‡", base_cold, base_sigma)]
+    for stem in FREQUENCY_REPORTS:
         vpaths = _var_reports(stem)
         rows = freq_rows(vpaths)
         _p("## Variant %s" % stem)
@@ -221,7 +282,7 @@ def main():
         _p()
         cov = sum(1 for k in rows if rows[k][0])
         fs = [(f, k) for k, (f, _e) in rows.items() if f]
-        _p("### 45-cell coverage and extrema (row-1 criterion: every cell resolved)")
+        _p("### 45-cell coverage and reported extrema (fast-cell frequencies provisional)")
         _p("- resolved cells: %d / 45" % cov)
         if fs:
             _p("- min f = %.2f Hz at %s %.2f V %d C; max f = %.4g Hz at %s %.2f V %d C; ratio %.4g"
@@ -229,20 +290,20 @@ def main():
                   max(fs)[0], max(fs)[1][0], max(fs)[1][1], max(fs)[1][2],
                   max(fs)[0] / min(fs)[0]))
         _p()
-        per, pooled = mc_sigma([os.path.join(REPORTS, "mc_osc_subth_%s.json.gz" % stem)])
-        cell = per.get(("tt", 1.8, 27))
-        _p("### Nominal mismatch MC (tt / 1.80 V / 27 C, 30 draws, seed 20261105, scale 1)")
-        if cell:
-            _p("- usable draws %d / 30, sigma(ln f) = %.5f" % (cell[1], cell[0]))
-        else:
-            _p("- no usable MC samples")
+        mc_path = _checked_report("mc_osc_subth_" + stem, "tb_osc_subth_" + stem, MC_JOBS[stem], REPORTS)
+        mc = analyze.extract_mc([mc_path])
+        per, _ = analyze.mc_sigmas(mc)
+        cell = per["osc_subth"][("tt", 1.8, 27)]
+        sigma = matched_sigma(nominal_draws(mc), seeds)
+        _p("### Nominal mismatch MC (tt / 1.80 V / 27 C, seed 20261105, scale 1)")
+        _p("- usable draws %d / %d, sigma(ln f) = %.5f" % (cell[1], cell[2], cell[0]))
+        _p("- same 20 seeds as baseline, sigma(ln f) = %.5f (used in margins)" % sigma)
         _p()
+        cold = {cell: rows.get((*cell, -40), (None, None))[0] for cell in COLD}
+        summary.append(cold_summary(stem, cold, sigma))
         vbank = [_report_path(n) for n in BANK] + vpaths
-        vmc = [_report_path(n) for n in BANK_MC] + [os.path.join(
-            REPORTS, "mc_osc_subth_%s.json.gz" % stem)]
-        mm, tab, _pool = margins(vbank, vmc)
-        _p("### Row-2 margins with %s substituted for osc_subth (default gate, committed MC for the other four)"
-           % stem)
+        mm, tab = margins(vbank, dict(bank_sigma, osc_subth=sigma))
+        _p("### Row-2 margins with %s (default gate, matched osc_subth draws; other four fixed)" % stem)
         _p("| V | T | abs | pair | ratio | pair | vs baseline abs | vs baseline ratio |")
         _p("|---|---|-----|------|-------|------|-----------------|-------------------|")
         for (v, t), (a, pa, r, pr) in sorted(mm.items()):
@@ -270,13 +331,53 @@ def main():
        % (1.62 / 1.8, 1.8 / 1.8, 1.98 / 1.8))
     _p()
     probe_table()
+    _p("### Minimum expected counts over the five cold cells")
+    _p("| Variant | Limiting cell (process / V) | Min @ k=10 | Min @ k=14 | "
+       "First k ≥ 10 with ≥1 count | Five gate windows (µs) | σ(ln f), 20 matched tt seeds |")
+    _p("|---|---|---:|---:|---:|---:|---:|")
+    for summary_row in summary:
+        _p(summary_row)
 
 
 def selftest():
     # counts math, extraction rule reuse, and margin smoke on synthetic tables.
     assert abs(counts(9765.625, 10) - 1.0) < 1e-9
     assert abs(counts(1057.366320595822, 14) - 1.73239) < 1e-4
-    rows = analyze.extract.__doc__ is not None
+    cold = dict.fromkeys(COLD, 1e5)
+    cold[("ss", 1.62)] = REF_HZ / 2**14
+    assert "| ss / 1.62 | 0.062 | 1.000 | 14 | 2,048.0 |" in cold_summary("test", cold, 0.2)
+    # A different order and a non-matching outlier cannot change a paired comparison.
+    seeds = {3, 7, 11}
+    key = "osc_subth|tt|1.80|27"
+    mc = {"samples": {key: [1e9, 3., 9., 1.]}, "mismatch_seeds": {key: [99, 7, 11, 3]}}
+    check = TestCase()
+    check.assertAlmostEqual(matched_sigma(nominal_draws(mc), seeds), math.log(3))
+    with check.assertRaisesRegex(ValueError, "missing a matched"):
+        matched_sigma({3: 1., 7: 3.}, seeds)
+
+    with TemporaryDirectory() as directory:
+        def fixture(name, stem, job):
+            path = os.path.join(directory, name + ".json.gz")
+            rep = {"netlist": {"path": f"sim/subthreshold/variants/tb_osc_subth_{stem}.spice"},
+                   "environment": {"remote": {"job_id": job}}}
+            with gzip.open(path, "wt") as f:
+                json.dump(rep, f)
+            return path
+
+        grid = "grid_osc_subth_hl35"
+        fixture("fast_osc_subth_hl35_unlisted", "hw3", "extra")
+        job_id = FREQUENCY_REPORTS["hl35"][grid]
+        path = fixture(grid, "hl35", job_id)
+        assert _var_reports("hl35", directory) == [path]
+        for stem, job in [("hw3", job_id), ("hl35", "later-run")]:
+            fixture(grid, stem, job)
+            with check.assertRaises(ValueError):
+                _var_reports("hl35", directory)
+
+        grid = "grid_osc_subth_hw3"
+        fixture(grid, "hw3", FREQUENCY_REPORTS["hw3"][grid])
+        with check.assertRaises(FileNotFoundError):
+            _var_reports("hw3", directory)
     tab = {}
     for oi, o in enumerate(analyze.OSCS):
         for p in analyze.PROCESS:
