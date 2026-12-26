@@ -16,10 +16,12 @@ here is measured; every area below is a **simulated/derived** figure from the co
   tested 0.30.10) and the sky130A PDK of `sim/pdk.json`; `gen/pdk_cells.json` pins the sha256 of the
   `sky130_fd_sc_hd.gds` it reads and the generator refuses a different file.
 - `gen/osc_subth_divider.json` — the single owner of the `osc_subth` bias-divider geometry
-  (`poly_w_nm`, `pitch_nm`, and per-resistor `L_um`/`N` under `resistors`), read by both
-  `gen_osc_bank.py` and `lvs/make_reduced_refs.py`; no script restates these values. Retuning the
-  divider means editing this file and regenerating the stream and LVS reference, not editing a
-  constant in a script.
+  (`poly_w_nm`, `pitch_nm`, and per-resistor `L_um`/`N` under `resistors`), read by `gen_osc_bank.py`; no script
+  restates these values. `poly_w_nm` must be a width the PDK models as a `sky130_fd_pr__res_high_po` variant;
+  `lvs/test_osc_subth_item1.py` rejects any other (issue #208). Retuning the divider means editing this file and
+  regenerating the stream, not editing a constant in a script. The file's own `note` and the comment above its
+  read in `gen_osc_bank.py` still name the retired `lvs/make_reduced_refs.py` (#463); both are hash-pinned
+  item-2 inputs, reworded with the next layout change.
 - `gen/osc_wire_load_model.json` — the single owner of the sizing law of the `osc_wire` shunt loads: the
   tt-corner two-term law of the pinned PDK's `sky130_fd_pr__cap_mim_m3_1` model (`camimc`, `cpmimc`,
   `m3_dw`, `tol_m3`), transcribed from the `sim/pdk.json` PDK with the files it came from.

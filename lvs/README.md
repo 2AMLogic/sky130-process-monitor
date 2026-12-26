@@ -43,7 +43,9 @@ declares their schematic body connection to `vss` (`device.bulk_reconciled`). LV
 converted layout's placeholder resistance and the secondary resistor geometry
 (`device.placeholder_value`, `device.geometry_not_compared`). The two resistors match by
 connectivity. The separate check in `test_osc_subth_item1.py` verifies the actual extracted body
-and both terminals, the ideal schematic values and the geometry sized with the tt/27 °C PDK model:
+and both terminals, the ideal schematic values and the geometry sized with the tt/27 °C PDK model.
+It also rejects a `poly_w_nm` that selects no `sky130_fd_pr__res_high_po` variant of the pinned PDK
+(issue #208; the check moved here from the retired reduced-reference generator, #463):
 
 | Item-1 resistor | Signal terminals | Ideal R | Extracted L × W |
 |---|---|---:|---:|
@@ -92,6 +94,21 @@ resistance, so the extracted `r=` (1.263 MΩ / 252 kΩ) differs from the 1.50 M�
 same L; the layout lengths were set from the ngspice model, not the extractor's `r`. Note: the current host `klt`
 (0.9.2.dev661) extracts the *unmodified* main stream with 14 `osc_subth` header-pFET mismatches, so these results are for
 the pin only; that drift is not caused by this change.
+
+**Fixed diagnostic (issue #463).** `osc_subth.ref.spice`, `osc_subth.request.json` and `osc_subth.report.json`
+record the reduced comparison — the item-1 netlist with `Rb0`/`Rb1` realised as PDK `res_high_po_0p35` at the
+divider geometry, so a transistor-topology result, not item-1 evidence — and are kept byte-for-byte, so the
+citations in `characterization/analog.md` and `sim/pex/README.md` and the replay inputs stay available. Nothing
+writes or drift-checks them: `make_reduced_refs.py` and `lvs/test_make_reduced_refs.py` were deleted, so an edit
+to the item-1 `design/osc_bank/osc_subth.spice` leaves these three files untouched. Do not regenerate them: the
+LVS evidence cited for this cell is `osc_subth.item1.report.json` (the table above), which the signoff workflow
+replays, and the reduced reference's regeneration was retired by operator ruling (option
+`retire-keep-width-check`, #463). The divider is still checked by `lvs/test_osc_subth_item1.py` against the
+item-1 netlist ("Passive coverage"), which now carries the generator's check that `poly_w_nm` selects a
+PDK-modelled `res_high_po` width (#208). The mentions of the generator that remain in `layout/gen/` — the
+`note` in `layout/gen/osc_subth_divider.json` (it "writes the LVS reference") and the comment above its read in
+`layout/gen/gen_osc_bank.py` — are historical: both files are hash-pinned item-2 inputs (#362) and are reworded
+with the next layout change.
 
 ## Wire passives drawn (issue #26, first increment) — re-run with `klayout-tools==0.9.1`
 
@@ -149,12 +166,12 @@ subcircuit); that form is not committed.
   reduced reference is no longer evidence of anything for this cell.
   - **Fixed diagnostic (issue #429).** `osc_wire.ref.spice`, `osc_wire.request.json` and `osc_wire.report.json`
     record that historical comparison and are kept byte-for-byte, so existing citations and replay inputs stay
-    available. `make_reduced_refs.py` no longer writes the wire reference and `lvs/test_make_reduced_refs.py` no
-    longer drift-checks it, so an edit to the item-1 `design/osc_bank/osc_wire.spice` leaves these three files
-    untouched. Do not regenerate them: the reference describes the schematic as it was before the passives were
-    drawn, and its regeneration was retired by operator ruling (option `a`, #429). The drawn passives are still
-    checked by `lvs/test_osc_wire_passives.py` against the item-1 netlist ("Connectivity, verified two ways");
-    the passing item-1 comparison is documented above.
+    available. Nothing writes or drift-checks them (`make_reduced_refs.py` stopped writing the wire reference in
+    #429 and was deleted with its test in #463), so an edit to the item-1 `design/osc_bank/osc_wire.spice` leaves
+    these three files untouched. Do not regenerate them: the reference describes the schematic as it was before
+    the passives were drawn, and its regeneration was retired by operator ruling (option `a`, #429). The drawn
+    passives are still checked by `lvs/test_osc_wire_passives.py` against the item-1 netlist ("Connectivity,
+    verified two ways"); the passing item-1 comparison is documented above.
 - At 0.10.0 the item-1 wire reference stopped in the SPICE reader at the model-only
   `res_generic_m1` cards. After klayout-tools#9300 the reference parsed and 95 of 126
   devices paired. The remaining 31 class discrepancies were the extracted MiM devices
