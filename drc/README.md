@@ -31,6 +31,81 @@ A `clean` status does **not** mean these are checked. `klt signoff` grades on `s
 - `coverage.rules_skipped`: `["areaid_re.ongrid.1", "capm.enclosing.via3.1", "capm.separation.via3.1", "capm.space.1", "capm.width.1", "capm2.enclosing.via4.1", "capm2.separation.via4.1", "capm2.space.1", "capm2.width.1", "dnwell.angle.1", "dnwell.ongrid.1", "hvi.angle.1", "hvi.ongrid.1", "hvntm.angle.1", "hvntm.ongrid.1", "hvtr.angle.1", "hvtr.ongrid.1", "lvtn.angle.1", "lvtn.ongrid.1", "met3.enclosing.capm.1", "met4.enclosing.capm2.1", "mf.angle.1", "mf.ongrid.1", "ncm.angle.1", "ncm.ongrid.1", "nsm.angle.1", "nsm.ongrid.1", "nwell.enclosed.hvi.1", "pad.angle.1", "pad.ongrid.1", "pwbm.angle.1", "pwbm.ongrid.1", "pwde.angle.1", "pwde.ongrid.1", "pwell_rs.angle.1", "pwell_rs.ongrid.1", "rpm.angle.1", "rpm.ongrid.1", "rpm.width.1", "tunm.angle.1", "tunm.ongrid.1", "uhvi.angle.1", "uhvi.ongrid.1", "urpm.width.1", "vhvi.angle.1", "vhvi.ongrid.1", "vpp.angle.1", "vpp.ongrid.1"]`
 - `coverage.deck_scope`: `["cap2m", "capm", "ct", "difftap", "li", "licon", "m1", "m2", "m3", "m4", "m5", "npc", "nsdm", "nwell", "poly", "psdm", "rpm", "urpm", "via", "via2", "via3", "via4", "x"]`
 
+## PDK-native deck on the readout stream
+
+`sky130A_mr.drc` on `layout/readout/out/readout.gds` (issue #461): **`clean`, 0 violations, 256 of 256 expected rule
+categories** (`drc/readout.sky130A_mr.report.json`). Tool output on drawn geometry only; nothing here is measured.
+**Not cited by the manifest:** `3.digital` still cites `drc/readout.report.json` (curated deck).
+
+| What | Value |
+|---|---|
+| Input GDS | `sha256:d590c9ea2cceef8e27a53d59848ab9e8e2ca7b6aa7b0cdc95c46ba5f4306f95e`, top `readout` |
+| Deck | `sky130A_mr.drc`, release `2024.2.11_01.09`, `sha256:caf4a6b08cb12f78d6bb2d120737424c786b3bae8d6489234b9b269e91107bfc` |
+| PDK | sky130A, `open_pdks c6d73a35f524070e85faff4a6a9eef49553ebc2b` (the `sim/pdk.json` pin) |
+| `klt` | `klayout-tools==0.10.9` (the signoff workflow pin), with `klayout==0.30.14` module |
+| KLayout application | 0.30.12, which ran the deck |
+| Deck variables | `feol=true`, `beol=true`, `offgrid=true`, `seal=true`, `floating_met=false`, `sram_exclude=false`, `top_cell=readout`, `thr=2` |
+
+The report carries two disclosures. `klt` 0.10.9 was tested against KLayout application 0.30.14, not 0.30.12. Its
+`provenance.pdk.compatibility` also reads `mismatch`, because that `klt` release expects open_pdks `f6eeac7d…`; this
+repo pins `c6d73a35…`. The deck bytes hash the same under both revisions.
+
+```console
+export PDK_ROOT=<root holding the pinned sky130A>   # e.g. volare enable --pdk-root "$PDK_ROOT" --pdk sky130 c6d73a35...
+DECK=$PDK_ROOT/sky130A/libs.tech/klayout/drc/sky130A_mr.drc
+python drc/readout_mr.py plant layout/readout/out/readout.gds <scratch-dir>   # needs the klayout module
+klt drc layout/readout/out/readout.gds --engine klayout --pdk sky130A --pdk-root $PDK_ROOT --deck-file $DECK \
+  --top readout --deck-var top_cell=readout --deck-var feol=true --deck-var beol=true --deck-var offgrid=true \
+  --deck-var seal=true --deck-var floating_met=false --deck-var sram_exclude=false --deck-var thr=2 \
+  --expect-rule-categories 256 --negative-control <scratch-dir>/readout.planted-poly-width.gds \
+  --negative-control-categories poly.1a --portable-paths --format json -o drc/readout.sky130A_mr.report.json
+python drc/readout_mr.py rules $DECK layout/readout/out/readout.gds --report drc/readout.sky130A_mr.report.json
+```
+
+**Where 256 comes from.** `drc/readout_mr.py rules` counts the `.output(...)` calls in the deck source that the switch
+set above enables: 259 calls, 256 distinct names. It does not read any run output to get that number. With `--report`
+it also checks that the run's category names are exactly that set; they are. A zero-finding native run without
+`--expect-rule-categories` ends `coverage_unknown` (exit 4).
+
+**Planted errors.** Each scratch copy adds shapes to the `readout` top cell, in the empty bottom margin of the die. Each
+was run as the input with the same options, without `--negative-control`. Neither copy is committed (a rewrite changes
+the GDS bytes, so the hashes in these two reports will not reproduce).
+
+| Planted | Location (um) | Report | Findings |
+|---|---|---|---|
+| Two met1 squares 0.10 um apart (rule needs 0.14) | gap (1.4, 1.0)-(1.5, 1.4) | `readout.sky130A_mr.planted-m1-spacing.report.json` | exactly one, `m1.2`, at that box |
+| Poly bar 0.10 um wide, front-end (rule needs 0.15) | (3.0, 1.0)-(3.1, 2.0) | `readout.sky130A_mr.planted-poly-width.report.json` | exactly one, `poly.1a`, at that box |
+
+They show that front-end and back-end rules run and report top-level geometry. They do not test an edit inside a
+library cell. The committed stream has no findings, so there is nothing to group by rule or cell.
+
+**Groups that stay off.** `floating_met=false`: `m1.x`, `m2.x`, `m3.x`, `m4.x`, `m5.x` (floating metal) did not run.
+`sram_exclude=false` is not a rule group; it only controls whether SRAM cells are excluded from some rules.
+
+**What the zero covers.** By a static walk of the deck source, 148 categories check a layer that has geometry in this
+stream. The other **108 read an empty layer, so their zero is trivially true**:
+
+- No `capm` / `cap2m` (MiM): `capm.1`, `capm.2a`, `capm.2b`, `capm.2b_a`, `capm.3`, `capm.4`, `capm.5`, `capm.11`,
+  `cap2m.1`, `cap2m.2a`, `cap2m.2b`, `cap2m.2b_a`, `cap2m.3`, `cap2m.3_a`, `cap2m.4`, `cap2m.5`, `cap2m.11`
+- No `areaid:ce` (81/2), so core-only rules have nothing to check: `difftap.1`, `difftap.1_b`, `difftap.2`, `poly.3`,
+  `ldntm.1`, `ldntm.2`, `nsdm.3`, `nsdm.4`, `nsdm.5`, `nsdm.6`, `nsdm.6a`, `psdm.3`, `psdm.4`, `psdm.5`, `psdm.6`,
+  `psdm.6a`, `licon.6`, `li.7`, `li.8`, `m2.4_b`
+- No high-voltage or well-option layers: `dnwell.1`, `dnwell.2`, `nwell.6`, `nwell.9`, `pwde.1`, `pwde.2`, `hvtr.1`,
+  `hvtr.2`, `hvtr.2_a`, `lvtn.1a`, `lvtn.2`, `MR_lvtn.OVL.2`, `ncm.1`, `ncm.2a`, `tunm.1`, `tunm.2`,
+  `MR_tunm.CON.1`, `thkox.1`, `thkox.2`, `MR_thkox.CON.1`, `hvi.1`, `hvi.2a`, `hvntm.1`, `hvntm.2`
+- No resistor markers, RDL, pad or other special layers: `rpm.1a`, `rpm.2`, `urpm.1a`, `urpm.2`, `rdl.1`, `rdl.2`,
+  `MR_rdl.CON.1`, `nsm.1`, `nsm.2`, `MR_li.WID.4`, `pad.2`, `moduleCut.1`
+- Off-grid and angle checks on absent layers: the `_OFFGRID` and `_angle` pair of `dnwell`, `pwbm`, `pwde`, `hvtr`,
+  `lvtn`, `ncm`, `tunm`, `rpm`, `vpp`, `nsm`, `pad`, `mf`, `hvi`, `hvntm`, `vhvi`, `uhvi`, `pwell_rs`, and
+  `areaid_re_OFFGRID`
+
+With no `areaid:ce`, rules the deck splits by that marker grade the whole design with the periphery threshold. The
+result is for this design with no core marker drawn. The seal-ring checks are enabled and read drawn cut layers, but
+the stream has no ring-shaped cut.
+
+**Stream layers that no rule in this deck reads:** 64/5, 64/16, 64/59, 66/15, 67/5, 67/16, 68/5, 68/16, 70/5, 70/16,
+72/5, 72/16, 83/44, 122/16, 235/4, 236/0.
+
 ## What is not claimed
 
 - DRC covers **drawn geometry only**. Every element of the #17 schematics is now drawn: the `osc_subth` bias divider
@@ -46,8 +121,8 @@ A `clean` status does **not** mean these are checked. `klt signoff` grades on `s
   rules under klayout 0.30.13; the pinned `klt` 0.9.1 now resolves 0.30.14). The curated deck neither checks nor lists
   those rules as unmodeled (tool gap filed: 2AMLogic/klayout-tools#5233). `3.analog` `clean` is therefore a
   curated-deck result; a foundry-deck clean needs the generator's li1/licon geometry reworked (follow-up, not done
-  here). The same native run on the readout stream ends `coverage_unknown` (exit 4), which is not a clean verdict
-  either.
+  here). The readout stream has its own native-deck result, from the other PDK deck: see
+  [PDK-native deck on the readout stream](#pdk-native-deck-on-the-readout-stream).
 - **The native deck does not check the MiM caps.** `sky130A.lydrc` keeps its `capm.*` rules in the FEOL section, which
   the deck hard-wires off (`FEOL = false`; a patched copy with it on aborts), so `klt drc --engine klayout` cannot run
   them (2AMLogic/klayout-tools#9294). The curated deck also lists `capm.2b`, `capm.2b_a`, `capm.5`
