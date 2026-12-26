@@ -1,7 +1,7 @@
 {
  "inputs": {
   "sim/power/records/2026-11-21-power-grade.json": "sha256:23fdf4ec59fce908dfe3c1a5862a336206cfd86f954d87a860c204d4b5c7979c",
-  "sim/solve/records/2026-11-05-rows1-4.json": "sha256:5a2b9cebc25ec4e36b8f90e9b67b86d9ab04d1770f0e811e8216526d42d732b9"
+  "sim/solve/records/2026-11-21-rows1-4-fulltable.json": "sha256:74aea29dd427533da45c73894b96d1bc0a38e12ed19651fd9d3b71fc80b74161"
  },
  "kind": "model-run",
  "measurements": [
@@ -10,13 +10,13 @@
     "max": 0
    },
    "name": "row1_non_oscillating_cells",
-   "note": "spec row 1 target: oscillates at all 45 cells",
-   "status": "fail",
+   "note": "spec row 1 target: oscillates at all 45 cells; two of the fills rest on relaxed-solver values (see record)",
+   "status": "pass",
    "unit": "cells",
    "worst_case": {
-    "corner_id": "7 of 225 oscillator cells (see record)",
-    "margin": -7,
-    "value": 7
+    "corner_id": "225 of 225 cells resolve; lowest f 404.461 Hz at osc_subth sf 1.62 V/-40 C",
+    "margin": 0,
+    "value": 0
    }
   },
   {
@@ -24,7 +24,7 @@
     "max": 0
    },
    "name": "row2_unidentified_vt_cells",
-   "note": "spec row 2 target: five-corner identification; fallback (slow/fast) passes",
+   "note": "spec row 2 target: five-corner identification; fallback (slow/fast) PASS",
    "status": "fail",
    "unit": "cells",
    "worst_case": {
@@ -38,13 +38,13 @@
     "max": 0.02
    },
    "name": "row3_p99_abs_dv",
-   "note": "spec row 3 target +-20 mV; fallback +-50 mV also fails",
+   "note": "spec row 3 target +-20 mV; fallback +-50 mV pass",
    "status": "fail",
    "unit": "V",
    "worst_case": {
-    "corner_id": "-40 C tt 1.62 V",
-    "margin": -0.04200000000000005,
-    "value": 0.062000000000000055
+    "corner_id": "125 C ff 1.80 V",
+    "margin": -0.01400000000000003,
+    "value": 0.03400000000000003
    }
   },
   {
@@ -52,13 +52,13 @@
     "max": 5.0
    },
    "name": "row4_p99_abs_dt",
-   "note": "spec row 4 target +-5 C; only 29 of 45 cells graded",
+   "note": "spec row 4 target +-5 C; 45 of 45 cells graded",
    "status": "fail",
    "unit": "C",
    "worst_case": {
-    "corner_id": "ff 1.62 V 27 C",
-    "margin": -14.0,
-    "value": 19.0
+    "corner_id": "sf 1.62 V 125 C",
+    "margin": -31.0,
+    "value": 36.0
    }
   },
   {
@@ -90,7 +90,7 @@
    }
   }
  ],
- "method": "post-processing of #8 frequency surfaces (rows 1-4) plus klt sim power benches (row 7); SIMULATED, schematic-level, sky130A. Simulator versions differ by input: rows 1-4 (the #8 frequency surfaces) and the row-7 active half (carried verbatim from the 2026-11-05 table) were run on ngspice-46; the row-7 idle half is the 2026-11-21 re-run (issue #279) on ngspice-47",
+ "method": "post-processing of the full-table rows 1-4 re-grade (#277; fleet grids plus five single-cell cold runs) plus klt sim power benches (row 7); SIMULATED, schematic-level, sky130A. Simulator versions differ by input: rows 1-4 use ngspice-46 grids and ngspice-47 cold fills; the row-7 active half (carried verbatim from the 2026-11-05 table) was run on ngspice-46; the row-7 idle half is the 2026-11-21 re-run (issue #279) on ngspice-47",
  "schema_version": 1,
  "status": "fail",
  "t1_item": 5

@@ -48,11 +48,14 @@ enclosing bank's substrate in row coordinates. All five ERC/LVS groups grade `me
 
 What sits behind the unmet rows, each from a committed record:
 
-- **Spec rows fail at schematic level (5, 8).** The record on `main` grades rows 1, 3 and 4 and the
-  row-2 five-corner target FAIL; only the row-2 slow/fast fallback passes
-  ([`sim/solve/records/2026-11-05-rows1-4.md`](sim/solve/records/2026-11-05-rows1-4.md)), with 7 of the
-  225 grid cells missing, all at −40 °C. A re-grade on the full 225-cell table exists only in the
-  unmerged PR #297 (#277).
+- **Spec rows fail at schematic level (5, 8).** On the full frequency table (all 225 oscillator cells resolved;
+  five single-cell cold fills, [`sim/solve/records/2026-11-21-rows1-4-fulltable.md`](sim/solve/records/2026-11-21-rows1-4-fulltable.md))
+  row 1 passes target and fallback — the old "7 of the 225 grid cells show no or too-short oscillation,
+  all at −40 °C" is resolved, two of the fills on relaxed-solver values with an unbounded bias caveat —
+  row 3 passes its ±50 mV fallback (target still fails, 34 mV at ff / 1.80 V / 125 °C), row 4 still
+  fails (now 36.0 °C at sf / 1.62 V / 125 °C, 45/45 cells graded), and the row-2 five-corner target
+  still fails on the 1.98 V / 27 °C fs→tt confusion. The reduced-table grading remains recorded,
+  unedited, in [`sim/solve/records/2026-11-05-rows1-4.md`](sim/solve/records/2026-11-05-rows1-4.md).
 - **November 22 extracted-frequency run.** The five-oscillator run used GDS `625c8ff9…`,
   which predates the drawn `osc_wire` passives in the current `layout/osc_bank.gds` (`838d0a8c…`).
   Rows 1, 3 and 4 failed their targets on that earlier layout. Row 2 passed 9/9, row 3 passed its
@@ -125,12 +128,13 @@ is stale against the graded record and is itself a `loom:important` item. For wh
   proposes an `osc_wire` / `osc_pmos` re-sizing for active power; it is not ratified, and a re-sized bank
   re-opens layout, LVS and post-layout evidence.
 - **Trust in the subthreshold oscillator.** First question: is its mismatch σ(ln f) ≈ 0.27 a real spread
-  or a model artefact? It is recorded as unvalidated and dominates every solve it enters.
+  or a model artefact? It is the largest per-oscillator mismatch estimate and remains
+  unvalidated. The binding row-3 holdout still fails when the fit omits the subthreshold reading.
 - **Off-grid accuracy.** Rows 3 and 4 are graded on the 3×3 (V,T) grid points only. The first question, what
   off-grid truth set is affordable, is answered for tt (#462): twelve points per oscillator, 65 fleet units,
   recorded in `sim/solve/records/2026-12-25-offgrid-tt.md` (partial: the `osc_nmos` request, 13 units, was
-  never admitted by the fleet). There the estimators' own interpolation, with no noise, moves V by up to 6 mV
-  and T by up to 2.5 °C at the worst sampled points, a visible part of both budgets. Next: finish `osc_nmos`,
+  never admitted by the fleet). At the worst sampled points, the noise-free interpolation errors were
+  6 mV with HD and PMOS and 2.5 °C with HD, PMOS, wire and subthreshold. Next finish `osc_nmos`,
   then the ss and ff off-grid set (120 units), which that result warrants and which has not been run. A
   between-grid accuracy claim still needs noise and the other corners.
 - **Shuttle seat, measured silicon.** The last two rungs of the README ladder; not reached, and not

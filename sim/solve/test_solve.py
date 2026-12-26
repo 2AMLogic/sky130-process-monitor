@@ -7,6 +7,7 @@ import unittest
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+import make_envelope  # noqa: E402
 import solve as S  # noqa: E402
 A = S.A
 
@@ -30,6 +31,39 @@ def synth(drop=()):
 
 def mc(sig):
     return {o: sig for o in A.OSCS}
+
+
+class Row2EvidenceTests(unittest.TestCase):
+    def test_unidentified_cells_and_fallback_follow_the_grade(self):
+        scenarios = [
+            ({"1.80|27": {"identified": True}}, "PASS", 0, "all (V,T) cells identified"),
+            ({"1.62|-40": {"identified": False}}, "FAIL", 1, "1.62 V / -40 C"),
+            ({"1.98|125": {"identified": False}, "1.62|-40": {"gradable": False},
+              "1.80|27": {"identified": True}}, "PASS", 2, "1.62 V / -40 C, 1.98 V / 125 C"),
+        ]
+        for cells, verdict, count, locations in scenarios:
+            with self.subTest(cells=cells, fallback=verdict):
+                grade = {"cells": cells, "total_cells": len(cells), "identified_cells": len(cells) - count}
+                ratio = {"target_5_corner": grade, "fallback_slow_fast": {"verdict": verdict}}
+                measurement = make_envelope.row2_measurement(ratio)
+                self.assertEqual(measurement["worst_case"]["corner_id"], locations)
+                self.assertEqual(measurement["worst_case"]["value"], count)
+                self.assertEqual(measurement["status"], "fail" if count else "pass")
+                self.assertIn("fallback (slow/fast) " + verdict, measurement["note"])
+
+    def test_missing_unidentified_cell_cannot_turn_target_into_pass(self):
+        grade = {"cells": {"1.80|27": {"identified": True}, "1.98|27": {"identified": False}},
+                 "total_cells": 2, "identified_cells": 1, "verdict": "FAIL"}
+        ratio = {"target_5_corner": grade, "fallback_slow_fast": {"verdict": "PASS"}}
+        self.assertEqual(make_envelope.row2_measurement(ratio)["status"], "fail")
+        del grade["cells"]["1.98|27"]
+        with self.assertRaisesRegex(ValueError, "row 2 cell map disagrees with grade totals"):
+            make_envelope.row2_measurement(ratio)
+
+        # An equal-size map can still disagree with the declared identified count.
+        grade["cells"]["1.98|27"] = {"identified": True}
+        with self.assertRaisesRegex(ValueError, "row 2 cell map disagrees with grade totals"):
+            make_envelope.row2_measurement(ratio)
 
 
 class T(unittest.TestCase):

@@ -1,6 +1,6 @@
 """Drift check: the committed sim/sensitivity/requests/ set must equal what
 `gen_requests.py` generates (byte-for-byte; no missing, extra or altered files).
-The two hand-written probe_*.json are not generator output; they are excluded by
+The three hand-written probe_*.json are not generator output; they are excluded by
 explicit name, so a new unexplained file still fails the check. Recorded evidence
 cites these request files as inputs (issue #183). Generates into a temp dir;
 never touches the working tree.
@@ -16,9 +16,9 @@ sys.path.insert(0, HERE)
 import gen_requests as G  # noqa: E402
 
 COMMITTED = os.path.join(HERE, "requests")
-# Not generator output (they reference ../osc/tb_osc_wire_probe.spice); excluded by
-# explicit name so any *new* unexplained file still fails as an extra.
-HAND_WRITTEN = ("probe_wire_sf.json", "probe_wire_val.json")
+# Not generator output (they reference the probe benches ../osc/tb_osc_{wire,nmos}_probe.spice);
+# excluded by explicit name so any *new* unexplained file still fails as an extra.
+HAND_WRITTEN = ("probe_nmos_tt_1.8V_-40C.json", "probe_wire_sf.json", "probe_wire_val.json")
 
 
 def read_dir(d):
@@ -56,10 +56,8 @@ class SensitivityRequestsDrift(unittest.TestCase):
                          "regenerate with: python3 -I sim/sensitivity/gen_requests.py")
 
     def test_covers_full_generated_set(self):
-        # 22 generated files: the 6 import-reachable before issue #183 plus the 16 that
-        # were only written by __main__ (curator correction, verified against the committed dir),
-        # plus the 5 off-grid tt requests of issue #462.
-        self.assertEqual(len(self.fresh), 27)
+        # 22 baseline requests, five cold-window requests (#277), five off-grid requests (#462).
+        self.assertEqual(len(self.fresh), 32)
 
     def test_nonempty(self):
         self.assertGreater(len(self.fresh), 0)

@@ -3,14 +3,14 @@
   "kind": "generic",
   "status": "pass",
   "t1_item": 9,
-  "summary": "T1 item 9 (Testbenches shipped): 1185/1185 attestation checks passed (klt signoff --attest)",
+  "summary": "T1 item 9 (Testbenches shipped): 1205/1205 attestation checks passed (klt signoff --attest)",
   "source": "attest/item9_analog.json",
   "attestation": {
     "producer": "klt signoff --attest",
     "inventory_schema_version": 1,
     "hash_algorithm": "sha256-raw-bytes",
-    "check_count": 1185,
-    "passed_count": 1185,
+    "check_count": 1205,
+    "passed_count": 1205,
     "checks": [
       {
         "check": "present",
@@ -1193,14 +1193,14 @@
         "role": "testbench",
         "path": "sim/sensitivity/analyze.py",
         "passed": true,
-        "content_hash": "sha256:74df513d45bffa793770433985bb7af28ae30375506b772cb6587aeaaa01cfa4"
+        "content_hash": "sha256:30404a201162af4962de09eeedbe8048bcf248b45d146b39a38ba141982c06f8"
       },
       {
         "check": "present",
         "role": "testbench",
         "path": "sim/sensitivity/gen_requests.py",
         "passed": true,
-        "content_hash": "sha256:a6b5dc658bce51665777a57a01ced292ee4f66c5326f03e741a1918b678c6986"
+        "content_hash": "sha256:1a7345e41dfed9506b2b0a7ca42b8124a61bbfb529451a1db940112208f2900e"
       },
       {
         "check": "present",
@@ -1215,6 +1215,13 @@
         "path": "sim/sensitivity/osc/tb_osc_nmos.spice",
         "passed": true,
         "content_hash": "sha256:4a6470f54e67a9e9e1cb492b5b98c9dd7e47efddd891ad96936b2ac64e7d2a37"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/sensitivity/osc/tb_osc_nmos_probe.spice",
+        "passed": true,
+        "content_hash": "sha256:b2859c30c021029ba3795172d2afc54eaee4a7215423198feece0f7a380449f0"
       },
       {
         "check": "present",
@@ -1282,9 +1289,44 @@
       {
         "check": "present",
         "role": "testbench",
+        "path": "sim/sensitivity/requests/grid_osc_subth_sf_1.62V_-40C.json",
+        "passed": true,
+        "content_hash": "sha256:3c264bff53a6f3c091e736a356c69db02cb29c072237fa9e0c7a0dd6f76cdc92"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/sensitivity/requests/grid_osc_subth_sf_1.62V_-40C_settled.json",
+        "passed": true,
+        "content_hash": "sha256:003285a04dc93e831641c41808feedd491e9c5ab14a968bd5f4b26dd5121fe49"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/sensitivity/requests/grid_osc_subth_sf_1.8V_-40C.json",
+        "passed": true,
+        "content_hash": "sha256:8d45aced7d9f9583b5c6916a9e20d3e63e4fa3375cdbe85888d74a855bc9ff87"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
         "path": "sim/sensitivity/requests/grid_osc_subth_sf_cold.json",
         "passed": true,
         "content_hash": "sha256:d235ba0eb41b1babc160f0543b97af131bcfc042f43cac8cdc9fe28fd1b3f001"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/sensitivity/requests/grid_osc_subth_ss_1.62V_-40C.json",
+        "passed": true,
+        "content_hash": "sha256:db264047009852f3b823ec7bf97516700a8278960784383312927a9279fc89d2"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/sensitivity/requests/grid_osc_subth_ss_1.8V_-40C.json",
+        "passed": true,
+        "content_hash": "sha256:fe09b8cd721431a48a1be4a2e74eb06619945dbe87157e53994acb018723d8a1"
       },
       {
         "check": "present",
@@ -1436,6 +1478,13 @@
       {
         "check": "present",
         "role": "testbench",
+        "path": "sim/sensitivity/requests/probe_nmos_tt_1.8V_-40C.json",
+        "passed": true,
+        "content_hash": "sha256:17d8411e06d115a0285fe155eae68f5f745532d0e8d346331642a61c80ffbf34"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
         "path": "sim/sensitivity/requests/probe_wire_sf.json",
         "passed": true,
         "content_hash": "sha256:41cfe60becc78dc5276018258850f0de5a9dd32d432ce76cb9614f3614ec4cf4"
@@ -1480,7 +1529,7 @@
         "role": "testbench",
         "path": "sim/solve/make_envelope.py",
         "passed": true,
-        "content_hash": "sha256:c2c4da5985af73014dc666a95e5839749b21834c926582377a90fe89d2af91a3"
+        "content_hash": "sha256:e83a991afce769b75e81f10f96a0c9b5238eb399e9b8ebda7b33ad0573df9469"
       },
       {
         "check": "present",
@@ -2901,7 +2950,7 @@
         "role": "testbench",
         "path": "sim/solve/test_solve.py",
         "passed": true,
-        "content_hash": "sha256:b715073cc143e295fa427a1a7b470550913f61f16446f782335ca30aa024fb63"
+        "content_hash": "sha256:f091fb72eb5507d14b475dcc271bdd30a9b84faeaba3e41588d0751d19f74567"
       },
       {
         "check": "present",
@@ -4262,11 +4311,86 @@
       {
         "check": "command",
         "role": "cold_start",
+        "testbench": "sim/sensitivity/requests/grid_osc_subth_sf_1.62V_-40C.json",
+        "argv": [
+          "klt",
+          "sim",
+          "grid_osc_subth_sf_1.62V_-40C.json",
+          "--dry-run"
+        ],
+        "cwd": "sim/sensitivity/requests",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "sim/sensitivity/requests/grid_osc_subth_sf_1.62V_-40C_settled.json",
+        "argv": [
+          "klt",
+          "sim",
+          "grid_osc_subth_sf_1.62V_-40C_settled.json",
+          "--dry-run"
+        ],
+        "cwd": "sim/sensitivity/requests",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "sim/sensitivity/requests/grid_osc_subth_sf_1.8V_-40C.json",
+        "argv": [
+          "klt",
+          "sim",
+          "grid_osc_subth_sf_1.8V_-40C.json",
+          "--dry-run"
+        ],
+        "cwd": "sim/sensitivity/requests",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
         "testbench": "sim/sensitivity/requests/grid_osc_subth_sf_cold.json",
         "argv": [
           "klt",
           "sim",
           "grid_osc_subth_sf_cold.json",
+          "--dry-run"
+        ],
+        "cwd": "sim/sensitivity/requests",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "sim/sensitivity/requests/grid_osc_subth_ss_1.62V_-40C.json",
+        "argv": [
+          "klt",
+          "sim",
+          "grid_osc_subth_ss_1.62V_-40C.json",
+          "--dry-run"
+        ],
+        "cwd": "sim/sensitivity/requests",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "sim/sensitivity/requests/grid_osc_subth_ss_1.8V_-40C.json",
+        "argv": [
+          "klt",
+          "sim",
+          "grid_osc_subth_ss_1.8V_-40C.json",
           "--dry-run"
         ],
         "cwd": "sim/sensitivity/requests",
@@ -4582,6 +4706,21 @@
           "klt",
           "sim",
           "offgrid_tt_osc_wire.json",
+          "--dry-run"
+        ],
+        "cwd": "sim/sensitivity/requests",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "sim/sensitivity/requests/probe_nmos_tt_1.8V_-40C.json",
+        "argv": [
+          "klt",
+          "sim",
+          "probe_nmos_tt_1.8V_-40C.json",
           "--dry-run"
         ],
         "cwd": "sim/sensitivity/requests",
@@ -9060,6 +9199,13 @@
       {
         "check": "dependency_binding",
         "role": "testbench",
+        "testbench": "sim/sensitivity/osc/tb_osc_nmos_probe.spice",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
         "testbench": "sim/sensitivity/osc/tb_osc_pmos.spice",
         "declared": 0,
         "passed": true
@@ -9123,7 +9269,42 @@
       {
         "check": "dependency_binding",
         "role": "testbench",
+        "testbench": "sim/sensitivity/requests/grid_osc_subth_sf_1.62V_-40C.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/sensitivity/requests/grid_osc_subth_sf_1.62V_-40C_settled.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/sensitivity/requests/grid_osc_subth_sf_1.8V_-40C.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
         "testbench": "sim/sensitivity/requests/grid_osc_subth_sf_cold.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/sensitivity/requests/grid_osc_subth_ss_1.62V_-40C.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/sensitivity/requests/grid_osc_subth_ss_1.8V_-40C.json",
         "declared": 0,
         "passed": true
       },
@@ -9271,6 +9452,13 @@
         "check": "dependency_binding",
         "role": "testbench",
         "testbench": "sim/sensitivity/requests/offgrid_tt_osc_wire.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/sensitivity/requests/probe_nmos_tt_1.8V_-40C.json",
         "declared": 0,
         "passed": true
       },
@@ -10896,7 +11084,7 @@
         "path": "attest/item9_analog.json",
         "scope": "repo"
       },
-      "content_hash": "sha256:fb83d27e96be6a348816685d3b1fa88f0ce57dbb60bb7357e97a16d8d42941e2"
+      "content_hash": "sha256:84abe856d9b38acc856cab66b29ee1038f1c3cacab5f4ab0abe8e3e4b0b8b85e"
     }
   }
 }

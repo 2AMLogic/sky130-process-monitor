@@ -49,7 +49,9 @@ supplies it). Their nominal arms and their rows 2/3 control arms are byte-identi
 """
 import filecmp
 import json
+import math
 import os
+import random
 import re
 import subprocess
 import sys
@@ -58,6 +60,8 @@ import unittest
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.dirname(os.path.dirname(HERE))
+sys.path.insert(0, os.path.dirname(HERE))
+import _siblings  # noqa: E402
 
 ANALYZE = "sim/sensitivity/analyze.py"
 SOLVE = "sim/solve/solve.py"
@@ -91,6 +95,19 @@ MCNOM_6 = ["%s/mc_osc_%s.json.gz" % (R, o) for o in _SIX]
 # cold-margin grids landed in between. `mc_osc_*.json.gz` is unchanged from the full-bank record.
 GRID_8 = ["%s/grid_osc_%s.json.gz" % (R, o) for o in
           ("hd", "hd_5p", "nmos", "pmos", "subth", "subth_sf_cold", "wire", "wire_sf_cold")]
+
+# The nine reports of records/2026-11-14-osc-subth-gate-sizing.md section 1 (in that record's order:
+# hd_5p BEFORE hd so the default-step osc_hd value wins; probe_wire_sf_relaxed after both wire grids),
+# then the five single-cell cold reports of issue #277 (four long-window osc_subth grids -- sf/1.62 V
+# with a 2 ms extraction window start on the fleet report -- and the relaxed-options
+# osc_nmos probe). 225 of 225 coordinates resolve on this list, in the order of the full-table
+# record's Inputs block. NOTE the order is neither GRID_5's nor GRID_8's.
+_COLD2 = ("subth_ss_1.8V_-40C", "subth_ss_1.62V_-40C", "subth_sf_1.8V_-40C", "subth_sf_1.62V_-40C")
+GRID_14 = (["%s/grid_osc_%s.json.gz" % (R, o) for o in
+            ("hd_5p", "hd", "nmos", "pmos", "subth", "subth_sf_cold", "wire", "wire_sf_cold")]
+           + ["%s/probe_wire_sf_relaxed.json.gz" % R]
+           + ["%s/grid_osc_%s.json.gz" % (R, c) for c in _COLD2]
+           + ["%s/probe_nmos_tt_relaxed.json.gz" % R])
 
 # `sim/solve/mc/reports/*.json.gz` from f1026ec onwards: osc_hd / osc_pmos / osc_subth in one report
 # each, osc_nmos / osc_wire one report per binding cell (the per-cell resubmission of that record).
@@ -143,6 +160,12 @@ _ROWS14 = [
     (ANALYZE, ["extract-mc"] + MCNOM_5 + ["-o", "@mcnom_5.json"]),
     (SOLVE, ["grade", "@freq_5.json", "@mcnom_5.json", "--json", "@rows1-4.json"]),
 ]
+_SF_COLD_REPORT = "%s/grid_osc_subth_sf_1.62V_-40C.json.gz" % R
+_ROWS14_FULL = [
+    (ANALYZE, ["extract"] + GRID_14 + ["--window-start", _SF_COLD_REPORT, "0.002", "-o", "@freq_14.json"]),
+    (ANALYZE, ["extract-mc"] + MCNOM_5 + ["-o", "@mcnom_5.json"]),
+    (SOLVE, ["grade", "@freq_14.json", "@mcnom_5.json", "--json", "@rows1-4-fulltable.json"]),
+]
 _FULL_BANK = [
     (ANALYZE, ["extract"] + GRID_6 + ["-o", "@freq_6.json"]),
     (ANALYZE, ["extract-mc"] + MCNOM_6 + ["-o", "@mcnom_6.json"]),
@@ -177,6 +200,15 @@ PINNED = {
         # Every row 2/3/4 number in the record is unaffected. The record is
         # evidence and is NOT regenerated to paper over this; CI runs 3.12, and an
         # older interpreter skips this one check with the reason above.
+        "min_python": (3, 12),
+    },
+    "sim/solve/records/2026-11-21-rows1-4-fulltable.json": {
+        "record": "sim/solve/records/2026-11-21-rows1-4-fulltable.md",
+        "steps": _ROWS14_FULL,
+        # Same MEASURED 3.12 floor and for the same reason: the record writes the
+        # same five mc_pooled_sigma_lnf values at full float repr from the same
+        # MCNOM_5 inputs (verified identical to the 2026-11-05 record's), so the
+        # 1-ULP sum() split applies to this record exactly as to that one.
         "min_python": (3, 12),
     },
     # The five samples outputs below are the dated 2026-11-23 regeneration of #317 / decision 0005
@@ -309,6 +341,49 @@ class ReproducePinnedRecords(unittest.TestCase):
 
     def test_rows1_4_grade(self):
         self._check("sim/solve/records/2026-11-05-rows1-4.json")
+
+    def test_settled_frequency_comes_from_the_windowed_fleet_report(self):
+        with open(self.pipelines.run(_ROWS14_FULL[:1])) as f:
+            frequency = json.load(f)
+        windowed = [env for env in frequency["environment"] if "window_start_s" in env]
+        self.assertEqual([(env["job_id"], env["window_start_s"]) for env in windowed],
+                         [("klt-sim-a8f52ea96150", 0.002)])
+        cell = [r for r in frequency["rows"] if (r["osc"], r["process"], r["vdd"], r["temp_c"])
+                == ("osc_subth", "sf", 1.62, -40)][-1]
+        self.assertEqual(cell["n_edges"], 32)
+        self.assertEqual(cell["f_hz"], 404.4607878228849)
+
+    def test_full_table_grade(self):
+        self._check("sim/solve/records/2026-11-21-rows1-4-fulltable.json")
+
+    def test_row3_binding_holdout_without_subthreshold(self):
+        """Replay the same five-channel draws, dropping only osc_subth from the fit."""
+        solve = _siblings.load("solve", "solve")
+        with open(self.pipelines.run(_ROWS14_FULL[:1])) as f:
+            table = solve.A.table(json.load(f)["rows"])
+        with open(os.path.join(REPO, "sim/solve/records/2026-11-21-rows1-4-fulltable.json")) as f:
+            grade = json.load(f)
+
+        corner, voltage, temp = "ff", 1.8, 125
+        cell = grade["row3"]["cells"]["125|ff|1.80"]
+        bank = cell["oscillators"]
+        self.assertEqual(bank, solve.OSCS)
+        models = {(o, p): solve.vmodel(table, o, p, temp, voltage if p == corner else None, solve.VGRID)
+                  for o in bank for p in solve.PROC}
+        truth = {o: math.log(table[o, corner, voltage, temp]) for o in bank}
+        sigma = solve.sigmas(table, grade["mc_pooled_sigma_lnf"], bank, corner, voltage, temp)
+        rng = random.Random(f"{grade['seed']}|r3|{temp}|{corner}|{voltage}")
+        draws = [{o: truth[o] + rng.gauss(0, sigma[o]) for o in bank}
+                 for _ in range(grade["draws"] // 10)]
+
+        for readings in (bank, [o for o in bank if o != "osc_subth"]):
+            with self.subTest(readings=readings):
+                _, estimate, fitted_corner = solve.solve_v(truth, models, sigma, readings, solve.VGRID)
+                self.assertEqual(fitted_corner, corner)
+                self.assertAlmostEqual(estimate - voltage, 0.028)
+                errors = sorted(abs(solve.solve_v(draw, models, sigma, readings, solve.VGRID)[1] - voltage)
+                                for draw in draws)
+                self.assertAlmostEqual(errors[int(0.99 * len(errors))], 0.034)
 
     def test_samples_binding_cells(self):
         self._check("sim/solve/mc/samples-binding-cells-2026-11-23.json")
@@ -445,7 +520,7 @@ class PinnedListsAreLiteral(unittest.TestCase):
     def test_pinned_list_sizes(self):
         """The counts the record notes quote, so a silently shortened list fails here too."""
         self.assertEqual((len(GRID_5), len(MCNOM_5)), (5, 5))
-        self.assertEqual((len(GRID_6), len(MCNOM_6), len(GRID_8)), (6, 6, 8))
+        self.assertEqual((len(GRID_6), len(MCNOM_6), len(GRID_8), len(GRID_14)), (6, 6, 8, 14))
         self.assertEqual(len(MCBIND_18), 18)
         self.assertEqual((len(MCSIZED_SUBTH_24), len(MCSIZED_ALL_120), len(MCTOPUP_40)), (24, 120, 40))
 
