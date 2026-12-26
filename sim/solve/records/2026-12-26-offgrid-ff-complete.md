@@ -189,9 +189,14 @@ row 4 FAIL seen between the grid points (`2026-11-05-rows1-4.md`, binding cell f
 | Row 4, worst noise-free \|dT\| | 24.5 °C | 24.5 °C (unchanged) | 5 / 10 / 2 °C |
 | Row 4 same-corner grid baseline, worst | 16 °C | 16 °C | — |
 
-Across the three corners the completed truth set gives: row 3 worst noise-free |dV| 6 mV at tt, ss and ff; row 4
-worst noise-free |dT| 2.5 °C at tt (interpolation alone), 38 °C at ss and 24.5 °C at ff (corner model and
-interpolation combined, not separated); controls within tolerance 5 of 5 at tt, 5 of 5 at ff and 4 of 5 at ss.
+The largest observed noise-free row 3 |dV| is 6 mV at each of tt, ss and ff. At tt, the largest observed
+noise-free row 4 |dT| across the twelve sampled points is 2.5 °C at 1.71 V / 76 °C (estimate 73.5 °C).
+The tt grid used ngspice-46 with PDK c6d73a35, and the tt truth runs used ngspice-47 with PDK f6eeac7d.
+All five oscillator frequencies agree at the only shared point, 1.80 V / 27 °C. That control leaves the
+environment contribution at 1.71 V / 76 °C undetermined. At ss and ff, the largest observed |dT| is
+38 °C and 24.5 °C respectively.
+Both comparisons use the tt surface, so they also include corner-model error. Five of five controls are
+within tolerance at tt and ff, and four of five at ss.
 The record's p99 values are not quoted as results here: nothing in this record is with noise. Rows 3 and 4 keep
 their recorded FAIL verdicts.
 

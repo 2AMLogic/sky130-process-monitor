@@ -248,14 +248,15 @@ states the row-4 joint V+T solve was not run.
   `CLAUDE.md`, the sibling block builds a PTAT/CTAT sensor; this row is an
   oscillator-frequency-derived estimate and nothing here is copied from or
   depends on that sibling.
-- Off-grid, tt, without noise: the estimator's own T interpolation moves the
-  estimate by up to 2.5 °C at the worst of twelve sampled points between the
-  grid cells, half the ±5 °C target (`osc_nmos` is excluded from this row anyway;
-  it has no tt surface)
+- Across the twelve sampled off-grid tt points, the largest observed noise-free row 4
+  |ΔT| was 2.5 °C, half the ±5 °C target. At 1.71 V / 76 °C the estimate was
+  73.5 °C. The grid and truth runs used different ngspice and PDK versions and
+  agreed at their only common point, 1.80 V / 27 °C. The environment contribution
+  away from that control remains undetermined. The bank excludes `osc_nmos` because
+  it has no tt surface. For `osc_subth`, which has little weight in the estimate,
+  the model residual ranges from −22 to +55 log points (100 × Δ ln f)
   ([`sim/solve/records/2026-12-26-offgrid-tt.md`](../sim/solve/records/2026-12-26-offgrid-tt.md),
-  **SIMULATED**); `osc_subth`, nearly weightless here, is interpolated in T to
-  within only −22 to +55 log points (100 × Δ ln f). A recorded property of the model at those
-  points, not a bound and not a graded accuracy.
+  **SIMULATED**). Between-grid accuracy remains ungraded.
 - Off-grid, ss and ff, without noise
   ([`sim/solve/records/2026-12-26-offgrid-ss-ff.md`](../sim/solve/records/2026-12-26-offgrid-ss-ff.md),
   **SIMULATED**): the same twelve points give |dT| up to 38 °C at ss (one

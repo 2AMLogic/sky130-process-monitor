@@ -48,6 +48,7 @@ supplies it). Their nominal arms and their rows 2/3 control arms are byte-identi
 `sim/solve/mc/RECORD-2026-11-23-row4-negative-control.md` records that measured identity.
 """
 import filecmp
+import gzip
 import json
 import os
 import re
@@ -410,6 +411,23 @@ class ReproducePinnedRecords(unittest.TestCase):
     def _offgrid_record(name):
         with open(os.path.join(REPO, "sim/solve/records/2026-12-26-offgrid-%s.json" % name)) as f:
             return json.load(f)
+
+    def test_tt_row4_worst_residual_is_outside_the_shared_control(self):
+        """The two tt environments overlap only at the control, away from the largest residual."""
+        def tt_points(report):
+            with gzip.open(os.path.join(REPO, report)) as f:
+                return {(c["supply_v"]["vdd"], c["temperature_c"]) for c in json.load(f)["corners"]
+                        if c["process"] == "tt"}
+
+        for grid, truth in zip(GRID_5, _OFFGRID_TT_5):
+            self.assertEqual(tt_points(grid) & tt_points(truth), {(1.80, 27)}, truth)
+
+        tt = self._offgrid_record("tt")
+        self.assertFalse(tt["environment"]["consistent"])
+        self.assertEqual([control["dlnf"] for control in tt["control"].values()], [0.0] * 5)
+        self.assertEqual(len(tt["points"]), 12)
+        worst = max(tt["points"], key=lambda p: abs(p["row4"]["dt_c"]))
+        self.assertEqual((worst["vdd"], worst["temp_c"], worst["row4"]["dt_c"]), (1.71, 76, -2.5))
 
     def test_offgrid_ff_completion_moves_row_3_only(self):
         """Read from the two committed ff JSONs: adding the osc_nmos report fills its twelve cells and puts all
