@@ -1,0 +1,370 @@
+{
+  "netlist": "../dev_tb.spice",
+  "engine": "ngspice",
+  "models": {
+    "pdk": "sky130A",
+    "lib": "libs.tech/ngspice/sky130.lib.spice"
+  },
+  "corners": {
+    "process": [
+      "tt"
+    ],
+    "supply_v": {
+      "vdd": [
+        1.8
+      ]
+    },
+    "temperature_c": [
+      27
+    ]
+  },
+  "analysis": {
+    "kind": "dc",
+    "args": "Vg 0 1.2 0.005"
+  },
+  "measurements": [
+    {
+      "name": "i150_h042",
+      "unit": "A",
+      "spice": ".meas dc i150_h042 find i(Vd_h042) at=0.15"
+    },
+    {
+      "name": "i300_h042",
+      "unit": "A",
+      "spice": ".meas dc i300_h042 find i(Vd_h042) at=0.3"
+    },
+    {
+      "name": "i450_h042",
+      "unit": "A",
+      "spice": ".meas dc i450_h042 find i(Vd_h042) at=0.45"
+    },
+    {
+      "name": "s_h042",
+      "unit": "mV/dec",
+      "spice": ".meas dc s_h042 param='150/log10(abs(i300_h042/i150_h042))'"
+    },
+    {
+      "name": "vth100n_h042",
+      "unit": "V",
+      "spice": ".meas dc vth100n_h042 find v(vg) when i(Vd_h042)=1e-07"
+    },
+    {
+      "name": "vth1000n_h042",
+      "unit": "V",
+      "spice": ".meas dc vth1000n_h042 find v(vg) when i(Vd_h042)=1e-06"
+    },
+    {
+      "name": "i150_h042x2",
+      "unit": "A",
+      "spice": ".meas dc i150_h042x2 find i(Vd_h042x2) at=0.15"
+    },
+    {
+      "name": "i300_h042x2",
+      "unit": "A",
+      "spice": ".meas dc i300_h042x2 find i(Vd_h042x2) at=0.3"
+    },
+    {
+      "name": "i450_h042x2",
+      "unit": "A",
+      "spice": ".meas dc i450_h042x2 find i(Vd_h042x2) at=0.45"
+    },
+    {
+      "name": "s_h042x2",
+      "unit": "mV/dec",
+      "spice": ".meas dc s_h042x2 param='150/log10(abs(i300_h042x2/i150_h042x2))'"
+    },
+    {
+      "name": "vth200n_h042x2",
+      "unit": "V",
+      "spice": ".meas dc vth200n_h042x2 find v(vg) when i(Vd_h042x2)=2e-07"
+    },
+    {
+      "name": "vth2000n_h042x2",
+      "unit": "V",
+      "spice": ".meas dc vth2000n_h042x2 find v(vg) when i(Vd_h042x2)=2e-06"
+    },
+    {
+      "name": "i150_h084",
+      "unit": "A",
+      "spice": ".meas dc i150_h084 find i(Vd_h084) at=0.15"
+    },
+    {
+      "name": "i300_h084",
+      "unit": "A",
+      "spice": ".meas dc i300_h084 find i(Vd_h084) at=0.3"
+    },
+    {
+      "name": "i450_h084",
+      "unit": "A",
+      "spice": ".meas dc i450_h084 find i(Vd_h084) at=0.45"
+    },
+    {
+      "name": "s_h084",
+      "unit": "mV/dec",
+      "spice": ".meas dc s_h084 param='150/log10(abs(i300_h084/i150_h084))'"
+    },
+    {
+      "name": "vth100n_h084",
+      "unit": "V",
+      "spice": ".meas dc vth100n_h084 find v(vg) when i(Vd_h084)=1e-07"
+    },
+    {
+      "name": "vth1000n_h084",
+      "unit": "V",
+      "spice": ".meas dc vth1000n_h084 find v(vg) when i(Vd_h084)=1e-06"
+    },
+    {
+      "name": "i150_h042b09",
+      "unit": "A",
+      "spice": ".meas dc i150_h042b09 find i(Vd_h042b09) at=0.15"
+    },
+    {
+      "name": "i300_h042b09",
+      "unit": "A",
+      "spice": ".meas dc i300_h042b09 find i(Vd_h042b09) at=0.3"
+    },
+    {
+      "name": "i450_h042b09",
+      "unit": "A",
+      "spice": ".meas dc i450_h042b09 find i(Vd_h042b09) at=0.45"
+    },
+    {
+      "name": "s_h042b09",
+      "unit": "mV/dec",
+      "spice": ".meas dc s_h042b09 param='150/log10(abs(i300_h042b09/i150_h042b09))'"
+    },
+    {
+      "name": "vth100n_h042b09",
+      "unit": "V",
+      "spice": ".meas dc vth100n_h042b09 find v(vg) when i(Vd_h042b09)=1e-07"
+    },
+    {
+      "name": "vth1000n_h042b09",
+      "unit": "V",
+      "spice": ".meas dc vth1000n_h042b09 find v(vg) when i(Vd_h042b09)=1e-06"
+    },
+    {
+      "name": "i150_h042b13",
+      "unit": "A",
+      "spice": ".meas dc i150_h042b13 find i(Vd_h042b13) at=0.15"
+    },
+    {
+      "name": "i300_h042b13",
+      "unit": "A",
+      "spice": ".meas dc i300_h042b13 find i(Vd_h042b13) at=0.3"
+    },
+    {
+      "name": "i450_h042b13",
+      "unit": "A",
+      "spice": ".meas dc i450_h042b13 find i(Vd_h042b13) at=0.45"
+    },
+    {
+      "name": "s_h042b13",
+      "unit": "mV/dec",
+      "spice": ".meas dc s_h042b13 param='150/log10(abs(i300_h042b13/i150_h042b13))'"
+    },
+    {
+      "name": "vth100n_h042b13",
+      "unit": "V",
+      "spice": ".meas dc vth100n_h042b13 find v(vg) when i(Vd_h042b13)=1e-07"
+    },
+    {
+      "name": "vth1000n_h042b13",
+      "unit": "V",
+      "spice": ".meas dc vth1000n_h042b13 find v(vg) when i(Vd_h042b13)=1e-06"
+    },
+    {
+      "name": "i150_p084",
+      "unit": "A",
+      "spice": ".meas dc i150_p084 find i(Vd_p084) at=0.15"
+    },
+    {
+      "name": "i300_p084",
+      "unit": "A",
+      "spice": ".meas dc i300_p084 find i(Vd_p084) at=0.3"
+    },
+    {
+      "name": "i450_p084",
+      "unit": "A",
+      "spice": ".meas dc i450_p084 find i(Vd_p084) at=0.45"
+    },
+    {
+      "name": "s_p084",
+      "unit": "mV/dec",
+      "spice": ".meas dc s_p084 param='150/log10(abs(i300_p084/i150_p084))'"
+    },
+    {
+      "name": "vth100n_p084",
+      "unit": "V",
+      "spice": ".meas dc vth100n_p084 find v(vg) when i(Vd_p084)=1e-07"
+    },
+    {
+      "name": "vth1000n_p084",
+      "unit": "V",
+      "spice": ".meas dc vth1000n_p084 find v(vg) when i(Vd_p084)=1e-06"
+    },
+    {
+      "name": "i150_p084x2",
+      "unit": "A",
+      "spice": ".meas dc i150_p084x2 find i(Vd_p084x2) at=0.15"
+    },
+    {
+      "name": "i300_p084x2",
+      "unit": "A",
+      "spice": ".meas dc i300_p084x2 find i(Vd_p084x2) at=0.3"
+    },
+    {
+      "name": "i450_p084x2",
+      "unit": "A",
+      "spice": ".meas dc i450_p084x2 find i(Vd_p084x2) at=0.45"
+    },
+    {
+      "name": "s_p084x2",
+      "unit": "mV/dec",
+      "spice": ".meas dc s_p084x2 param='150/log10(abs(i300_p084x2/i150_p084x2))'"
+    },
+    {
+      "name": "vth200n_p084x2",
+      "unit": "V",
+      "spice": ".meas dc vth200n_p084x2 find v(vg) when i(Vd_p084x2)=2e-07"
+    },
+    {
+      "name": "vth2000n_p084x2",
+      "unit": "V",
+      "spice": ".meas dc vth2000n_p084x2 find v(vg) when i(Vd_p084x2)=2e-06"
+    },
+    {
+      "name": "i150_p168",
+      "unit": "A",
+      "spice": ".meas dc i150_p168 find i(Vd_p168) at=0.15"
+    },
+    {
+      "name": "i300_p168",
+      "unit": "A",
+      "spice": ".meas dc i300_p168 find i(Vd_p168) at=0.3"
+    },
+    {
+      "name": "i450_p168",
+      "unit": "A",
+      "spice": ".meas dc i450_p168 find i(Vd_p168) at=0.45"
+    },
+    {
+      "name": "s_p168",
+      "unit": "mV/dec",
+      "spice": ".meas dc s_p168 param='150/log10(abs(i300_p168/i150_p168))'"
+    },
+    {
+      "name": "vth100n_p168",
+      "unit": "V",
+      "spice": ".meas dc vth100n_p168 find v(vg) when i(Vd_p168)=1e-07"
+    },
+    {
+      "name": "vth1000n_p168",
+      "unit": "V",
+      "spice": ".meas dc vth1000n_p168 find v(vg) when i(Vd_p168)=1e-06"
+    },
+    {
+      "name": "i150_n042",
+      "unit": "A",
+      "spice": ".meas dc i150_n042 find i(Vd_n042) at=0.15"
+    },
+    {
+      "name": "i300_n042",
+      "unit": "A",
+      "spice": ".meas dc i300_n042 find i(Vd_n042) at=0.3"
+    },
+    {
+      "name": "i450_n042",
+      "unit": "A",
+      "spice": ".meas dc i450_n042 find i(Vd_n042) at=0.45"
+    },
+    {
+      "name": "s_n042",
+      "unit": "mV/dec",
+      "spice": ".meas dc s_n042 param='150/log10(abs(i300_n042/i150_n042))'"
+    },
+    {
+      "name": "vth100n_n042",
+      "unit": "V",
+      "spice": ".meas dc vth100n_n042 find v(vg) when i(Vd_n042)=-1e-07"
+    },
+    {
+      "name": "vth1000n_n042",
+      "unit": "V",
+      "spice": ".meas dc vth1000n_n042 find v(vg) when i(Vd_n042)=-1e-06"
+    },
+    {
+      "name": "i150_n042x2",
+      "unit": "A",
+      "spice": ".meas dc i150_n042x2 find i(Vd_n042x2) at=0.15"
+    },
+    {
+      "name": "i300_n042x2",
+      "unit": "A",
+      "spice": ".meas dc i300_n042x2 find i(Vd_n042x2) at=0.3"
+    },
+    {
+      "name": "i450_n042x2",
+      "unit": "A",
+      "spice": ".meas dc i450_n042x2 find i(Vd_n042x2) at=0.45"
+    },
+    {
+      "name": "s_n042x2",
+      "unit": "mV/dec",
+      "spice": ".meas dc s_n042x2 param='150/log10(abs(i300_n042x2/i150_n042x2))'"
+    },
+    {
+      "name": "vth200n_n042x2",
+      "unit": "V",
+      "spice": ".meas dc vth200n_n042x2 find v(vg) when i(Vd_n042x2)=-2e-07"
+    },
+    {
+      "name": "vth2000n_n042x2",
+      "unit": "V",
+      "spice": ".meas dc vth2000n_n042x2 find v(vg) when i(Vd_n042x2)=-2e-06"
+    },
+    {
+      "name": "i150_n084",
+      "unit": "A",
+      "spice": ".meas dc i150_n084 find i(Vd_n084) at=0.15"
+    },
+    {
+      "name": "i300_n084",
+      "unit": "A",
+      "spice": ".meas dc i300_n084 find i(Vd_n084) at=0.3"
+    },
+    {
+      "name": "i450_n084",
+      "unit": "A",
+      "spice": ".meas dc i450_n084 find i(Vd_n084) at=0.45"
+    },
+    {
+      "name": "s_n084",
+      "unit": "mV/dec",
+      "spice": ".meas dc s_n084 param='150/log10(abs(i300_n084/i150_n084))'"
+    },
+    {
+      "name": "vth100n_n084",
+      "unit": "V",
+      "spice": ".meas dc vth100n_n084 find v(vg) when i(Vd_n084)=-1e-07"
+    },
+    {
+      "name": "vth1000n_n084",
+      "unit": "V",
+      "spice": ".meas dc vth1000n_n084 find v(vg) when i(Vd_n084)=-1e-06"
+    }
+  ],
+  "options": {
+    "timeout_s": 120,
+    "keep_artifacts": false,
+    "ngspice_options": {
+      "gmin": 1e-15
+    }
+  },
+  "monte_carlo": {
+    "n": 300,
+    "seed": 20261105,
+    "vary": "mismatch",
+    "mismatch_scale": 1
+  }
+}

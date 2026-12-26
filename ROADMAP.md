@@ -125,7 +125,11 @@ is stale against the graded record and is itself a `loom:important` item. For wh
   proposes an `osc_wire` / `osc_pmos` re-sizing for active power; it is not ratified, and a re-sized bank
   re-opens layout, LVS and post-layout evidence.
 - **Trust in the subthreshold oscillator.** First question: is its mismatch σ(ln f) ≈ 0.27 a real spread
-  or a model artefact? It is recorded as unvalidated and dominates every solve it enters.
+  or a model artefact? **Answered against the model on 2026-12-26: consistent**
+  ([`sim/subthreshold/records/2026-12-26-mismatch-model-check.md`](sim/subthreshold/records/2026-12-26-mismatch-model-check.md)).
+  At tt / 1.80 V the header-current prediction tracks the simulated spread at all three temperatures. Header-only runs
+  account for most of the spread at 27 and 125 °C. The isolated pfet contribution at 27 °C, the timestep effect and
+  other process corners remain open. The oscillator's σ in the solve is model-derived. Silicon validation awaits matching data.
 - **Off-grid accuracy.** Rows 3 and 4 are graded on the 3×3 (V,T) grid points only. The first question, what
   off-grid truth set is affordable, is answered for tt, ss and ff (#462): twelve points per oscillator per
   corner plus a control cell, 195 fleet units requested and 195 run, recorded in `sim/solve/records/2026-12-26-offgrid-tt.md`
