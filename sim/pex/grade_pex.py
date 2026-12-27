@@ -168,20 +168,20 @@ def nested_report_for(path, leg):
     return None
 
 
-def leg_frequencies(osc, rows, leg, path):
+def leg_frequencies(osc, rows, leg, path, req):
     """({corner_id: f_hz or None}, {corner_id: cause}, nested env or None) for one leg.
 
     Frequencies are rebuilt from the nested sim report when one is committed beside the pex
     report (the crossing times of record, reduced by the same shared estimator the callback
     used) and cross-checked against the pex delta values; without it the delta values stand.
+    `req` is the oscillator's request, already parsed from the bytes `main_freq` hashed for the
+    record (issue #481: the corner grid and the recorded provenance describe the same bytes).
     """
     key, status_key = ("schematic_value", "schematic_status") if leg == "schematic" else ("extracted_value", "extracted_status")
     nested = nested_report_for(path, leg)
     recomputed, causes, env = None, {}, None
     if nested is not None:
         _MF = _siblings.load("pex", "measure_frequency")
-        with open(os.path.join(HERE, "requests", "%s.json" % osc)) as f:
-            req = json.load(f)
         rep = _load_maybe_gz(nested)
         env = dict(_SENS._env(rep), oscillator=osc, report=str(nested))
         doc = _MF.measurement_document(rep, list(_MF.expected_corners(req)))
@@ -257,12 +257,15 @@ def main_freq(mc_path, out_path, reports, draws):
                           "extracted_netlist": d.get("netlist"), "reference_netlist": d.get("reference_netlist"),
                           "measurement": {k: (d.get("measurement") or {}).get(k) for k in ("command", "timeout_s")}}
         req_path = Path(HERE) / "requests" / ("%s.json" % osc)
-        prov["request"] = {"path": str(req_path.relative_to(REPO_ROOT)), "sha256": _sha256_file(req_path)}
-        with open(req_path) as f:
-            req = json.load(f)
+        # Read once: the recorded hash, the recorded analysis/options and the corner grid
+        # both legs are rebuilt against all describe these bytes (issue #481), as the count
+        # path's verified_window_s already does for its own request.
+        raw = req_path.read_bytes()
+        req = json.loads(raw)
+        prov["request"] = {"path": str(req_path.relative_to(REPO_ROOT)), "sha256": "sha256:" + hashlib.sha256(raw).hexdigest()}
         prov["request"]["analysis"], prov["request"]["options"] = req["analysis"], req.get("options", {})
         for leg in ("schematic", "extracted"):
-            freqs, causes, env = leg_frequencies(osc, rows, leg, path)
+            freqs, causes, env = leg_frequencies(osc, rows, leg, path, req)
             if env:
                 prov["nested_%s_report" % leg] = env
             legs[leg] = {"resolved": len(freqs), "unresolved": len(rows) - len(freqs), "causes": causes}
