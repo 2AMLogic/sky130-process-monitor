@@ -87,7 +87,7 @@
         "role": "testbench",
         "path": "sim/pex/grade_pex.py",
         "passed": true,
-        "content_hash": "sha256:fd77e46e0b606a416a5f8e672417a01b18dbb4d466f757a05a716f3dae8b0fef"
+        "content_hash": "sha256:bd6fe1bf929b5dcdf773004776d48c1da91689f465cda616cafee41409ec8638"
       },
       {
         "check": "present",
