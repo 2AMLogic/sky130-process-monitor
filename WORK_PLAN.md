@@ -8,7 +8,7 @@ The body below is a snapshot of GitHub label state as of the last merged docs-ma
 <!-- Maintained automatically by the Guide triage agent. Manual edits are fine but may be overwritten. -->
 
 <!-- guide:plan-body:start -->
-_Generated: 2026-12-26T15:25:57Z (snapshot; compare against live labels)_
+_Generated: 2026-12-27T16:07:02Z (snapshot; compare against live labels)_
 ## Operator Attention: Merge-Risk-Hold Pileup
 
 Judge-approved PRs under a hold (`loom:blocked` or `loom:operator`) — a human merge decision, or the prerequisite shown, is missing.
@@ -32,7 +32,7 @@ _None._
 
 Human-approved issues (`loom:issue`) ready for implementation — excluding held (`loom:blocked`/`loom:operator`/`loom:frozen`), `loom:building`, and issues with an open linked PR (native admission `OPEN_PR`; listed under Issues with Open PRs).
 
-- **#460**: Find out whether the osc_subth mismatch spread of 0.27 is real or a model artefact
+_None._
 
 ## Issues with Open PRs (Not Dispatchable)
 
@@ -45,13 +45,12 @@ _None._
 Issues currently being built (`loom:building`).
 
 - **#303**: Replace the duplicated hand-rolled opt() CLI parsers in sim/solve/solve.py and sim/solve/yield_samples.py with argparse
-- **#462**: Simulate a small off-grid voltage and temperature set to measure interpolation error in rows 3 and 4
 
 ## PRs Awaiting Review
 
 PRs waiting on Judge (`loom:review-requested`).
 
-_None._
+- **#479**: chore(loom): resync installed Loom to v0.20.192
 
 ## Approved (Awaiting Merge)
 
@@ -66,12 +65,10 @@ Issues carrying `loom:curated`.
 - **#5**: Track the gap to T1 (klayout-tools design-evidence-tiers.md) *(curated)*
 - **#277**: Re-grade spec rows 1-4 on the fullest frequency table main supports: the 2026-11-05 solve record predates two cold-cell fills, and five cells still need a longer-window or relaxed-solver re-run *(curated)* *(held)*
 - **#316**: Committed SDF functional-verification report names a producer-absolute path again at the klayout-tools 0.9.1 pin (upstream klayout-tools#5784 regression) *(curated)*
-- **#460**: Find out whether the osc_subth mismatch spread of 0.27 is real or a model artefact *(curated)*
-- **#462**: Simulate a small off-grid voltage and temperature set to measure interpolation error in rows 3 and 4 *(curated)*
 
 ## Proposed (Architect / Hermit)
 
-- **#463**: Retire live regeneration of the superseded osc_subth reduced LVS reference (the item-1 comparison is now the cited evidence) *(hermit)* *(held)*
+_None._
 
 ## Epics
 
@@ -84,12 +81,12 @@ _None._
 | Operator merge-risk holds | 0 |
 | Very important | 0 |
 | Important | 2 |
-| Ready (`loom:issue`, net of holds/building/open-linked-PRs) | 1 |
-| In Progress (`loom:building`) | 2 |
+| Ready (`loom:issue`, net of holds/building/open-linked-PRs) | 0 |
+| In Progress (`loom:building`) | 1 |
 | Held, no other bucket | 2 |
-| PRs awaiting review | 0 |
+| PRs awaiting review | 1 |
 | Approved PRs awaiting merge | 0 |
-| Curated | 5 |
-| Architect / Hermit proposals | 1 |
+| Curated | 3 |
+| Architect / Hermit proposals | 0 |
 | Active epics | 0 |
 <!-- guide:plan-body:end -->
