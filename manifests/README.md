@@ -168,13 +168,16 @@ any change.
   checks, re-compares the recorded regeneration claim and carries the committed outcome of the
   commands. `inputs` (issue #362, needs `klayout-tools>=0.10.0`) pins both entrypoints and their
   repository dependencies, including the MiM sizing module and model, so a generator-only edit reports `drifted` (exit 3) instead of passing
-  green. The envelope binds an input *set*, so both the manifest's `2.analog` `content_hash` and
-  the workflow's `--regenerated-hash` literal are the envelope's `provenance.input.content_hash`
-  (the set digest over the stream and the inventoried inputs, printed by the attestation as its `manifest
-  entry`) — not the bare stream hash, which grades `unmet` / `stale_artifact`. Re-pin both after
-  every item-2 re-attest, not only after a new stream. `--generator` / `--regenerated-hash` are
+  green. The envelope binds an input *set*, so the manifest's `2.analog` `content_hash` is the
+  envelope's `provenance.input.content_hash` (the set digest over the stream and the inventoried
+  inputs, printed by the attestation as its `manifest entry`) — not the bare stream hash, which
+  grades `unmet` / `stale_artifact`. Re-pin it after every item-2 re-attest, not only after a new
+  stream; it is the one place to copy the digest to. `--generator` / `--regenerated-hash` are
   echoed, never run, and `provenance.regeneration` is part of what `--check` compares, so CI's
-  step repeats both flags verbatim.
+  step passes both flags explicitly: `--generator` verbatim, and `--regenerated-hash` read from the
+  manifest's `2.analog` `content_hash` rather than restated as a literal in the workflow. The
+  expected claim therefore stays anchored outside the envelope being checked, and an item-2
+  re-attest does not touch the item-10 inventoried `.github/workflows/signoff.yml`.
 - `2.digital`: `evidence/item2_digital.json`, `klt signoff --attest 2 --input layout/readout/out/readout.gds
   --inventory attest/item2_digital.json -o evidence/item2_digital.json`. The inventory's one declared check,
   `klt place-and-route layout/readout/request.json --check layout/readout/report.json`, is `local_only`

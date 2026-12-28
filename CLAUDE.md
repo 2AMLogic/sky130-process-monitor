@@ -78,11 +78,13 @@ path with a counter readout — designed and verified by AI agents.
   envelope and write the final envelope with that digest in its regeneration
   claim (pinned `klayout==0.30.10` venv on `PATH`, producer via `uvx` at the
   workflow pin). Write the final envelope's input-set digest
-  (`provenance.input.content_hash`) into `2.analog` in the
-  manifest **and** the `--regenerated-hash` literal in
-  `.github/workflows/signoff.yml` (an item-10 file, so `attest/regen-item10.sh`
-  too), regenerate the signoff record, and commit all of it together. A `SPECS`
-  edit in `gen_schematics.py` restales items 1 and 2 together.
+  (`provenance.input.content_hash`) into `2.analog` in the block manifest
+  `manifests/sky130-process-monitor.json` — the one place to copy it to. The
+  signoff workflow reads that pin for its explicit `--regenerated-hash`, so an
+  item-2 refresh no longer edits the item-10 inventoried
+  `.github/workflows/signoff.yml`. Regenerate the signoff record and commit
+  all of it together. A `SPECS` edit in `gen_schematics.py` restales items 1
+  and 2 together.
 - Spec changes go through `spec/` with a decision record; agents do not relax
   the ratified spec to make results pass.
 - **The five-corner target is the target.** Separating slow from fast is the
