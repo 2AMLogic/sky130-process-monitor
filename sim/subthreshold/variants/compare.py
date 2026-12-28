@@ -133,7 +133,9 @@ def settled_frequency(times, intervals):
 
 
 def frequency_rows(paths):
-    """Keep each report's extraction and the declared last-fill-wins ordering."""
+    """Each report's extraction, decoded once, in the declared last-fill-wins ordering. A
+    list, so one extraction can serve every table that reads the same reports."""
+    out = []
     for path in paths:
         rows = analyze.extract([path])["rows"]
         tail = SETTLED_TAIL.get(os.path.basename(path))
@@ -142,7 +144,8 @@ def frequency_rows(paths):
             corner, = _load(path)["corners"]
             times = corner["measurements"][0]["crossings"]["times"]
             row["f_hz"] = settled_frequency(times, tail)
-        yield from rows
+        out.extend(rows)
+    return out
 
 
 def spacing_screen(times):
@@ -174,9 +177,10 @@ def below_one_count(tab):
             if f is not None and counts(f, K_DEFAULT) < 1}
 
 
-def freq_rows(rep_paths):
+def freq_rows(rows):
+    """{(process, V, T): (f_hz, n_edges)} of the osc_subth rows, last fill wins."""
     return {(r["process"], round(r["vdd"], 2), r["temp_c"]): (r["f_hz"], r["n_edges"])
-            for r in frequency_rows(rep_paths) if r["osc"] == "osc_subth"}
+            for r in rows if r["osc"] == "osc_subth"}
 
 
 def nominal_draws(mc):
@@ -294,14 +298,14 @@ def probe_endpoint_table():
 
 def main():
     _p("## Control: the committed baseline reports reproduce the 1057.37 Hz cell")
-    base_rows = freq_rows([_report_path(n) for n in BASELINE_SUBTH])
+    base_ext = frequency_rows([_report_path(n) for n in BASELINE_SUBTH])
+    base_rows = freq_rows(base_ext)
     ctrl = base_rows.get(("sf", 1.98, -40), (None, None))
     _p("sf / 1.98 V / -40 C: f = %s Hz (n_edges = %s) -- grid_osc_subth + grid_osc_subth_sf_cold"
        % (("%.2f" % ctrl[0]) if ctrl[0] else "MISSING", ctrl[1]))
     _p()
 
     _p("## Baseline bank margins (committed reports only, default gate 2^10 at 10 MHz)")
-    base_bank = [_report_path(n) for n in BANK + BASELINE_SUBTH]
     bank_mc = analyze.extract_mc([_report_path(n) for n in BANK_MC])
     _, bank_sigma = analyze.mc_sigmas(bank_mc)
     base_mc = analyze.extract_mc([_report_path("mc_osc_subth.json.gz")])
@@ -314,7 +318,8 @@ def main():
     _p("Baseline osc_subth sigma(ln f): %.5f (five-corner pooled RMS, historical); "
        "%.5f (20 matched tt seeds, used in margins)." % (base_historical["osc_subth"], base_sigma))
     _p()
-    base_tab = analyze.table(frequency_rows(base_bank))
+    bank_rows = frequency_rows([_report_path(n) for n in BANK])
+    base_tab = analyze.table(bank_rows + base_ext)
     base_cold = {cell: base_rows[(*cell, -40)][0] or BASELINE_COLD_QUOTED[cell] for cell in COLD}
     base_low = below_one_count(base_tab)
     base_low.update((v, -40) for (_, v), f in base_cold.items() if counts(f, K_DEFAULT) < 1)
@@ -336,9 +341,12 @@ def main():
     _p()
 
     summary = [cold_summary("baseline‡", base_cold, base_sigma)]
+    var_rows = {}
     for stem in FREQUENCY_REPORTS:
         vpaths = _var_reports(stem)
-        rows = freq_rows(vpaths)
+        vext = frequency_rows(vpaths)
+        rows = freq_rows(vext)
+        var_rows[stem] = rows
         _p("## Variant %s" % stem)
         _p("Reports (order is load-bearing, last wins): %s"
            % [os.path.basename(p) for p in vpaths])
@@ -378,8 +386,7 @@ def main():
         _p()
         cold = {cell: rows.get((*cell, -40), (None, None))[0] for cell in COLD}
         summary.append(cold_summary(stem, cold, sigma))
-        vbank = [_report_path(n) for n in BANK] + vpaths
-        tab = analyze.table(frequency_rows(vbank))
+        tab = analyze.table(bank_rows + vext)
         low = below_one_count(tab)
         mm = margins(tab, dict(bank_sigma, osc_subth=sigma), low)
         screen = cold_spacing(vpaths)
@@ -428,7 +435,7 @@ def main():
     probe_table()
     probe_endpoint_table()
     _p("### Stage count: st11 / baseline frequency at the five cold cells (15/11 = 1.364)")
-    st11 = freq_rows(_var_reports("st11"))
+    st11 = var_rows["st11"]
     _p("| cell | baseline f (Hz) | st11 f (Hz) | ratio |")
     _p("|---|---:|---:|---:|")
     for p, v in COLD:
@@ -480,8 +487,14 @@ def selftest():
             with gzip.open(path, "wt") as f:
                 json.dump({"netlist": {"path": "tb_osc_subth_st11.spice"}, "corners": [corner]}, f)
             paths.append(path)
-        assert freq_rows(paths)["sf", 1.62, -40][0] == 0.5
-        assert freq_rows(paths[::-1])["sf", 1.62, -40][0] == 1.0
+        assert freq_rows(frequency_rows(paths))["sf", 1.62, -40][0] == 0.5
+        assert freq_rows(frequency_rows(paths[::-1]))["sf", 1.62, -40][0] == 1.0
+        # The fixed bank read once with a fill list overlaid later is the one-read table.
+        bank_path = os.path.join(directory, "bank.json.gz")
+        with gzip.open(bank_path, "wt") as f:
+            json.dump({"netlist": {"path": "tb_osc_hd.spice"}, "corners": [corner]}, f)
+        assert (analyze.table(frequency_rows([bank_path]) + frequency_rows(paths))
+                == analyze.table(frequency_rows([bank_path] + paths)))
 
         def fixture(name, stem, job):
             path = os.path.join(directory, name + ".json.gz")

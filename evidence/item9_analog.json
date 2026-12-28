@@ -3251,7 +3251,7 @@
         "role": "testbench",
         "path": "sim/subthreshold/variants/compare.py",
         "passed": true,
-        "content_hash": "sha256:cecf8662c1fd2f9214d3a666d977b179dbf6a9ff7a3184776c5c5ce9edc97a7b"
+        "content_hash": "sha256:5d91010a2cd0d1a952806007204fed15df4e0f442d3a0662638c2ddef82f6574"
       },
       {
         "check": "present",
