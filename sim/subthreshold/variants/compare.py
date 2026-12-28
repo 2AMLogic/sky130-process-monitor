@@ -106,14 +106,21 @@ def _report_path(name):
     return os.path.join(SENS, "records", "reports", name)
 
 
+def _read_reports(paths):
+    """[(path, decoded report)] for reports that carry no testbench or fleet-job check."""
+    return [(path, _load(path)) for path in paths]
+
+
 def _checked_report(name, bench, job, directory):
+    """(path, decoded report). Callers use this decode, never a second read of the path, so the
+    data they print is the data that passed the check."""
     path = os.path.join(directory, name + ".json.gz")
     rep = _load(path)
     if rep["netlist"]["path"] != "sim/subthreshold/variants/" + bench + ".spice":
         raise ValueError(f"{name}: unexpected testbench {rep['netlist']['path']}")
     if rep["environment"]["remote"]["job_id"] != job:
         raise ValueError(f"{name}: expected fleet job {job}")
-    return path
+    return path, rep
 
 
 def _var_reports(stem, directory=REPORTS):
@@ -132,16 +139,16 @@ def settled_frequency(times, intervals):
     return analyze.freq_from_crossings(times, skip=skip, min_cycles=intervals)
 
 
-def frequency_rows(paths):
-    """Each report's extraction, decoded once, in the declared last-fill-wins ordering. A
+def frequency_rows(reports):
+    """Rows of the decoded (path, report) pairs, in the declared last-fill-wins ordering. A
     list, so one extraction can serve every table that reads the same reports."""
     out = []
-    for path in paths:
-        rows = analyze.extract([path])["rows"]
+    for path, rep in reports:
+        rows = analyze.report_rows(rep)
         tail = SETTLED_TAIL.get(os.path.basename(path))
         if tail:
             row, = rows
-            corner, = _load(path)["corners"]
+            corner, = rep["corners"]
             times = corner["measurements"][0]["crossings"]["times"]
             row["f_hz"] = settled_frequency(times, tail)
         out.extend(rows)
@@ -158,11 +165,11 @@ def spacing_screen(times):
     return (sum(x < 0.5 * med for x in d), sum(x > 1.5 * med for x in d), len(d), 1.0 / med)
 
 
-def cold_spacing(paths):
+def cold_spacing(reports):
     """spacing_screen per cold cell, last report wins (as for the frequencies)."""
     out = {}
-    for path in paths:
-        for c in _load(path)["corners"]:
+    for _path, rep in reports:
+        for c in rep["corners"]:
             cell = (c["process"], round(c["supply_v"]["vdd"], 2))
             if c["temperature_c"] == -40 and cell in COLD:
                 times = (c["measurements"][0].get("crossings") or {}).get("times") or []
@@ -245,8 +252,7 @@ def probe_table():
     devices at the |Vgs| drives the levers actually reach, per corner. The probe is the
     gen_probe.py convention: Vdd fixed 1.8 V, |Vds| = 0.90 V -- a device characterization,
     not the ring's operating point."""
-    path = _checked_report("probe_hdr", "probe_hdr_tb", "klt-sim-e4146e972028", REPORTS)
-    rep = _load(path)
+    _path, rep = _checked_report("probe_hdr", "probe_hdr_tb", "klt-sim-e4146e972028", REPORTS)
     data = {}
     for c in rep["corners"]:
         corner = (c["process"], c["temperature_c"])
@@ -298,7 +304,7 @@ def probe_endpoint_table():
 
 def main():
     _p("## Control: the committed baseline reports reproduce the 1057.37 Hz cell")
-    base_ext = frequency_rows([_report_path(n) for n in BASELINE_SUBTH])
+    base_ext = frequency_rows(_read_reports([_report_path(n) for n in BASELINE_SUBTH]))
     base_rows = freq_rows(base_ext)
     ctrl = base_rows.get(("sf", 1.98, -40), (None, None))
     _p("sf / 1.98 V / -40 C: f = %s Hz (n_edges = %s) -- grid_osc_subth + grid_osc_subth_sf_cold"
@@ -318,8 +324,8 @@ def main():
     _p("Baseline osc_subth sigma(ln f): %.5f (five-corner pooled RMS, historical); "
        "%.5f (20 matched tt seeds, used in margins)." % (base_historical["osc_subth"], base_sigma))
     _p()
-    bank_rows = frequency_rows([_report_path(n) for n in BANK])
-    base_tab = analyze.table(bank_rows + base_ext)
+    bank_tab = analyze.table(frequency_rows(_read_reports([_report_path(n) for n in BANK])))
+    base_tab = {**bank_tab, **analyze.table(base_ext)}
     base_cold = {cell: base_rows[(*cell, -40)][0] or BASELINE_COLD_QUOTED[cell] for cell in COLD}
     base_low = below_one_count(base_tab)
     base_low.update((v, -40) for (_, v), f in base_cold.items() if counts(f, K_DEFAULT) < 1)
@@ -343,13 +349,13 @@ def main():
     summary = [cold_summary("baseline‡", base_cold, base_sigma)]
     var_rows = {}
     for stem in FREQUENCY_REPORTS:
-        vpaths = _var_reports(stem)
-        vext = frequency_rows(vpaths)
+        vreports = _var_reports(stem)
+        vext = frequency_rows(vreports)
         rows = freq_rows(vext)
         var_rows[stem] = rows
         _p("## Variant %s" % stem)
         _p("Reports (order is load-bearing, last wins): %s"
-           % [os.path.basename(p) for p in vpaths])
+           % [os.path.basename(p) for p, _rep in vreports])
         _p()
         _p("### The five cold cells (-40 C; SIMULATED, sensitivity bench, VDD/2 crossings)")
         _p("| cell | baseline f (Hz) | %s f (Hz) | edges | counts @ k=10 | counts @ k=14 |" % stem)
@@ -375,7 +381,8 @@ def main():
                   max(fs)[0], max(fs)[1][0], max(fs)[1][1], max(fs)[1][2],
                   max(fs)[0] / min(fs)[0]))
         _p()
-        mc_path = _checked_report("mc_osc_subth_" + stem, "tb_osc_subth_" + stem, MC_JOBS[stem], REPORTS)
+        mc_path, _rep = _checked_report("mc_osc_subth_" + stem, "tb_osc_subth_" + stem,
+                                        MC_JOBS[stem], REPORTS)
         mc = analyze.extract_mc([mc_path])
         per, _ = analyze.mc_sigmas(mc)
         cell = per["osc_subth"][("tt", 1.8, 27)]
@@ -386,10 +393,10 @@ def main():
         _p()
         cold = {cell: rows.get((*cell, -40), (None, None))[0] for cell in COLD}
         summary.append(cold_summary(stem, cold, sigma))
-        tab = analyze.table(bank_rows + vext)
+        tab = {**bank_tab, **analyze.table(vext)}
         low = below_one_count(tab)
         mm = margins(tab, dict(bank_sigma, osc_subth=sigma), low)
-        screen = cold_spacing(vpaths)
+        screen = cold_spacing(vreports)
         _p("### Crossing-spacing screen at the five cold cells (after the 3 start-up edges)")
         _p("| cell | intervals < 0.5x median | > 1.5x median | total | 1 / median (Hz) |")
         _p("|---|---:|---:|---:|---:|")
@@ -487,19 +494,20 @@ def selftest():
             with gzip.open(path, "wt") as f:
                 json.dump({"netlist": {"path": "tb_osc_subth_st11.spice"}, "corners": [corner]}, f)
             paths.append(path)
-        assert freq_rows(frequency_rows(paths))["sf", 1.62, -40][0] == 0.5
-        assert freq_rows(frequency_rows(paths[::-1]))["sf", 1.62, -40][0] == 1.0
-        # The fixed bank read once with a fill list overlaid later is the one-read table.
-        bank_path = os.path.join(directory, "bank.json.gz")
-        with gzip.open(bank_path, "wt") as f:
-            json.dump({"netlist": {"path": "tb_osc_hd.spice"}, "corners": [corner]}, f)
-        assert (analyze.table(frequency_rows([bank_path]) + frequency_rows(paths))
-                == analyze.table(frequency_rows([bank_path] + paths)))
+        reports = _read_reports(paths)
+        assert freq_rows(frequency_rows(reports))["sf", 1.62, -40][0] == 0.5
+        assert freq_rows(frequency_rows(reports[::-1]))["sf", 1.62, -40][0] == 1.0
+        # A table built once and overlaid with a separately indexed fill is the ordered
+        # combined table, and the later fill wins the cell the two share.
+        early, late = frequency_rows(reports[1:]), frequency_rows(reports[:1])
+        overlaid = {**analyze.table(early), **analyze.table(late)}
+        assert overlaid == analyze.table(early + late)
+        assert overlaid["osc_subth", "sf", 1.62, -40] == 1.0
 
-        def fixture(name, stem, job):
+        def fixture(name, stem, job, corners=()):
             path = os.path.join(directory, name + ".json.gz")
             rep = {"netlist": {"path": f"sim/subthreshold/variants/tb_osc_subth_{stem}.spice"},
-                   "environment": {"remote": {"job_id": job}}}
+                   "environment": {"remote": {"job_id": job}}, "corners": list(corners)}
             with gzip.open(path, "wt") as f:
                 json.dump(rep, f)
             return path
@@ -508,11 +516,30 @@ def selftest():
         fixture("fast_osc_subth_hl35_unlisted", "hw3", "extra")
         job_id = FREQUENCY_REPORTS["hl35"][grid]
         path = fixture(grid, "hl35", job_id)
-        assert _var_reports("hl35", directory) == [path]
+        assert [p for p, _rep in _var_reports("hl35", directory)] == [path]
         for stem, job in [("hw3", job_id), ("hl35", "later-run")]:
             fixture(grid, stem, job)
             with check.assertRaises(ValueError):
                 _var_reports("hl35", directory)
+
+        # A report replaced after its check cannot reach the frequencies (settled-tail
+        # crossings included) or the spacing screen; the next read rejects it.
+        def st11_fixtures(job_suffix, scale):
+            for name, job in FREQUENCY_REPORTS["st11"].items():
+                supply = 1.62 if "1.62V" in name else 1.8
+                process = "sf" if "_sf_" in name else "ss"
+                cell = {"process": process, "supply_v": {"vdd": supply}, "temperature_c": -40,
+                        "measurements": [{"crossings": {"times": [scale * x for x in times]}}],
+                        "status": "pass"}
+                fixture(name, "st11", job + job_suffix, [cell])
+
+        st11_fixtures("", 1)
+        checked = _var_reports("st11", directory)
+        before = frequency_rows(checked), cold_spacing(checked)
+        st11_fixtures("-replaced", 2)
+        assert (frequency_rows(checked), cold_spacing(checked)) == before
+        with check.assertRaisesRegex(ValueError, "expected fleet job"):
+            _var_reports("st11", directory)
 
         grid = "grid_osc_subth_hw3"
         fixture(grid, "hw3", FREQUENCY_REPORTS["hw3"][grid])

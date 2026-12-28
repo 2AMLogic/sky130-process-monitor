@@ -90,6 +90,20 @@ def _env(report):
             "runner_ngspice": ((wk.get("simulator") or {}).get("version_banner") or "").split("\n")[1:2]}
 
 
+def report_rows(rep):
+    """Frequency rows of one already decoded grid report, for a caller that checks the report
+    before using it and so must not read its path a second time."""
+    osc = _osc_of(rep)
+    rows = []
+    for c in rep["corners"]:
+        m = c["measurements"][0]
+        times = (m.get("crossings") or {}).get("times") or []
+        rows.append({"osc": osc, "process": c["process"], "vdd": c["supply_v"]["vdd"],
+                     "temp_c": c["temperature_c"], "n_edges": len(times),
+                     "f_hz": freq_from_crossings(times), "unit_status": c["status"]})
+    return rows
+
+
 def extract(paths, netlist=False):
     """Frequency table of the reports in `paths`, with one `environment` entry per report. With
     `netlist` each entry also carries the report's source netlist path (`netlist`), taken from the
@@ -102,12 +116,7 @@ def extract(paths, netlist=False):
         if netlist:
             env["netlist"] = rep["netlist"]["path"]
         envs.append(env)
-        for c in rep["corners"]:
-            m = c["measurements"][0]
-            times = (m.get("crossings") or {}).get("times") or []
-            rows.append({"osc": osc, "process": c["process"], "vdd": c["supply_v"]["vdd"],
-                         "temp_c": c["temperature_c"], "n_edges": len(times),
-                         "f_hz": freq_from_crossings(times), "unit_status": c["status"]})
+        rows.extend(report_rows(rep))
     return {"kind": "SIMULATED", "rows": rows, "environment": envs}
 
 
