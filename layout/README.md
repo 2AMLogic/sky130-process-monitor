@@ -88,10 +88,12 @@ are both the envelope's input-set digest** (`provenance.input.content_hash`) ove
 the inventoried inputs. A bare stream hash in either place grades the row `unmet` /
 `stale_artifact`. After the second pass, copy the digest from the final envelope's
 `provenance.input.content_hash` into `content_hash` under `2.analog` in
-`manifests/sky130-process-monitor.json` and into the `--regenerated-hash` literal in
-`.github/workflows/signoff.yml`. If the workflow changes, run `attest/regen-item10.sh` to refresh
-its item-10 hygiene hash. Then regenerate the signoff record and commit the envelopes, pins and
-record together. An edit to any `inputs` member moves this digest even when the stream is
+`manifests/sky130-process-monitor.json` — the one place to copy it to. The signoff workflow reads
+that pin back for its explicit `--regenerated-hash`, so the expected claim stays anchored outside
+the envelope it checks and an item-2 re-attest no longer edits
+`.github/workflows/signoff.yml` (run `attest/regen-item10.sh` only when the change also touches an
+item-10 inventoried file). Then regenerate the signoff record and commit the envelope, the pin and
+the record together. An edit to any `inputs` member moves this digest even when the stream is
 byte-identical. See [manifests/README.md](../manifests/README.md#regenerate).
 
 The envelope's `summary` is `klt`'s fixed template (`N/M attestation checks passed`) and carries no
