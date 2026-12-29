@@ -1,8 +1,13 @@
 # drc — T1 item 3 (issue #25)
 
-`klt drc --deck sky130` (curated engine), `klayout-tools==0.9.1` (the version that produced these reports), PDK `sky130A`, deck content hash
-`sha256:029ef177c1f4e872c13cc81093f94a02a9bbfe1f51939a88194a83532d60bf7c`. **Tool output on drawn layout only; a
-simulated-flow result, not silicon evidence; nothing here is measured.** Reports are the `--format json -o` output of:
+The curated sky130 deck for the oscillator bank is from klayout-tools 0.9.1,
+`sha256:029ef177c1f4e872c13cc81093f94a02a9bbfe1f51939a88194a83532d60bf7c`.
+The readout uses the CI pin, 0.10.9, with deck
+`sha256:293a797ec83ffe99843aefb706a2af006bb4a99ebb918687cc7f4ada0c7fa257`.
+The readout uses the repository's open_pdks pin (`c6d73a35…`). Its report flags a
+compatibility mismatch with the curated deck's package pin (`f6eeac7d…`). The
+PDK-native cross-check below uses the repository pin as well. **All results are
+simulated-flow outputs on drawn geometry.** Reports are the `--format json -o` output of:
 
 ```console
 klt drc layout/osc_bank.gds --deck sky130 --top osc_bank --pdk sky130A --format json -o drc/osc_bank.report.json
@@ -13,7 +18,7 @@ klt drc layout/osc_bank.gds --deck sky130 --top osc_bank --pdk sky130A --check d
 | Cited as | Report | Input (committed GDS) | status | Input hash |
 |---|---|---|---|---|
 | `3.analog` | `drc/osc_bank.report.json` | `layout/osc_bank.gds` | **clean** (0 violations) | `sha256:838d0a8ccde14d5162b24050e96718e14e57c8c7a6f206d72eb6ce117c3f2d5a` |
-| `3.digital` | `drc/readout.report.json` | `layout/readout/out/readout.gds` | **clean** (0 violations) | `sha256:d590c9ea2cceef8e27a53d59848ab9e8e2ca7b6aa7b0cdc95c46ba5f4306f95e` |
+| `3.digital` | `drc/readout.report.json` | `layout/readout/out/readout.gds` | **clean** (0 violations) | `sha256:4397c78f9a15fd9b39e0d2cd09f7b71943744f88c6717f6c75e8bdc6a3a279a5` |
 
 ## Coverage fields, quoted verbatim from each report's `coverage` block
 
@@ -27,7 +32,7 @@ A `clean` status does **not** mean these are checked. `klt signoff` grades on `s
 
 ### 3.digital
 
-- `coverage.layers_in_stream_without_rules`: `["64/5", "64/16", "64/59", "66/15", "67/5", "67/16", "68/5", "68/16", "70/5", "70/16", "72/5", "72/16", "81/4", "81/23", "83/44", "122/16", "235/4", "236/0"]`
+- `coverage.layers_in_stream_without_rules`: `["64/5", "64/16", "64/59", "67/5", "67/16", "68/5", "68/16", "70/5", "70/16", "72/5", "72/16", "81/4", "81/23", "83/44", "122/16", "235/4", "236/0"]`
 - `coverage.rules_skipped`: `["areaid_re.ongrid.1", "capm.enclosing.via3.1", "capm.separation.via3.1", "capm.space.1", "capm.width.1", "capm2.enclosing.via4.1", "capm2.separation.via4.1", "capm2.space.1", "capm2.width.1", "dnwell.angle.1", "dnwell.ongrid.1", "hvi.angle.1", "hvi.ongrid.1", "hvntm.angle.1", "hvntm.ongrid.1", "hvtr.angle.1", "hvtr.ongrid.1", "lvtn.angle.1", "lvtn.ongrid.1", "met3.enclosing.capm.1", "met4.enclosing.capm2.1", "mf.angle.1", "mf.ongrid.1", "ncm.angle.1", "ncm.ongrid.1", "nsm.angle.1", "nsm.ongrid.1", "nwell.enclosed.hvi.1", "pad.angle.1", "pad.ongrid.1", "pwbm.angle.1", "pwbm.ongrid.1", "pwde.angle.1", "pwde.ongrid.1", "pwell_rs.angle.1", "pwell_rs.ongrid.1", "rpm.angle.1", "rpm.ongrid.1", "rpm.width.1", "tunm.angle.1", "tunm.ongrid.1", "uhvi.angle.1", "uhvi.ongrid.1", "urpm.width.1", "vhvi.angle.1", "vhvi.ongrid.1", "vpp.angle.1", "vpp.ongrid.1"]`
 - `coverage.deck_scope`: `["cap2m", "capm", "ct", "difftap", "li", "licon", "m1", "m2", "m3", "m4", "m5", "npc", "nsdm", "nwell", "poly", "psdm", "rpm", "urpm", "via", "via2", "via3", "via4", "x"]`
 
@@ -39,7 +44,7 @@ categories** (`drc/readout.sky130A_mr.report.json`). Tool output on drawn geomet
 
 | What | Value |
 |---|---|
-| Input GDS | `sha256:d590c9ea2cceef8e27a53d59848ab9e8e2ca7b6aa7b0cdc95c46ba5f4306f95e`, top `readout` |
+| Input GDS | `sha256:4397c78f9a15fd9b39e0d2cd09f7b71943744f88c6717f6c75e8bdc6a3a279a5`, top `readout` |
 | Deck | `sky130A_mr.drc`, release `2024.2.11_01.09`, `sha256:caf4a6b08cb12f78d6bb2d120737424c786b3bae8d6489234b9b269e91107bfc` |
 | PDK | sky130A, `open_pdks c6d73a35f524070e85faff4a6a9eef49553ebc2b` (the `sim/pdk.json` pin) |
 | `klt` | `klayout-tools==0.10.9` (the signoff workflow pin), with `klayout==0.30.14` module |
@@ -103,7 +108,7 @@ With no `areaid:ce`, rules the deck splits by that marker grade the whole design
 result is for this design with no core marker drawn. The seal-ring checks are enabled and read drawn cut layers, but
 the stream has no ring-shaped cut.
 
-**Stream layers that no rule in this deck reads:** 64/5, 64/16, 64/59, 66/15, 67/5, 67/16, 68/5, 68/16, 70/5, 70/16,
+**Stream layers that no rule in this deck reads:** 64/5, 64/16, 64/59, 67/5, 67/16, 68/5, 68/16, 70/5, 70/16,
 72/5, 72/16, 83/44, 122/16, 235/4, 236/0.
 
 ## What is not claimed

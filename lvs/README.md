@@ -15,11 +15,24 @@ Both rows grade `met`. These are tool comparisons on layout and netlists.
 | `readout` | `readout.report.json` | Routed `layout/readout/out/readout.v` against `readout.gate.spice` | Signal and power connectivity both `match`. Standard cells are black boxes. |
 
 The analog comparisons include supply nets in ordinary SPICE connectivity. The digital report
-also checks power pins on the abstracted standard-cell instances. Its recorded engine is KLayout
-0.30.13. For `osc_hd`, the report warns `topology.flattened` and lists 34 layout pins to four
+also checks power pins on the abstracted standard-cell instances. It uses KLayout
+0.30.14 and the pinned sky130A cell library. For `osc_hd`, the report warns `topology.flattened` and lists 34 layout pins to four
 schematic pins. For `osc_subth`, the extractor also exposes the internal divider node `vbp` as
 a pin. It maps to the same internal schematic net. The MOS comparisons cover L and W. The
 `osc_hd` HVT and `osc_subth` LVT reference devices map to the generic PFET class.
+
+## Reproduce the routed readout
+
+From the repository root with the CI tool versions and the pinned sky130A cell library on
+`PDK_ROOT`, extract the routed GDS with standard cells abstracted and compare against
+the as-built Verilog. The report records both signal and power connectivity.
+
+```sh
+klt extract layout/readout/out/readout.gds --deck sky130 --top readout \
+    --abstract-cells 'sky130_fd_sc_hd__*' --def-net-names -o lvs/readout.gate.spice
+klt lvs lvs/readout.request.json --format json -o lvs/readout.report.json
+klt lvs --check lvs/readout.report.json --rerun
+```
 
 ## Passive coverage
 

@@ -26,9 +26,10 @@ partition's share; neither report claims a whole-block verdict for them.
 **Status of this report: `fail`** (`evidence/item8_digital.json`). The counter's
 functional behaviour passes every committed check, but the corner-matched static
 timing records a **FAIL in all three liberty corners** — the counter does not
-cover `osc_hd` in any corner — and spec §6 is now **recorded, and it records
-misses**: the target is met only at the nominal cell under the default gate
-(0.5152 ms), every longer gate setting exceeds it (up to 10.8117 ms at the
+cover `osc_hd` in any corner. The nominal default read returns 361 for `osc_hd`
+at gate level and 65,641 at RTL. For spec §6, only the nominal default gate meets
+the target (0.5156 ms at RTL and 0.5161 ms at gate level). Every longer gate
+setting exceeds it (up to 10.8121 ms at the
 slowest-`osc_subth` cell, past even the fallback), and under the default gate at
 that cell the `osc_subth` read does not complete at all. A `pass` would
 overclaim on both counts.
@@ -47,7 +48,7 @@ actually covered and the gaps in that coverage stated.
 | §5 Readout — counter function | **PASS** | — | — | RTL + SDF-annotated gate level, typ | `verification/readout/functional-verification.report.json` |
 | §5 Readout — counter timing vs. the selected oscillator | **FAIL** | — | — | `osc_hd`, all three liberty corners (worst ss_100C_1v60) | `sta/readout.osc-corner.sta.report.json` |
 | §5 Readout — reference-clock accuracy requirement | **not recorded** | **not recorded** | — | — | requirement on an input; the block does not generate it |
-| §6 Conversion time | **FAIL** (0.5152 ms at nominal/default; every longer gate exceeds 1 ms) | **FAIL** (10.8117 ms at sf/1.98 V/−40 °C, k = 14 whole bank) | **FAIL** (best 0.5152 ms) | sf, 1.98 V, −40 °C (`osc_subth`, 945.75 µs; default-gate read does not complete) | `verification/readout/conversion-time.json` |
+| §6 Conversion time | **FAIL** (nominal/default reaches 0.5156 ms at RTL and 0.5161 ms at gate level; every longer gate exceeds 1 ms) | **FAIL** (10.8121 ms at sf/1.98 V/−40 °C, k = 14 whole bank) | **FAIL** (best 0.5156 ms) | sf, 1.98 V, −40 °C (`osc_subth`, 945.75 µs; default-gate RTL read does not complete) | `verification/readout/conversion-time.json`, `verification/readout/conversion-time-sdf.json` |
 | §8 Area (digital share) | **not recorded** | **not recorded** | **not recorded** | — | `layout/README.md` |
 | §9 Signoff (digital share) | **not recorded** (whole-block) | components recorded below | — | — | `drc/README.md`, `lvs/README.md`, `verification/README.md` |
 
@@ -65,11 +66,11 @@ output. It decomposes into three separately-evidenced parts, below.
 
 **Verdict: PASS.** Recorded in
 `verification/readout/functional-verification.report.json` (the `5.digital`
-citation, with `sta/readout.sta.report.json`): `status: "pass"`, **10 of 10
+citation, with `sta/readout.sta.report.json`): `status: "pass"`, **11 of 11
 tests**, 0 failed, 0 skipped. **SIMULATED** RTL simulation — Icarus 13.0,
 cocotb 2.1.0, testbench `verification/readout/test_readout.py`, random seed 1.
-The ten tests are `reset_values`, `count_correctness`, `select_switching`,
-`busy_done_sequencing`, `cal_readback`, `reset_mid_gate`,
+The eleven tests are `reset_values`, `count_correctness`, `select_switching`,
+`select_settles_before_gate`, `busy_done_sequencing`, `cal_readback`, `reset_mid_gate`,
 `saturation_overflow`, `full_read_cycle_count`, `k0_phase_sweep` and
 `conversion_time_surfaces`, so gate/count correctness, saturation and select —
 exactly what `spec/digital-rows.json` names as this row's testbench — are each
@@ -79,14 +80,10 @@ covered by a named passing test.
 `verification/readout/functional-verification-sdf.report.json` — `status:
 "pass"`, **9 of 9 tests**, SDF-annotated against
 `layout/readout/out_sdf/readout_route.sdf` at the **typ** corner. The annotation
-is **partial** and its own report says so: Icarus implements IOPATH/INTERCONNECT
-annotation but not SDF TIMINGCHECK, so **323 TIMINGCHECK sections are dropped**
-and `$setup`/`$hold`/`$width` run against the cell library's placeholder timing
-rather than the characterised limits; a further 164 zero-delay INTERCONNECT
-entries are removed before annotation (3 alias-port, 160 bus-port-source, 1
-physical-only destination). The limits on this run are in
-`verification/README.md`. Only the typ corner is annotated — this is not a
-corner set.
+is **partial**. Icarus drops 324 SDF TIMINGCHECK sections, leaving the
+library's placeholder setup, hold and width checks in effect. The report also
+lists 1,130 zero-delay INTERCONNECT entries omitted before annotation.
+The detailed breakdown is in `verification/README.md`.
 
 ### §5b — Counter timing against the selected oscillator: FAIL
 
@@ -107,20 +104,20 @@ assumed periods. Completeness is `complete` in all 15 runs.
 | | `osc_nmos` | 9.075 | 3.229 | 0.678 |
 | | `osc_pmos` | 22.550 | 16.704 | 0.678 |
 | | `osc_wire` | 19.486 | 13.640 | 0.678 |
-| | `osc_subth` | 342.467 | 77.223 | 0.678 |
+| | `osc_subth` | 342.466 | 77.355 | 0.678 |
 | tt_025C_1v80 | `osc_hd` | 1.560 | **−1.227** | 0.331 |
 | | `osc_nmos` | 4.505 | 1.718 | 0.331 |
 | | `osc_pmos` | 12.600 | 9.813 | 0.331 |
 | | `osc_wire` | 13.215 | 10.429 | 0.331 |
-| | `osc_subth` | 351.994 | 78.580 | 0.331 |
+| | `osc_subth` | 351.994 | 78.631 | 0.331 |
 | ff_n40C_1v95 | `osc_hd` | 0.980 | **−0.724** | 0.204 |
 | | `osc_nmos` | 2.628 | 0.923 | 0.204 |
 | | `osc_pmos` | 7.408 | 5.704 | 0.204 |
 | | `osc_wire` | 9.027 | 7.323 | 0.204 |
-| | `osc_subth` | 293.293 | 79.115 | 0.204 |
+| | `osc_subth` | 293.293 | 79.150 | 0.204 |
 
 **Recorded verdict, quoted: "the counter does not cover `osc_hd` in any
-corner"** — 1.74× short at ff, 2.0× at ss. The other four oscillators close
+corner"**. The other four oscillators close
 everywhere. Setup slack at the `osc_hd` period is negative in all three
 corners; hold slack is positive everywhere.
 
@@ -130,7 +127,7 @@ five-oscillator bank cannot be counted at the corner-matched frequency.
 `spec/decisions/0003-counter-max-input-frequency.md` proposes a resolution and
 is cited here **as an open proposal only** — its `Status` is
 *draft / proposed (not accepted)*, it resolves nothing, and neither this report
-nor the PR that adds it ratifies it. RTL and spec are unchanged.
+nor the mux timing change ratifies it.
 
 ### §5c — Reference-clock accuracy requirement: not recorded
 
@@ -144,15 +141,15 @@ which assumes the requirement rather than testing it.
 
 ### §5 reference-clock-domain static timing (supporting, `5.digital`)
 
-`sta/readout.sta.report.json` — `klt sta` at `klayout-tools==0.9.1`, geometry
+`sta/readout.sta.report.json` — `klt sta` at `klayout-tools==0.10.9`, geometry
 `layout/readout/out/readout.def`, no SPEF, `clk_ref` at 100 ns, ideal clock.
 Every corner is `constrained`:
 
 | Corner | Setup slack (ns) | Hold slack (ns) |
 |---|---|---|
-| ss_100C_1v60 | 95.39 | 0.678 |
-| tt_025C_1v80 | 97.89 | 0.331 |
-| ff_n40C_1v95 | 98.71 | 0.204 |
+| ss_100C_1v60 | 94.60 | 0.678 |
+| tt_025C_1v80 | 97.48 | 0.331 |
+| ff_n40C_1v95 | 98.48 | 0.204 |
 
 **What that `constrained` verdict does not cover, carried from `sta/README.md`
 rather than left out:**
@@ -179,8 +176,7 @@ rather than left out:**
 
 ## Spec §6 — Conversion time
 
-**Verdict: recorded, FAIL against target and fallback and stretch** (the target
-is met at exactly one of the six recorded cell × gate-setting combinations).
+**Verdict: recorded, FAIL against target and fallback and stretch** (only the nominal cell with the default gate meets the target in either simulation).
 Recorded in `verification/readout/conversion-time.json`, written by the bench
 itself (`verification/readout/test_readout.py::conversion_time_surfaces`);
 the gate-level leg is `verification/readout/conversion-time-sdf.json`.
@@ -206,22 +202,27 @@ and ends on the fifth oscillator's first STATUS poll showing DONE. The first
 four COUNT reads fall inside that interval. The record also gives the time
 through the fifth COUNT read, one cycle later.
 
-| Cell / gate setting | Full read | §6 verdict (quoted) |
+| RTL cell / gate setting | Full read | §6 verdict (quoted) |
 |---|---|---|
-| nominal, 2^10 × 5 (default) | 5152 cycles = **0.5152 ms** | target **PASS**, fallback PASS, stretch FAIL |
-| nominal, 2^14 × 5 | 81 953 cycles = 8.1953 ms | target FAIL, fallback PASS, stretch FAIL |
-| nominal, 2^14 `osc_subth` only | 20 513 cycles = 2.0513 ms | target FAIL, fallback PASS, stretch FAIL |
+| nominal, 2^10 × 5 (default) | 5156 cycles = **0.5156 ms** | target **PASS**, fallback PASS, stretch FAIL |
+| nominal, 2^14 × 5 | 81 957 cycles = 8.1957 ms | target FAIL, fallback PASS, stretch FAIL |
+| nominal, 2^14 `osc_subth` only | 20 517 cycles = 2.0517 ms | target FAIL, fallback PASS, stretch FAIL |
 | sf 1.98 V −40 °C, 2^10 × 5 (default) | **did not complete** (`osc_subth`) | no time, no grade |
-| sf, 2^14 × 5 | 108 117 cycles = **10.8117 ms** | target FAIL, **fallback FAIL**, stretch FAIL |
-| sf, 2^14 `osc_subth` only | 46 677 cycles = 4.6677 ms | target FAIL, fallback PASS, stretch FAIL |
+| sf, 2^14 × 5 | 108 121 cycles = **10.8121 ms** | target FAIL, **fallback FAIL**, stretch FAIL |
+| sf, 2^14 `osc_subth` only | 46 681 cycles = 4.6681 ms | target FAIL, fallback PASS, stretch FAIL |
 
-Reads that do not complete are recorded as such, with gate and period, never
-asserted away, lengthened or dropped:
+The routed netlist was also simulated at the nominal cell with typ SDF.
+
+| Post-layout gate setting | Full read | §6 verdict |
+|---|---|---|
+| 2^10 × 5 (default) | 5,161 cycles = 0.5161 ms | target PASS, fallback PASS, stretch FAIL |
+| 2^14 × 5 | 81,962 cycles = 8.1962 ms | target FAIL, fallback PASS, stretch FAIL |
+| 2^14 `osc_subth` only | 20,522 cycles = 2.0522 ms | target FAIL, fallback PASS, stretch FAIL |
 
 - **sf cell, default gate, `osc_subth`: the read hangs.** The gate window
   (1024 clk_ref cycles = 102.4 µs) is shorter than one oscillator period
   (945.75 µs; window/period 0.108), and at the bench's recorded deterministic
-  phase (first `osc_subth` rising edge half a period after the gate rise) no
+  phase (first `osc_subth` rising edge half a period after the start write) no
   rising edge lands inside the window — the condition under which
   `test_readout.py::k0_phase_sweep` established busy never clears (issue #82;
   the RTL documents the minimum-k rule 2^k·T_ref ≥ T_osc). The record carries
@@ -230,24 +231,22 @@ asserted away, lengthened or dropped:
   for it. This is the recorded input to the gate / readout design iteration
   and to draft `spec/decisions/0003-counter-max-input-frequency.md`, which
   remains draft and resolves nothing.
-- **Gate level (SDF typ, nominal cell only).** At all three gate settings the
-  host timed out waiting for `osc_hd` at its 1.560 ns surface period (641 MHz).
-  Each timeout leaves the full read ungraded. At the default gate the bench
-  counted 72,116 rising edges at the input and one at `osc_sel_clk`. Neither
-  `tog_o` nor DONE rose. Independently, the §5b STA reports
-  −1.227 ns of counter setup slack at tt and a counter Fmax of 358.9 MHz
-  (`sta/readout.osc-corner.sta.report.json`). Icarus drops 323 SDF TIMINGCHECK
-  sections. The simulation does not identify the cause of the timeout.
+- **Gate level, nominal `osc_hd`.** At the default gate the bench saw 65,962 rising
+  edges at both the input and the selected counter clock through the DONE poll.
+  The completion toggle and DONE each rose once. COUNT read back **361** at gate
+  level and **65,641** at RTL for the same stimulus. The §6 verdict grades elapsed time.
+  At this same input period (§5b), STA reports −1.227 ns of setup slack and
+  a counter Fmax of 358.9 MHz. Icarus drops the SDF timing checks.
 
 What the record adds beyond the planning figure: the 5 × 102.4 µs ≈ 0.5 ms
 arithmetic in `spec/target-spec.md` §6 (quoted there as unverified planning)
-is confirmed only at the nominal cell — 0.5152 ms including 32 cycles of
-handshake and host overhead. At the sf cell the `osc_subth` handshake alone
+agrees with the nominal RTL read of 0.5156 ms, including 36 cycles of
+select setup, handshake and host overhead. At the sf cell the `osc_subth` handshake alone
 (the oscillator-domain synchroniser at a 945.75 µs period) costs more than the
 gate: the k = 14 `osc_subth` read is 42 561 cycles (4.2561 ms) against a
-16 384-cycle gate, which is why the whole-bank k = 14 read (10.8117 ms)
+16 384-cycle gate, which is why the whole-bank k = 14 read (10.8121 ms)
 exceeds even the 10 ms fallback while the `osc_subth`-only-k = 14 reading
-stays under it (4.6677 ms).
+stays under it (4.6681 ms).
 
 - `verification/readout/not-statistical.json` still classifies the row
   `deterministic-cycle-count` (the `6.digital` `not_applicable` citation):
@@ -273,7 +272,7 @@ row sets an Fmax bound on this block.
 | Counter Fmax | **171.1 MHz** | ss_100C_1v60 | `sta/readout.osc-corner.sta.report.json` |
 | Counter Fmax | **358.9 MHz** | tt_025C_1v80 | same |
 | Counter Fmax | **586.8 MHz** | ff_n40C_1v95 | same |
-| Flow-reported Fmax | **375.404 MHz** | nominal corner, OpenROAD after route | `layout/readout/report.json` |
+| Flow-reported Fmax | **367.446 MHz** | nominal corner, OpenROAD after route | `layout/readout/report.json` |
 
 The three corner-matched figures are the counter's maximum input frequency as
 `klt sta` reports it at each liberty corner (`klayout-tools==0.9.1`, routed DEF,
@@ -281,7 +280,7 @@ no SPEF, ideal clocks). Read against §5b: the same report records
 `osc_hd`'s own frequency at those corners as **341.9 / 641.0 / 1020.3 MHz**
 (`f_osc_hz`, periods 2.925 / 1.560 / 0.980 ns), each above that corner's counter
 Fmax, which is why that oscillator fails everywhere while the other four close. The
-flow-reported 375.404 MHz is a single nominal-corner number from the P&R run and
+flow-reported 367.446 MHz is a single nominal-corner number from the P&R run and
 is **not** corner-swept; the corner set for Fmax is the three liberty corners
 only, and the spec box extremes (125 °C, 1.62 V, 1.98 V) are not timed.
 
@@ -295,24 +294,22 @@ block from `klt place-and-route` (OpenROAD, `sky130_fd_sc_hd`,
 
 | Figure | Value |
 |---|---|
-| Die area | **39 970 µm² = 0.040 mm²** |
-| Core area | **36 434.9 µm²** |
-| Utilization | **42.943 %** |
-| Components | **5 341** (468 tapcells, 3 620 fillers) |
-| Routed wirelength | **39 612 µm** |
-| Synthesis cell area | **14 734 µm²** |
+| Die area | **40 288.5 µm² = 0.0403 mm²** |
+| Core area | **36 610.1 µm²** |
+| Utilization | **43.035 %** |
+| Components | **5 341** (468 tapcells, 3 608 fillers) |
+| Routed wirelength | **40 540 µm** |
+| Synthesis cell area | **14 857 µm²** |
 
 Area is a geometric result of one P&R run, not a corner-dependent quantity, so
 there is no corner set to sweep. The die includes the floorplan margin and the
-40 % utilization headroom. `layout/README.md` states that this is a
-simulated-flow output, **not DRC-, LVS- or extraction-checked at the time it was
-written**, and that spec §8 is *not judged* by it — see §8 below.
+40 % utilization headroom. The physical verification results appear under §9 below.
 
 ### Power
 
 | Figure | Value | Basis | Record |
 |---|---|---|---|
-| Flow-estimated total power | **0.2688 mW = 268.8 µW** | nominal interconnect corner | `layout/readout/report.json` |
+| Flow-estimated total power | **0.259 mW = 259 µW** | nominal interconnect corner | `layout/readout/report.json` |
 
 **This is a flow estimate, and its own record says on what basis.**
 `power_basis.activity_source` is `engine_default` (no switching activity was
@@ -327,7 +324,7 @@ It is also **not** a spec §7 result and must not be read as one. Spec §7 binds
 "one oscillator running plus counter"; the §7 evidence
 (`sim/power/records/2026-11-05-power-complete.md`) is a SPICE oscillator-bank
 run that states *"COUNTER POWER IS NOT COVERED (no SPICE-level counter
-netlist)"*. This 268.8 µW is a different basis (gate-level flow estimate with
+netlist)"*. This 259 µW is a different basis (gate-level flow estimate with
 default activity) and **cannot be added to those figures** to form a block
 power. Neither report forms one.
 
@@ -337,10 +334,12 @@ power. Neither report forms one.
 constrained`, with 0 setup and 0 hold violations, 0 route-DRC and 0 antenna
 violations as counted by the flow:
 
-- Worst setup slack across the 16: **82.0592 ns** at `ss_n40C_1v28` (against the
+- Worst setup slack across the 16: **78.5264 ns** at `ss_n40C_1v28` (against the
   100 ns `clk_ref` period).
-- Worst hold slack across the 16: **0.22313 ns** at `ff_n40C_1v95`.
-- Nominal-corner clock skew **0.02815 ns**.
+- Worst hold slack across the 16: **0.21518 ns** at `ff_n40C_1v95`.
+- Nominal-corner clock skew **0.01735 ns**.
+- The route report separately lists **419 maximum-transition** and **17 maximum-capacitance**
+  violations against the cell library limits.
 - Corners swept: `ff_100C_1v65`, `ff_100C_1v95`, `ff_n40C_1v56`,
   `ff_n40C_1v65`, `ff_n40C_1v76`, `ff_n40C_1v95`, `ss_100C_1v40`,
   `ss_100C_1v60`, `ss_n40C_1v28`, `ss_n40C_1v35`, `ss_n40C_1v40`,
@@ -366,9 +365,9 @@ new figure, not a recorded one, and the two are not measured on a comparable
 basis (one is a routed die including floorplan margin and utilization headroom,
 the other a sum of cell bounding boxes).
 
-The recorded digital share is the area block above: die **39 970 µm² =
-0.040 mm²**, core 36 434.9 µm², 42.943 % utilization, synthesis cell area
-14 734 µm². `layout/README.md` states verbatim that *"spec §8 (≤ 0.02 mm²,
+The recorded digital share is the area block above: die **40 288.5 µm² =
+0.0403 mm²**, core 36 610.1 µm², 43.035 % utilization, synthesis cell area
+14 857 µm². `layout/README.md` states verbatim that *"spec §8 (≤ 0.02 mm²,
 proposed) is not judged here"*. The recorded die figure is numerically larger
 than the §8 target figure, but no committed record grades the row and this
 report does not either: a §8 judgement would have to account for the floorplan
@@ -387,8 +386,8 @@ listed here as components — not as a §9 pass:
 
 - **DRC (T1 item 3, `3.digital`, graded `met`)** — `drc/readout.report.json`:
   `klt drc --deck sky130` on `layout/readout/out/readout.gds`,
-  `klayout-tools==0.9.1`, PDK sky130A — **clean, 0 violations**.
-  `drc/README.md` discloses that the curated deck leaves 18 stream layers
+  `klayout-tools==0.10.9`, PDK sky130A — **clean, 0 violations**.
+  `drc/README.md` discloses that the curated deck leaves 17 stream layers
   without rules and skips a rule list. Cross-check, not cited: the PDK's
   `sky130A_mr.drc` on the same stream
   (`drc/readout.sky130A_mr.report.json`, `klayout-tools==0.10.9`, open_pdks
@@ -400,8 +399,8 @@ listed here as components — not as a §9 pass:
   layout side `readout.gate.spice` from `klt extract --abstract-cells
   'sky130_fd_sc_hd__*' --def-net-names`, reference the **as-built**
   `layout/readout/out/readout.v` (`gate-level-verilog`), **match**, with
-  `power_connectivity` **match**. Counts from the report: nets 1290 layout /
-  1270 reference / 1784 matched, pins 1255 / 63 / 1767, and **0 devices on
+  `power_connectivity` **match**. Counts from the report: nets 1301 layout /
+  1289 reference / 1782 matched, pins 1268 / 63 / 1759, and **0 devices on
   either side** — the standard cells are black boxes in this compare, per
   `lvs/README.md`, so no device-level topology was compared at all.
   `error_count` is 0 with `mismatch_count` 5 (the report's `status` is still
@@ -412,19 +411,17 @@ listed here as components — not as a §9 pass:
 - **Post-layout re-verification (T1 item 7, `7.digital`, graded `met`)** — the
   SDF-annotated functional run of §5a:
   `verification/readout/functional-verification-sdf.report.json`, 9/9 pass,
-  **typ corner only**, annotation **partial** (323 TIMINGCHECK sections
+  **typ corner only**, annotation **partial** (324 TIMINGCHECK sections
   dropped). See `verification/README.md`.
 
 **Why that is not a §9 pass for this partition.** The §9 target additionally
-requires post-layout re-verification of **every row above**: spec §6's
-post-layout leg records no conversion time at all (the `osc_hd` reads did not
-complete at gate level, §6 above); the post-layout
-functional run covers one corner, not the box; and there is **no SPEF-backed
-post-layout timing run** on this block (`spef_sta` is null in
-`layout/readout/report.json`, and both `klt sta` runs are DEF-only). The
-fallback ("DRC + LVS clean") binds the whole block, whose analog half does not
-meet it (`4.analog` is `unmet`; see `characterization/analog.md` §9). So this
-report records the digital components above and **no §9 verdict**.
+requires post-layout re-verification of **every row above**. The gate-level
+functional and conversion-time runs cover only the nominal cell at typ.
+The corner-matched counter timing uses
+the routed DEF with estimated parasitics. The separate post-route SPEF session
+in `layout/readout/report.sdf.json` constrains the reference clock. The
+fallback ("DRC + LVS clean") binds the whole block. This report records the
+digital components above and **no whole-block §9 verdict**.
 
 ---
 
@@ -438,8 +435,8 @@ report records the digital components above and **no §9 verdict**.
   the bench's single recorded deterministic phase — completion under a
   sub-period gate is phase-dependent, so the sf/default non-completion is the
   recorded phase's outcome, with `k0_phase_sweep` characterizing the law. The
-  gate-level leg records no §6 time at all (`osc_hd` reads did not complete;
-  typ corner, partial annotation). The planning arithmetic in
+  gate-level leg covers all three gate settings at the nominal cell with partial
+  typ annotation. The planning arithmetic in
   `spec/target-spec.md` §6 is still quoted only as a planning figure.
 - **No whole-block verdict** is formed for spec §8 or §9, and no cross-partition
   area or power figure is computed from the two reports' numbers.
@@ -450,14 +447,10 @@ report records the digital components above and **no §9 verdict**.
 - **`spec/decisions/0003-counter-max-input-frequency.md` is cited as a draft
   proposal only.** The §5b FAIL stands as recorded; nothing here ratifies or
   acts on that draft.
-- **No new simulation, synthesis, place-and-route, extraction or Monte Carlo was
-  run for this report.** It is an aggregation of committed records — including
-  `verification/readout/conversion-time.json` and
-  `verification/readout/conversion-time-sdf.json`, which the readout bench
-  itself wrote and which were committed before this report quoted them; the
-  T1 item-8 checklist is satisfied by a hand-assembled record because no `klt`
-  aggregation verb exists (`manifests/design-evidence-tiers.md` item 8;
-  upstream tracker klayout-tools#309).
+- The conversion-time tables come from `verification/readout/conversion-time.json` and
+  `verification/readout/conversion-time-sdf.json`, written by the bench at each run. The
+  T1 item-8 checklist uses a hand-assembled aggregation of these and the physical reports
+  (`manifests/design-evidence-tiers.md` item 8, upstream tracker klayout-tools#309).
 
 **Reproduce the per-row evidence**: the `README.md` "Reproduce" table names the
 cheapest command for each result class cited above (commands 5, 6 and 7). The

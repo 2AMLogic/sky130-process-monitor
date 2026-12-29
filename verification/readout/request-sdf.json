@@ -1,11 +1,8 @@
 {
   "schema": "klt.functional_verification.request/1",
   "engine": "icarus",
-  "sources": [
-    "../../layout/readout/out/readout.v",
-    "/home/ubuntu/.ciel/sky130A/libs.ref/sky130_fd_sc_hd/verilog/primitives.v",
-    "/home/ubuntu/.ciel/sky130A/libs.ref/sky130_fd_sc_hd/verilog/sky130_fd_sc_hd.v"
-  ],
+  "sources": ["../../layout/readout/out/readout.v"],
+  "pdk": {"variant": "sky130A", "cell_library": "sky130_fd_sc_hd"},
   "hdl_toplevel": "readout",
   "testbench": {
     "module": "test_readout",

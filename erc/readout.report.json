@@ -8,7 +8,7 @@
   "pdk": null,
   "findings_only": true,
   "gate_role": "poly",
-  "gate_count": 3844,
+  "gate_count": 3867,
   "antenna_tables_omitted": true,
   "gates": [],
   "nets": [
@@ -3248,8 +3248,31 @@
       "erc.floating_gate:[\"gate3841\"]",
       "erc.floating_gate:[\"gate3842\"]",
       "erc.floating_gate:[\"gate3843\"]",
+      "erc.floating_gate:[\"gate3844\"]",
+      "erc.floating_gate:[\"gate3845\"]",
+      "erc.floating_gate:[\"gate3846\"]",
+      "erc.floating_gate:[\"gate3847\"]",
+      "erc.floating_gate:[\"gate3848\"]",
+      "erc.floating_gate:[\"gate3849\"]",
       "erc.floating_gate:[\"gate385\"]",
+      "erc.floating_gate:[\"gate3850\"]",
+      "erc.floating_gate:[\"gate3851\"]",
+      "erc.floating_gate:[\"gate3852\"]",
+      "erc.floating_gate:[\"gate3853\"]",
+      "erc.floating_gate:[\"gate3854\"]",
+      "erc.floating_gate:[\"gate3855\"]",
+      "erc.floating_gate:[\"gate3856\"]",
+      "erc.floating_gate:[\"gate3857\"]",
+      "erc.floating_gate:[\"gate3858\"]",
+      "erc.floating_gate:[\"gate3859\"]",
       "erc.floating_gate:[\"gate386\"]",
+      "erc.floating_gate:[\"gate3860\"]",
+      "erc.floating_gate:[\"gate3861\"]",
+      "erc.floating_gate:[\"gate3862\"]",
+      "erc.floating_gate:[\"gate3863\"]",
+      "erc.floating_gate:[\"gate3864\"]",
+      "erc.floating_gate:[\"gate3865\"]",
+      "erc.floating_gate:[\"gate3866\"]",
       "erc.floating_gate:[\"gate387\"]",
       "erc.floating_gate:[\"gate388\"]",
       "erc.floating_gate:[\"gate389\"]",
@@ -3957,7 +3980,6 @@
       "64/16",
       "64/59",
       "65/20",
-      "66/15",
       "67/16",
       "68/16",
       "70/5",
@@ -3981,11 +4003,11 @@
     "klt_version": "0.9.1",
     "klt_git_commit": "4d0d29be4fd991f499d59e783a908082d5e24c56",
     "klt_reinstall_spec": "klayout-tools==0.9.1",
-    "klayout_version": "0.30.13",
+    "klayout_version": "0.30.14",
     "pdk": null,
     "deck": null,
     "input": {
-      "content_hash": "sha256:d590c9ea2cceef8e27a53d59848ab9e8e2ca7b6aa7b0cdc95c46ba5f4306f95e",
+      "content_hash": "sha256:4397c78f9a15fd9b39e0d2cd09f7b71943744f88c6717f6c75e8bdc6a3a279a5",
       "role": "layout"
     },
     "spec": {
@@ -3997,12 +4019,12 @@
       {
         "name": "li1",
         "label_layer": "67/5",
-        "label_text_count": 9712
+        "label_text_count": 9775
       },
       {
         "name": "met1",
         "label_layer": "68/5",
-        "label_text_count": 10690
+        "label_text_count": 10682
       },
       {
         "name": "met5",

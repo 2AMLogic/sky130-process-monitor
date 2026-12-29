@@ -16,9 +16,9 @@
 //                `count`/`ovf`, which have been stable for >= 3 reference cycles.
 //                Multi-bit data is never sampled while it can change.
 //
-// Assumptions: `osc_clk` must be glitch-free while busy: the oscillator select is
-// only changed (by the parent) while not busy, so the clock mux never switches
-// with a window open. The oscillator must toggle after the gate closes for the
+// The parent switches the clock mux with gate_en low, one reference cycle before
+// the window opens, and holds the select until completion. The selected
+// oscillator must continue toggling after the gate closes for the
 // done toggle to be produced; a stopped oscillator leaves the read busy.
 //
 // Minimum gate length (simulated, verification/readout/test_readout.py::k0_phase_sweep):

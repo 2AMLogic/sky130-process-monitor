@@ -23,7 +23,9 @@ fields are fixed here. `spec/` is not edited.
 
 Crossing: the gate is synchronised into the selected-oscillator domain (2 flops), the count is frozen when it
 closes, and a toggle plus 2-flop synchroniser carries completion back before `COUNT` is latched. The gate edge
-costs up to ±1 count per end. `sel` is latched at start, so the oscillator clock mux only changes while idle.
+costs up to ±1 count per end.
+An accepted start sets busy and latches the active select and k. The mux has one full reference cycle to settle
+before the gate opens. Further CTRL writes update readback while the active selection and window stay fixed.
 Details in `readout/readout_counter.v`.
 
 **Minimum k.** Choose `k` so the gate window covers at least one oscillator period:
@@ -39,12 +41,14 @@ Testbench: `make -C verification/readout` (see `verification/README.md`).
 
 `synth/readout/` holds the `klt synthesize` request (`request.json`, top `readout`, `sky130_fd_sc_hd`, `tt_025C_1v80`
 liberty from the pinned sky130A), the gate-level netlist `readout.gl.v` (consumed by P&R and LVS), and the report
-`readout.synth.json`. Regenerate after any RTL change, then re-attest (`attest/item1_digital.json`):
+`readout.synth.json`. Regenerate with klayout-tools 0.10.9 after any RTL change. Start with an empty synthesis
+scratch directory so the copied netlist belongs to this run.
 
     export PDK=sky130A PDK_ROOT=<pinned PDK root>
     klt synthesize synth/readout/request.json --verify-equivalence --equiv-engine yosys-sequential \
         --format json > synth/readout/readout.synth.json
     cp synth/readout/.klt/synthesize/run-*/readout_synth.v synth/readout/readout.gl.v   # then rm -r synth/readout/.klt
     klt synthesize synth/readout/request.json --check synth/readout/readout.synth.json --netlist synth/readout/readout.gl.v
+    klt signoff --attest 1 --inventory attest/item1_digital.json -o evidence/item1_digital.json
 
 The report carries the yosys-sequential equivalence verdict (RTL vs netlist). Synthesis reports no timing.

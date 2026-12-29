@@ -6,7 +6,7 @@
   "test": "verification/readout/test_readout.py::conversion_time_surfaces",
   "engine": "icarus via cocotb",
   "reference_clock_hz": 10000000.0,
-  "read_sequence": "five host-sequenced reads in the fixed order osc_hd, osc_nmos, osc_pmos, osc_wire, osc_subth (CTRL sel 0..4); each oscillator's driver runs only during its own read (unselected osc inputs are ignored by the RTL clock mux, which switches only while not busy)",
+  "read_sequence": "five host-sequenced reads in the fixed order osc_hd, osc_nmos, osc_pmos, osc_wire, osc_subth (CTRL sel 0..4); each oscillator's driver runs only during its own read. The mux select is latched at the accepted start, one reference cycle before the gate opens.",
   "osc_assignment_note": "osc[i] / CTRL sel i is this bench's convention; neither rtl/ nor spec/ fixes an osc[i]-to-oscillator assignment (sta/run_osc_sta.py records the same gap)",
   "phase_convention": "the oscillator's first rising edge is half an oscillator period after the clk_ref edge that samples the CTRL start write -- a fixed, reproducible mid-phase. When the gate window is shorter than one oscillator period, completion is phase-dependent (test_readout.py::k0_phase_sweep: a read hangs iff no rising edge lands inside the window), so this convention is part of the recorded result."
  },
@@ -16,8 +16,8 @@
   "detected_by": "dut.u_cnt hierarchy absent (flat routed netlist)",
   "limits": [
    "typ corner only: the SDF is the tt_025C_1v80 post-route session, so only the nominal cell is run; the sf_1v98_n40C cell is a corner mismatch and is not",
-   "partial annotation (Icarus drops SDF TIMINGCHECK and the zero-delay INTERCONNECT entries; see verification/README.md disclosed limits)",
-   "Independent STA limitation (sta/readout.osc-corner.sta.report.json): counter setup slack is -1.227 ns at tt_025C_1v80 and counter Fmax is below the osc_hd surface frequency in every reported liberty corner. Icarus drops the SDF TIMINGCHECK sections. The simulation does not establish the cause of the timeout.",
+   "partial annotation (Icarus drops SDF TIMINGCHECK and some INTERCONNECT entries; see verification/README.md disclosed limits)",
+   "At the osc_hd surface frequency, counter setup slack is negative in all three liberty corners (sta/readout.osc-corner.sta.report.json). Icarus drops the SDF TIMINGCHECK sections, so a completed simulated read cannot establish timing closure.",
    "ideal oscillator inputs at nominal surface periods, down to 1.560 ns for osc_hd. Per-read edge counts show how many input edges reached osc_sel_clk and whether tog_o or done rose during the observation interval (verification/README.md limit 4)."
   ]
  },
@@ -164,20 +164,19 @@
       "gate_window_ps": 102400000,
       "gate_window_over_osc_period": 65641.025641
      },
-     "completed": false,
+     "completed": true,
      "rising_edges_through_last_status_poll": {
-      "osc_input": 72116,
-      "osc_sel_clk": 1,
-      "tog_o": 0,
-      "done": 0
+      "osc_input": 65962,
+      "osc_sel_clk": 65962,
+      "tog_o": 1,
+      "done": 1
      },
-     "did_not_complete": {
-      "poll_bound_cycles": 1125,
-      "status_polls": 1125,
-      "recovered_by": "asynchronous rst_n pulse in the bench (the only recovery)",
-      "why": "STATUS.done stayed clear through all 1125 polls at the driven 1560 ps period"
-     },
-     "gate_level_timing_trust": "Independent STA limitation (sta/readout.osc-corner.sta.report.json): counter setup slack is -1.227 ns at tt_025C_1v80 and counter Fmax is below the osc_hd surface frequency in every reported liberty corner. Icarus drops the SDF TIMINGCHECK sections. The simulation does not establish the cause of the timeout."
+     "cycles_write_to_done": 1029,
+     "seconds_at_10MHz": 0.0001029,
+     "status_polls": 1029,
+     "count_observed": 361,
+     "overflow": false,
+     "gate_level_timing_trust": "At the osc_hd surface frequency, counter setup slack is negative in all three liberty corners (sta/readout.osc-corner.sta.report.json). Icarus drops the SDF TIMINGCHECK sections, so a completed simulated read cannot establish timing closure."
     },
     {
      "sel": 1,
@@ -194,10 +193,10 @@
       "gate_window_over_osc_period": 22730.299667
      },
      "completed": true,
-     "cycles_write_to_done": 1028,
-     "seconds_at_10MHz": 0.0001028,
-     "status_polls": 1028,
-     "count_observed": 22730,
+     "cycles_write_to_done": 1029,
+     "seconds_at_10MHz": 0.0001029,
+     "status_polls": 1029,
+     "count_observed": 22731,
      "overflow": false
     },
     {
@@ -215,9 +214,9 @@
       "gate_window_over_osc_period": 8126.984127
      },
      "completed": true,
-     "cycles_write_to_done": 1028,
-     "seconds_at_10MHz": 0.0001028,
-     "status_polls": 1028,
+     "cycles_write_to_done": 1029,
+     "seconds_at_10MHz": 0.0001029,
+     "status_polls": 1029,
      "count_observed": 8127,
      "overflow": false
     },
@@ -236,10 +235,10 @@
       "gate_window_over_osc_period": 7748.770337
      },
      "completed": true,
-     "cycles_write_to_done": 1028,
-     "seconds_at_10MHz": 0.0001028,
-     "status_polls": 1028,
-     "count_observed": 7749,
+     "cycles_write_to_done": 1029,
+     "seconds_at_10MHz": 0.0001029,
+     "status_polls": 1029,
+     "count_observed": 7748,
      "overflow": false
     },
     {
@@ -266,14 +265,18 @@
    ],
    "full_read": {
     "definition": "clk_ref rising edges from the edge that samples the first CTRL start write to the first STATUS poll edge showing done on the fifth oscillator. The interval includes the first four COUNT reads. with_count_reads_cycles ends at the fifth COUNT read edge.",
-    "completed": false,
+    "completed": true,
     "gate_only_cycles": 5120,
-    "did_not_complete": {
-     "oscillators": [
-      "osc_hd"
-     ],
-     "spec6_verdict": "did not complete: no full-read conversion time exists at this cell and gate setting, so no spec section 6 bound is graded for it"
-    }
+    "cycles": 5161,
+    "seconds_at_10MHz": 0.0005161,
+    "with_count_reads_cycles": 5162,
+    "overhead_cycles": 41,
+    "spec6_bounds": {
+     "target_lt_1ms": true,
+     "fallback_lt_10ms": true,
+     "stretch_lt_100us": false
+    },
+    "spec6_verdict": "full read 0.5161 ms at 10 MHz: target (<1 ms) PASS, fallback (<10 ms) PASS, stretch (<100 us) FAIL"
    }
   },
   {
@@ -301,20 +304,19 @@
       "gate_window_ps": 1638400000,
       "gate_window_over_osc_period": 1050256.410256
      },
-     "completed": false,
+     "completed": true,
      "rising_edges_through_last_status_poll": {
-      "osc_input": 1056731,
-      "osc_sel_clk": 1,
+      "osc_input": 1050578,
+      "osc_sel_clk": 1050576,
       "tog_o": 0,
-      "done": 0
+      "done": 1
      },
-     "did_not_complete": {
-      "poll_bound_cycles": 16485,
-      "status_polls": 16485,
-      "recovered_by": "asynchronous rst_n pulse in the bench (the only recovery)",
-      "why": "STATUS.done stayed clear through all 16485 polls at the driven 1560 ps period"
-     },
-     "gate_level_timing_trust": "Independent STA limitation (sta/readout.osc-corner.sta.report.json): counter setup slack is -1.227 ns at tt_025C_1v80 and counter Fmax is below the osc_hd surface frequency in every reported liberty corner. Icarus drops the SDF TIMINGCHECK sections. The simulation does not establish the cause of the timeout."
+     "cycles_write_to_done": 16389,
+     "seconds_at_10MHz": 0.0016389,
+     "status_polls": 16389,
+     "count_observed": 435,
+     "overflow": false,
+     "gate_level_timing_trust": "At the osc_hd surface frequency, counter setup slack is negative in all three liberty corners (sta/readout.osc-corner.sta.report.json). Icarus drops the SDF TIMINGCHECK sections, so a completed simulated read cannot establish timing closure."
     },
     {
      "sel": 1,
@@ -331,9 +333,9 @@
       "gate_window_over_osc_period": 363684.794673
      },
      "completed": true,
-     "cycles_write_to_done": 16388,
-     "seconds_at_10MHz": 0.0016388,
-     "status_polls": 16388,
+     "cycles_write_to_done": 16389,
+     "seconds_at_10MHz": 0.0016389,
+     "status_polls": 16389,
      "count_observed": 363685,
      "overflow": false
     },
@@ -352,9 +354,9 @@
       "gate_window_over_osc_period": 130031.746032
      },
      "completed": true,
-     "cycles_write_to_done": 16388,
-     "seconds_at_10MHz": 0.0016388,
-     "status_polls": 16388,
+     "cycles_write_to_done": 16389,
+     "seconds_at_10MHz": 0.0016389,
+     "status_polls": 16389,
      "count_observed": 130032,
      "overflow": false
     },
@@ -373,9 +375,9 @@
       "gate_window_over_osc_period": 123980.325388
      },
      "completed": true,
-     "cycles_write_to_done": 16388,
-     "seconds_at_10MHz": 0.0016388,
-     "status_polls": 16388,
+     "cycles_write_to_done": 16389,
+     "seconds_at_10MHz": 0.0016389,
+     "status_polls": 16389,
      "count_observed": 123980,
      "overflow": false
     },
@@ -403,14 +405,18 @@
    ],
    "full_read": {
     "definition": "clk_ref rising edges from the edge that samples the first CTRL start write to the first STATUS poll edge showing done on the fifth oscillator. The interval includes the first four COUNT reads. with_count_reads_cycles ends at the fifth COUNT read edge.",
-    "completed": false,
+    "completed": true,
     "gate_only_cycles": 81920,
-    "did_not_complete": {
-     "oscillators": [
-      "osc_hd"
-     ],
-     "spec6_verdict": "did not complete: no full-read conversion time exists at this cell and gate setting, so no spec section 6 bound is graded for it"
-    }
+    "cycles": 81962,
+    "seconds_at_10MHz": 0.0081962,
+    "with_count_reads_cycles": 81963,
+    "overhead_cycles": 42,
+    "spec6_bounds": {
+     "target_lt_1ms": false,
+     "fallback_lt_10ms": true,
+     "stretch_lt_100us": false
+    },
+    "spec6_verdict": "full read 8.1962 ms at 10 MHz: target (<1 ms) FAIL, fallback (<10 ms) PASS, stretch (<100 us) FAIL"
    }
   },
   {
@@ -438,20 +444,19 @@
       "gate_window_ps": 102400000,
       "gate_window_over_osc_period": 65641.025641
      },
-     "completed": false,
+     "completed": true,
      "rising_edges_through_last_status_poll": {
-      "osc_input": 72116,
-      "osc_sel_clk": 1,
-      "tog_o": 0,
-      "done": 0
+      "osc_input": 65962,
+      "osc_sel_clk": 65961,
+      "tog_o": 1,
+      "done": 1
      },
-     "did_not_complete": {
-      "poll_bound_cycles": 1125,
-      "status_polls": 1125,
-      "recovered_by": "asynchronous rst_n pulse in the bench (the only recovery)",
-      "why": "STATUS.done stayed clear through all 1125 polls at the driven 1560 ps period"
-     },
-     "gate_level_timing_trust": "Independent STA limitation (sta/readout.osc-corner.sta.report.json): counter setup slack is -1.227 ns at tt_025C_1v80 and counter Fmax is below the osc_hd surface frequency in every reported liberty corner. Icarus drops the SDF TIMINGCHECK sections. The simulation does not establish the cause of the timeout."
+     "cycles_write_to_done": 1029,
+     "seconds_at_10MHz": 0.0001029,
+     "status_polls": 1029,
+     "count_observed": 4503,
+     "overflow": false,
+     "gate_level_timing_trust": "At the osc_hd surface frequency, counter setup slack is negative in all three liberty corners (sta/readout.osc-corner.sta.report.json). Icarus drops the SDF TIMINGCHECK sections, so a completed simulated read cannot establish timing closure."
     },
     {
      "sel": 1,
@@ -468,10 +473,10 @@
       "gate_window_over_osc_period": 22730.299667
      },
      "completed": true,
-     "cycles_write_to_done": 1028,
-     "seconds_at_10MHz": 0.0001028,
-     "status_polls": 1028,
-     "count_observed": 22730,
+     "cycles_write_to_done": 1029,
+     "seconds_at_10MHz": 0.0001029,
+     "status_polls": 1029,
+     "count_observed": 22731,
      "overflow": false
     },
     {
@@ -489,9 +494,9 @@
       "gate_window_over_osc_period": 8126.984127
      },
      "completed": true,
-     "cycles_write_to_done": 1028,
-     "seconds_at_10MHz": 0.0001028,
-     "status_polls": 1028,
+     "cycles_write_to_done": 1029,
+     "seconds_at_10MHz": 0.0001029,
+     "status_polls": 1029,
      "count_observed": 8127,
      "overflow": false
     },
@@ -510,10 +515,10 @@
       "gate_window_over_osc_period": 7748.770337
      },
      "completed": true,
-     "cycles_write_to_done": 1028,
-     "seconds_at_10MHz": 0.0001028,
-     "status_polls": 1028,
-     "count_observed": 7749,
+     "cycles_write_to_done": 1029,
+     "seconds_at_10MHz": 0.0001029,
+     "status_polls": 1029,
+     "count_observed": 7748,
      "overflow": false
     },
     {
@@ -540,14 +545,18 @@
    ],
    "full_read": {
     "definition": "clk_ref rising edges from the edge that samples the first CTRL start write to the first STATUS poll edge showing done on the fifth oscillator. The interval includes the first four COUNT reads. with_count_reads_cycles ends at the fifth COUNT read edge.",
-    "completed": false,
+    "completed": true,
     "gate_only_cycles": 20480,
-    "did_not_complete": {
-     "oscillators": [
-      "osc_hd"
-     ],
-     "spec6_verdict": "did not complete: no full-read conversion time exists at this cell and gate setting, so no spec section 6 bound is graded for it"
-    }
+    "cycles": 20522,
+    "seconds_at_10MHz": 0.0020522,
+    "with_count_reads_cycles": 20523,
+    "overhead_cycles": 42,
+    "spec6_bounds": {
+     "target_lt_1ms": false,
+     "fallback_lt_10ms": true,
+     "stretch_lt_100us": false
+    },
+    "spec6_verdict": "full read 2.0522 ms at 10 MHz: target (<1 ms) FAIL, fallback (<10 ms) PASS, stretch (<100 us) FAIL"
    }
   }
  ],

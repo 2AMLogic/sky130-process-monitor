@@ -19,7 +19,7 @@ uvx --from "klayout-tools==0.9.1" klt erc --check erc/readout.report.json --reru
 
 | Cited as | Report | Spec | Input (committed GDS) | `erc_status` | exit | Input hash |
 |---|---|---|---|---|---|---|
-| `11.digital` (ERC part) | `erc/readout.report.json` | `erc/readout.erc.json` | `layout/readout/out/readout.gds` | **clean** (0 findings) | 4 | `sha256:d590c9ea2cceef8e27a53d59848ab9e8e2ca7b6aa7b0cdc95c46ba5f4306f95e` |
+| `11.digital` (ERC part) | `erc/readout.report.json` | `erc/readout.erc.json` | `layout/readout/out/readout.gds` | **clean** (0 findings) | 4 | `sha256:4397c78f9a15fd9b39e0d2cd09f7b71943744f88c6717f6c75e8bdc6a3a279a5` |
 
 `--findings-only` runs the connectivity scope (everything item 11 grades) and skips the per-gate
 antenna accumulation, which dominates runtime on this 5341-component block; it is mutually
@@ -28,7 +28,7 @@ and the envelope's top-level `status` reads `not_checked` by design — that is 
 saying it did not run. The connectivity scope's own rollup, `erc_status`, reads `clean`.
 Item 11 grades the connectivity scope only; an antenna verdict or `erc.floating_gate` finding
 "is not this item's subject and does not block it" (`manifests/design-evidence-tiers.md`, #1994).
-`--omit-antenna-tables` drops the 3844-gate `gates[]` array (every entry ungraded here) so the
+`--omit-antenna-tables` drops the 3867-gate `gates[]` array (every entry ungraded here) so the
 report stays reviewable.
 
 ### Verdict
@@ -47,7 +47,7 @@ electrical island, and both declared ties were checked (not skipped) with zero
 The two label-name families are bound by `nets[].same_net_as` rather than declared as four
 independent nets because the stream labels them differently: the PDN top-level names are
 `VDD`/`VSS` (met5 label layer `72/5`), the standard-cell rails are `VPWR`/`VGND`
-(met1 label layer `68/5`, 5345 labels each). Declared naively, `klt erc` sees `VDD` and `VPWR`
+(met1 label layer `68/5`, 5341 labels each). Declared naively, `klt erc` sees `VDD` and `VPWR`
 as distinct nets and the item cannot grade. No `erc.expected_short_missing` fired, so each
 declared alias pair is verified connected through the declared via stack (`mcon` → `via` →
 `via2` → `via3` → `via4`, the full met1–met5 PDN path the P&R `connects[]` describes).
@@ -76,14 +76,14 @@ by the 468 `sky130_fd_sc_hd__tapvpwrvgnd_1` instances and nothing else):
   `erc.missing_tie:["psub_tap"]` really ran.
 - `checked_by_assertion`: `[]` — no tie needed a caller-asserted tap region.
 - `checked_by_well_assertion`: `["erc.missing_tie:[\"psub_tap\"]"]`.
-- `checked`: 3850 identities — the 6 connectivity work items above plus 3844
+- `checked`: 3873 identities — the 6 connectivity work items above plus 3867
   `erc.floating_gate:["gate<i>"]` checks, **all clean** (declaring `licon1` between `poly` and
   `li1` gives every gate a conductive path, so no gate floats).
-- `layers_in_stream_without_declaration`: `["64/5", "64/16", "64/59", "65/20", "66/15", "67/16", "68/16", "70/5", "70/16", "72/16", "78/44", "81/4", "81/23", "83/44", "93/44", "94/20", "95/20", "122/16", "235/4", "236/0"]`
+- `layers_in_stream_without_declaration`: `["64/5", "64/16", "64/59", "65/20", "67/16", "68/16", "70/5", "70/16", "72/16", "78/44", "81/4", "81/23", "83/44", "93/44", "94/20", "95/20", "122/16", "235/4", "236/0"]`
   — the disclosure the spec never mentions: signal labels (`70/5`), implants/markers
   (`93/44` `nsdm`, `94/20` `psdm`, `95/20`, …), and cell-fill/cell-boundary purposes (`81/*`,
   `83/44`, `236/0`). Declared label layers and their measured text counts
-  (`provenance.label_layers`): `li1` `67/5` = 9712, `met1` `68/5` = 10690, `met5` `72/5` = 2.
+  (`provenance.label_layers`): `li1` `67/5` = 9775, `met1` `68/5` = 10682, `met5` `72/5` = 2.
   `met2` and `met4` carry no label layer in this stream and declare none.
 
 ### What is not claimed

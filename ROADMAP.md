@@ -31,7 +31,7 @@ brought it to 17.
 | 4 LVS clean | met (five item-1 reports, #26) | met |
 | 5 Corner verification | **unmet**, `check_failed` (#277) | met |
 | 6 Monte Carlo | **unmet**, `check_failed` (no open issue; #31 closed) | not applicable |
-| 7 Post-layout | met ([decision 0006](spec/decisions/0006-item7-cold-cells.md)) | met |
+| 7 Post-layout | met ([decision 0006](spec/decisions/0006-item7-cold-cells.md)) | met (typ SDF, repository-relative path and digest, #316) |
 | 8 Characterization report | **unmet**, `check_failed` | **unmet**, `check_failed` |
 | 9 Testbenches shipped | met | met |
 | 10 Repo hygiene | met | met |
@@ -153,8 +153,6 @@ is stale against the graded record and is itself a `loom:important` item. For wh
   **#282** — all five oscillators are recorded on `838d0a8c…` and rows 2–4 are re-graded on both
   legs; the full five-oscillator extracted grade waits on the extracted `osc_wire` leg
   (klayout-tools#10380).
-- **#316** — the SDF functional-verification report names a producer-absolute path again; upstream
-  regression of 2AMLogic/klayout-tools#5784.
 - **#412** (optional partition argument for `sim/check_env.sh`) — parked on a worker-host fault recorded
   on the issue, not on a design question.
 - **6.analog Monte Carlo** — more draws for row 2 tt, fs and row 3 are a spend decision.
