@@ -30,12 +30,12 @@
 // only); this file fixes the addresses and bit fields. No spec/ edit is needed.
 //
 // Timing: start is accepted on the clk_ref edge that samples we/addr/wdata
-// (busy=1 and the gate opens after that edge). The gate is open for exactly 2^k
+// and sets busy. The oscillator select settles for one full clk_ref cycle before
+// the next rising edge opens the gate. The gate is open for exactly 2^k
 // clk_ref cycles; done follows after the oscillator-domain handshake (see
 // readout_counter.v for the crossing and its +-1 count gate-edge uncertainty).
 //
-// Assumption: `sel` is latched at start, so the oscillator clock mux
-// (osc[sel_q]) only changes while not busy.
+// The active select is held from the accepted start through the count latch.
 `default_nettype none
 module readout (
     input  wire        clk_ref,
@@ -53,7 +53,7 @@ module readout (
     reg [2:0]  sel_q;
     reg [4:0]  k_q;
     reg        busy_r, done_r, ovf_r;
-    reg        gate_en;
+    reg        start_pending, gate_en;
     reg [31:0] gate_cnt;
     reg [23:0] count_r [0:4];
     reg [23:0] cal_r   [0:4];
@@ -89,7 +89,7 @@ module readout (
         if (!rst_n) begin
             sel_q <= 3'd0; k_q <= 5'd10; ctrl_sel <= 3'd0; ctrl_k <= 5'd10;
             busy_r <= 1'b0; done_r <= 1'b0; ovf_r <= 1'b0;
-            gate_en <= 1'b0; gate_cnt <= 32'd0;
+            start_pending <= 1'b0; gate_en <= 1'b0; gate_cnt <= 32'd0;
             tog_s1 <= 1'b0; tog_s2 <= 1'b0; tog_s3 <= 1'b0;
             for (i = 0; i < 5; i = i + 1) begin
                 count_r[i] <= 24'd0;
@@ -105,9 +105,11 @@ module readout (
             if (we && addr >= 4'h8 && addr <= 4'hC)
                 cal_r[cal_idx] <= wdata;
 
+            start_pending <= start_ok;
             if (start_ok) begin
                 sel_q <= wdata[3:1]; k_q <= wdata[8:4];
                 busy_r <= 1'b1; done_r <= 1'b0; ovf_r <= 1'b0;
+            end else if (start_pending) begin
                 gate_en <= 1'b1; gate_cnt <= 32'd0;
             end else if (gate_en) begin
                 gate_cnt <= gate_cnt + 32'd1;

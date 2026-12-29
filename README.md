@@ -94,9 +94,9 @@ verdict — every one of them *simulated*:
 - *oscillator cells simulated across PVT* — cleared with a recorded gap: the
   5-oscillator × 45-cell grid ran on the batch fleet, and **7 of its 225 cells
   show no or too-short oscillation** (`sim/sensitivity/`).
-- *readout RTL verified* — cleared: 9 of 9 cocotb tests pass on `rtl/readout/`,
-  and 8 of those 9 also pass re-run against the routed netlist with
-  back-annotated SDF, under the limits `verification/README.md` discloses.
+- *readout RTL verified* — cleared: 11 of 11 cocotb tests pass on `rtl/readout/`,
+  and the routed netlist passes all nine port-level tests with partial SDF annotation
+  at the typical corner. See `verification/README.md` for coverage.
 - *calibration and solve procedure validated on simulated data* — **attempted
   and failing.** Spec rows 1, 3 and 4 and the row-2 five-corner target all grade
   FAIL; only the row-2 slow/fast *fallback* passes
@@ -157,7 +157,7 @@ section quotes an estimate accuracy, because none has been established.
 | Single-corner oscillator bench (`sim/osc_bank/`) | **command 2** — re-simulates all five oscillators locally, at tt / 1.8 V / 27 °C only. Not a PVT surface, and its records say so |
 | Sensitivity matrix and conditioning (`sim/sensitivity/`) | **command 3** — matrix, SVD, κ, rank and discrimination margin per (V,T) cell |
 | Solve procedure on simulated data (`sim/solve/`) | **command 4** — grades spec rows 1–4; reproduces the recorded FAIL verdicts |
-| Readout RTL verification (`verification/readout/`) | **command 5** — Verilator lint plus 9 cocotb tests on Icarus |
+| Readout RTL verification (`verification/readout/`) | **command 5** — Verilator lint plus 11 cocotb tests on Icarus |
 | Layout DRC / LVS (`drc/`, `lvs/`) | **command 6** — freshness-checks the two DRC and six cited LVS reports |
 | T1 tier verdict of record | **command 7** |
 | Post-layout re-verification, analog (`sim/pex/`) | **command 8** — re-grades the committed `klt pex` reports; reproduces the recorded extracted-side row-1 verdict and ratio-space layout shift |
@@ -256,7 +256,7 @@ python3 -m venv .venv && .venv/bin/pip install cocotb==2.1.0
 PATH="$PWD/.venv/bin:$PATH" make -C verification/readout
 ```
 
-Runs `check_env.sh`, `verilator --lint-only -Wall`, then the nine cocotb tests
+Runs `check_env.sh`, `verilator --lint-only -Wall`, then the eleven cocotb tests
 of [`verification/readout/test_readout.py`](verification/readout/test_readout.py)
 on Icarus. It does **not** re-run synthesis, place-and-route, or the
 SDF-annotated post-layout re-verification; for that, and for the limits
@@ -268,7 +268,7 @@ and reports `match` without re-running the engine.
 ```console
 uvx --from "klayout-tools==0.9.1" klt drc layout/osc_bank.gds --deck sky130 \
     --top osc_bank --pdk sky130A --check drc/osc_bank.report.json
-uvx --from "klayout-tools==0.9.1" klt drc layout/readout/out/readout.gds --deck sky130 \
+uvx --from "klayout-tools==0.10.9" --with "klayout==0.30.14" klt drc layout/readout/out/readout.gds --deck sky130 \
     --top readout --pdk sky130A --check drc/readout.report.json
 for c in osc_hd osc_nmos osc_pmos osc_wire.item1 osc_subth.item1 readout; do
     uvx --from "klayout-tools==0.10.9" --with "klayout==0.30.14" klt lvs --check "lvs/$c.report.json"
@@ -276,11 +276,9 @@ done
 ```
 
 A freshness `match` confirms that the report's input hashes still match the files.
-Add `--rerun` to execute either DRC check or to replay any of the five oscillator LVS
-reports with the CI pins. The readout input hashes also match. Its full replay reports
-`drifted` because the original run used an older klayout-tools build and KLayout
-0.30.13. For the DRC verdicts, the PDK-native deck's 566 analog violations and the LVS
-passive comparisons, see
+Add `--rerun` to replay readout DRC or LVS with the CI tool versions. The readout
+replay uses the pinned sky130A cell library. For the DRC verdicts, the PDK-native
+deck's 566 analog violations and the LVS passive comparisons, see
 [`drc/README.md`](drc/README.md) and [`lvs/README.md`](lvs/README.md).
 
 **7 — tier verdict and repo-hygiene attestation** (needs only `uv`; the pin is

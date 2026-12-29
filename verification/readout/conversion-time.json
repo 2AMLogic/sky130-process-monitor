@@ -6,7 +6,7 @@
   "test": "verification/readout/test_readout.py::conversion_time_surfaces",
   "engine": "icarus via cocotb",
   "reference_clock_hz": 10000000.0,
-  "read_sequence": "five host-sequenced reads in the fixed order osc_hd, osc_nmos, osc_pmos, osc_wire, osc_subth (CTRL sel 0..4); each oscillator's driver runs only during its own read (unselected osc inputs are ignored by the RTL clock mux, which switches only while not busy)",
+  "read_sequence": "five host-sequenced reads in the fixed order osc_hd, osc_nmos, osc_pmos, osc_wire, osc_subth (CTRL sel 0..4); each oscillator's driver runs only during its own read. The mux select is latched at the accepted start, one reference cycle before the gate opens.",
   "osc_assignment_note": "osc[i] / CTRL sel i is this bench's convention; neither rtl/ nor spec/ fixes an osc[i]-to-oscillator assignment (sta/run_osc_sta.py records the same gap)",
   "phase_convention": "the oscillator's first rising edge is half an oscillator period after the clk_ref edge that samples the CTRL start write -- a fixed, reproducible mid-phase. When the gate window is shorter than one oscillator period, completion is phase-dependent (test_readout.py::k0_phase_sweep: a read hangs iff no rising edge lands inside the window), so this convention is part of the recorded result."
  },
@@ -160,9 +160,9 @@
       "gate_window_over_osc_period": 65641.025641
      },
      "completed": true,
-     "cycles_write_to_done": 1027,
-     "seconds_at_10MHz": 0.0001027,
-     "status_polls": 1027,
+     "cycles_write_to_done": 1028,
+     "seconds_at_10MHz": 0.0001028,
+     "status_polls": 1028,
      "count_observed": 65641,
      "overflow": false
     },
@@ -181,9 +181,9 @@
       "gate_window_over_osc_period": 22730.299667
      },
      "completed": true,
-     "cycles_write_to_done": 1027,
-     "seconds_at_10MHz": 0.0001027,
-     "status_polls": 1027,
+     "cycles_write_to_done": 1028,
+     "seconds_at_10MHz": 0.0001028,
+     "status_polls": 1028,
      "count_observed": 22730,
      "overflow": false
     },
@@ -202,9 +202,9 @@
       "gate_window_over_osc_period": 8126.984127
      },
      "completed": true,
-     "cycles_write_to_done": 1027,
-     "seconds_at_10MHz": 0.0001027,
-     "status_polls": 1027,
+     "cycles_write_to_done": 1028,
+     "seconds_at_10MHz": 0.0001028,
+     "status_polls": 1028,
      "count_observed": 8127,
      "overflow": false
     },
@@ -223,10 +223,10 @@
       "gate_window_over_osc_period": 7748.770337
      },
      "completed": true,
-     "cycles_write_to_done": 1027,
-     "seconds_at_10MHz": 0.0001027,
-     "status_polls": 1027,
-     "count_observed": 7749,
+     "cycles_write_to_done": 1028,
+     "seconds_at_10MHz": 0.0001028,
+     "status_polls": 1028,
+     "count_observed": 7748,
      "overflow": false
     },
     {
@@ -255,16 +255,16 @@
     "definition": "clk_ref rising edges from the edge that samples the first CTRL start write to the first STATUS poll edge showing done on the fifth oscillator. The interval includes the first four COUNT reads. with_count_reads_cycles ends at the fifth COUNT read edge.",
     "completed": true,
     "gate_only_cycles": 5120,
-    "cycles": 5152,
-    "seconds_at_10MHz": 0.0005152,
-    "with_count_reads_cycles": 5153,
-    "overhead_cycles": 32,
+    "cycles": 5156,
+    "seconds_at_10MHz": 0.0005156,
+    "with_count_reads_cycles": 5157,
+    "overhead_cycles": 36,
     "spec6_bounds": {
      "target_lt_1ms": true,
      "fallback_lt_10ms": true,
      "stretch_lt_100us": false
     },
-    "spec6_verdict": "full read 0.5152 ms at 10 MHz: target (<1 ms) PASS, fallback (<10 ms) PASS, stretch (<100 us) FAIL"
+    "spec6_verdict": "full read 0.5156 ms at 10 MHz: target (<1 ms) PASS, fallback (<10 ms) PASS, stretch (<100 us) FAIL"
    }
   },
   {
@@ -293,10 +293,10 @@
       "gate_window_over_osc_period": 1050256.410256
      },
      "completed": true,
-     "cycles_write_to_done": 16387,
-     "seconds_at_10MHz": 0.0016387,
-     "status_polls": 16387,
-     "count_observed": 1050256,
+     "cycles_write_to_done": 16388,
+     "seconds_at_10MHz": 0.0016388,
+     "status_polls": 16388,
+     "count_observed": 1050257,
      "overflow": false
     },
     {
@@ -314,9 +314,9 @@
       "gate_window_over_osc_period": 363684.794673
      },
      "completed": true,
-     "cycles_write_to_done": 16387,
-     "seconds_at_10MHz": 0.0016387,
-     "status_polls": 16387,
+     "cycles_write_to_done": 16388,
+     "seconds_at_10MHz": 0.0016388,
+     "status_polls": 16388,
      "count_observed": 363685,
      "overflow": false
     },
@@ -335,9 +335,9 @@
       "gate_window_over_osc_period": 130031.746032
      },
      "completed": true,
-     "cycles_write_to_done": 16387,
-     "seconds_at_10MHz": 0.0016387,
-     "status_polls": 16387,
+     "cycles_write_to_done": 16388,
+     "seconds_at_10MHz": 0.0016388,
+     "status_polls": 16388,
      "count_observed": 130032,
      "overflow": false
     },
@@ -356,9 +356,9 @@
       "gate_window_over_osc_period": 123980.325388
      },
      "completed": true,
-     "cycles_write_to_done": 16387,
-     "seconds_at_10MHz": 0.0016387,
-     "status_polls": 16387,
+     "cycles_write_to_done": 16388,
+     "seconds_at_10MHz": 0.0016388,
+     "status_polls": 16388,
      "count_observed": 123980,
      "overflow": false
     },
@@ -388,16 +388,16 @@
     "definition": "clk_ref rising edges from the edge that samples the first CTRL start write to the first STATUS poll edge showing done on the fifth oscillator. The interval includes the first four COUNT reads. with_count_reads_cycles ends at the fifth COUNT read edge.",
     "completed": true,
     "gate_only_cycles": 81920,
-    "cycles": 81953,
-    "seconds_at_10MHz": 0.0081953,
-    "with_count_reads_cycles": 81954,
-    "overhead_cycles": 33,
+    "cycles": 81957,
+    "seconds_at_10MHz": 0.0081957,
+    "with_count_reads_cycles": 81958,
+    "overhead_cycles": 37,
     "spec6_bounds": {
      "target_lt_1ms": false,
      "fallback_lt_10ms": true,
      "stretch_lt_100us": false
     },
-    "spec6_verdict": "full read 8.1953 ms at 10 MHz: target (<1 ms) FAIL, fallback (<10 ms) PASS, stretch (<100 us) FAIL"
+    "spec6_verdict": "full read 8.1957 ms at 10 MHz: target (<1 ms) FAIL, fallback (<10 ms) PASS, stretch (<100 us) FAIL"
    }
   },
   {
@@ -426,9 +426,9 @@
       "gate_window_over_osc_period": 65641.025641
      },
      "completed": true,
-     "cycles_write_to_done": 1027,
-     "seconds_at_10MHz": 0.0001027,
-     "status_polls": 1027,
+     "cycles_write_to_done": 1028,
+     "seconds_at_10MHz": 0.0001028,
+     "status_polls": 1028,
      "count_observed": 65641,
      "overflow": false
     },
@@ -447,9 +447,9 @@
       "gate_window_over_osc_period": 22730.299667
      },
      "completed": true,
-     "cycles_write_to_done": 1027,
-     "seconds_at_10MHz": 0.0001027,
-     "status_polls": 1027,
+     "cycles_write_to_done": 1028,
+     "seconds_at_10MHz": 0.0001028,
+     "status_polls": 1028,
      "count_observed": 22730,
      "overflow": false
     },
@@ -468,9 +468,9 @@
       "gate_window_over_osc_period": 8126.984127
      },
      "completed": true,
-     "cycles_write_to_done": 1027,
-     "seconds_at_10MHz": 0.0001027,
-     "status_polls": 1027,
+     "cycles_write_to_done": 1028,
+     "seconds_at_10MHz": 0.0001028,
+     "status_polls": 1028,
      "count_observed": 8127,
      "overflow": false
     },
@@ -489,10 +489,10 @@
       "gate_window_over_osc_period": 7748.770337
      },
      "completed": true,
-     "cycles_write_to_done": 1027,
-     "seconds_at_10MHz": 0.0001027,
-     "status_polls": 1027,
-     "count_observed": 7749,
+     "cycles_write_to_done": 1028,
+     "seconds_at_10MHz": 0.0001028,
+     "status_polls": 1028,
+     "count_observed": 7748,
      "overflow": false
     },
     {
@@ -521,16 +521,16 @@
     "definition": "clk_ref rising edges from the edge that samples the first CTRL start write to the first STATUS poll edge showing done on the fifth oscillator. The interval includes the first four COUNT reads. with_count_reads_cycles ends at the fifth COUNT read edge.",
     "completed": true,
     "gate_only_cycles": 20480,
-    "cycles": 20513,
-    "seconds_at_10MHz": 0.0020513,
-    "with_count_reads_cycles": 20514,
-    "overhead_cycles": 33,
+    "cycles": 20517,
+    "seconds_at_10MHz": 0.0020517,
+    "with_count_reads_cycles": 20518,
+    "overhead_cycles": 37,
     "spec6_bounds": {
      "target_lt_1ms": false,
      "fallback_lt_10ms": true,
      "stretch_lt_100us": false
     },
-    "spec6_verdict": "full read 2.0513 ms at 10 MHz: target (<1 ms) FAIL, fallback (<10 ms) PASS, stretch (<100 us) FAIL"
+    "spec6_verdict": "full read 2.0517 ms at 10 MHz: target (<1 ms) FAIL, fallback (<10 ms) PASS, stretch (<100 us) FAIL"
    }
   },
   {
@@ -559,9 +559,9 @@
       "gate_window_over_osc_period": 70378.006873
      },
      "completed": true,
-     "cycles_write_to_done": 1027,
-     "seconds_at_10MHz": 0.0001027,
-     "status_polls": 1027,
+     "cycles_write_to_done": 1028,
+     "seconds_at_10MHz": 0.0001028,
+     "status_polls": 1028,
      "count_observed": 70378,
      "overflow": false
     },
@@ -580,9 +580,9 @@
       "gate_window_over_osc_period": 27886.71024
      },
      "completed": true,
-     "cycles_write_to_done": 1027,
-     "seconds_at_10MHz": 0.0001027,
-     "status_polls": 1027,
+     "cycles_write_to_done": 1028,
+     "seconds_at_10MHz": 0.0001028,
+     "status_polls": 1028,
      "count_observed": 27887,
      "overflow": false
     },
@@ -601,9 +601,9 @@
       "gate_window_over_osc_period": 10765.349033
      },
      "completed": true,
-     "cycles_write_to_done": 1027,
-     "seconds_at_10MHz": 0.0001027,
-     "status_polls": 1027,
+     "cycles_write_to_done": 1028,
+     "seconds_at_10MHz": 0.0001028,
+     "status_polls": 1028,
      "count_observed": 10765,
      "overflow": false
     },
@@ -623,10 +623,10 @@
      },
      "completed": true,
      "surface_caveat": "osc_wire at this cell is MISSING in both committed grid reports (timestep_too_small under default solver options); the value is the relaxed-options debug probe (reltol=0.01 gmin=1e-10 method=gear), whose bias check measured up to +0.2 percent at three cells that did converge under default options and does not bound the bias at this cell (sim/sensitivity/records/2026-11-06-mc-offnominal-cold-margin.md section 1).",
-     "cycles_write_to_done": 1027,
-     "seconds_at_10MHz": 0.0001027,
-     "status_polls": 1027,
-     "count_observed": 8702,
+     "cycles_write_to_done": 1028,
+     "seconds_at_10MHz": 0.0001028,
+     "status_polls": 1028,
+     "count_observed": 8703,
      "overflow": false
     },
     {
@@ -690,9 +690,9 @@
       "gate_window_over_osc_period": 1126048.109966
      },
      "completed": true,
-     "cycles_write_to_done": 16387,
-     "seconds_at_10MHz": 0.0016387,
-     "status_polls": 16387,
+     "cycles_write_to_done": 16388,
+     "seconds_at_10MHz": 0.0016388,
+     "status_polls": 16388,
      "count_observed": 1126048,
      "overflow": false
     },
@@ -711,10 +711,10 @@
       "gate_window_over_osc_period": 446187.363834
      },
      "completed": true,
-     "cycles_write_to_done": 16387,
-     "seconds_at_10MHz": 0.0016387,
-     "status_polls": 16387,
-     "count_observed": 446187,
+     "cycles_write_to_done": 16388,
+     "seconds_at_10MHz": 0.0016388,
+     "status_polls": 16388,
+     "count_observed": 446188,
      "overflow": false
     },
     {
@@ -732,10 +732,10 @@
       "gate_window_over_osc_period": 172245.584525
      },
      "completed": true,
-     "cycles_write_to_done": 16387,
-     "seconds_at_10MHz": 0.0016387,
-     "status_polls": 16387,
-     "count_observed": 172246,
+     "cycles_write_to_done": 16388,
+     "seconds_at_10MHz": 0.0016388,
+     "status_polls": 16388,
+     "count_observed": 172245,
      "overflow": false
     },
     {
@@ -754,9 +754,9 @@
      },
      "completed": true,
      "surface_caveat": "osc_wire at this cell is MISSING in both committed grid reports (timestep_too_small under default solver options); the value is the relaxed-options debug probe (reltol=0.01 gmin=1e-10 method=gear), whose bias check measured up to +0.2 percent at three cells that did converge under default options and does not bound the bias at this cell (sim/sensitivity/records/2026-11-06-mc-offnominal-cold-margin.md section 1).",
-     "cycles_write_to_done": 16387,
-     "seconds_at_10MHz": 0.0016387,
-     "status_polls": 16387,
+     "cycles_write_to_done": 16388,
+     "seconds_at_10MHz": 0.0016388,
+     "status_polls": 16388,
      "count_observed": 139237,
      "overflow": false
     },
@@ -786,16 +786,16 @@
     "definition": "clk_ref rising edges from the edge that samples the first CTRL start write to the first STATUS poll edge showing done on the fifth oscillator. The interval includes the first four COUNT reads. with_count_reads_cycles ends at the fifth COUNT read edge.",
     "completed": true,
     "gate_only_cycles": 81920,
-    "cycles": 108117,
-    "seconds_at_10MHz": 0.0108117,
-    "with_count_reads_cycles": 108118,
-    "overhead_cycles": 26197,
+    "cycles": 108121,
+    "seconds_at_10MHz": 0.0108121,
+    "with_count_reads_cycles": 108122,
+    "overhead_cycles": 26201,
     "spec6_bounds": {
      "target_lt_1ms": false,
      "fallback_lt_10ms": false,
      "stretch_lt_100us": false
     },
-    "spec6_verdict": "full read 10.8117 ms at 10 MHz: target (<1 ms) FAIL, fallback (<10 ms) FAIL, stretch (<100 us) FAIL"
+    "spec6_verdict": "full read 10.8121 ms at 10 MHz: target (<1 ms) FAIL, fallback (<10 ms) FAIL, stretch (<100 us) FAIL"
    }
   },
   {
@@ -824,9 +824,9 @@
       "gate_window_over_osc_period": 70378.006873
      },
      "completed": true,
-     "cycles_write_to_done": 1027,
-     "seconds_at_10MHz": 0.0001027,
-     "status_polls": 1027,
+     "cycles_write_to_done": 1028,
+     "seconds_at_10MHz": 0.0001028,
+     "status_polls": 1028,
      "count_observed": 70378,
      "overflow": false
     },
@@ -845,9 +845,9 @@
       "gate_window_over_osc_period": 27886.71024
      },
      "completed": true,
-     "cycles_write_to_done": 1027,
-     "seconds_at_10MHz": 0.0001027,
-     "status_polls": 1027,
+     "cycles_write_to_done": 1028,
+     "seconds_at_10MHz": 0.0001028,
+     "status_polls": 1028,
      "count_observed": 27887,
      "overflow": false
     },
@@ -866,9 +866,9 @@
       "gate_window_over_osc_period": 10765.349033
      },
      "completed": true,
-     "cycles_write_to_done": 1027,
-     "seconds_at_10MHz": 0.0001027,
-     "status_polls": 1027,
+     "cycles_write_to_done": 1028,
+     "seconds_at_10MHz": 0.0001028,
+     "status_polls": 1028,
      "count_observed": 10765,
      "overflow": false
     },
@@ -888,10 +888,10 @@
      },
      "completed": true,
      "surface_caveat": "osc_wire at this cell is MISSING in both committed grid reports (timestep_too_small under default solver options); the value is the relaxed-options debug probe (reltol=0.01 gmin=1e-10 method=gear), whose bias check measured up to +0.2 percent at three cells that did converge under default options and does not bound the bias at this cell (sim/sensitivity/records/2026-11-06-mc-offnominal-cold-margin.md section 1).",
-     "cycles_write_to_done": 1027,
-     "seconds_at_10MHz": 0.0001027,
-     "status_polls": 1027,
-     "count_observed": 8702,
+     "cycles_write_to_done": 1028,
+     "seconds_at_10MHz": 0.0001028,
+     "status_polls": 1028,
+     "count_observed": 8703,
      "overflow": false
     },
     {
@@ -920,16 +920,16 @@
     "definition": "clk_ref rising edges from the edge that samples the first CTRL start write to the first STATUS poll edge showing done on the fifth oscillator. The interval includes the first four COUNT reads. with_count_reads_cycles ends at the fifth COUNT read edge.",
     "completed": true,
     "gate_only_cycles": 20480,
-    "cycles": 46677,
-    "seconds_at_10MHz": 0.0046677,
-    "with_count_reads_cycles": 46678,
-    "overhead_cycles": 26197,
+    "cycles": 46681,
+    "seconds_at_10MHz": 0.0046681,
+    "with_count_reads_cycles": 46682,
+    "overhead_cycles": 26201,
     "spec6_bounds": {
      "target_lt_1ms": false,
      "fallback_lt_10ms": true,
      "stretch_lt_100us": false
     },
-    "spec6_verdict": "full read 4.6677 ms at 10 MHz: target (<1 ms) FAIL, fallback (<10 ms) PASS, stretch (<100 us) FAIL"
+    "spec6_verdict": "full read 4.6681 ms at 10 MHz: target (<1 ms) FAIL, fallback (<10 ms) PASS, stretch (<100 us) FAIL"
    }
   }
  ],

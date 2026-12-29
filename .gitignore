@@ -15,6 +15,7 @@ results.xml
 verification/*/.fv-sdf/*.v
 verification/*/.fv-sdf/*.sdf
 verification/*/.fv-sdf/sim_build_icarus/
+verification/*/.fv-rtl/sim_build_icarus/
 # cocotb venv, made by hand inside the worktree (sim/README.md, "Environment")
 .venv/
 # >>> loom-managed (do not edit) >>>

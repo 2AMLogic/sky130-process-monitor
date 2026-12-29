@@ -175,13 +175,13 @@
         "command": null,
         "kind": "generic",
         "check_status": "pass",
-        "content_hash": "sha256:bdc998632ab11a80db8cecd0aaf17dcfe08b7e7a4e69c828730946b71cefc120",
+        "content_hash": "sha256:f6e8aa7fe388b59bea4a0422985b59974a4b132cb62e056f0492ffade5d927e3",
         "input_verified": true,
         "exit_status": 0,
         "artifact_binding": {
           "t1_item": 1,
           "path": null,
-          "content_hash": "sha256:bdc998632ab11a80db8cecd0aaf17dcfe08b7e7a4e69c828730946b71cefc120",
+          "content_hash": "sha256:f6e8aa7fe388b59bea4a0422985b59974a4b132cb62e056f0492ffade5d927e3",
           "input_verified": true,
           "members": [
             {
@@ -197,7 +197,7 @@
                 "path": "rtl/readout/readout.v",
                 "scope": "repo"
               },
-              "content_hash": "sha256:b59f7b8c0ff0bcca2572ac2348bd70660b827bf35f4bdd5ad2a0e7721ef9628e",
+              "content_hash": "sha256:197d75d729cdd85ae46847aacab3bbfabb1c308b4d64c3bfca1818a7251ecbb8",
               "status": "verified"
             },
             {
@@ -205,7 +205,7 @@
                 "path": "rtl/readout/readout_counter.v",
                 "scope": "repo"
               },
-              "content_hash": "sha256:86d35a6972b3b5a4a6d23bbf1dc12b16322351b0dcb46810945bd6ff8fc48de0",
+              "content_hash": "sha256:d00a175831d6f6fc9b3dca3ee8cc97bd6ed792efa5e0de3c7107f5eccd93f132",
               "status": "verified"
             },
             {
@@ -213,7 +213,7 @@
                 "path": "synth/readout/readout.gl.v",
                 "scope": "repo"
               },
-              "content_hash": "sha256:8932b6a9c7630a04e1925c9e2e0bd8a5bd2dc8643b27b79453a7eee5ca539653",
+              "content_hash": "sha256:31d6b1750a0fba0611fb8f93f1fbd2500710f361624b57385baa1dc1bb54b65b",
               "status": "verified"
             },
             {
@@ -231,7 +231,8 @@
             "producer": "klt signoff --attest",
             "inventory_schema_version": 1,
             "check_count": 5,
-            "passed_count": 5
+            "passed_count": 5,
+            "description": "Digital partition design sources: readout RTL and the synthesized gate-level netlist (sky130_fd_sc_hd), with the klt synthesize freshness check."
           }
         }
       }
@@ -367,7 +368,7 @@
         "command": null,
         "kind": "generic",
         "check_status": "pass",
-        "content_hash": "sha256:d590c9ea2cceef8e27a53d59848ab9e8e2ca7b6aa7b0cdc95c46ba5f4306f95e",
+        "content_hash": "sha256:4397c78f9a15fd9b39e0d2cd09f7b71943744f88c6717f6c75e8bdc6a3a279a5",
         "input_verified": true,
         "exit_status": 0,
         "artifact_binding": {
@@ -376,7 +377,7 @@
             "path": "layout/readout/out/readout.gds",
             "scope": "repo"
           },
-          "content_hash": "sha256:d590c9ea2cceef8e27a53d59848ab9e8e2ca7b6aa7b0cdc95c46ba5f4306f95e",
+          "content_hash": "sha256:4397c78f9a15fd9b39e0d2cd09f7b71943744f88c6717f6c75e8bdc6a3a279a5",
           "input_verified": true,
           "summary": "T1 item 2 (Layout): 4/4 attestation checks passed (klt signoff --attest)",
           "source": "layout/readout/out/readout.gds",
@@ -527,7 +528,7 @@
         "command": null,
         "kind": "drc",
         "check_status": "clean",
-        "content_hash": "sha256:d590c9ea2cceef8e27a53d59848ab9e8e2ca7b6aa7b0cdc95c46ba5f4306f95e",
+        "content_hash": "sha256:4397c78f9a15fd9b39e0d2cd09f7b71943744f88c6717f6c75e8bdc6a3a279a5",
         "input_verified": true,
         "exit_status": 0,
         "coverage": {
@@ -535,7 +536,6 @@
             "64/5",
             "64/16",
             "64/59",
-            "66/15",
             "67/5",
             "67/16",
             "68/5",
@@ -628,10 +628,10 @@
           ]
         },
         "deck_drift": {
-          "state": "stale",
-          "cited_deck_content_hash": "sha256:029ef177c1f4e872c13cc81093f94a02a9bbfe1f51939a88194a83532d60bf7c",
+          "state": "current",
+          "cited_deck_content_hash": "sha256:293a797ec83ffe99843aefb706a2af006bb4a99ebb918687cc7f4ada0c7fa257",
           "running_deck_content_hash": "sha256:293a797ec83ffe99843aefb706a2af006bb4a99ebb918687cc7f4ada0c7fa257",
-          "cited_klt_version": "0.9.1"
+          "cited_klt_version": "0.10.9"
         }
       }
     },
@@ -830,20 +830,20 @@
         "command": null,
         "kind": "lvs",
         "check_status": "match",
-        "content_hash": "sha256:0a7fa49016cf3dd025c39492a7b46af14e0c4f3f241709826fc3a411d9d0bc78",
+        "content_hash": "sha256:54f29ee0fd72544ceedee0b559d8af1951adc1a97f1786da1ebb73798e69824b",
         "input_verified": true,
         "exit_status": 0,
         "deck_drift": {
           "state": "unverifiable",
           "cited_deck_content_hash": null,
           "running_deck_content_hash": null,
-          "cited_klt_version": "0.9.2.dev441+g0908e0586667"
+          "cited_klt_version": "0.10.9"
         },
         "reference_drift": {
           "state": "current",
           "reference": "layout/readout/out/readout.v",
-          "cited_reference_sha256": "db50b86bf6d4a6a744f7fb67f950cb8f42360d1364def921d57e33c38093928f",
-          "current_reference_sha256": "db50b86bf6d4a6a744f7fb67f950cb8f42360d1364def921d57e33c38093928f"
+          "cited_reference_sha256": "c3e08be8c8c667bff079c23ca30d3e19d097a97b31088e210bfc95f05e15a83c",
+          "current_reference_sha256": "c3e08be8c8c667bff079c23ca30d3e19d097a97b31088e210bfc95f05e15a83c"
         }
       }
     },
@@ -895,7 +895,7 @@
         "command": null,
         "kind": "sta",
         "check_status": "ok",
-        "content_hash": "sha256:32aef48415079106ee0d16be09b3c83aef6b8569ad3ebfbe1b277e658b1a107e",
+        "content_hash": "sha256:c8332fcd6ebe9266192969c70c98495ee4235831f09a3af9aaf36105dda41b97",
         "input_verified": true,
         "exit_status": 0,
         "detail": {
@@ -916,14 +916,14 @@
           "citation": "sta/readout.sta.report.json",
           "status": "met",
           "reason": null,
-          "content_hash": "sha256:32aef48415079106ee0d16be09b3c83aef6b8569ad3ebfbe1b277e658b1a107e",
+          "content_hash": "sha256:c8332fcd6ebe9266192969c70c98495ee4235831f09a3af9aaf36105dda41b97",
           "input_verified": true
         },
         {
           "citation": "verification/readout/functional-verification.report.json",
           "status": "met",
           "reason": null,
-          "content_hash": null,
+          "content_hash": "sha256:9501125e78e9294c8a3115fb38c44f92edaca85f19cb9b2f0740a9d5f0df9974",
           "input_verified": null
         }
       ],
@@ -933,7 +933,7 @@
           "command": null,
           "kind": "sta",
           "check_status": "ok",
-          "content_hash": "sha256:32aef48415079106ee0d16be09b3c83aef6b8569ad3ebfbe1b277e658b1a107e",
+          "content_hash": "sha256:c8332fcd6ebe9266192969c70c98495ee4235831f09a3af9aaf36105dda41b97",
           "input_verified": true,
           "exit_status": 0,
           "detail": {
@@ -954,7 +954,7 @@
           "command": null,
           "kind": "functional-verification",
           "check_status": "pass",
-          "content_hash": null,
+          "content_hash": "sha256:9501125e78e9294c8a3115fb38c44f92edaca85f19cb9b2f0740a9d5f0df9974",
           "input_verified": null,
           "exit_status": 0
         }
@@ -1353,7 +1353,7 @@
         "command": null,
         "kind": "functional-verification",
         "check_status": "pass",
-        "content_hash": null,
+        "content_hash": "sha256:f11b92e99584d0e967010c42c347cc18f28baf9a9fbe35a87ca0daa338961af6",
         "input_verified": null,
         "exit_status": 0
       }
@@ -1461,7 +1461,7 @@
         "command": null,
         "kind": "generic",
         "check_status": "pass",
-        "content_hash": "sha256:1e156bee1f6e6a284896e59a3aa9b49d3f9e148cc8c9e9b59c3eeb5547c78d8a",
+        "content_hash": "sha256:ede458b2c1fb61de0469bf779e29d5ae7d01e631625df0f1128e455097f69a12",
         "input_verified": true,
         "exit_status": 0,
         "artifact_binding": {
@@ -1470,7 +1470,7 @@
             "path": "attest/item9_digital.json",
             "scope": "repo"
           },
-          "content_hash": "sha256:1e156bee1f6e6a284896e59a3aa9b49d3f9e148cc8c9e9b59c3eeb5547c78d8a",
+          "content_hash": "sha256:ede458b2c1fb61de0469bf779e29d5ae7d01e631625df0f1128e455097f69a12",
           "input_verified": true,
           "summary": "T1 item 9 (Testbenches shipped): 19/19 attestation checks passed (klt signoff --attest)",
           "source": "attest/item9_digital.json",
@@ -1479,7 +1479,7 @@
             "inventory_schema_version": 1,
             "check_count": 19,
             "passed_count": 19,
-            "description": "Digital partition testbenches: the readout cocotb bench (rtl/readout/, spec rows 5 and 6) and the two klt functional-verification requests that drive it -- the pre-layout run cited as 5.digital and the SDF-annotated post-route re-run cited as 7.digital. The cold start is the documented entry point `make -C verification/readout` (check_env, Verilator lint -Wall, then the full cocotb suite on Icarus); it reproduces the pre-layout run in full, and it does not stand alone: its first target runs `sim/check_env.sh`, which loads `sim/pdk.json` and `sim/toolchain.json` on every invocation, so those three environment files are inventoried here as inputs of the attested run rather than left unpinned (issue #218). The SDF re-run is NOT re-executed: request-sdf.json names host-absolute PDK timing-model and SDF paths (verification/README.md), so a third party adjusts them for their own install."
+            "description": "Digital partition testbenches: the readout cocotb bench (rtl/readout/, spec rows 5 and 6) and the two klt functional-verification requests that drive it -- the pre-layout run cited as 5.digital and the SDF-annotated post-route re-run cited as 7.digital. The cold start is the documented entry point `make -C verification/readout` (check_env, Verilator lint -Wall, then the full cocotb suite on Icarus); it reproduces the pre-layout run in full, and it does not stand alone: its first target runs `sim/check_env.sh`, which loads `sim/pdk.json` and `sim/toolchain.json` on every invocation, so those three environment files are inventoried here as inputs of the attested run rather than left unpinned (issue #218). The separate post-route SDF run uses the routed netlist and the pinned PDK timing models (verification/README.md)."
           }
         }
       }
@@ -2073,7 +2073,7 @@
         "command": null,
         "kind": "erc",
         "check_status": "not_checked",
-        "content_hash": "sha256:d590c9ea2cceef8e27a53d59848ab9e8e2ca7b6aa7b0cdc95c46ba5f4306f95e",
+        "content_hash": "sha256:4397c78f9a15fd9b39e0d2cd09f7b71943744f88c6717f6c75e8bdc6a3a279a5",
         "input_verified": true,
         "exit_status": 0,
         "deck_drift": {
@@ -2088,7 +2088,7 @@
             "command": null,
             "kind": "erc",
             "check_status": "not_checked",
-            "content_hash": "sha256:d590c9ea2cceef8e27a53d59848ab9e8e2ca7b6aa7b0cdc95c46ba5f4306f95e",
+            "content_hash": "sha256:4397c78f9a15fd9b39e0d2cd09f7b71943744f88c6717f6c75e8bdc6a3a279a5",
             "input_verified": true,
             "exit_status": 0,
             "deck_drift": {
@@ -2103,20 +2103,20 @@
             "command": null,
             "kind": "lvs",
             "check_status": "match",
-            "content_hash": "sha256:0a7fa49016cf3dd025c39492a7b46af14e0c4f3f241709826fc3a411d9d0bc78",
+            "content_hash": "sha256:54f29ee0fd72544ceedee0b559d8af1951adc1a97f1786da1ebb73798e69824b",
             "input_verified": true,
             "exit_status": 0,
             "deck_drift": {
               "state": "unverifiable",
               "cited_deck_content_hash": null,
               "running_deck_content_hash": null,
-              "cited_klt_version": "0.9.2.dev441+g0908e0586667"
+              "cited_klt_version": "0.10.9"
             },
             "reference_drift": {
               "state": "current",
               "reference": "layout/readout/out/readout.v",
-              "cited_reference_sha256": "db50b86bf6d4a6a744f7fb67f950cb8f42360d1364def921d57e33c38093928f",
-              "current_reference_sha256": "db50b86bf6d4a6a744f7fb67f950cb8f42360d1364def921d57e33c38093928f"
+              "cited_reference_sha256": "c3e08be8c8c667bff079c23ca30d3e19d097a97b31088e210bfc95f05e15a83c",
+              "current_reference_sha256": "c3e08be8c8c667bff079c23ca30d3e19d097a97b31088e210bfc95f05e15a83c"
             }
           },
           {
@@ -2124,7 +2124,7 @@
             "command": null,
             "kind": "place-and-route",
             "check_status": "ok",
-            "content_hash": "sha256:8932b6a9c7630a04e1925c9e2e0bd8a5bd2dc8643b27b79453a7eee5ca539653",
+            "content_hash": "sha256:31d6b1750a0fba0611fb8f93f1fbd2500710f361624b57385baa1dc1bb54b65b",
             "input_verified": null,
             "exit_status": 0
           }

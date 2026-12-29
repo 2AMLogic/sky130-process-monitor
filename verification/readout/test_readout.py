@@ -1,7 +1,7 @@
 """cocotb tests for rtl/readout (testbench name: verification/readout/test_readout.py, Icarus).
 
 Oscillators are modelled as ideal clocks; the reference clock is 10 MHz. Every figure
-printed here is RTL simulation (Icarus), not silicon.
+printed here comes from Icarus simulation at RTL or on the routed netlist.
 
 Count tolerance: the gate window is 2^k reference cycles. The window crosses into the
 oscillator domain through a 2-flop synchroniser at each end, so the oscillator sees the
@@ -142,6 +142,58 @@ async def select_switching(dut):
 
 
 @cocotb.test()
+async def select_settles_before_gate(dut):
+    """Switch 3 <-> 4 with every oscillator parked. Only the mux can make an edge."""
+    h = await setup(dut)
+    clk = dut.u_cnt.osc_clk
+    ref_cycle = convert(REF_PS, "ps", to="step")
+
+    async def watch(signal, times):
+        while True:
+            await ValueChange(signal)
+            times.append(get_sim_time())
+
+    for old, new, k in ((3, 4, 0), (4, 3, 3)):
+        # Complete a read to leave the mux on the old input, then park osc[4]
+        # high and every other input low before issuing the switching read.
+        driver = cocotb.start_soon(Clock(dut.osc[old], 20_000, unit="ps").start())
+        await h.read_one(old, 2)
+        driver.cancel()
+        dut.osc.value = 1 << 4
+        await Timer(1, unit="ns")
+        assert clk.value == int(old == 4)
+        clk_changes, gate_changes = [], []
+        clk_monitor = cocotb.start_soon(watch(clk, clk_changes))
+        gate_monitor = cocotb.start_soon(watch(dut.gate_en, gate_changes))
+        await h.write(CTRL, ctrl(new, k))
+        accepted = h.write_edge
+        assert clk.value == int(new == 4)
+        assert dut.busy.value == 1 and dut.done.value == 0
+        assert dut.gate_en.value == 0, "mux switched on the edge that opened the gate"
+
+        # A back-to-back start at the opening edge may change CTRL readback,
+        # but the active select, k and busy state belong to the accepted start.
+        await h.write(CTRL, ctrl(old, k + 1))
+        for _ in range(2 ** k):
+            assert dut.gate_en.value == 1 and dut.sel_q.value == new
+            assert dut.busy.value == 1 and dut.done.value == 0
+            await RisingEdge(dut.clk_ref)
+            await Timer(1, unit="ns")
+        assert dut.gate_en.value == 0
+        clk_monitor.cancel()
+        gate_monitor.cancel()
+        assert clk_changes == [accepted], "counter clock changed after the select settled"
+        opened = accepted + ref_cycle
+        assert gate_changes == [opened, opened + (2 ** k) * ref_cycle]
+        assert await h.read(STATUS) == BUSY  # no oscillator edges in the window
+        assert await h.read(CTRL) == ctrl(old, k + 1, start=0)
+        dut.rst_n.value = 0
+        await Timer(REF_PS, unit="ps")
+        dut.rst_n.value = 1
+        await Timer(REF_PS, unit="ps")
+
+
+@cocotb.test()
 async def busy_done_sequencing(dut):
     h = await setup(dut, [40_000, 20_000, 0, 0, 0])
     k = 6  # 64 ref cycles
@@ -244,10 +296,10 @@ async def full_read_cycle_count(dut):
     gate_cycles = 5 * 2 ** k
     overhead = total - gate_cycles
     dut._log.info(
-        f"SIMULATED (RTL simulation, Icarus, test_readout.py::full_read_cycle_count; 10 MHz clk_ref, k={k}): "
+        f"SIMULATED (Icarus, test_readout.py::full_read_cycle_count; 10 MHz clk_ref, k={k}): "
         f"full five-oscillator read = {total} clk_ref cycles = {total * REF_PS / 1e9:.4f} ms; "
         f"gate-only = {gate_cycles} cycles = {gate_cycles * REF_PS / 1e9:.4f} ms (spec §6 planning figure 0.512 ms); "
-        f"handshake + host-access overhead = {overhead} cycles ({overhead / 5:.1f} per oscillator); "
+        f"select setup + handshake + host-access overhead = {overhead} cycles ({overhead / 5:.1f} per oscillator); "
         f"per-oscillator {gates}"
     )
     assert total >= gate_cycles
@@ -323,7 +375,7 @@ async def k0_phase_sweep(dut):
                 assert hung, f"k={k}, osc period {period_ps} ps: expected phase-dependent hang"
                 assert len(hung) < len(range(0, period_ps + step, step)), "some phases must complete"
             dut._log.info(
-                f"SIMULATED (RTL, Icarus, test_readout.py::k0_phase_sweep): osc period {period_ps} ps, "
+                f"SIMULATED (Icarus, test_readout.py::k0_phase_sweep): osc period {period_ps} ps, "
                 f"k={k}: busy never cleared at {len(hung)} phases {hung}"
             )
 
@@ -390,10 +442,9 @@ CONV_GATE_SETTINGS = (
 SPEC6_BOUNDS_S = {"target": 1e-3, "fallback": 1e-2, "stretch": 1e-4}
 
 _OSC_HD_TRUST = (
-    "Independent STA limitation (sta/readout.osc-corner.sta.report.json): counter setup "
-    "slack is -1.227 ns at tt_025C_1v80 and counter Fmax is below the osc_hd surface "
-    "frequency in every reported liberty corner. Icarus drops the SDF TIMINGCHECK sections. "
-    "The simulation does not establish the cause of the timeout."
+    "At the osc_hd surface frequency, counter setup slack is negative in all three liberty "
+    "corners (sta/readout.osc-corner.sta.report.json). Icarus drops the SDF TIMINGCHECK "
+    "sections, so a completed simulated read cannot establish timing closure."
 )
 
 
@@ -538,8 +589,7 @@ async def _conv_read_one(dut, h, sel, k, meta, sdf_leg):
             "recovered_by": "asynchronous rst_n pulse in the bench (the only recovery)",
             "why": why,
         }
-    # Park the oscillator before the next selection: the clock mux may only switch while
-    # not busy, and unselected osc inputs are ignored by the RTL.
+    # Each driver runs only for its own read.
     drv.cancel()
     d.osc[sel].value = 0
     if not completed:
@@ -665,8 +715,8 @@ async def conversion_time_surfaces(dut):
             "read_sequence": (
                 "five host-sequenced reads in the fixed order osc_hd, osc_nmos, osc_pmos, "
                 "osc_wire, osc_subth (CTRL sel 0..4); each oscillator's driver runs only during "
-                "its own read (unselected osc inputs are ignored by the RTL clock mux, which "
-                "switches only while not busy)"
+                "its own read. The mux select is latched at the accepted start, one reference "
+                "cycle before the gate opens."
             ),
             "osc_assignment_note": (
                 "osc[i] / CTRL sel i is this bench's convention; neither rtl/ nor spec/ fixes "
@@ -747,7 +797,7 @@ async def conversion_time_surfaces(dut):
         record["leg"]["limits"] = [
             "typ corner only: the SDF is the tt_025C_1v80 post-route session, so only the "
             "nominal cell is run; the sf_1v98_n40C cell is a corner mismatch and is not",
-            "partial annotation (Icarus drops SDF TIMINGCHECK and the zero-delay INTERCONNECT "
+            "partial annotation (Icarus drops SDF TIMINGCHECK and some INTERCONNECT "
             "entries; see verification/README.md disclosed limits)",
             _OSC_HD_TRUST,
             "ideal oscillator inputs at nominal surface periods, down to 1.560 ns for osc_hd. "

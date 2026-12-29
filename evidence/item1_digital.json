@@ -17,14 +17,14 @@
         "role": "source",
         "path": "rtl/readout/readout.v",
         "passed": true,
-        "content_hash": "sha256:b59f7b8c0ff0bcca2572ac2348bd70660b827bf35f4bdd5ad2a0e7721ef9628e"
+        "content_hash": "sha256:197d75d729cdd85ae46847aacab3bbfabb1c308b4d64c3bfca1818a7251ecbb8"
       },
       {
         "check": "present",
         "role": "source",
         "path": "rtl/readout/readout_counter.v",
         "passed": true,
-        "content_hash": "sha256:86d35a6972b3b5a4a6d23bbf1dc12b16322351b0dcb46810945bd6ff8fc48de0"
+        "content_hash": "sha256:d00a175831d6f6fc9b3dca3ee8cc97bd6ed792efa5e0de3c7107f5eccd93f132"
       },
       {
         "check": "present",
@@ -38,7 +38,7 @@
         "role": "derived",
         "path": "synth/readout/readout.gl.v",
         "passed": true,
-        "content_hash": "sha256:8932b6a9c7630a04e1925c9e2e0bd8a5bd2dc8643b27b79453a7eee5ca539653"
+        "content_hash": "sha256:31d6b1750a0fba0611fb8f93f1fbd2500710f361624b57385baa1dc1bb54b65b"
       },
       {
         "check": "command",
@@ -59,11 +59,14 @@
         "passed": true,
         "local_only": true
       }
-    ]
+    ],
+    "description": "Digital partition design sources: readout RTL and the synthesized gate-level netlist (sky130_fd_sc_hd), with the klt synthesize freshness check."
   },
   "provenance": {
-    "klt_version": "0.9.1",
-    "klayout_version": null,
+    "klt_version": "0.10.9",
+    "klt_git_commit": "af4268097dde4c1abbd3bc862dd3fa95b6c5e952",
+    "klt_reinstall_spec": "klayout-tools==0.10.9",
+    "klayout_version": "0.30.14",
     "pdk": null,
     "deck": null,
     "input": {
@@ -80,21 +83,21 @@
             "path": "rtl/readout/readout.v",
             "scope": "repo"
           },
-          "content_hash": "sha256:b59f7b8c0ff0bcca2572ac2348bd70660b827bf35f4bdd5ad2a0e7721ef9628e"
+          "content_hash": "sha256:197d75d729cdd85ae46847aacab3bbfabb1c308b4d64c3bfca1818a7251ecbb8"
         },
         {
           "path": {
             "path": "rtl/readout/readout_counter.v",
             "scope": "repo"
           },
-          "content_hash": "sha256:86d35a6972b3b5a4a6d23bbf1dc12b16322351b0dcb46810945bd6ff8fc48de0"
+          "content_hash": "sha256:d00a175831d6f6fc9b3dca3ee8cc97bd6ed792efa5e0de3c7107f5eccd93f132"
         },
         {
           "path": {
             "path": "synth/readout/readout.gl.v",
             "scope": "repo"
           },
-          "content_hash": "sha256:8932b6a9c7630a04e1925c9e2e0bd8a5bd2dc8643b27b79453a7eee5ca539653"
+          "content_hash": "sha256:31d6b1750a0fba0611fb8f93f1fbd2500710f361624b57385baa1dc1bb54b65b"
         },
         {
           "path": {
@@ -104,7 +107,7 @@
           "content_hash": "sha256:38693dfa8608ca8014389a28f70fd4d048cc526f77654ccb44000b81cf60fe03"
         }
       ],
-      "content_hash": "sha256:bdc998632ab11a80db8cecd0aaf17dcfe08b7e7a4e69c828730946b71cefc120"
+      "content_hash": "sha256:f6e8aa7fe388b59bea4a0422985b59974a4b132cb62e056f0492ffade5d927e3"
     }
   }
 }

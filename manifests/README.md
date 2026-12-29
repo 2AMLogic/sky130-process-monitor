@@ -262,8 +262,8 @@ the command reproduces the measurement it is attached to (the tier doc says so f
 | `sim/sensitivity/test_analyze.py` | `python3 -I sim/sensitivity/test_analyze.py` | **Yes**, in full: a stdlib `unittest` suite that runs for real at attestation time. It covers `analyze.py`; `gen_requests.py` is pinned by hash only — its request bytes are drift-checked by the uninventoried `sim/sensitivity/test_gen_requests.py` (issue #183), which carries no declared cold start. |
 | `sim/pex/grade_pex.py` | none of its own (pinned by hash only) | **No simulation, and no value comparison.** `grade_pex.py` post-processes the committed `klt pex` reports into the derived grade `sim/pex/records/*grade-extracted-values*.json`: `characterization/analog.md` cites it for the row-1 and row-2 post-layout statements, and `evidence/item8_analog.json`'s method names it for the item-8 spec-row-9 analog share — so it sits on the item-8 measurement path and is inventoried like the `sim/sensitivity/` post-processors rather than left an unpinned helper (issue #267: a grader edit could otherwise silently stop reproducing that record, item 9 staying green). No `7.analog` citation names the grade record — the manifest cites the `klt pex` reports — so the item-7 verdict does not depend on it. The reproduce entry point is the documented four-report `python3 -I sim/pex/grade_pex.py` invocation (README §8, `sim/pex/README.md`), which the attestation does not run; the hash pin is what flags a grader edit, and re-grading the committed reports against the historical record is a separate, revision-specific check (the #265 window change moves the `f_proxy` values while preserving the edge grades). Its regression suite is the uninventoried `sim/pex/test_grade_pex.py`, which carries no declared cold start. |
 | `sim/pex/probe/osc_subth_vbp_probe.cir` | none (pinned by hash only) | **No.** One `ngspice -b`, but minutes on the extracted `osc_subth` netlist; it is a vh-split diagnosis probe (#117), not a spec-row measurement. |
-| `verification/readout/` | `make -C verification/readout` | **Yes** for the pre-layout run cited as `5.digital`: check-env, Verilator lint `-Wall`, then the full cocotb suite on Icarus (9/9). |
-| `verification/readout/request-sdf.json` | none (pinned by hash only) | **No.** The SDF-annotated re-run cited as `7.digital` names host-absolute PDK timing-model and SDF paths (`verification/README.md`); a third party adjusts them for their own install. |
+| `verification/readout/` | `make -C verification/readout` | **Yes** for the pre-layout run cited as `5.digital`: check-env, Verilator lint `-Wall`, then the full cocotb suite on Icarus (11/11). |
+| `verification/readout/request-sdf.json` | none (pinned by hash only) | **No.** The separate SDF-annotated run cited as `7.digital` uses the routed netlist, SDF and pinned PDK models (`verification/README.md`). |
 | `attest/item9_analog.json` top-level | `sim/check_env.sh analog` | **Not a reproduction.** The partition's own precondition: the PDK revision and files, the ngspice floor and the xschem pin, and no digital pin. The analog cold starts run no Icarus, Yosys, Verilator or cocotb, so the no-partition call (what this was until issue #412) refused an analog re-attestation on a worker without cocotb, for tools none of these benches runs. Those four pins stay asserted for the partition that does run them: `verification/readout/`'s `check-env` target calls `sim/check_env.sh` with no argument. |
 
 Rows the spec names that no committed bench covers, so no inventory lists one: **counter power**
@@ -342,7 +342,7 @@ and 2.
 
 `5.digital` cites two envelopes (list form): `sta/readout.sta.report.json` (`klt sta`, three liberty corners,
 reference clock only) and `verification/readout/functional-verification.report.json` (`klt
-functional-verification`, 9/9). Read `sta/README.md` for what the `constrained` verdict does not cover
+functional-verification`, 11/11). Read `sta/README.md` for what the `constrained` verdict does not cover
 (oscillator-clocked counter untimed; 125 C / 1.62 V / 1.98 V not in the liberty set). Regenerate both with
 `uvx --from "klayout-tools==0.10.9" [--with cocotb==2.1.0] klt ...`, then the record.
 
@@ -372,8 +372,7 @@ skipped work downgrades a `pass` to `pass_partial`, and a malformed one renders
 passing token for this kind, and a `fail` is the honest outcome: the analog
 report aggregates recorded failures of spec rows 1-4 and 7, and the digital
 report carries a recorded corner-matched STA failure (the counter does not cover
-`osc_hd` in any liberty corner) plus spec row 6, which has no recorded result at
-all. Per `CLAUDE.md` a recorded verdict is not relaxed to make a result pass, so
+`osc_hd` in any liberty corner) plus the spec row 6 conversion-time misses. Per `CLAUDE.md` a recorded verdict is not relaxed to make a result pass, so
 these do not become `pass` by dropping a row.
 
 Regenerate nothing to refresh these: the envelopes are hand-written records, not
