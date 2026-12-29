@@ -9,6 +9,43 @@ role. Newest first.
 
 - [2026-10](work_log/WORK_LOG_2026-10.md)
 
+### 2026-12-28
+
+- **PR #486**: attest: read the analog item-2 regeneration hash from the manifest
+- **PR #483**: chore(loom): resync installed Loom to v0.20.196
+- **Issue #485** (closed): Use the manifest digest for the analog layout regeneration check
+
+### 2026-12-27
+
+- **PR #482**: sim(pex): read each PEX frequency request once for grading and provenance (#481)
+- **PR #479**: chore(loom): resync installed Loom to v0.20.192
+- **Issue #481** (closed): Read each PEX frequency request once for grading and provenance
+
+### 2026-12-26
+
+- **PR #478**: sim: read each off-grid truth report once for frequencies and bench provenance (#477)
+- **PR #475**: sim: check osc_subth's mismatch spread against the PDK's own parameters (#460)
+- **PR #476**: fix(lvs): stop regenerating the historical osc_subth reduced reference (#463)
+- **PR #474**: feat(sim): complete the ff off-grid truth set with the osc_nmos report (#462)
+- **PR #472**: feat(sim): complete the off-grid truth set at tt and extend it to ss and ff (#462)
+- **PR #473**: chore(loom): resync installed Loom to v0.20.187
+- **Issue #477** (closed): Read each off-grid truth report once for frequencies and bench provenance
+- **Issue #460** (closed): Find out whether the osc_subth mismatch spread of 0.27 is real or a model artefact
+- **Issue #463** (closed): Retire live regeneration of the superseded osc_subth reduced LVS reference (the item-1 comparison is now the cited evidence)
+- **Issue #462** (closed): Simulate a small off-grid voltage and temperature set to measure interpolation error in rows 3 and 4
+- **PR #299**: feat(sim): sweep osc_subth cold-corner levers; propose the L=0.35 header
+- **PR #470**: chore(loom): resync installed Loom to v0.20.186
+- **PR #469**: feat(sim): record the tt off-grid interpolation error of rows 3 and 4 (#462, partial)
+- **Issue #278** (closed): osc_subth design iteration: at the slow corners and -40 C it runs at about 1-3 kHz or does not resolve, below one count in the default gate
+
+### 2026-12-25
+
+- **PR #468**: chore(loom): resync installed Loom to v0.20.184
+- **PR #466**: Remove the unused nested-audit klt PATH shim from attest/regen-item10.sh
+- **PR #465**: drc: PDK-native deck verdict with known coverage on the readout layout
+- **Issue #448** (closed): Remove the dead nested-audit klt PATH shim from attest/regen-item10.sh: at the 0.10.0 pin the audit never resolves through it
+- **Issue #461** (closed): Get a DRC verdict with known coverage from the PDK's own deck on the readout layout
+
 ### 2026-12-24
 
 - **PR #457**: chore(loom): resync installed Loom to v0.20.176
@@ -434,9 +471,4 @@ role. Newest first.
 ### 2026-11-01
 
 - **PR #38**: Bump Repo Skills 0.24.7 -> 0.25.1
-
-### 2026-10-27
-
-- **PR #34**: feat(hygiene): attest T1 item 10 and add README reproduce section
-- **Issue #28** (closed): T1 item 10 (repo hygiene): hygiene inventory and klt signoff --attest 10 envelope
 

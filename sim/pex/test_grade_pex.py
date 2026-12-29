@@ -223,6 +223,45 @@ class GradePexFreq(unittest.TestCase):
             with self.assertRaises(SystemExit):
                 self.run_freq(tmp, [hd] + paths[1:])
 
+    def test_request_read_once_tied_to_recorded_hash(self):
+        """Issue #481: main_freq reads each oscillator's request once, so the recorded sha256,
+        the recorded analysis/options and the corner grid leg_frequencies rebuilds against all
+        describe the same bytes. Any later read of a request is served a replacement here and
+        must reach nothing recorded (on main the hash was of the first read, the analysis of
+        the second and the corner grid of the third and fourth)."""
+        real_open, real_read_bytes = open, Path.read_bytes
+        paths = {o: str(Path(grade.HERE) / "requests" / ("%s.json" % o)) for o in BASE_F}
+        reads = dict.fromkeys(paths.values(), 0)
+
+        def served(key, raw):  # the first read gets the committed bytes, any later one a replacement
+            reads[key] += 1
+            if reads[key] == 1:
+                return raw
+            d = json.loads(raw)
+            d["analysis"], d["options"] = {"kind": "tran", "args": "99n 99u"}, {"replaced": True}
+            return json.dumps(d).encode()
+
+        def tracked_read_bytes(self):
+            raw = real_read_bytes(self)
+            return served(str(self), raw) if str(self) in reads else raw
+
+        def tracked_open(file, mode="r", *args, **kwargs):
+            if str(file) not in reads:
+                return real_open(file, mode, *args, **kwargs)
+            raw = served(str(file), real_open(file, "rb").read())
+            return io.BytesIO(raw) if "b" in mode else io.StringIO(raw.decode())
+
+        with tempfile.TemporaryDirectory() as tmp, patch("builtins.open", tracked_open), \
+                patch.object(Path, "read_bytes", tracked_read_bytes):
+            res, _ = self.run_freq(tmp, self.reports(tmp))
+        for osc, path in paths.items():
+            raw = real_read_bytes(Path(path))
+            req = json.loads(raw)
+            prov = res["oscillators"][osc]["provenance"]["request"]
+            self.assertEqual(prov["sha256"], "sha256:" + hashlib.sha256(raw).hexdigest())
+            self.assertEqual((prov["analysis"], prov["options"]), (req["analysis"], req.get("options", {})), osc)
+            self.assertEqual(reads[path], 1, osc)
+
 
 if __name__ == "__main__":
     unittest.main()

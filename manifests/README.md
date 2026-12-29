@@ -168,13 +168,16 @@ any change.
   checks, re-compares the recorded regeneration claim and carries the committed outcome of the
   commands. `inputs` (issue #362, needs `klayout-tools>=0.10.0`) pins both entrypoints and their
   repository dependencies, including the MiM sizing module and model, so a generator-only edit reports `drifted` (exit 3) instead of passing
-  green. The envelope binds an input *set*, so both the manifest's `2.analog` `content_hash` and
-  the workflow's `--regenerated-hash` literal are the envelope's `provenance.input.content_hash`
-  (the set digest over the stream and the inventoried inputs, printed by the attestation as its `manifest
-  entry`) — not the bare stream hash, which grades `unmet` / `stale_artifact`. Re-pin both after
-  every item-2 re-attest, not only after a new stream. `--generator` / `--regenerated-hash` are
+  green. The envelope binds an input *set*, so the manifest's `2.analog` `content_hash` is the
+  envelope's `provenance.input.content_hash` (the set digest over the stream and the inventoried
+  inputs, printed by the attestation as its `manifest entry`) — not the bare stream hash, which
+  grades `unmet` / `stale_artifact`. Re-pin it after every item-2 re-attest, not only after a new
+  stream; it is the one place to copy the digest to. `--generator` / `--regenerated-hash` are
   echoed, never run, and `provenance.regeneration` is part of what `--check` compares, so CI's
-  step repeats both flags verbatim.
+  step passes both flags explicitly: `--generator` verbatim, and `--regenerated-hash` read from the
+  manifest's `2.analog` `content_hash` rather than restated as a literal in the workflow. The
+  expected claim therefore stays anchored outside the envelope being checked, and an item-2
+  re-attest does not touch the item-10 inventoried `.github/workflows/signoff.yml`.
 - `2.digital`: `evidence/item2_digital.json`, `klt signoff --attest 2 --input layout/readout/out/readout.gds
   --inventory attest/item2_digital.json -o evidence/item2_digital.json`. The inventory's one declared check,
   `klt place-and-route layout/readout/request.json --check layout/readout/report.json`, is `local_only`
@@ -196,12 +199,15 @@ Two inventories, one per partition (item 9 is graded per partition):
   procedure's own Python bench under `sim/solve/`, the PEX grader behind the item-8 derived grade,
   the shared sibling-module loader those benches import at run time, and the owner data files
   those benches load
-  (263 files: 91 decks and per-bench requests, plus 158 `sim/solve/mc/` requests, the 6
-  `sim/solve/` drivers and unittest suites, the 3 `sim/sensitivity/` Python modules the solve
-  bench imports at run time — `analyze.py`, `gen_requests.py` and `test_analyze.py` — the PEX
-  grader `sim/pex/grade_pex.py`, the 3
-  owner files `sim/corner_box.json`, `sim/pdk.json` and `sim/toolchain.json`, and the shared
-  loader `sim/_siblings.py`).
+  (497 files in total, including 110 SPICE decks and testbench bodies, 361 requests (198 under
+  `sim/solve/mc/`), 19 Python modules, four shell scripts and three owner data files).
+  The 34 files under `sim/subthreshold/variants/` for issue #278 include five variant decks,
+  five testbench bodies, the header probe deck, 21 requests, the generator and the comparison script.
+  The 23 files under `sim/subthreshold/mismatch/` for issue #460 are the single-device mismatch deck,
+  the flat oscillator body, 18 requests, the generator, the analysis and its unit tests.
+  The 15 `sim/sensitivity/requests/offgrid_{tt,ss,ff}_osc_*.json` of issue #462 are inventoried with a
+  `--dry-run` cold start each; the off-grid comparison itself is the post-processor
+  `sim/solve/offgrid.py` (pinned by hash; its hermetic suite `sim/solve/test_offgrid.py` runs for real).
 - `attest/item9_digital.json` -> `evidence/item9_digital.json`, cited as `9.digital`. It pins the
   readout cocotb bench, its two `klt functional-verification` requests, and the 3 environment
   files the bench's cold start reads through `sim/check_env.sh` (`sim/check_env.sh` itself, plus
@@ -247,6 +253,8 @@ the command reproduces the measurement it is attached to (the tier doc says so f
 |---|---|---|
 | `sim/smoke/`, `sim/osc_bank/` | `run.sh --no-record [osc]` — the real single-corner `ngspice -b` | **Yes**, in full: these benches are single-unit and local by design. `--no-record` exists so repeating the cold start does not grow the append-only `measurements/*.jsonl`. |
 | `sim/sensitivity/`, `sim/power/`, `sim/pex/`, `sim/subthreshold/` | `klt sim <request> --dry-run` | **No.** The dry run validates the committed request and deck against the pinned PDK — deck staging, model resolution, corner / Monte-Carlo expansion and seeds — without simulating. Those grids ran on the batch fleet over hours; re-running them is not an attestation-time operation. Each bench's README gives the full fleet invocation (`klt sim --batch-set …`, `klt pex … --submit-only` / `--attach`), and the committed `records/` carry the results. |
+| `sim/subthreshold/variants/gen_variants.py`, `compare.py` | `python3 -I sim/subthreshold/variants/gen_variants.py --check` and `python3 -I sim/subthreshold/variants/compare.py --selftest` | The generator checks all 32 decks, bodies and requests against the committed files. The comparison self-test exercises the math on synthetic data. Run `compare.py` without arguments to reproduce the tables from the committed reports. |
+| `sim/subthreshold/mismatch/` (issue #460) | `klt sim <request> --dry-run` on each of the 18 requests; `python3 -I sim/subthreshold/mismatch/gen_mismatch.py --check`, `analyze_mismatch.py --selftest`, `test_mismatch.py` | **No** for the requests: the dry run validates deck staging, model resolution and the Monte Carlo expansion, including the `monte_carlo.instances` gate, without simulating; the device and oscillator Monte Carlo ran on the batch fleet (reports committed under `mismatch/runs/`). The generator check proves the committed decks and requests are what it emits and that the flat body is the committed design netlist; the self-test and the unit tests exercise the chi-square intervals, the ring statistics, the model-bin rule and the quoted spreads of the two earlier benches. Run `analyze_mismatch.py` without arguments to reproduce the tables of `sim/subthreshold/records/2026-12-26-mismatch-model-check.md` from the committed reports. On a dispatch worker that exports `KLT_SIM_BACKEND=batch`, unset it for the attestation: the dry-runs resolve on the local backend as in CI, where the CI pin accepts `monte_carlo.instances`; on batch it refuses them. |
 | `sim/solve/mc/requests/` (18), `sim/solve/mc/requests-sized/` (140), `sim/solve/mc/requests-topup/` (40) | `klt sim <request> --dry-run` | **No**, same as the row above — and for 20 of the 140 sized requests there is nothing to reproduce: the `tt`/1.62 V/−40 °C chunks (5 oscillators × 4 chunks) are committed and drift-checked but **were never run**, so no report backs them (`RECORD-2026-11-06-item6-sized-partial.md`). The 18 binding-cell requests, the other 120 sized ones and the 40 top-up ones (the operator-funded row-2 ss/sf top-up of 2026-12-06, `RECORD-2026-12-06-item6-ss-sf-topup.md`) have committed reports under `mc/reports/`, `mc/reports-sized/` and `mc/reports-topup/`, submitted with `klt sim --batch-set` only (fleet job ids in each report's `environment.remote`); no local ngspice grid was ever run. The generator is `sim/solve/gen_binding_mc.py`, and `test_gen_binding_mc.py` is the committed drift check (issue #71) that the committed request bytes still equal what it emits. |
 | `sim/solve/` drivers — `solve.py`, `gen_binding_mc.py`, `yield_samples.py`, `make_envelope.py` | none of their own (pinned by hash; exercised by the two suites below) | **Partly, and unevenly.** These are the testbench behind the rows 1–4 estimate (`5.analog`) and the item-6 yield figures (`6.analog`): pure post-processing on the committed `mc/samples-*.json` inputs, no simulation. `solve.py` and `yield_samples.py` are exercised by `test_solve.py` on synthetic fixtures with negative controls, and `gen_binding_mc.py`'s `--sized`, `--topup` and binding paths by `test_gen_binding_mc.py`; `test_solve.py` also checks that `make_envelope.py` derives the row-2 cell count, locations and fallback verdict from the grade. The `5.analog` citation pins the generated `evidence/item5_analog.json`. In every case regrading the *recorded* rows is the explicit `python3 -I sim/solve/solve.py grade …` / `yield_samples.py build …` command in each `RECORD-*.md`, which the attestation does not run. |
 | `sim/solve/test_solve.py`, `sim/solve/test_gen_binding_mc.py` | `python3 -I sim/solve/<test>.py` | **Yes**, in full: both are stdlib `unittest` suites that run for real at attestation time, including `test_solve.py`'s synthetic negative controls and `test_gen_binding_mc.py`'s request-drift check against the committed `requests-sized/`, `requests-topup/` and `mc/requests/` bytes (issue #183). |
@@ -254,8 +262,8 @@ the command reproduces the measurement it is attached to (the tier doc says so f
 | `sim/sensitivity/test_analyze.py` | `python3 -I sim/sensitivity/test_analyze.py` | **Yes**, in full: a stdlib `unittest` suite that runs for real at attestation time. It covers `analyze.py`; `gen_requests.py` is pinned by hash only — its request bytes are drift-checked by the uninventoried `sim/sensitivity/test_gen_requests.py` (issue #183), which carries no declared cold start. |
 | `sim/pex/grade_pex.py` | none of its own (pinned by hash only) | **No simulation, and no value comparison.** `grade_pex.py` post-processes the committed `klt pex` reports into the derived grade `sim/pex/records/*grade-extracted-values*.json`: `characterization/analog.md` cites it for the row-1 and row-2 post-layout statements, and `evidence/item8_analog.json`'s method names it for the item-8 spec-row-9 analog share — so it sits on the item-8 measurement path and is inventoried like the `sim/sensitivity/` post-processors rather than left an unpinned helper (issue #267: a grader edit could otherwise silently stop reproducing that record, item 9 staying green). No `7.analog` citation names the grade record — the manifest cites the `klt pex` reports — so the item-7 verdict does not depend on it. The reproduce entry point is the documented four-report `python3 -I sim/pex/grade_pex.py` invocation (README §8, `sim/pex/README.md`), which the attestation does not run; the hash pin is what flags a grader edit, and re-grading the committed reports against the historical record is a separate, revision-specific check (the #265 window change moves the `f_proxy` values while preserving the edge grades). Its regression suite is the uninventoried `sim/pex/test_grade_pex.py`, which carries no declared cold start. |
 | `sim/pex/probe/osc_subth_vbp_probe.cir` | none (pinned by hash only) | **No.** One `ngspice -b`, but minutes on the extracted `osc_subth` netlist; it is a vh-split diagnosis probe (#117), not a spec-row measurement. |
-| `verification/readout/` | `make -C verification/readout` | **Yes** for the pre-layout run cited as `5.digital`: check-env, Verilator lint `-Wall`, then the full cocotb suite on Icarus (9/9). |
-| `verification/readout/request-sdf.json` | none (pinned by hash only) | **No.** The SDF-annotated re-run cited as `7.digital` names host-absolute PDK timing-model and SDF paths (`verification/README.md`); a third party adjusts them for their own install. |
+| `verification/readout/` | `make -C verification/readout` | **Yes** for the pre-layout run cited as `5.digital`: check-env, Verilator lint `-Wall`, then the full cocotb suite on Icarus (11/11). |
+| `verification/readout/request-sdf.json` | none (pinned by hash only) | **No.** The separate SDF-annotated run cited as `7.digital` uses the routed netlist, SDF and pinned PDK models (`verification/README.md`). |
 | `attest/item9_analog.json` top-level | `sim/check_env.sh analog` | **Not a reproduction.** The partition's own precondition: the PDK revision and files, the ngspice floor and the xschem pin, and no digital pin. The analog cold starts run no Icarus, Yosys, Verilator or cocotb, so the no-partition call (what this was until issue #412) refused an analog re-attestation on a worker without cocotb, for tools none of these benches runs. Those four pins stay asserted for the partition that does run them: `verification/readout/`'s `check-env` target calls `sim/check_env.sh` with no argument. |
 
 Rows the spec names that no committed bench covers, so no inventory lists one: **counter power**
@@ -334,7 +342,7 @@ and 2.
 
 `5.digital` cites two envelopes (list form): `sta/readout.sta.report.json` (`klt sta`, three liberty corners,
 reference clock only) and `verification/readout/functional-verification.report.json` (`klt
-functional-verification`, 9/9). Read `sta/README.md` for what the `constrained` verdict does not cover
+functional-verification`, 11/11). Read `sta/README.md` for what the `constrained` verdict does not cover
 (oscillator-clocked counter untimed; 125 C / 1.62 V / 1.98 V not in the liberty set). Regenerate both with
 `uvx --from "klayout-tools==0.10.9" [--with cocotb==2.1.0] klt ...`, then the record.
 
@@ -364,8 +372,7 @@ skipped work downgrades a `pass` to `pass_partial`, and a malformed one renders
 passing token for this kind, and a `fail` is the honest outcome: the analog
 report aggregates recorded failures of spec rows 1-4 and 7, and the digital
 report carries a recorded corner-matched STA failure (the counter does not cover
-`osc_hd` in any liberty corner) plus spec row 6, which has no recorded result at
-all. Per `CLAUDE.md` a recorded verdict is not relaxed to make a result pass, so
+`osc_hd` in any liberty corner) plus the spec row 6 conversion-time misses. Per `CLAUDE.md` a recorded verdict is not relaxed to make a result pass, so
 these do not become `pass` by dropping a row.
 
 Regenerate nothing to refresh these: the envelopes are hand-written records, not

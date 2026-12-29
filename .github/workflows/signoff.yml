@@ -177,13 +177,18 @@ jobs:
       # flags are omitted, klt 0.10.0 reuses the committed claim. The
       # grader compares this hash to provenance.input.content_hash, which
       # covers layout/osc_bank.gds and every inventoried input. Editing any
-      # member changes the digest even when the GDS stays byte-identical.
+      # member changes the digest even when the GDS stays byte-identical. The
+      # hash is read from the manifest's 2.analog content_hash -- the one
+      # place the item-2 recipe pins it -- so the expected claim still comes
+      # from outside the envelope being checked while an item-2 re-attest no
+      # longer has to edit this item-10 inventoried workflow.
       - name: Re-attest T1 item 2 (analog, digital) and compare against the committed envelopes
         run: |
+          analog_hash=$(python3 -I -c 'import json; print(json.load(open("manifests/sky130-process-monitor.json"))["evidence"]["2.analog"]["content_hash"])')
           klt signoff --attest 2 --input layout/osc_bank.gds \
                       --inventory attest/item2_analog.json \
                       --generator "python3 layout/gen/gen_osc_bank.py -o <scratch>/osc_bank.gds" \
-                      --regenerated-hash "sha256:f365ff8f5094b547fc6e1751dec8077e5b8faa263a4be9406ed91dd147ede593" \
+                      --regenerated-hash "$analog_hash" \
                       --check evidence/item2_analog.json
           klt signoff --attest 2 --input layout/readout/out/readout.gds \
                       --inventory attest/item2_digital.json \

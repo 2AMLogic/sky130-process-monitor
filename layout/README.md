@@ -16,10 +16,12 @@ here is measured; every area below is a **simulated/derived** figure from the co
   tested 0.30.10) and the sky130A PDK of `sim/pdk.json`; `gen/pdk_cells.json` pins the sha256 of the
   `sky130_fd_sc_hd.gds` it reads and the generator refuses a different file.
 - `gen/osc_subth_divider.json` — the single owner of the `osc_subth` bias-divider geometry
-  (`poly_w_nm`, `pitch_nm`, and per-resistor `L_um`/`N` under `resistors`), read by both
-  `gen_osc_bank.py` and `lvs/make_reduced_refs.py`; no script restates these values. Retuning the
-  divider means editing this file and regenerating the stream and LVS reference, not editing a
-  constant in a script.
+  (`poly_w_nm`, `pitch_nm`, and per-resistor `L_um`/`N` under `resistors`), read by `gen_osc_bank.py`; no script
+  restates these values. `poly_w_nm` must be a width the PDK models as a `sky130_fd_pr__res_high_po` variant;
+  `lvs/test_osc_subth_item1.py` rejects any other (issue #208). Retuning the divider means editing this file and
+  regenerating the stream, not editing a constant in a script. The file's own `note` and the comment above its
+  read in `gen_osc_bank.py` still name the retired `lvs/make_reduced_refs.py` (#463); both are hash-pinned
+  item-2 inputs, reworded with the next layout change.
 - `gen/osc_wire_load_model.json` — the single owner of the sizing law of the `osc_wire` shunt loads: the
   tt-corner two-term law of the pinned PDK's `sky130_fd_pr__cap_mim_m3_1` model (`camimc`, `cpmimc`,
   `m3_dw`, `tol_m3`), transcribed from the `sim/pdk.json` PDK with the files it came from.
@@ -86,10 +88,12 @@ are both the envelope's input-set digest** (`provenance.input.content_hash`) ove
 the inventoried inputs. A bare stream hash in either place grades the row `unmet` /
 `stale_artifact`. After the second pass, copy the digest from the final envelope's
 `provenance.input.content_hash` into `content_hash` under `2.analog` in
-`manifests/sky130-process-monitor.json` and into the `--regenerated-hash` literal in
-`.github/workflows/signoff.yml`. If the workflow changes, run `attest/regen-item10.sh` to refresh
-its item-10 hygiene hash. Then regenerate the signoff record and commit the envelopes, pins and
-record together. An edit to any `inputs` member moves this digest even when the stream is
+`manifests/sky130-process-monitor.json` — the one place to copy it to. The signoff workflow reads
+that pin back for its explicit `--regenerated-hash`, so the expected claim stays anchored outside
+the envelope it checks and an item-2 re-attest no longer edits
+`.github/workflows/signoff.yml` (run `attest/regen-item10.sh` only when the change also touches an
+item-10 inventoried file). Then regenerate the signoff record and commit the envelope, the pin and
+the record together. An edit to any `inputs` member moves this digest even when the stream is
 byte-identical. See [manifests/README.md](../manifests/README.md#regenerate).
 
 The envelope's `summary` is `klt`'s fixed template (`N/M attestation checks passed`) and carries no
@@ -178,32 +182,40 @@ frequencies do not apply to this layout.
 ## Digital readout (`readout/`, T1 item 2 digital; issue #24)
 
 Routed `readout` block from `klt place-and-route`, regenerated from the gate-level netlist
-`synth/readout/readout.gl.v` (#22). **Simulated-flow output (OpenROAD, `tt_025C_1v80`, seed 1); not
-DRC-, LVS- or extraction-checked (#25, #26, #32); nothing here is measured.**
+`synth/readout/readout.gl.v` (#22). **Simulated-flow output.** OpenROAD `26Q3-1510-g6cb3f2b704` routes the
+`tt_025C_1v80` design with seed 1. The physical checks are recorded in `drc/`, `lvs/` and `erc/`.
 
 - `readout/request.json` — the request: `sky130_fd_sc_hd`, `power.preset: sky130hd` (tapcells, PDN, fillers),
   40 % target utilization, `clk_ref` at 100 ns (10 MHz, spec §reference clock), `target_stage: route`.
 - `readout/report.json` — the `--format json` report (committed so `--check` has a baseline). It records
   absolute paths from the machine that produced it; the hash fields drive `--check`.
 - `readout/out/readout.def`, `readout.gds` — routed DEF and merged GDS. `readout/out/readout.v` — the
-  **as-built** netlist (CTS buffers, antenna diodes). **LVS (#26) should use `readout.v`, not the pre-CTS
+  **as-built** netlist after CTS and routing. **LVS (#26) should use `readout.v`, not the pre-CTS
   `synth/readout/readout.gl.v`.** Intermediate ODB, Tcl and per-corner metrics from the run are not committed.
 
-Regenerate (run from the repo root: the OpenROAD wrapper mounts only `$PWD`; ~5 min):
+Regenerate from the repository root with klayout-tools 0.10.9, the OpenROAD build above,
+and `PDK_ROOT` pointing at the directory containing the pinned `sky130A`. Move any existing
+`out/` and `out_sdf/` directories aside before a fresh run. The second request also produces
+SPEF and SDF. Verify that the SDF run used the same routed design.
 
 ```console
 klt place-and-route layout/readout/request.json --format json > layout/readout/report.json
-klt place-and-route layout/readout/request.json --check layout/readout/report.json          # cheap: re-hash netlist + liberty
+klt place-and-route layout/readout/request.sdf.json --format json > layout/readout/report.sdf.json
+cmp layout/readout/out/readout.def layout/readout/out_sdf/readout.def
+cmp layout/readout/out/readout.v layout/readout/out_sdf/readout.v
+klt place-and-route layout/readout/request.json --check layout/readout/report.json
 klt place-and-route layout/readout/request.json --check layout/readout/report.json --rerun  # re-run OpenROAD, diff verdicts
 ```
 
-`--check` (cheap) and `--check --rerun` both reported `match` for the committed files. Then re-attest:
+The freshness check matched. Re-attest the new GDS with
 `klt signoff --attest 2 --input layout/readout/out/readout.gds --inventory attest/item2_digital.json -o evidence/item2_digital.json`
 (cited as `2.digital`).
 
-Reported by the flow, **simulated, not a pass/fail claim here**: die 39 970 µm² (0.040 mm²), core
-36 435 µm², 42.9 % utilization, 5 341 components (468 tapcells, 3 620 fillers), PDN present
-(`power.pdn: true`), 0 setup / hold / antenna / route-DRC violations as counted by the flow (nominal-corner worst setup
-slack 82.06 ns against the 100 ns clock; the 16 swept corners are in the report). The die includes the floorplan margin and
+Reported by the flow, **simulated, not a pass/fail claim here**: die 40 288.5 µm² (0.0403 mm²), core
+36 610 µm², 43.0 % utilization, 5 341 components (468 tapcells, 3 608 fillers), PDN present
+(`power.pdn: true`), 0 setup / hold / antenna / route-DRC violations as counted by the flow (worst setup
+slack 78.53 ns across 16 corners against the 100 ns clock). Against the cell library limits, the
+flow reports 419 maximum-transition violations and 17 maximum-capacitance violations.
+The die includes the floorplan margin and
 the 40 % utilization headroom; spec §8 (≤ 0.02 mm², *proposed*) is not judged here. Synthesis cell area was
-14 734 µm². The `readout` top has no timing sign-off claim: timing and PVT belong to #30.
+14 857 µm². The reference-clock and oscillator-domain timing results are in `sta/README.md`.

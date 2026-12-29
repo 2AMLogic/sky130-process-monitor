@@ -31,7 +31,7 @@ brought it to 17.
 | 4 LVS clean | met (five item-1 reports, #26) | met |
 | 5 Corner verification | **unmet**, `check_failed` (#277) | met |
 | 6 Monte Carlo | **unmet**, `check_failed` (no open issue; #31 closed) | not applicable |
-| 7 Post-layout | met ([decision 0006](spec/decisions/0006-item7-cold-cells.md)) | met |
+| 7 Post-layout | met ([decision 0006](spec/decisions/0006-item7-cold-cells.md)) | met (typ SDF, repository-relative path and digest, #316) |
 | 8 Characterization report | **unmet**, `check_failed` | **unmet**, `check_failed` |
 | 9 Testbenches shipped | met | met |
 | 10 Repo hygiene | met | met |
@@ -128,15 +128,27 @@ is stale against the graded record and is itself a `loom:important` item. For wh
   proposes an `osc_wire` / `osc_pmos` re-sizing for active power; it is not ratified, and a re-sized bank
   re-opens layout, LVS and post-layout evidence.
 - **Trust in the subthreshold oscillator.** First question: is its mismatch σ(ln f) ≈ 0.27 a real spread
-  or a model artefact? It is the largest per-oscillator mismatch estimate and remains
-  unvalidated. The binding row-3 holdout still fails when the fit omits the subthreshold reading.
+  or a model artefact? **Answered against the model on 2026-12-26: consistent**
+  ([`sim/subthreshold/records/2026-12-26-mismatch-model-check.md`](sim/subthreshold/records/2026-12-26-mismatch-model-check.md)).
+  At tt / 1.80 V the header-current prediction tracks the simulated spread at all three temperatures. Header-only runs
+  account for most of the spread at 27 and 125 °C. The isolated pfet contribution at 27 °C, the timestep effect and
+  other process corners remain open. The oscillator's σ in the solve is model-derived. Silicon validation awaits matching data.
+  It is the largest per-oscillator mismatch estimate, and the binding row-3 holdout still fails when the fit omits
+  the subthreshold reading (`sim/solve/records/2026-11-21-rows1-4-fulltable.md`).
 - **Off-grid accuracy.** Rows 3 and 4 are graded on the 3×3 (V,T) grid points only. The first question, what
-  off-grid truth set is affordable, is answered for tt (#462): twelve points per oscillator, 65 fleet units,
-  recorded in `sim/solve/records/2026-12-25-offgrid-tt.md` (partial: the `osc_nmos` request, 13 units, was
-  never admitted by the fleet). At the worst sampled points, the noise-free interpolation errors were
-  6 mV with HD and PMOS and 2.5 °C with HD, PMOS, wire and subthreshold. Next finish `osc_nmos`,
-  then the ss and ff off-grid set (120 units), which that result warrants and which has not been run. A
-  between-grid accuracy claim still needs noise and the other corners.
+  off-grid truth set is affordable, is answered for tt, ss and ff (#462): twelve points per oscillator per
+  corner plus a control cell, 195 fleet units requested and 195 run, recorded in `sim/solve/records/2026-12-26-offgrid-tt.md`
+  (tt, five oscillators; the partial `2026-12-25-offgrid-tt.md` is kept as history),
+  `sim/solve/records/2026-12-26-offgrid-ss-ff.md` (ss and ff; its ff column is on four oscillators, the
+  `osc_nmos` job being still queued when it closed) and `sim/solve/records/2026-12-26-offgrid-ff-complete.md`
+  (ff on all five, once that report landed). With no noise, the largest observed row 3 residual across the six
+  sampled points of each corner is 6 mV at tt, ss and ff, a visible part of the row 3 budget. The truth and
+  model runs used different PDK and ngspice builds and share only the 1.80 V / 27 °C control cell per
+  oscillator, so the environment contribution away from it was not isolated. Row 4's
+  off-grid residual is 2.5 °C at tt, 38 °C at ss and 24.5 °C at ff: at ss and ff it combines the tt-surface
+  model's corner error with interpolation, and the set does not separate the two. At ss the `osc_subth` control cell
+  is out of tolerance (its period is not stationary), so every ss estimate that uses that ring is flagged
+  unvalidated. Next: a between-grid accuracy claim still needs noise and the sf / fs corners.
 - **Shuttle seat, measured silicon.** The last two rungs of the README ladder; not reached, and not
   scheduled here.
 
@@ -146,8 +158,6 @@ is stale against the graded record and is itself a `loom:important` item. For wh
   **#282** — all five oscillators are recorded on `838d0a8c…` and rows 2–4 are re-graded on both
   legs; the full five-oscillator extracted grade waits on the extracted `osc_wire` leg
   (klayout-tools#10380).
-- **#316** — the SDF functional-verification report names a producer-absolute path again; upstream
-  regression of 2AMLogic/klayout-tools#5784.
 - **#412** (optional partition argument for `sim/check_env.sh`) — parked on a worker-host fault recorded
   on the issue, not on a design question.
 - **6.analog Monte Carlo** — more draws for row 2 tt, fs and row 3 are a spend decision.
@@ -164,8 +174,7 @@ is stale against the graded record and is itself a `loom:important` item. For wh
 ## Open direction questions
 
 1. PRs #297 and #299 opened on 2026-11-21 and received `loom:operator` on 2026-11-23. Should they
-   merge, go back for changes, or close? (#299 also adds a proposed decision numbered 0004, which
-   `main` has since used for the active-power proposal.)
+   merge, go back for changes, or close? The cold-corner header proposal on #299 is now [decision 0007](spec/decisions/0007-osc-subth-header-l035.md).
 2. Decisions 0002 and 0003 gate the failing estimate rows and the `osc_hd` readout change: what margin
    threshold is ratified, and which decision-0003 option is taken?
 3. With #31 closed and row 2 tt, fs and row 3 `insufficient`, is `6.analog` accepted as `unmet` at T1, or

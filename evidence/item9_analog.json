@@ -3,14 +3,14 @@
   "kind": "generic",
   "status": "pass",
   "t1_item": 9,
-  "summary": "T1 item 9 (Testbenches shipped): 1205/1205 attestation checks passed (klt signoff --attest)",
+  "summary": "T1 item 9 (Testbenches shipped): 1373/1373 attestation checks passed (klt signoff --attest)",
   "source": "attest/item9_analog.json",
   "attestation": {
     "producer": "klt signoff --attest",
     "inventory_schema_version": 1,
     "hash_algorithm": "sha256-raw-bytes",
-    "check_count": 1205,
-    "passed_count": 1205,
+    "check_count": 1373,
+    "passed_count": 1373,
     "checks": [
       {
         "check": "present",
@@ -87,7 +87,7 @@
         "role": "testbench",
         "path": "sim/pex/grade_pex.py",
         "passed": true,
-        "content_hash": "sha256:fd77e46e0b606a416a5f8e672417a01b18dbb4d466f757a05a716f3dae8b0fef"
+        "content_hash": "sha256:bd6fe1bf929b5dcdf773004776d48c1da91689f465cda616cafee41409ec8638"
       },
       {
         "check": "present",
@@ -1193,14 +1193,14 @@
         "role": "testbench",
         "path": "sim/sensitivity/analyze.py",
         "passed": true,
-        "content_hash": "sha256:30404a201162af4962de09eeedbe8048bcf248b45d146b39a38ba141982c06f8"
+        "content_hash": "sha256:f79e076a2d2a08f6b12edb531ed5976d1d34155af161e54d4d1eddc275bd9e1c"
       },
       {
         "check": "present",
         "role": "testbench",
         "path": "sim/sensitivity/gen_requests.py",
         "passed": true,
-        "content_hash": "sha256:1a7345e41dfed9506b2b0a7ca42b8124a61bbfb529451a1db940112208f2900e"
+        "content_hash": "sha256:287e530e604d28782f16cb48950a8765d4930e817105486557d7e8b1e04fe96c"
       },
       {
         "check": "present",
@@ -1215,13 +1215,6 @@
         "path": "sim/sensitivity/osc/tb_osc_nmos.spice",
         "passed": true,
         "content_hash": "sha256:4a6470f54e67a9e9e1cb492b5b98c9dd7e47efddd891ad96936b2ac64e7d2a37"
-      },
-      {
-        "check": "present",
-        "role": "testbench",
-        "path": "sim/sensitivity/osc/tb_osc_nmos_probe.spice",
-        "passed": true,
-        "content_hash": "sha256:b2859c30c021029ba3795172d2afc54eaee4a7215423198feece0f7a380449f0"
       },
       {
         "check": "present",
@@ -1289,44 +1282,9 @@
       {
         "check": "present",
         "role": "testbench",
-        "path": "sim/sensitivity/requests/grid_osc_subth_sf_1.62V_-40C.json",
-        "passed": true,
-        "content_hash": "sha256:3c264bff53a6f3c091e736a356c69db02cb29c072237fa9e0c7a0dd6f76cdc92"
-      },
-      {
-        "check": "present",
-        "role": "testbench",
-        "path": "sim/sensitivity/requests/grid_osc_subth_sf_1.62V_-40C_settled.json",
-        "passed": true,
-        "content_hash": "sha256:003285a04dc93e831641c41808feedd491e9c5ab14a968bd5f4b26dd5121fe49"
-      },
-      {
-        "check": "present",
-        "role": "testbench",
-        "path": "sim/sensitivity/requests/grid_osc_subth_sf_1.8V_-40C.json",
-        "passed": true,
-        "content_hash": "sha256:8d45aced7d9f9583b5c6916a9e20d3e63e4fa3375cdbe85888d74a855bc9ff87"
-      },
-      {
-        "check": "present",
-        "role": "testbench",
         "path": "sim/sensitivity/requests/grid_osc_subth_sf_cold.json",
         "passed": true,
         "content_hash": "sha256:d235ba0eb41b1babc160f0543b97af131bcfc042f43cac8cdc9fe28fd1b3f001"
-      },
-      {
-        "check": "present",
-        "role": "testbench",
-        "path": "sim/sensitivity/requests/grid_osc_subth_ss_1.62V_-40C.json",
-        "passed": true,
-        "content_hash": "sha256:db264047009852f3b823ec7bf97516700a8278960784383312927a9279fc89d2"
-      },
-      {
-        "check": "present",
-        "role": "testbench",
-        "path": "sim/sensitivity/requests/grid_osc_subth_ss_1.8V_-40C.json",
-        "passed": true,
-        "content_hash": "sha256:fe09b8cd721431a48a1be4a2e74eb06619945dbe87157e53994acb018723d8a1"
       },
       {
         "check": "present",
@@ -1443,6 +1401,76 @@
       {
         "check": "present",
         "role": "testbench",
+        "path": "sim/sensitivity/requests/offgrid_ff_osc_hd.json",
+        "passed": true,
+        "content_hash": "sha256:e462108ce3e0aaf35d194840074087874fe733cc345120859dbccd0dd259a913"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/sensitivity/requests/offgrid_ff_osc_nmos.json",
+        "passed": true,
+        "content_hash": "sha256:e62d815f1fc8e3a9d669b06cbf00945ffe67a43a3c2335dde3f07354a23560ca"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/sensitivity/requests/offgrid_ff_osc_pmos.json",
+        "passed": true,
+        "content_hash": "sha256:2a8b43278572a09577080f2020430027dccd1015d44d66ed0f058a1392bf8915"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/sensitivity/requests/offgrid_ff_osc_subth.json",
+        "passed": true,
+        "content_hash": "sha256:f7f5365929b81e178d88cbad0cd2b8580c8c31d31cabd58aec85887cc9b4d2a9"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/sensitivity/requests/offgrid_ff_osc_wire.json",
+        "passed": true,
+        "content_hash": "sha256:0466015d616b277998b2cdc32e3ada04bce93d5e564e005fa17c54471b8baec5"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/sensitivity/requests/offgrid_ss_osc_hd.json",
+        "passed": true,
+        "content_hash": "sha256:8efb19cd48696d8e75c76a2488eac350bc258e5ad7203e36147808f7c3bea59b"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/sensitivity/requests/offgrid_ss_osc_nmos.json",
+        "passed": true,
+        "content_hash": "sha256:772c2cf67ca6628e9d28b63baa33b0ec7b781f4fba1a226f68315ce5263ad32d"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/sensitivity/requests/offgrid_ss_osc_pmos.json",
+        "passed": true,
+        "content_hash": "sha256:b7e6931d376bd4c53de7525fad0233c97b79494dcc1c123f0443907459bd745e"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/sensitivity/requests/offgrid_ss_osc_subth.json",
+        "passed": true,
+        "content_hash": "sha256:23496d16c090aa5560b8fd60b8796a709eba914315dfa0b7225312a6dd91d3aa"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/sensitivity/requests/offgrid_ss_osc_wire.json",
+        "passed": true,
+        "content_hash": "sha256:14d191aa1a045175605636bfa0c98f4bf91747d55219becf6e2f0fd740e7d513"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
         "path": "sim/sensitivity/requests/offgrid_tt_osc_hd.json",
         "passed": true,
         "content_hash": "sha256:54d768e8152fefef55547a458f721223d0bf714afeff736f154d5bab3c96631b"
@@ -1478,13 +1506,6 @@
       {
         "check": "present",
         "role": "testbench",
-        "path": "sim/sensitivity/requests/probe_nmos_tt_1.8V_-40C.json",
-        "passed": true,
-        "content_hash": "sha256:17d8411e06d115a0285fe155eae68f5f745532d0e8d346331642a61c80ffbf34"
-      },
-      {
-        "check": "present",
-        "role": "testbench",
         "path": "sim/sensitivity/requests/probe_wire_sf.json",
         "passed": true,
         "content_hash": "sha256:41cfe60becc78dc5276018258850f0de5a9dd32d432ce76cb9614f3614ec4cf4"
@@ -1501,7 +1522,7 @@
         "role": "testbench",
         "path": "sim/sensitivity/test_analyze.py",
         "passed": true,
-        "content_hash": "sha256:232c729d2c7908bf49429a122d1e9a629ff5e33c081e9df9cf171580d66274e9"
+        "content_hash": "sha256:3bcf1489d8152ce3e2da8202e6a7eb61d26027342caecb852c3e50e8ba623fd4"
       },
       {
         "check": "present",
@@ -1529,7 +1550,7 @@
         "role": "testbench",
         "path": "sim/solve/make_envelope.py",
         "passed": true,
-        "content_hash": "sha256:e83a991afce769b75e81f10f96a0c9b5238eb399e9b8ebda7b33ad0573df9469"
+        "content_hash": "sha256:c2c4da5985af73014dc666a95e5839749b21834c926582377a90fe89d2af91a3"
       },
       {
         "check": "present",
@@ -2922,7 +2943,7 @@
         "role": "testbench",
         "path": "sim/solve/offgrid.py",
         "passed": true,
-        "content_hash": "sha256:58070f7b0c6eee9955959bb001cdbad2c97b4b14d026cab1fcb01cce03d5bc33"
+        "content_hash": "sha256:066eb1c3a3d3d216b5c67b075e4b43d8e0442ad22064b9345d73ea2105f69bce"
       },
       {
         "check": "present",
@@ -2943,14 +2964,14 @@
         "role": "testbench",
         "path": "sim/solve/test_offgrid.py",
         "passed": true,
-        "content_hash": "sha256:d6d28c6d97e95b13dadb8266566eab55bf4c2d12f312518efa73f67d2b72b586"
+        "content_hash": "sha256:c05642721d1eef6e1d592a68fdc4e2f899c4bdcfbafab1003766ced5343ffa2b"
       },
       {
         "check": "present",
         "role": "testbench",
         "path": "sim/solve/test_solve.py",
         "passed": true,
-        "content_hash": "sha256:f091fb72eb5507d14b475dcc271bdd30a9b84faeaba3e41588d0751d19f74567"
+        "content_hash": "sha256:b715073cc143e295fa427a1a7b470550913f61f16446f782335ca30aa024fb63"
       },
       {
         "check": "present",
@@ -2958,6 +2979,167 @@
         "path": "sim/solve/yield_samples.py",
         "passed": true,
         "content_hash": "sha256:91bfb6cd0eb70e83d9965f679ff0b2d89b37b355de9021f6a61f625f4585dce5"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/subthreshold/mismatch/analyze_mismatch.py",
+        "passed": true,
+        "content_hash": "sha256:89bfb655315e1b7e6ed98c3c26ac70f27298f28451167a7efd259351bfcf0158"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/subthreshold/mismatch/dev_tb.spice",
+        "passed": true,
+        "content_hash": "sha256:c01c7cacabe876a67285f1855eeca281a67a3a7d82f8b1cb473c60e950d67ee3"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/subthreshold/mismatch/gen_mismatch.py",
+        "passed": true,
+        "content_hash": "sha256:26f4735de82752cc8f88a864d9947d3bd2a1a26db707c67c2109e7ff6065afd4"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/subthreshold/mismatch/osc_flat_tb.spice",
+        "passed": true,
+        "content_hash": "sha256:09299823470eab7e49bd784b1f92cabbb30c0561c463f5ce87886c639b55bc29"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/subthreshold/mismatch/requests/dev_mc_control0.request.json",
+        "passed": true,
+        "content_hash": "sha256:1d91f93007c3fa2acbb1d5b2765fe96c0fc27c1ddb6162e49b60691fe4988370"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/subthreshold/mismatch/requests/dev_mc_t125.request.json",
+        "passed": true,
+        "content_hash": "sha256:072f5d76a261727827acd8ac8bbbc805ea4c297ff6211b78439214fe27273d0b"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/subthreshold/mismatch/requests/dev_mc_t27.request.json",
+        "passed": true,
+        "content_hash": "sha256:ca96039b4965d82fae20e2c48f21da6e0d79c043636394c0ac6ca57aff1e7ee6"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/subthreshold/mismatch/requests/dev_mc_tm40.request.json",
+        "passed": true,
+        "content_hash": "sha256:5eba1ff51a34110e48def2948be1afbe79fde8d7ee74dda07c6992bda40fd978"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/subthreshold/mismatch/requests/osc_mc_control0_t27.request.json",
+        "passed": true,
+        "content_hash": "sha256:6484b20359726007a175180abf79b05e91768778fdb7571970db4a6c4acd9ca3"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/subthreshold/mismatch/requests/osc_mc_full_t125.request.json",
+        "passed": true,
+        "content_hash": "sha256:c01c25576d3a99dba3b51125e8488f056a24445a3f74c283993c8d46cad22382"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/subthreshold/mismatch/requests/osc_mc_full_t27.request.json",
+        "passed": true,
+        "content_hash": "sha256:b7c0748e031f126b5ad831bd70600dd33a56116e10062c1c4961f8c850ef121a"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/subthreshold/mismatch/requests/osc_mc_full_t27_step10n.request.json",
+        "passed": true,
+        "content_hash": "sha256:79000b5c8604489188e80ca2e20c6f02ffff5919f9f814ab23f3c671b237a9b4"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/subthreshold/mismatch/requests/osc_mc_full_tm40.request.json",
+        "passed": true,
+        "content_hash": "sha256:4983c9631cf15c3ac7e6ab0ff4abd6a687a029fc0f7671fa18f2b1dc02cae728"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/subthreshold/mismatch/requests/osc_mc_header_t125.request.json",
+        "passed": true,
+        "content_hash": "sha256:5370287b93e89456864b4ad552f17befd577d2a74bd3276ef082a626777a27b5"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/subthreshold/mismatch/requests/osc_mc_header_t27.request.json",
+        "passed": true,
+        "content_hash": "sha256:225be9ba78280e5acf18fae15e1d63a96bea1f7513a3b6651a69b31935d24349"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/subthreshold/mismatch/requests/osc_mc_header_tm40.request.json",
+        "passed": true,
+        "content_hash": "sha256:364f4dbe27dea1be4bd31088e9542a31d13c977a1fe956599cc3d6d2544a2ebb"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/subthreshold/mismatch/requests/osc_mc_nfet_t125.request.json",
+        "passed": true,
+        "content_hash": "sha256:79e360e66aa214b0b9258cf46b9125ae7bfd549489d754e5e579bce568758fcb"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/subthreshold/mismatch/requests/osc_mc_nfet_t27.request.json",
+        "passed": true,
+        "content_hash": "sha256:5c26cea368fe32d90b132b436e397b974310eb3781b4bcca83b80cf0b579752d"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/subthreshold/mismatch/requests/osc_mc_nfet_tm40.request.json",
+        "passed": true,
+        "content_hash": "sha256:7fe48fa25d27d17ad37806014db942e2b04c5c20b665321e50e46500d528301c"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/subthreshold/mismatch/requests/osc_mc_pfet_t125.request.json",
+        "passed": true,
+        "content_hash": "sha256:d858bbc7a2cdf135c6a8f3256d72cf5c39926608a233db4e4b552a30b952d0ae"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/subthreshold/mismatch/requests/osc_mc_pfet_t27.request.json",
+        "passed": true,
+        "content_hash": "sha256:0819517c16357daf04e794f813c5e9c2e7cee5a9f37076d6e98ed8ab9bed041b"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/subthreshold/mismatch/requests/osc_mc_pfet_tm40.request.json",
+        "passed": true,
+        "content_hash": "sha256:9ce6881b50a2e460a86965449bb8e565fe5f5de07b6f65c8d3dbe874c9d2258c"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/subthreshold/mismatch/test_mismatch.py",
+        "passed": true,
+        "content_hash": "sha256:0dbe0a57ba00384c92aa70fa2386e9ee56e031e42ebef377dfe2858dee5d8a70"
       },
       {
         "check": "present",
@@ -3063,6 +3245,244 @@
         "path": "sim/subthreshold/probe_tb.spice",
         "passed": true,
         "content_hash": "sha256:0ffbdbdf5f8bd1d572c72ef946ad63969311b049d26957334229ce244af64240"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/subthreshold/variants/compare.py",
+        "passed": true,
+        "content_hash": "sha256:cecf8662c1fd2f9214d3a666d977b179dbf6a9ff7a3184776c5c5ce9edc97a7b"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/subthreshold/variants/gen_variants.py",
+        "passed": true,
+        "content_hash": "sha256:9618b4d08e55539acf3c273d36c7c439d7f628003129976e2bc486f955cbc8b2"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/subthreshold/variants/osc_subth_hl35.spice",
+        "passed": true,
+        "content_hash": "sha256:cf5de9be333d6bdcf98d41887480e90efdaef46ad2cf45df08fcd7ed88fb6c50"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/subthreshold/variants/osc_subth_hw3.spice",
+        "passed": true,
+        "content_hash": "sha256:9535f46c4ac52b0ba375819251bbc506a96dba9d73e8889963f66d9a40c7ce78"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/subthreshold/variants/osc_subth_st11.spice",
+        "passed": true,
+        "content_hash": "sha256:b181d6ad5eaf389908caf9c1a86d4aeab888d432afadb5913d99ceb72e537434"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/subthreshold/variants/osc_subth_vbp_1_2.spice",
+        "passed": true,
+        "content_hash": "sha256:27016b247e2d65208d145408bec2b39ce68c4679c1116f22efdfc8ff3ddb6c22"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/subthreshold/variants/osc_subth_vbp_2_3.spice",
+        "passed": true,
+        "content_hash": "sha256:925641068ffb2d40f3cb3f5cd949b9fac3644d44a9f4a28b8910ebdf8f9f2836"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/subthreshold/variants/probe_hdr_tb.spice",
+        "passed": true,
+        "content_hash": "sha256:bd4c3f964f68e9bd31f9d0992e2023bbe92136d9eb7a4b777b68cb4b235c5c8b"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/subthreshold/variants/requests/cold_osc_subth_hw3_sf_1.62V_-40C.json",
+        "passed": true,
+        "content_hash": "sha256:300dc439e8e72c2f936352532646aae457447c9ec6daf7824341bd4e6045614e"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/subthreshold/variants/requests/cold_osc_subth_hw3_sf_1.8V_-40C.json",
+        "passed": true,
+        "content_hash": "sha256:3498c97270f81c7b4d726686465e829f04f4e245c4181bc79d2230820ae4c9af"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/subthreshold/variants/requests/cold_osc_subth_hw3_sf_1.98V_-40C.json",
+        "passed": true,
+        "content_hash": "sha256:03edceda99ec3812a02b28be60c282ebed011ccb7cb5fae0aa4c1e04f32fdde6"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/subthreshold/variants/requests/cold_osc_subth_hw3_ss_1.62V_-40C.json",
+        "passed": true,
+        "content_hash": "sha256:c9c62a942b3f6617944107f1585e4a1d0d02b2a9a9a21671028bf64518140890"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/subthreshold/variants/requests/cold_osc_subth_hw3_ss_1.8V_-40C.json",
+        "passed": true,
+        "content_hash": "sha256:d6baf929d458bc8d8ed0b5ba3991804e1719f032e9ea9a0edf061c2d0c6759aa"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/subthreshold/variants/requests/cold_osc_subth_st11_sf_1.62V_-40C.json",
+        "passed": true,
+        "content_hash": "sha256:aca4b09b57258a69cb0cdc44dec8f3326df4de628717eab239c1d9c3a8d89c37"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/subthreshold/variants/requests/cold_osc_subth_st11_sf_1.8V_-40C.json",
+        "passed": true,
+        "content_hash": "sha256:96a03232fbb0d105e4d318b786f5cf02781ce813c8700796b34f22813819a6da"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/subthreshold/variants/requests/cold_osc_subth_st11_sf_1.98V_-40C.json",
+        "passed": true,
+        "content_hash": "sha256:4912d8de612a8a6b07c816fd0c75a3f56d13da66912789c841ca5cd4a4021f2d"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/subthreshold/variants/requests/cold_osc_subth_st11_ss_1.62V_-40C.json",
+        "passed": true,
+        "content_hash": "sha256:8fa791d8fc4dbd7f8785c907b48f70f8735465ab0c9160a85217c08eea76dd54"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/subthreshold/variants/requests/cold_osc_subth_st11_ss_1.8V_-40C.json",
+        "passed": true,
+        "content_hash": "sha256:718ab028d0141284ef09ed62f331e1db70337efe4c4497255a9ec6f04a8fe943"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/subthreshold/variants/requests/grid_osc_subth_hl35.json",
+        "passed": true,
+        "content_hash": "sha256:ab5b80dfec06df8e93341ef0535e3178a818bbecddc56aa057e7c1e9e735c7b0"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/subthreshold/variants/requests/grid_osc_subth_hw3.json",
+        "passed": true,
+        "content_hash": "sha256:df4d49dbea4e43552e85ddcd1f4d09cb65d5f6f902bd97e426d7dc7d2d8f1384"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/subthreshold/variants/requests/grid_osc_subth_st11.json",
+        "passed": true,
+        "content_hash": "sha256:65d18fe476b8c0f62ead4659bbc55c4312769cf5c0b69f2f8298decb435acc11"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/subthreshold/variants/requests/grid_osc_subth_vbp_1_2.json",
+        "passed": true,
+        "content_hash": "sha256:8f85568e4159acf7a6f989492530b8e575b97cb982ee20f3a0959a2758221e4b"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/subthreshold/variants/requests/grid_osc_subth_vbp_2_3.json",
+        "passed": true,
+        "content_hash": "sha256:65a00f3821741a68995b5bae26a47671cafc024a7d4436db6913bbdca6f6ec26"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/subthreshold/variants/requests/mc_osc_subth_hl35.json",
+        "passed": true,
+        "content_hash": "sha256:ff3c14bcd7f5ce43539b00976fc0271a31e8b714a77573d4efccd331e2941076"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/subthreshold/variants/requests/mc_osc_subth_hw3.json",
+        "passed": true,
+        "content_hash": "sha256:07b190e1db0d06ed991bc90981bf284f7bac8f99807764221c6155ba706d4df2"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/subthreshold/variants/requests/mc_osc_subth_st11.json",
+        "passed": true,
+        "content_hash": "sha256:a458dc8d236e266496a70e68d5e5e3e23f74d387e416bb7145cfa15501877848"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/subthreshold/variants/requests/mc_osc_subth_vbp_1_2.json",
+        "passed": true,
+        "content_hash": "sha256:b0b81265b41ee25091e1e056f7a1a5a21f4b274648f815ee0362385fb5c225d0"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/subthreshold/variants/requests/mc_osc_subth_vbp_2_3.json",
+        "passed": true,
+        "content_hash": "sha256:90152ed55edabc6774d5df9f3c402ffa486401c7ac5e6c1c934f6dc0b039f307"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/subthreshold/variants/requests/probe_hdr.json",
+        "passed": true,
+        "content_hash": "sha256:ee1031fb2a4bb129b90c4e2e1bcc1325ac9a930b3e0a1f522beede2f7af2a8b1"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/subthreshold/variants/tb_osc_subth_hl35.spice",
+        "passed": true,
+        "content_hash": "sha256:e3acdca54becb21a78e2c3319513f99b948f5f2bc144ba50d83ff249002837fd"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/subthreshold/variants/tb_osc_subth_hw3.spice",
+        "passed": true,
+        "content_hash": "sha256:9833ae1730146cbffa3da2c4ca42d1e07f902d578e41539cde191fd0e4fb2735"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/subthreshold/variants/tb_osc_subth_st11.spice",
+        "passed": true,
+        "content_hash": "sha256:85a755b8202a7172af05475c3be04827627e23fe97109c4a31d95ced7fa78a04"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/subthreshold/variants/tb_osc_subth_vbp_1_2.spice",
+        "passed": true,
+        "content_hash": "sha256:76b65b7388b466e59f6c0d73fef881752f694ae018bb09a2f55dea2c775412e1"
+      },
+      {
+        "check": "present",
+        "role": "testbench",
+        "path": "sim/subthreshold/variants/tb_osc_subth_vbp_2_3.spice",
+        "passed": true,
+        "content_hash": "sha256:84510b4f935abf3deadb481500a89fd81ffec0492d2e63d6889e078860cfd7aa"
       },
       {
         "check": "present",
@@ -4311,86 +4731,11 @@
       {
         "check": "command",
         "role": "cold_start",
-        "testbench": "sim/sensitivity/requests/grid_osc_subth_sf_1.62V_-40C.json",
-        "argv": [
-          "klt",
-          "sim",
-          "grid_osc_subth_sf_1.62V_-40C.json",
-          "--dry-run"
-        ],
-        "cwd": "sim/sensitivity/requests",
-        "exit_status": 0,
-        "passed": true,
-        "local_only": true
-      },
-      {
-        "check": "command",
-        "role": "cold_start",
-        "testbench": "sim/sensitivity/requests/grid_osc_subth_sf_1.62V_-40C_settled.json",
-        "argv": [
-          "klt",
-          "sim",
-          "grid_osc_subth_sf_1.62V_-40C_settled.json",
-          "--dry-run"
-        ],
-        "cwd": "sim/sensitivity/requests",
-        "exit_status": 0,
-        "passed": true,
-        "local_only": true
-      },
-      {
-        "check": "command",
-        "role": "cold_start",
-        "testbench": "sim/sensitivity/requests/grid_osc_subth_sf_1.8V_-40C.json",
-        "argv": [
-          "klt",
-          "sim",
-          "grid_osc_subth_sf_1.8V_-40C.json",
-          "--dry-run"
-        ],
-        "cwd": "sim/sensitivity/requests",
-        "exit_status": 0,
-        "passed": true,
-        "local_only": true
-      },
-      {
-        "check": "command",
-        "role": "cold_start",
         "testbench": "sim/sensitivity/requests/grid_osc_subth_sf_cold.json",
         "argv": [
           "klt",
           "sim",
           "grid_osc_subth_sf_cold.json",
-          "--dry-run"
-        ],
-        "cwd": "sim/sensitivity/requests",
-        "exit_status": 0,
-        "passed": true,
-        "local_only": true
-      },
-      {
-        "check": "command",
-        "role": "cold_start",
-        "testbench": "sim/sensitivity/requests/grid_osc_subth_ss_1.62V_-40C.json",
-        "argv": [
-          "klt",
-          "sim",
-          "grid_osc_subth_ss_1.62V_-40C.json",
-          "--dry-run"
-        ],
-        "cwd": "sim/sensitivity/requests",
-        "exit_status": 0,
-        "passed": true,
-        "local_only": true
-      },
-      {
-        "check": "command",
-        "role": "cold_start",
-        "testbench": "sim/sensitivity/requests/grid_osc_subth_ss_1.8V_-40C.json",
-        "argv": [
-          "klt",
-          "sim",
-          "grid_osc_subth_ss_1.8V_-40C.json",
           "--dry-run"
         ],
         "cwd": "sim/sensitivity/requests",
@@ -4641,6 +4986,156 @@
       {
         "check": "command",
         "role": "cold_start",
+        "testbench": "sim/sensitivity/requests/offgrid_ff_osc_hd.json",
+        "argv": [
+          "klt",
+          "sim",
+          "offgrid_ff_osc_hd.json",
+          "--dry-run"
+        ],
+        "cwd": "sim/sensitivity/requests",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "sim/sensitivity/requests/offgrid_ff_osc_nmos.json",
+        "argv": [
+          "klt",
+          "sim",
+          "offgrid_ff_osc_nmos.json",
+          "--dry-run"
+        ],
+        "cwd": "sim/sensitivity/requests",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "sim/sensitivity/requests/offgrid_ff_osc_pmos.json",
+        "argv": [
+          "klt",
+          "sim",
+          "offgrid_ff_osc_pmos.json",
+          "--dry-run"
+        ],
+        "cwd": "sim/sensitivity/requests",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "sim/sensitivity/requests/offgrid_ff_osc_subth.json",
+        "argv": [
+          "klt",
+          "sim",
+          "offgrid_ff_osc_subth.json",
+          "--dry-run"
+        ],
+        "cwd": "sim/sensitivity/requests",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "sim/sensitivity/requests/offgrid_ff_osc_wire.json",
+        "argv": [
+          "klt",
+          "sim",
+          "offgrid_ff_osc_wire.json",
+          "--dry-run"
+        ],
+        "cwd": "sim/sensitivity/requests",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "sim/sensitivity/requests/offgrid_ss_osc_hd.json",
+        "argv": [
+          "klt",
+          "sim",
+          "offgrid_ss_osc_hd.json",
+          "--dry-run"
+        ],
+        "cwd": "sim/sensitivity/requests",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "sim/sensitivity/requests/offgrid_ss_osc_nmos.json",
+        "argv": [
+          "klt",
+          "sim",
+          "offgrid_ss_osc_nmos.json",
+          "--dry-run"
+        ],
+        "cwd": "sim/sensitivity/requests",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "sim/sensitivity/requests/offgrid_ss_osc_pmos.json",
+        "argv": [
+          "klt",
+          "sim",
+          "offgrid_ss_osc_pmos.json",
+          "--dry-run"
+        ],
+        "cwd": "sim/sensitivity/requests",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "sim/sensitivity/requests/offgrid_ss_osc_subth.json",
+        "argv": [
+          "klt",
+          "sim",
+          "offgrid_ss_osc_subth.json",
+          "--dry-run"
+        ],
+        "cwd": "sim/sensitivity/requests",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "sim/sensitivity/requests/offgrid_ss_osc_wire.json",
+        "argv": [
+          "klt",
+          "sim",
+          "offgrid_ss_osc_wire.json",
+          "--dry-run"
+        ],
+        "cwd": "sim/sensitivity/requests",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
         "testbench": "sim/sensitivity/requests/offgrid_tt_osc_hd.json",
         "argv": [
           "klt",
@@ -4706,21 +5201,6 @@
           "klt",
           "sim",
           "offgrid_tt_osc_wire.json",
-          "--dry-run"
-        ],
-        "cwd": "sim/sensitivity/requests",
-        "exit_status": 0,
-        "passed": true,
-        "local_only": true
-      },
-      {
-        "check": "command",
-        "role": "cold_start",
-        "testbench": "sim/sensitivity/requests/probe_nmos_tt_1.8V_-40C.json",
-        "argv": [
-          "klt",
-          "sim",
-          "probe_nmos_tt_1.8V_-40C.json",
           "--dry-run"
         ],
         "cwd": "sim/sensitivity/requests",
@@ -7800,6 +8280,320 @@
       {
         "check": "command",
         "role": "cold_start",
+        "testbench": "sim/subthreshold/mismatch/analyze_mismatch.py",
+        "argv": [
+          "python3",
+          "-I",
+          "sim/subthreshold/mismatch/analyze_mismatch.py",
+          "--selftest"
+        ],
+        "cwd": ".",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "sim/subthreshold/mismatch/gen_mismatch.py",
+        "argv": [
+          "python3",
+          "-I",
+          "sim/subthreshold/mismatch/gen_mismatch.py",
+          "--check"
+        ],
+        "cwd": ".",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "sim/subthreshold/mismatch/requests/dev_mc_control0.request.json",
+        "argv": [
+          "klt",
+          "sim",
+          "dev_mc_control0.request.json",
+          "--dry-run"
+        ],
+        "cwd": "sim/subthreshold/mismatch/requests",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "sim/subthreshold/mismatch/requests/dev_mc_t125.request.json",
+        "argv": [
+          "klt",
+          "sim",
+          "dev_mc_t125.request.json",
+          "--dry-run"
+        ],
+        "cwd": "sim/subthreshold/mismatch/requests",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "sim/subthreshold/mismatch/requests/dev_mc_t27.request.json",
+        "argv": [
+          "klt",
+          "sim",
+          "dev_mc_t27.request.json",
+          "--dry-run"
+        ],
+        "cwd": "sim/subthreshold/mismatch/requests",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "sim/subthreshold/mismatch/requests/dev_mc_tm40.request.json",
+        "argv": [
+          "klt",
+          "sim",
+          "dev_mc_tm40.request.json",
+          "--dry-run"
+        ],
+        "cwd": "sim/subthreshold/mismatch/requests",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "sim/subthreshold/mismatch/requests/osc_mc_control0_t27.request.json",
+        "argv": [
+          "klt",
+          "sim",
+          "osc_mc_control0_t27.request.json",
+          "--dry-run"
+        ],
+        "cwd": "sim/subthreshold/mismatch/requests",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "sim/subthreshold/mismatch/requests/osc_mc_full_t125.request.json",
+        "argv": [
+          "klt",
+          "sim",
+          "osc_mc_full_t125.request.json",
+          "--dry-run"
+        ],
+        "cwd": "sim/subthreshold/mismatch/requests",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "sim/subthreshold/mismatch/requests/osc_mc_full_t27.request.json",
+        "argv": [
+          "klt",
+          "sim",
+          "osc_mc_full_t27.request.json",
+          "--dry-run"
+        ],
+        "cwd": "sim/subthreshold/mismatch/requests",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "sim/subthreshold/mismatch/requests/osc_mc_full_t27_step10n.request.json",
+        "argv": [
+          "klt",
+          "sim",
+          "osc_mc_full_t27_step10n.request.json",
+          "--dry-run"
+        ],
+        "cwd": "sim/subthreshold/mismatch/requests",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "sim/subthreshold/mismatch/requests/osc_mc_full_tm40.request.json",
+        "argv": [
+          "klt",
+          "sim",
+          "osc_mc_full_tm40.request.json",
+          "--dry-run"
+        ],
+        "cwd": "sim/subthreshold/mismatch/requests",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "sim/subthreshold/mismatch/requests/osc_mc_header_t125.request.json",
+        "argv": [
+          "klt",
+          "sim",
+          "osc_mc_header_t125.request.json",
+          "--dry-run"
+        ],
+        "cwd": "sim/subthreshold/mismatch/requests",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "sim/subthreshold/mismatch/requests/osc_mc_header_t27.request.json",
+        "argv": [
+          "klt",
+          "sim",
+          "osc_mc_header_t27.request.json",
+          "--dry-run"
+        ],
+        "cwd": "sim/subthreshold/mismatch/requests",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "sim/subthreshold/mismatch/requests/osc_mc_header_tm40.request.json",
+        "argv": [
+          "klt",
+          "sim",
+          "osc_mc_header_tm40.request.json",
+          "--dry-run"
+        ],
+        "cwd": "sim/subthreshold/mismatch/requests",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "sim/subthreshold/mismatch/requests/osc_mc_nfet_t125.request.json",
+        "argv": [
+          "klt",
+          "sim",
+          "osc_mc_nfet_t125.request.json",
+          "--dry-run"
+        ],
+        "cwd": "sim/subthreshold/mismatch/requests",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "sim/subthreshold/mismatch/requests/osc_mc_nfet_t27.request.json",
+        "argv": [
+          "klt",
+          "sim",
+          "osc_mc_nfet_t27.request.json",
+          "--dry-run"
+        ],
+        "cwd": "sim/subthreshold/mismatch/requests",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "sim/subthreshold/mismatch/requests/osc_mc_nfet_tm40.request.json",
+        "argv": [
+          "klt",
+          "sim",
+          "osc_mc_nfet_tm40.request.json",
+          "--dry-run"
+        ],
+        "cwd": "sim/subthreshold/mismatch/requests",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "sim/subthreshold/mismatch/requests/osc_mc_pfet_t125.request.json",
+        "argv": [
+          "klt",
+          "sim",
+          "osc_mc_pfet_t125.request.json",
+          "--dry-run"
+        ],
+        "cwd": "sim/subthreshold/mismatch/requests",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "sim/subthreshold/mismatch/requests/osc_mc_pfet_t27.request.json",
+        "argv": [
+          "klt",
+          "sim",
+          "osc_mc_pfet_t27.request.json",
+          "--dry-run"
+        ],
+        "cwd": "sim/subthreshold/mismatch/requests",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "sim/subthreshold/mismatch/requests/osc_mc_pfet_tm40.request.json",
+        "argv": [
+          "klt",
+          "sim",
+          "osc_mc_pfet_tm40.request.json",
+          "--dry-run"
+        ],
+        "cwd": "sim/subthreshold/mismatch/requests",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "sim/subthreshold/mismatch/test_mismatch.py",
+        "argv": [
+          "python3",
+          "-I",
+          "sim/subthreshold/mismatch/test_mismatch.py"
+        ],
+        "cwd": ".",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
         "testbench": "sim/subthreshold/osc_grid.request.json",
         "argv": [
           "klt",
@@ -7988,6 +8782,351 @@
           "--dry-run"
         ],
         "cwd": "sim/subthreshold",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "sim/subthreshold/variants/compare.py",
+        "argv": [
+          "python3",
+          "-I",
+          "sim/subthreshold/variants/compare.py",
+          "--selftest"
+        ],
+        "cwd": ".",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "sim/subthreshold/variants/gen_variants.py",
+        "argv": [
+          "python3",
+          "-I",
+          "sim/subthreshold/variants/gen_variants.py",
+          "--check"
+        ],
+        "cwd": ".",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "sim/subthreshold/variants/requests/cold_osc_subth_hw3_sf_1.62V_-40C.json",
+        "argv": [
+          "klt",
+          "sim",
+          "cold_osc_subth_hw3_sf_1.62V_-40C.json",
+          "--dry-run"
+        ],
+        "cwd": "sim/subthreshold/variants/requests",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "sim/subthreshold/variants/requests/cold_osc_subth_hw3_sf_1.8V_-40C.json",
+        "argv": [
+          "klt",
+          "sim",
+          "cold_osc_subth_hw3_sf_1.8V_-40C.json",
+          "--dry-run"
+        ],
+        "cwd": "sim/subthreshold/variants/requests",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "sim/subthreshold/variants/requests/cold_osc_subth_hw3_sf_1.98V_-40C.json",
+        "argv": [
+          "klt",
+          "sim",
+          "cold_osc_subth_hw3_sf_1.98V_-40C.json",
+          "--dry-run"
+        ],
+        "cwd": "sim/subthreshold/variants/requests",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "sim/subthreshold/variants/requests/cold_osc_subth_hw3_ss_1.62V_-40C.json",
+        "argv": [
+          "klt",
+          "sim",
+          "cold_osc_subth_hw3_ss_1.62V_-40C.json",
+          "--dry-run"
+        ],
+        "cwd": "sim/subthreshold/variants/requests",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "sim/subthreshold/variants/requests/cold_osc_subth_hw3_ss_1.8V_-40C.json",
+        "argv": [
+          "klt",
+          "sim",
+          "cold_osc_subth_hw3_ss_1.8V_-40C.json",
+          "--dry-run"
+        ],
+        "cwd": "sim/subthreshold/variants/requests",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "sim/subthreshold/variants/requests/cold_osc_subth_st11_sf_1.62V_-40C.json",
+        "argv": [
+          "klt",
+          "sim",
+          "cold_osc_subth_st11_sf_1.62V_-40C.json",
+          "--dry-run"
+        ],
+        "cwd": "sim/subthreshold/variants/requests",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "sim/subthreshold/variants/requests/cold_osc_subth_st11_sf_1.8V_-40C.json",
+        "argv": [
+          "klt",
+          "sim",
+          "cold_osc_subth_st11_sf_1.8V_-40C.json",
+          "--dry-run"
+        ],
+        "cwd": "sim/subthreshold/variants/requests",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "sim/subthreshold/variants/requests/cold_osc_subth_st11_sf_1.98V_-40C.json",
+        "argv": [
+          "klt",
+          "sim",
+          "cold_osc_subth_st11_sf_1.98V_-40C.json",
+          "--dry-run"
+        ],
+        "cwd": "sim/subthreshold/variants/requests",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "sim/subthreshold/variants/requests/cold_osc_subth_st11_ss_1.62V_-40C.json",
+        "argv": [
+          "klt",
+          "sim",
+          "cold_osc_subth_st11_ss_1.62V_-40C.json",
+          "--dry-run"
+        ],
+        "cwd": "sim/subthreshold/variants/requests",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "sim/subthreshold/variants/requests/cold_osc_subth_st11_ss_1.8V_-40C.json",
+        "argv": [
+          "klt",
+          "sim",
+          "cold_osc_subth_st11_ss_1.8V_-40C.json",
+          "--dry-run"
+        ],
+        "cwd": "sim/subthreshold/variants/requests",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "sim/subthreshold/variants/requests/grid_osc_subth_hl35.json",
+        "argv": [
+          "klt",
+          "sim",
+          "grid_osc_subth_hl35.json",
+          "--dry-run"
+        ],
+        "cwd": "sim/subthreshold/variants/requests",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "sim/subthreshold/variants/requests/grid_osc_subth_hw3.json",
+        "argv": [
+          "klt",
+          "sim",
+          "grid_osc_subth_hw3.json",
+          "--dry-run"
+        ],
+        "cwd": "sim/subthreshold/variants/requests",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "sim/subthreshold/variants/requests/grid_osc_subth_st11.json",
+        "argv": [
+          "klt",
+          "sim",
+          "grid_osc_subth_st11.json",
+          "--dry-run"
+        ],
+        "cwd": "sim/subthreshold/variants/requests",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "sim/subthreshold/variants/requests/grid_osc_subth_vbp_1_2.json",
+        "argv": [
+          "klt",
+          "sim",
+          "grid_osc_subth_vbp_1_2.json",
+          "--dry-run"
+        ],
+        "cwd": "sim/subthreshold/variants/requests",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "sim/subthreshold/variants/requests/grid_osc_subth_vbp_2_3.json",
+        "argv": [
+          "klt",
+          "sim",
+          "grid_osc_subth_vbp_2_3.json",
+          "--dry-run"
+        ],
+        "cwd": "sim/subthreshold/variants/requests",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "sim/subthreshold/variants/requests/mc_osc_subth_hl35.json",
+        "argv": [
+          "klt",
+          "sim",
+          "mc_osc_subth_hl35.json",
+          "--dry-run"
+        ],
+        "cwd": "sim/subthreshold/variants/requests",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "sim/subthreshold/variants/requests/mc_osc_subth_hw3.json",
+        "argv": [
+          "klt",
+          "sim",
+          "mc_osc_subth_hw3.json",
+          "--dry-run"
+        ],
+        "cwd": "sim/subthreshold/variants/requests",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "sim/subthreshold/variants/requests/mc_osc_subth_st11.json",
+        "argv": [
+          "klt",
+          "sim",
+          "mc_osc_subth_st11.json",
+          "--dry-run"
+        ],
+        "cwd": "sim/subthreshold/variants/requests",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "sim/subthreshold/variants/requests/mc_osc_subth_vbp_1_2.json",
+        "argv": [
+          "klt",
+          "sim",
+          "mc_osc_subth_vbp_1_2.json",
+          "--dry-run"
+        ],
+        "cwd": "sim/subthreshold/variants/requests",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "sim/subthreshold/variants/requests/mc_osc_subth_vbp_2_3.json",
+        "argv": [
+          "klt",
+          "sim",
+          "mc_osc_subth_vbp_2_3.json",
+          "--dry-run"
+        ],
+        "cwd": "sim/subthreshold/variants/requests",
+        "exit_status": 0,
+        "passed": true,
+        "local_only": true
+      },
+      {
+        "check": "command",
+        "role": "cold_start",
+        "testbench": "sim/subthreshold/variants/requests/probe_hdr.json",
+        "argv": [
+          "klt",
+          "sim",
+          "probe_hdr.json",
+          "--dry-run"
+        ],
+        "cwd": "sim/subthreshold/variants/requests",
         "exit_status": 0,
         "passed": true,
         "local_only": true
@@ -9199,13 +10338,6 @@
       {
         "check": "dependency_binding",
         "role": "testbench",
-        "testbench": "sim/sensitivity/osc/tb_osc_nmos_probe.spice",
-        "declared": 0,
-        "passed": true
-      },
-      {
-        "check": "dependency_binding",
-        "role": "testbench",
         "testbench": "sim/sensitivity/osc/tb_osc_pmos.spice",
         "declared": 0,
         "passed": true
@@ -9269,42 +10401,7 @@
       {
         "check": "dependency_binding",
         "role": "testbench",
-        "testbench": "sim/sensitivity/requests/grid_osc_subth_sf_1.62V_-40C.json",
-        "declared": 0,
-        "passed": true
-      },
-      {
-        "check": "dependency_binding",
-        "role": "testbench",
-        "testbench": "sim/sensitivity/requests/grid_osc_subth_sf_1.62V_-40C_settled.json",
-        "declared": 0,
-        "passed": true
-      },
-      {
-        "check": "dependency_binding",
-        "role": "testbench",
-        "testbench": "sim/sensitivity/requests/grid_osc_subth_sf_1.8V_-40C.json",
-        "declared": 0,
-        "passed": true
-      },
-      {
-        "check": "dependency_binding",
-        "role": "testbench",
         "testbench": "sim/sensitivity/requests/grid_osc_subth_sf_cold.json",
-        "declared": 0,
-        "passed": true
-      },
-      {
-        "check": "dependency_binding",
-        "role": "testbench",
-        "testbench": "sim/sensitivity/requests/grid_osc_subth_ss_1.62V_-40C.json",
-        "declared": 0,
-        "passed": true
-      },
-      {
-        "check": "dependency_binding",
-        "role": "testbench",
-        "testbench": "sim/sensitivity/requests/grid_osc_subth_ss_1.8V_-40C.json",
         "declared": 0,
         "passed": true
       },
@@ -9423,6 +10520,76 @@
       {
         "check": "dependency_binding",
         "role": "testbench",
+        "testbench": "sim/sensitivity/requests/offgrid_ff_osc_hd.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/sensitivity/requests/offgrid_ff_osc_nmos.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/sensitivity/requests/offgrid_ff_osc_pmos.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/sensitivity/requests/offgrid_ff_osc_subth.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/sensitivity/requests/offgrid_ff_osc_wire.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/sensitivity/requests/offgrid_ss_osc_hd.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/sensitivity/requests/offgrid_ss_osc_nmos.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/sensitivity/requests/offgrid_ss_osc_pmos.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/sensitivity/requests/offgrid_ss_osc_subth.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/sensitivity/requests/offgrid_ss_osc_wire.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
         "testbench": "sim/sensitivity/requests/offgrid_tt_osc_hd.json",
         "declared": 0,
         "passed": true
@@ -9452,13 +10619,6 @@
         "check": "dependency_binding",
         "role": "testbench",
         "testbench": "sim/sensitivity/requests/offgrid_tt_osc_wire.json",
-        "declared": 0,
-        "passed": true
-      },
-      {
-        "check": "dependency_binding",
-        "role": "testbench",
-        "testbench": "sim/sensitivity/requests/probe_nmos_tt_1.8V_-40C.json",
         "declared": 0,
         "passed": true
       },
@@ -10942,6 +12102,167 @@
       {
         "check": "dependency_binding",
         "role": "testbench",
+        "testbench": "sim/subthreshold/mismatch/analyze_mismatch.py",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/subthreshold/mismatch/dev_tb.spice",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/subthreshold/mismatch/gen_mismatch.py",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/subthreshold/mismatch/osc_flat_tb.spice",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/subthreshold/mismatch/requests/dev_mc_control0.request.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/subthreshold/mismatch/requests/dev_mc_t125.request.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/subthreshold/mismatch/requests/dev_mc_t27.request.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/subthreshold/mismatch/requests/dev_mc_tm40.request.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/subthreshold/mismatch/requests/osc_mc_control0_t27.request.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/subthreshold/mismatch/requests/osc_mc_full_t125.request.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/subthreshold/mismatch/requests/osc_mc_full_t27.request.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/subthreshold/mismatch/requests/osc_mc_full_t27_step10n.request.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/subthreshold/mismatch/requests/osc_mc_full_tm40.request.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/subthreshold/mismatch/requests/osc_mc_header_t125.request.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/subthreshold/mismatch/requests/osc_mc_header_t27.request.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/subthreshold/mismatch/requests/osc_mc_header_tm40.request.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/subthreshold/mismatch/requests/osc_mc_nfet_t125.request.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/subthreshold/mismatch/requests/osc_mc_nfet_t27.request.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/subthreshold/mismatch/requests/osc_mc_nfet_tm40.request.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/subthreshold/mismatch/requests/osc_mc_pfet_t125.request.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/subthreshold/mismatch/requests/osc_mc_pfet_t27.request.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/subthreshold/mismatch/requests/osc_mc_pfet_tm40.request.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/subthreshold/mismatch/test_mismatch.py",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
         "testbench": "sim/subthreshold/osc_grid.request.json",
         "declared": 0,
         "passed": true
@@ -11047,6 +12368,244 @@
       {
         "check": "dependency_binding",
         "role": "testbench",
+        "testbench": "sim/subthreshold/variants/compare.py",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/subthreshold/variants/gen_variants.py",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/subthreshold/variants/osc_subth_hl35.spice",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/subthreshold/variants/osc_subth_hw3.spice",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/subthreshold/variants/osc_subth_st11.spice",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/subthreshold/variants/osc_subth_vbp_1_2.spice",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/subthreshold/variants/osc_subth_vbp_2_3.spice",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/subthreshold/variants/probe_hdr_tb.spice",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/subthreshold/variants/requests/cold_osc_subth_hw3_sf_1.62V_-40C.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/subthreshold/variants/requests/cold_osc_subth_hw3_sf_1.8V_-40C.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/subthreshold/variants/requests/cold_osc_subth_hw3_sf_1.98V_-40C.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/subthreshold/variants/requests/cold_osc_subth_hw3_ss_1.62V_-40C.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/subthreshold/variants/requests/cold_osc_subth_hw3_ss_1.8V_-40C.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/subthreshold/variants/requests/cold_osc_subth_st11_sf_1.62V_-40C.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/subthreshold/variants/requests/cold_osc_subth_st11_sf_1.8V_-40C.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/subthreshold/variants/requests/cold_osc_subth_st11_sf_1.98V_-40C.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/subthreshold/variants/requests/cold_osc_subth_st11_ss_1.62V_-40C.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/subthreshold/variants/requests/cold_osc_subth_st11_ss_1.8V_-40C.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/subthreshold/variants/requests/grid_osc_subth_hl35.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/subthreshold/variants/requests/grid_osc_subth_hw3.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/subthreshold/variants/requests/grid_osc_subth_st11.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/subthreshold/variants/requests/grid_osc_subth_vbp_1_2.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/subthreshold/variants/requests/grid_osc_subth_vbp_2_3.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/subthreshold/variants/requests/mc_osc_subth_hl35.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/subthreshold/variants/requests/mc_osc_subth_hw3.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/subthreshold/variants/requests/mc_osc_subth_st11.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/subthreshold/variants/requests/mc_osc_subth_vbp_1_2.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/subthreshold/variants/requests/mc_osc_subth_vbp_2_3.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/subthreshold/variants/requests/probe_hdr.json",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/subthreshold/variants/tb_osc_subth_hl35.spice",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/subthreshold/variants/tb_osc_subth_hw3.spice",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/subthreshold/variants/tb_osc_subth_st11.spice",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/subthreshold/variants/tb_osc_subth_vbp_1_2.spice",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
+        "testbench": "sim/subthreshold/variants/tb_osc_subth_vbp_2_3.spice",
+        "declared": 0,
+        "passed": true
+      },
+      {
+        "check": "dependency_binding",
+        "role": "testbench",
         "testbench": "sim/toolchain.json",
         "declared": 0,
         "passed": true
@@ -11084,7 +12643,7 @@
         "path": "attest/item9_analog.json",
         "scope": "repo"
       },
-      "content_hash": "sha256:84abe856d9b38acc856cab66b29ee1038f1c3cacab5f4ab0abe8e3e4b0b8b85e"
+      "content_hash": "sha256:d9020c0cc3d26fa7c005cc10e222b29773d6b9a525cd4467271316c842b54799"
     }
   }
 }

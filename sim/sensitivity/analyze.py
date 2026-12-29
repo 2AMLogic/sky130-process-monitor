@@ -90,8 +90,11 @@ def _env(report):
             "runner_ngspice": ((wk.get("simulator") or {}).get("version_banner") or "").split("\n")[1:2]}
 
 
-def extract(paths, window_start=None):
-    """Extract grid frequencies, optionally using crossings at or after a given time in one report."""
+def extract(paths, window_start=None, netlist=False):
+    """Frequency table of the reports in `paths`, with one `environment` entry per report.
+    `window_start` = (report, seconds) uses only crossings at or after that time in one report. With
+    `netlist` each entry also carries the report's source netlist path (`netlist`), taken from the
+    same decode as its frequencies; opt-in, so the default result is unchanged for every other caller."""
     if window_start is not None:
         report, seconds = window_start
         if report not in paths:
@@ -106,6 +109,8 @@ def extract(paths, window_start=None):
         env = dict(_env(rep), oscillator=osc, report=p)
         if window_start is not None and p == report:
             env["window_start_s"] = seconds
+        if netlist:
+            env["netlist"] = rep["netlist"]["path"]
         envs.append(env)
         for c in rep["corners"]:
             m = c["measurements"][0]
@@ -552,6 +557,15 @@ def _gate_seconds(text):
     return 2 ** k / REF_HZ
 
 
+class _Once(argparse.Action):
+    """Reject a repeated option: argparse's default keeps only the last, silently dropping a cutoff."""
+
+    def __call__(self, parser, namespace, values, option_string=None):
+        if getattr(namespace, self.dest) is not None:
+            parser.error("%s may be given only once" % option_string)
+        setattr(namespace, self.dest, values)
+
+
 def _command_parsers():
     """One argparse parser per subcommand, keyed by name (issue #285).
 
@@ -574,7 +588,7 @@ def _command_parsers():
         # recognized but rejected in main(): extraction records f_osc, not counts, so no gate applies
         p.add_argument("--gate-exp", type=int, help=argparse.SUPPRESS)
         ps[name] = p
-    ps["extract"].add_argument("--window-start", nargs=2, metavar=("REPORT", "SECONDS"),
+    ps["extract"].add_argument("--window-start", nargs=2, metavar=("REPORT", "SECONDS"), action=_Once,
                                help="use crossings at or after SECONDS in this input report before the startup skip")
     r = argparse.ArgumentParser(prog="analyze.py report", allow_abbrev=False,
                                 description="report: sensitivity matrix, conditioning and margin.")

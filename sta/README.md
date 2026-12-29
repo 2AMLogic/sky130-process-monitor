@@ -5,10 +5,10 @@ SIMULATED / static timing only; nothing here is measured silicon.
 - `readout.sta.json`: the `klt sta` request. Geometry: `layout/readout/out/readout.def`
   (routed, #24), no SPEF. Constraint: `clk_ref` at 100 ns (10 MHz, spec section 5), ideal clock.
   Corners: `ss_100C_1v60`, `tt_025C_1v80`, `ff_n40C_1v95`.
-- `readout.sta.report.json`: its envelope (`klayout-tools==0.9.1`). Every corner is `constrained`;
-  setup slack 95.39 / 97.89 / 98.71 ns, hold slack 0.678 / 0.331 / 0.204 ns (ss / tt / ff).
+- `readout.sta.report.json`: its envelope (`klayout-tools==0.10.9`). Every corner is `constrained`;
+  setup slack 94.60 / 97.48 / 98.48 ns, hold slack 0.678 / 0.331 / 0.204 ns (ss / tt / ff).
 - `readout.sdc`: reference copy of the constraint; klt sta does not read it (see file header).
-- `../verification/readout/functional-verification.json` + `.report.json`: 9/9 cocotb tests pass
+- `../verification/readout/functional-verification.json` + `.report.json`: 11/11 cocotb tests pass
   (Icarus 13.0, cocotb 2.1.0).
 
 ## What this does NOT cover (disclosed, not relaxed)
@@ -39,8 +39,7 @@ runs them with `klayout-tools==0.9.1`; the combined, append-only result is `read
   `rtl/` or `spec/`, and the counter is clocked by a mux of all five, so each request puts oscillator j's period on
   every `osc[i]` (async clock groups). Per-corner periods need separate requests (see gaps).
 - **Completeness**: `complete` in all 15 runs, with scalar `input_delay_ns` / `output_delay_ns` = 10 ns (an
-  assumption, 10 % of the `clk_ref` period) and the five oscillator clocks declared. The clk_ref-only reference
-  record above is unchanged.
+  assumption, 10 % of the `clk_ref` period) and the five oscillator clocks declared.
 
 | corner | oscillator | period (ns) | setup slack (ns) | hold slack (ns) | counter fmax (MHz) |
 |---|---|---|---|---|---|
@@ -48,21 +47,22 @@ runs them with `klayout-tools==0.9.1`; the combined, append-only result is `read
 | | osc_nmos | 9.075 | 3.229 | 0.678 | 171.1 |
 | | osc_pmos | 22.550 | 16.704 | 0.678 | 171.1 |
 | | osc_wire | 19.486 | 13.640 | 0.678 | 171.1 |
-| | osc_subth | 342.467 | 77.223 | 0.678 | 171.1 |
+| | osc_subth | 342.466 | 77.355 | 0.678 | 171.1 |
 | tt_025C_1v80 | osc_hd | 1.560 | **-1.227** | 0.331 | 358.9 |
 | | osc_nmos | 4.505 | 1.718 | 0.331 | 358.9 |
 | | osc_pmos | 12.600 | 9.813 | 0.331 | 358.9 |
 | | osc_wire | 13.215 | 10.429 | 0.331 | 358.9 |
-| | osc_subth | 351.994 | 78.580 | 0.331 | 358.9 |
+| | osc_subth | 351.994 | 78.631 | 0.331 | 358.9 |
 | ff_n40C_1v95 | osc_hd | 0.980 | **-0.724** | 0.204 | 586.8 |
 | | osc_nmos | 2.628 | 0.923 | 0.204 | 586.8 |
 | | osc_pmos | 7.408 | 5.704 | 0.204 | 586.8 |
 | | osc_wire | 9.027 | 7.323 | 0.204 | 586.8 |
-| | osc_subth | 293.293 | 79.115 | 0.204 | 586.8 |
+| | osc_subth | 293.293 | 79.150 | 0.204 | 586.8 |
 
-**Verdict: the counter does not cover `osc_hd` in any corner** (1.74x short at ff, 2.0x at ss). The other four
+**Verdict: the counter does not cover `osc_hd` in any corner**. The other four
 oscillators close everywhere. Draft decision record: `../spec/decisions/0003-counter-max-input-frequency.md`.
-RTL and spec are unchanged.
+The November run quoted in that draft is preserved in
+`records/2026-11-10-readout.osc-corner.sta.report.json`. The table above uses the #488 routed DEF.
 
 Tool gaps filed at 2AMLogic/klayout-tools: #5240 (per-corner clock periods), #5241 (min-pulse-width not reported).
 

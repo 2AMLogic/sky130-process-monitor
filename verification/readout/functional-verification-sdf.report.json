@@ -1,5 +1,5 @@
 {
-  "schema_version": 2,
+  "schema_version": 4,
   "engine": "icarus",
   "hdl_toplevel": "readout",
   "testbench": "test_readout",
@@ -13,55 +13,55 @@
       "name": "reset_values",
       "status": "passed",
       "sim_time_ns": 1701.0,
-      "real_time_s": 0.743
+      "real_time_s": 8.974
     },
     {
       "name": "count_correctness",
       "status": "passed",
-      "sim_time_ns": 345401.0,
-      "real_time_s": 2.3
+      "sim_time_ns": 346001.0,
+      "real_time_s": 19.076
     },
     {
       "name": "select_switching",
       "status": "passed",
-      "sim_time_ns": 263201.0,
-      "real_time_s": 1.821
+      "sim_time_ns": 264201.0,
+      "real_time_s": 7.707
     },
     {
       "name": "busy_done_sequencing",
       "status": "passed",
-      "sim_time_ns": 15601.0,
-      "real_time_s": 0.058
+      "sim_time_ns": 15801.0,
+      "real_time_s": 0.768
     },
     {
       "name": "cal_readback",
       "status": "passed",
       "sim_time_ns": 2201.0,
-      "real_time_s": 0.006
+      "real_time_s": 0.107
     },
     {
       "name": "reset_mid_gate",
       "status": "passed",
-      "sim_time_ns": 10501.0,
-      "real_time_s": 0.026
+      "sim_time_ns": 10601.0,
+      "real_time_s": 0.34
     },
     {
       "name": "full_read_cycle_count",
       "status": "passed",
-      "sim_time_ns": 515601.0,
-      "real_time_s": 3.497
+      "sim_time_ns": 516101.0,
+      "real_time_s": 17.019
     },
     {
       "name": "k0_phase_sweep",
       "status": "passed",
-      "sim_time_ns": 922301.0,
-      "real_time_s": 0.954
+      "sim_time_ns": 935701.0,
+      "real_time_s": 9.159
     },
     {
       "name": "conversion_time_surfaces",
       "status": "passed",
-      "sim_time_ns": 10795001.0,
-      "real_time_s": 69.53
+      "sim_time_ns": 10765601.0,
+      "real_time_s": 467.076
     }
   ],
   "coverage": null,
@@ -74,31 +74,37 @@
     "results_xml": {
       "path": "verification/readout/.fv-sdf/results_icarus.xml",
       "scope": "repo",
-      "sha256": "sha256:9732cb79f76e535cef3b3af1bc010ca498d25ac11480825c5fbf2ed296e3ccd7"
+      "sha256": "sha256:529b232f802e4cb09c33ac20578321dc9f4c00cf023ea046ed7e2fc91cbd90f7"
     },
     "test_log": {
       "path": "verification/readout/.fv-sdf/test_icarus.log",
       "scope": "repo",
-      "sha256": "sha256:97f1625d262586be7d414a888e117f0ac53e3c1038e08efa411c94b96aa3cc3d"
+      "sha256": "sha256:82956159858a5a3376b58ab08f933681f3cca401ad15b69086c05c9c99ca1a1a"
     },
     "build_log": {
       "path": "verification/readout/.fv-sdf/build_icarus.log",
       "scope": "repo",
-      "sha256": "sha256:68956a4990631f744842159a71fc03fd22e003df3899c65c97c309b8ebee8e1c"
+      "sha256": "sha256:094a9e199c057d130b7bc5c7609663f74e8fb5047b2733aecfe8751141684c66"
     },
     "random_seed": 1,
-    "source_defines": {},
+    "source_defines": [],
     "env": {},
+    "parameters": {},
+    "plusargs": [],
     "initial_state": null,
     "sdf": {
-      "file": "/workspace/work/2amlogic-sky130-process-monitor-984edaea/.loom/worktrees/2amlogic-sky130-process-monitor-984edaea/pr-298/layout/readout/out_sdf/readout_route.sdf",
+      "file": {
+        "path": "layout/readout/out_sdf/readout_route.sdf",
+        "scope": "repo",
+        "sha256": "sha256:0e7d1a7d536cc0b8cef3f38022821ac571a128d28bc2604a2b3a12f057dc71a0"
+      },
       "corner": "typ",
       "entries": "all",
       "annotated": true,
       "partial": true,
       "dropped": {
         "timingcheck": {
-          "count": 323,
+          "count": 324,
           "reason": "Icarus Verilog implements SDF delay annotation (IOPATH/INTERCONNECT) but not SDF TIMINGCHECK -- every TIMINGCHECK section in the SDF is dropped, so $setup/$hold/$width checks run against the cell library's own placeholder timing, not the characterised limits in the SDF"
         },
         "zero_delay_alias_port_interconnect": {
@@ -106,14 +112,62 @@
           "reason": "Icarus Verilog cannot insert an intermodpath onto a top-level port bit the gate-level netlist drives through a Verilog 'assign' alias (the shape a P&R backend produces for a constant/tie-cell-driven output: 'assign uio_oe[0] = net0;'), so every INTERCONNECT entry with such a destination fails with 'Could not find intermodpath!'. Entries whose every min:typ:max delay value is zero model no delay at any corner, so they are removed before annotation and counted here instead of failing the run -- a non-zero-delay entry on the same destination is left in place and still fails loudly"
         },
         "zero_delay_bus_port_source_interconnect": {
-          "count": 160,
+          "count": 156,
           "reason": "Icarus Verilog can fail to insert an intermodpath for an INTERCONNECT entry whose source is a bit-selected top-level input port -- such an entry fails with 'Could not find intermodpath!'. Entries whose every min:typ:max delay value is zero model no delay at any corner, so they are removed before annotation and counted here instead of failing the run -- a non-zero-delay entry on the same source is left in place and still fails loudly"
+        },
+        "zero_delay_internal_bus_net_interconnect": {
+          "count": 970,
+          "reason": "Icarus Verilog fails to insert an intermodpath for EVERY INTERCONNECT entry that runs across a bit-select of an internal wire -- both endpoints are ordinary instance pins, and the entry's text is byte-identical to an entry on a scalar net that annotates cleanly, so the decision is made from the netlist the run already compiles (measured live on Icarus 13.0, issue #6075: 0-of-N entries applied at any fanout, unlike a top-level port bit's last-declared-survivor rule). Entries whose every min:typ:max delay value is zero model no delay at any corner, so they are removed before annotation and counted here instead of failing the run -- a non-zero-delay entry on the same net is left in place and still fails loudly"
         },
         "zero_delay_physical_only_interconnect": {
           "count": 1,
-          "reason": "Icarus Verilog cannot insert an intermodpath for an INTERCONNECT entry that runs from a bit-selected top-level input port onto a pin of a physical-only instance (a router-inserted antenna diode, or a filler/tapcell whose model carries no timing) -- such an entry fails with 'Could not find intermodpath!'. The destination's elaborated model has no specify block and no output pin at all, so there is no modpath the entry could ever annotate and no logic that observes the pin; entries whose every min:typ:max delay value is zero are therefore removed before annotation and counted here instead of failing the run -- a non-zero-delay entry on the same destination is left in place and still fails loudly"
+          "reason": "Icarus Verilog can insert an intermodpath only for the last-declared load on a bit-selected top-level input port net. INTERCONNECT entries for other loads fail with 'Could not find intermodpath!'. A physical-only destination (such as a router-inserted antenna diode or a timing-empty filler/tapcell) has no specify block or output pin and can be the surviving load. Its entries are removed before annotation only when every min:typ:max delay value is zero, which preserves simulated timing at every corner. Non-zero entries remain subject to the annotation diagnostic gate"
         }
+      },
+      "timescale": "1ns",
+      "time_unit": "1ns"
+    },
+    "sources": [
+      {
+        "path": null,
+        "scope": "external",
+        "sha256": "7d4b1441d06b0f2b9662befa675a0484d77149e04eb42a5f1fa2d4cfded7b2ce"
+      },
+      {
+        "path": null,
+        "scope": "external",
+        "sha256": "12d5d6448ccf265c544d88402d5c10ab6de9bee8b8cde48eee1f31ea8c3c3e45"
+      },
+      {
+        "path": "layout/readout/out/readout.v",
+        "scope": "repo",
+        "sha256": "c3e08be8c8c667bff079c23ca30d3e19d097a97b31088e210bfc95f05e15a83c"
       }
-    }
+    ]
+  },
+  "provenance": {
+    "klt_version": "0.10.9",
+    "klt_git_commit": "af4268097dde4c1abbd3bc862dd3fa95b6c5e952",
+    "klt_reinstall_spec": "klayout-tools==0.10.9",
+    "klayout_version": "0.30.14",
+    "pdk": {
+      "name": "sky130A",
+      "source": "--pdk-root flag",
+      "version": "open_pdks c6d73a35f524070e85faff4a6a9eef49553ebc2b",
+      "compatibility": {
+        "status": "mismatch",
+        "package": "open_pdks-sky130",
+        "expected": "open_pdks f6eeac7dad085ffcc829ccfd721f7b4ce39edcf7"
+      },
+      "install": null,
+      "store_layout": "manager_family"
+    },
+    "deck": null,
+    "input": {
+      "role": "source",
+      "content_hash": "sha256:f11b92e99584d0e967010c42c347cc18f28baf9a9fbe35a87ca0daa338961af6"
+    },
+    "request_sha256": "e98123fd621ea70fef0b257e88d49cca044028aea5b7b401dc690df6db712c43",
+    "sdf_sha256": "0e7d1a7d536cc0b8cef3f38022821ac571a128d28bc2604a2b3a12f057dc71a0"
   }
 }
