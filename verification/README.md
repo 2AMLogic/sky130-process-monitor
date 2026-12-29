@@ -73,6 +73,14 @@ SIMULATED with Icarus 13.0, cocotb 2.1.0 and klayout-tools 0.10.9.
       -o "$bench/.fv-sdf" --format json > "$bench/functional-verification-sdf.report.json"
   ```
 
+- The report records `environment.sdf.file` as a repo-relative hashed envelope,
+  `{"path": "layout/readout/out_sdf/readout_route.sdf", "scope": "repo", "sha256": ...}`, so the
+  committed evidence re-verifies from a fresh clone (issue #316). That shape is a property of the
+  pin: klayout-tools 0.10.9 writes `environment.sdf` through `hashed_path_envelope` against the
+  repo root (klayout-tools#5784), whereas 0.9.1 and 0.9.2 echo `os.path.abspath` of the producer's
+  checkout. 0.10.9 is therefore a floor for this field. Before lowering the pin, check the published
+  wheel's `klayout_tools/functional_verification_sdf_units.py` for that envelope, and never
+  hand-relativize the path in the committed report.
 - Cited as `7.digital`; `klt signoff --manifest` grades it **met**.
 
 Disclosed limits (not relaxed):
