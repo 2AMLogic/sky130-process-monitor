@@ -9,6 +9,16 @@ role. Newest first.
 
 - [2026-10](work_log/WORK_LOG_2026-10.md)
 
+### 2026-12-29
+
+- **PR #495**: chore(loom): resync installed Loom to v0.20.203
+- **PR #494**: docs(readout): record the repo-relative SDF path as a property of the klayout-tools 0.10.9 pin
+- **PR #493**: Settle the readout oscillator select before opening the gate
+- **PR #492**: chore(loom): resync installed Loom to v0.20.200
+- **PR #489**: chore(loom): resync installed Loom to v0.20.199
+- **Issue #316** (closed): Committed SDF functional-verification report names a producer-absolute path again at the klayout-tools 0.9.1 pin (upstream klayout-tools#5784 regression)
+- **Issue #488** (closed): readout: oscillator clock mux switches on the edge that opens the gate, adding a counter clock edge
+
 ### 2026-12-28
 
 - **PR #486**: attest: read the analog item-2 regeneration hash from the manifest
