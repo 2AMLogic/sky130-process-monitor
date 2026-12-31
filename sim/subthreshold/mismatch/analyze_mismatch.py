@@ -428,11 +428,10 @@ def md_oscillator(temp, osc):
 def md_contributions(temp, osc):
     full = osc.get("full")
     if full is None:
-        return None
+        return
     parts = {g: osc[g]["sigma"][0] ** 2 for g in GROUPS[1:] if g in osc}
     tot = sum(parts.values())
     v = full["sigma"][0] ** 2
-    out = {"full_var": v, "full_ci": (full["sigma"][1] ** 2, full["sigma"][2] ** 2), "parts": parts, "sum_var": tot}
     print("Contributions at %d °C, as σ²(ln f):" % temp)
     print()
     print("| σ² full [95 % CI] | σ² header | σ² pfet | σ² nfet | Σ groups | full − Σ | paired σ(ln f_full − ln f_header) |")
@@ -443,29 +442,26 @@ def md_contributions(temp, osc):
         headers = [hdr["lf"][k] for k in common]
         residual = [full["lf"][k] - hdr["lf"][k] for k in common]
         s = sigma_ci(residual)
-        out["paired_pn"] = {"n": len(common), "sigma": s}
         pair = "%s (n = %d)" % (fmt(s), len(common))
     print("| %.5f [%.5f, %.5f] | %s | %.5f | %+.5f | %s |" % (
-        v, out["full_ci"][0], out["full_ci"][1],
+        v, full["sigma"][1] ** 2, full["sigma"][2] ** 2,
         " | ".join(("%.5f" % parts[g]) if g in parts else "not run" for g in GROUPS[1:]), tot, v - tot, pair))
     if hdr is not None and len(common) >= 2:
         variance = st.variance(residual)
         twice_cov = 2 * st.covariance(headers, residual)
-        out["paired_pn"].update(variance=variance, twice_covariance=twice_cov)
         print()
         print("On the %d shared draws, Var(ln f_full − ln f_header) = %.6f and twice its covariance "
               "with ln f_header = %+.6f." % (len(common), variance, twice_cov))
-    if all(g in osc for g in GROUPS[1:]) and nominal_hz(temp):
+    f0 = nominal_hz(temp) if all(g in osc for g in GROUPS[1:]) else None
+    if f0:
         common = sorted(set.intersection(*(set(osc[g]["f"]) for g in GROUPS)))
-        ln0 = math.log(nominal_hz(temp))
+        ln0 = math.log(f0)
         res = [full["lf"][k] - ln0 - sum(osc[g]["lf"][k] - ln0 for g in GROUPS[1:]) for k in common]
-        out["superposition"] = {"n": len(common), "sigma": sigma_ci(res), "f_nominal_hz": nominal_hz(temp)}
         print()
         print("First-order superposition on the %d samples common to all four runs (same seed, so the same draws): "
               "sd(ln f_full − Σ_g ln f_g + 2 ln f0) = %s against σ(ln f) full %s; f0 = %.4g Hz is the committed no-mismatch grid frequency." % (
-                  len(common), fmt(out["superposition"]["sigma"]), fmt(full["sigma"]), nominal_hz(temp)))
+                  len(common), fmt(sigma_ci(res)), fmt(full["sigma"]), f0))
     print()
-    return out
 
 
 def control_verdict(rep, request):
@@ -652,8 +648,8 @@ def append_records(dev, osc):
 def main(argv):
     if "--selftest" in argv:
         return selftest()
-    old = earlier()
-    dev, osc, dec = {}, {}, {}
+    earlier()
+    dev, osc = {}, {}
     for temp in TEMPS:
         dev[temp] = device_rows(temp)
         osc[temp] = {g: r for g, r in ((g, osc_run(temp, g)) for g in GROUPS) if r is not None}
@@ -663,10 +659,10 @@ def main(argv):
     for temp in TEMPS:
         if osc[temp]:
             md_oscillator(temp, osc[temp])
-            dec[temp] = md_contributions(temp, osc[temp])
+            md_contributions(temp, osc[temp])
     control_checks()
-    step = step_check(osc.get(27, {}))
-    pred = md_prediction(dev, osc)
+    step_check(osc.get(27, {}))
+    md_prediction(dev, osc)
     if "--append" in argv:
         append_records(dev, osc)
     return 0
