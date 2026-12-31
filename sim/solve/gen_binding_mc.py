@@ -89,14 +89,6 @@ def serialise(req):
     return json.dumps(req, indent=2) + "\n"
 
 
-def write_sized(d):
-    """Write the sized request set into directory `d` (created if needed)."""
-    os.makedirs(d, exist_ok=True)
-    for name, req in sized_requests().items():
-        with open(os.path.join(d, name), "w") as f:
-            f.write(serialise(req))
-
-
 # --- funded top-up (issue #31, operator ruling 2026-12-06): row 2 ss / sf only --------------------------------
 # yield_samples.py pairs the k-th sample of every oscillator at a cell, so a top-up of one cell is a
 # top-up of all five oscillators there. 4 x 50 per oscillator: with the 210 (osc_subth) / 230 (others)
@@ -116,29 +108,19 @@ def topup_requests(oscs=None, chunks=TOPUP_CHUNKS, cells=TOPUP_CELLS, n=SIZED_CH
     return sized_requests(oscs, chunks, cells, n, "mc_topup", topup_request)
 
 
-def write_topup(d):
-    """Write the funded top-up request set into directory `d` (created if needed)."""
+def write_requests(requests, d):
+    """Write the request set `requests` ({name: request}) into directory `d` (created if needed)."""
     os.makedirs(d, exist_ok=True)
-    for name, req in topup_requests().items():
+    for name, req in requests.items():
         with open(os.path.join(d, name), "w") as f:
             f.write(serialise(req))
 
-
-def write_all(d):
-    """Write the binding request set into directory `d` (created if needed)."""
-    os.makedirs(d, exist_ok=True)
-    for name, req in all_requests().items():
-        with open(os.path.join(d, name), "w") as f:
-            f.write(serialise(req))
-
-
-if __name__ == "__main__" and "--sized" in sys.argv:
-    write_sized(os.path.join(HERE, "mc", "requests-sized"))
-    sys.exit(0)
-
-if __name__ == "__main__" and "--topup" in sys.argv:
-    write_topup(os.path.join(HERE, "mc", "requests-topup"))
-    sys.exit(0)
 
 if __name__ == "__main__":
-    write_all(os.path.join(HERE, "mc", "requests"))
+    if "--sized" in sys.argv:
+        requests, subdir = sized_requests(), "requests-sized"
+    elif "--topup" in sys.argv:
+        requests, subdir = topup_requests(), "requests-topup"
+    else:
+        requests, subdir = all_requests(), "requests"
+    write_requests(requests, os.path.join(HERE, "mc", subdir))
