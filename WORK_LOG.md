@@ -9,6 +9,13 @@ role. Newest first.
 
 - [2026-10](work_log/WORK_LOG_2026-10.md)
 
+### 2026-12-31
+
+- **PR #498**: refactor(sim): drop unused contribution result from mismatch analyzer
+- **PR #499**: refactor(sim/solve): one request writer for gen_binding_mc.py
+- **Issue #491** (closed): Drop the unused contribution result from the osc_subth mismatch analyzer
+- **Issue #496** (closed): Use one request writer for the three request sets in gen_binding_mc.py
+
 ### 2026-12-29
 
 - **PR #495**: chore(loom): resync installed Loom to v0.20.203
