@@ -97,7 +97,7 @@ class RequestsDriftMixin:
 
 class SizedRequestsDrift(RequestsDriftMixin, unittest.TestCase):
     tmp_prefix = "sized-gen-"
-    generate = staticmethod(G.write_sized)
+    generate = staticmethod(lambda d: G.write_requests(G.sized_requests(), d))
     committed_dir = COMMITTED
     sample_count = b'"n": 50'
     sample_count_perturbed = b'"n": 51'
@@ -107,7 +107,7 @@ class SizedRequestsDrift(RequestsDriftMixin, unittest.TestCase):
 
 class BindingRequestsDrift(RequestsDriftMixin, unittest.TestCase):
     tmp_prefix = "binding-gen-"
-    generate = staticmethod(G.write_all)
+    generate = staticmethod(lambda d: G.write_requests(G.all_requests(), d))
     committed_dir = COMMITTED_BINDING
     sample_count = b'"n": 30'
     sample_count_perturbed = b'"n": 31'
@@ -117,7 +117,7 @@ class BindingRequestsDrift(RequestsDriftMixin, unittest.TestCase):
 
 class TopupRequestsDrift(RequestsDriftMixin, unittest.TestCase):
     tmp_prefix = "topup-gen-"
-    generate = staticmethod(G.write_topup)
+    generate = staticmethod(lambda d: G.write_requests(G.topup_requests(), d))
     committed_dir = COMMITTED_TOPUP
     sample_count = b'"n": 50'
     sample_count_perturbed = b'"n": 51'
