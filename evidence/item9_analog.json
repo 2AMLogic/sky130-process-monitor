@@ -2985,7 +2985,7 @@
         "role": "testbench",
         "path": "sim/subthreshold/mismatch/analyze_mismatch.py",
         "passed": true,
-        "content_hash": "sha256:89bfb655315e1b7e6ed98c3c26ac70f27298f28451167a7efd259351bfcf0158"
+        "content_hash": "sha256:8357bb470919cc4e7d624542a12989383ffc90a5fa6f353f71d8ea4bc56180b7"
       },
       {
         "check": "present",
