@@ -58,8 +58,8 @@ checklist: the `klt signoff` input and its committed output.
   committed `layout/osc_bank.gds`, and none of the five was extracted from it. Four
   already described earlier streams; the fifth (`2026-11-20-osc_subth-dev2493`) was
   bound to the stream #26 replaced. The row stays `met` on the reports' own recorded
-  status, which the grader does not tie to the current layout. A `klt pex` re-run on
-  the current stream is tracked in #282.
+  status, which the grader does not tie to the current layout. The #282 `klt pex` re-run
+  measured `838d0a8c…`, the stream before issue #502 redrew the `osc_subth` divider implant.
 
 ## Regenerate
 

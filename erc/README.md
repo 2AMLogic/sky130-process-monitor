@@ -131,7 +131,7 @@ The pinned `klt signoff` command below grades the three readout artifacts togeth
 
 **`11.analog: met`, five of five oscillators.** Each group pairs one ERC report with
 that oscillator's item-1 LVS report from `4.analog`. The ERC citation pins
-`layout/osc_bank.gds` (`sha256:838d0a8ccde14d5162b24050e96718e14e57c8c7a6f206d72eb6ce117c3f2d5a`).
+`layout/osc_bank.gds` (`sha256:638ca3820e393d6bd66f62286b0c405f5caecf3f36a3b4a0d8f740df154f65b3`).
 All five groups have `input_verified: true`. The layout draws five separate oscillators,
 so the single-island expectation applies to each cell's supplies individually.
 

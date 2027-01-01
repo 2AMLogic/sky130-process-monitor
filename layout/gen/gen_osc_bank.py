@@ -54,10 +54,12 @@ SERP_N, SERP_PITCH = 12, 300      # runs per serpentine; centre pitch (met1 spac
 # osc_subth bias divider: res_high_po_0p35 serpentines. Run lengths are chosen so the area-derived
 # length L = N*S + (N-1)*(PITCH-W) hits L_um; the lengths were set against the PDK model at tt/27C
 # (Rb0 ~300 kohm, Rb1 ~1.50 Mohm across a 1.8 V divider; see lvs/README.md). The geometry lives in
-# osc_subth_divider.json, which lvs/make_reduced_refs.py also reads -- it is not restated here.
+# osc_subth_divider.json -- it is not restated here.
 _divider = json.load(open(os.path.join(HERE, "osc_subth_divider.json")))
 RB_W, RB_PITCH = _divider["poly_w_nm"], _divider["pitch_nm"]
 RB = _divider["resistors"]
+RPM_ENCL, RPM_SPACE = 200, 840    # rpm enclosure of the resistor body (rpm.3), rpm to rpm (rpm.2)
+RB_HEAD = 310                     # head contact centre to body: licon clears the enclosing rpm, npc stays 95 nm off the body
 SERP_GAP = 900                    # clear gap between one serpentine's last run and the next row's feed
 # osc_wire shunt loads, one per wire resistor. The met3 bottom plate is the load node and the capm top
 # plate is vss, landed through a via3 on a met4 bus. Even rows take the near column and odd rows the far
@@ -155,14 +157,14 @@ def polyres_serp(ctx, cell, x0, y0, L_um, N):
         ctx.rect(cell, "poly", xj, ys[k] - h, xj + RB_W, ys[k + 1] + h)
     heads = []
     for y in (ys[0], ys[-1]):
-        xc = x0 - 250
-        ctx.rect(cell, "poly", x0 - 500, y - h, x0, y + h)
+        xc = x0 - RB_HEAD
+        ctx.rect(cell, "poly", xc - 250, y - h, x0, y + h)
         ctx.cr(cell, "licon", xc, y, LIC)
         ctx.cr(cell, "npc", xc, y, 430)
         heads.append((xc, y))
     ctx.rect(cell, "polyres", x0, ys[0] - h, x0 + S, ys[-1] + h)
-    ctx.rect(cell, "rpm", x0, ys[0] - h, x0 + S, ys[-1] + h)
-    ctx.rect(cell, "psdm_r", x0 - 500 - 125, ys[0] - h - 125, x0 + S + 125, ys[-1] + h + 125)
+    ctx.rect(cell, "rpm", x0 - RPM_ENCL, ys[0] - h - RPM_ENCL, x0 + S + RPM_ENCL, ys[-1] + h + RPM_ENCL)
+    ctx.rect(cell, "psdm_r", x0 - RB_HEAD - 250 - 125, ys[0] - h - 125, x0 + S + 125, ys[-1] + h + 125)
     return heads[0], heads[1]
 
 
@@ -216,10 +218,10 @@ def draw_divider(ctx, cell, xmax, YRV, vbp_pad):
     Rb0's vdd stub)."""
     xd = xmax + 1000
     xb, xs, xh = xd + 700, xd + 1400, xd + 2300
-    X0 = xh + 250
+    X0 = xh + RB_HEAD
     Y1 = 1000
     a1, b1 = polyres_serp(ctx, cell, X0, Y1, RB["Rb1"]["L_um"], RB["Rb1"]["N"])
-    yA0 = b1[1] + 1500
+    yA0 = b1[1] + RB_W + 2 * RPM_ENCL + RPM_SPACE    # the two rpm markers sit at the rpm.2 minimum
     a0, b0 = polyres_serp(ctx, cell, X0, yA0, RB["Rb0"]["L_um"], RB["Rb0"]["N"])
     for (x, y) in (a1, b1, a0, b0):
         ctx.mcon_pad(cell, xh, y)

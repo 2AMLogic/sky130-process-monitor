@@ -54,15 +54,16 @@ What sits behind the unmet rows, each from a committed record:
   225 grid cells missing, all at −40 °C. A re-grade on the full 225-cell table exists only in the
   unmerged PR #297 (#277).
 - **November 22 extracted-frequency run.** The five-oscillator run used GDS `625c8ff9…`,
-  which predates the drawn `osc_wire` passives in the current `layout/osc_bank.gds` (`838d0a8c…`).
+  which predates the drawn `osc_wire` passives in `layout/osc_bank.gds`.
   Rows 1, 3 and 4 failed their targets on that earlier layout. Row 2 passed 9/9, row 3 passed its
   ±50 mV fallback, and row 4's worst p99 error was 31.0 °C. The four non-subthreshold rings slowed
   by a median 14 % to 24 % per ring, and extracted `osc_subth` met the oscillation criterion in 40 of
   45 cells. See the [frequency grades](sim/pex/records/2026-11-22-grade-extracted-frequencies.json)
   and [PEX run record](sim/pex/README.md). The `7.analog` grade of `met` covers evidence completeness
   under decision 0006. All five signoff citations record `input_verified: false`.
-- **December 22–23 current-layout frequency run** (#282). All five oscillators are recorded on
-  `838d0a8c…`: four on 2026-12-22 and `osc_subth` on 2026-12-23. All 178 common resolved schematic
+- **December 22–23 frequency run** (#282). All five oscillators are recorded on
+  `838d0a8c…`: four on 2026-12-22 and `osc_subth` on 2026-12-23. The current stream differs from it only
+  in the `osc_subth` divider (#502) and has not been re-extracted for frequency. All 178 common resolved schematic
   frequencies of the four rings match November exactly, and so do the 39 common `osc_subth` schematic
   cells. For the 134 common resolved extracted cells of `osc_hd`, `osc_nmos` and `osc_pmos`, the
   largest frequency change rounds to +0.71 %. All 45 extracted `osc_wire` frequencies are unresolved.

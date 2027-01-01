@@ -118,14 +118,13 @@ LVS evidence cited for this cell is `osc_subth.item1.report.json` (the table abo
 replays, and the reduced reference's regeneration was retired by operator ruling (option
 `retire-keep-width-check`, #463). The divider is still checked by `lvs/test_osc_subth_item1.py` against the
 item-1 netlist ("Passive coverage"), which now carries the generator's check that `poly_w_nm` selects a
-PDK-modelled `res_high_po` width (#208). The mentions of the generator that remain in `layout/gen/` — the
-`note` in `layout/gen/osc_subth_divider.json` (it "writes the LVS reference") and the comment above its read in
-`layout/gen/gen_osc_bank.py` — are historical: both files are hash-pinned item-2 inputs (#362) and are reworded
-with the next layout change.
+PDK-modelled `res_high_po` width (#208). Since issue #502 `klt lvs --check lvs/osc_subth.report.json` reads
+`drifted`: that fix moved the two resistors, which changed the location comments of their cards in
+`osc_subth.layout.spice`. No device, net or parameter in that netlist changed.
 
 ## Wire passives drawn (issue #26, first increment) — re-run with `klayout-tools==0.9.1`
 
-`layout/osc_bank.gds` (sha256 `838d0a8c…`) now carries, in `osc_wire`, the `met1.res` marker on every wire
+`layout/osc_bank.gds` (from sha256 `838d0a8c…` on) carries, in `osc_wire`, the `met1.res` marker on every wire
 serpentine and one `sky130_fd_pr__cap_mim_m3_1` shunt load per stage (`layout/README.md`, "Passives against the
 #17 schematics"). The other four cells are unchanged: re-extracted from this stream, their netlists are
 byte-identical to the committed `*.layout.spice`, and `klt lvs --check` reports `match` for all five other

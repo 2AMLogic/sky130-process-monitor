@@ -17,7 +17,7 @@ klt drc layout/osc_bank.gds --deck sky130 --top osc_bank --pdk sky130A --check d
 
 | Cited as | Report | Input (committed GDS) | status | Input hash |
 |---|---|---|---|---|
-| `3.analog` | `drc/osc_bank.report.json` | `layout/osc_bank.gds` | **clean** (0 violations) | `sha256:838d0a8ccde14d5162b24050e96718e14e57c8c7a6f206d72eb6ce117c3f2d5a` |
+| `3.analog` | `drc/osc_bank.report.json` | `layout/osc_bank.gds` | **clean** (0 violations) | `sha256:638ca3820e393d6bd66f62286b0c405f5caecf3f36a3b4a0d8f740df154f65b3` |
 | `3.digital` | `drc/readout.report.json` | `layout/readout/out/readout.gds` | **clean** (0 violations) | `sha256:4397c78f9a15fd9b39e0d2cd09f7b71943744f88c6717f6c75e8bdc6a3a279a5` |
 
 ## Coverage fields, quoted verbatim from each report's `coverage` block
@@ -35,6 +35,31 @@ A `clean` status does **not** mean these are checked. `klt signoff` grades on `s
 - `coverage.layers_in_stream_without_rules`: `["64/5", "64/16", "64/59", "67/5", "67/16", "68/5", "68/16", "70/5", "70/16", "72/5", "72/16", "81/4", "81/23", "83/44", "122/16", "235/4", "236/0"]`
 - `coverage.rules_skipped`: `["areaid_re.ongrid.1", "capm.enclosing.via3.1", "capm.separation.via3.1", "capm.space.1", "capm.width.1", "capm2.enclosing.via4.1", "capm2.separation.via4.1", "capm2.space.1", "capm2.width.1", "dnwell.angle.1", "dnwell.ongrid.1", "hvi.angle.1", "hvi.ongrid.1", "hvntm.angle.1", "hvntm.ongrid.1", "hvtr.angle.1", "hvtr.ongrid.1", "lvtn.angle.1", "lvtn.ongrid.1", "met3.enclosing.capm.1", "met4.enclosing.capm2.1", "mf.angle.1", "mf.ongrid.1", "ncm.angle.1", "ncm.ongrid.1", "nsm.angle.1", "nsm.ongrid.1", "nwell.enclosed.hvi.1", "pad.angle.1", "pad.ongrid.1", "pwbm.angle.1", "pwbm.ongrid.1", "pwde.angle.1", "pwde.ongrid.1", "pwell_rs.angle.1", "pwell_rs.ongrid.1", "rpm.angle.1", "rpm.ongrid.1", "rpm.width.1", "tunm.angle.1", "tunm.ongrid.1", "uhvi.angle.1", "uhvi.ongrid.1", "urpm.width.1", "vhvi.angle.1", "vhvi.ongrid.1", "vpp.angle.1", "vpp.ongrid.1"]`
 - `coverage.deck_scope`: `["cap2m", "capm", "ct", "difftap", "li", "licon", "m1", "m2", "m3", "m4", "m5", "npc", "nsdm", "nwell", "poly", "psdm", "rpm", "urpm", "via", "via2", "via3", "via4", "x"]`
+
+## rpm rules on the osc_subth divider (issue #502)
+
+The cited 0.9.1 report and the CI pin check only `rpm` width, angle and grid. On the previous stream `838d0a8c…` the
+`rpm` marker had the same outline as the resistor body, so `rpm.3` failed while `3.analog` read `clean`.
+`drc/check_osc_subth_rpm.py` runs these `sky130A.lydrc` expressions in CI (edge pairs or edges, drawn geometry):
+
+| Rule | Minimum | `838d0a8c…` | Committed stream |
+|---|---|---:|---:|
+| `rpm.2` implant spacing | 0.840 µm | 0 | 0 |
+| `rpm.3` implant enclosure of the body | 0.200 µm | 48 | 0 |
+| `rpm.7` implant spacing to unrelated poly | 0.200 µm | 0 | 0 |
+| `licon.1` contact size outside the resistor | 0.170 µm | 0 | 0 |
+
+`licon.1` is there because growing `rpm` by 0.200 µm without moving the heads cuts all four head contacts (8 edges).
+The curated deck in klayout-tools v0.10.18 (a git tag, not on PyPI) has the `rpm.3` and `rpm.7` rules. It reports both
+as checked, with zero findings:
+
+```console
+klt drc layout/osc_bank.gds --deck sky130 --top osc_bank --rules poly_rs.enclosed.rpm.1,rpm.separation.poly.1 --format json
+```
+
+**Still open in the newer deck.** The full curated deck at `0.10.19.dev18` reports 572 findings on this stream, 580 before the
+fix; the 8 removed are `rpm.3`. Ten of the rest are on the divider: `rpm.straddle.poly.1` (`rpm.8`, 4),
+`poly_rs.enclosed.npc.1` (`rpm.5`, 2) and `li1.enclosing_adjacent.licon1.1` on the head contacts (4).
 
 ## PDK-native deck on the readout stream
 
