@@ -19,9 +19,7 @@ here is measured; every area below is a **simulated/derived** figure from the co
   (`poly_w_nm`, `pitch_nm`, and per-resistor `L_um`/`N` under `resistors`), read by `gen_osc_bank.py`; no script
   restates these values. `poly_w_nm` must be a width the PDK models as a `sky130_fd_pr__res_high_po` variant;
   `lvs/test_osc_subth_item1.py` rejects any other (issue #208). Retuning the divider means editing this file and
-  regenerating the stream, not editing a constant in a script. The file's own `note` and the comment above its
-  read in `gen_osc_bank.py` still name the retired `lvs/make_reduced_refs.py` (#463); both are hash-pinned
-  item-2 inputs, reworded with the next layout change.
+  regenerating the stream, not editing a constant in a script.
 - `gen/osc_wire_load_model.json` — the single owner of the sizing law of the `osc_wire` shunt loads: the
   tt-corner two-term law of the pinned PDK's `sky130_fd_pr__cap_mim_m3_1` model (`camimc`, `cpmimc`,
   `m3_dw`, `tol_m3`), transcribed from the `sim/pdk.json` PDK with the files it came from.
@@ -143,6 +141,9 @@ not measurements.
   1359.92 µm, both W = 0.35 µm. Lengths were set against the PDK model (tt, 27 °C, 1.8 V across the divider): ≈ 299 kΩ /
   ≈ 1.50 MΩ, `vbp` ≈ 1.500 V (ideal 1.5 V). That is the model's value for the ideal 300k/1500k, not a measurement; the
   model's resistance has a voltage and temperature dependence the ideal R does not.
+  The `rpm` implant (86/20) encloses each resistor body by 0.200 µm (`rpm.3`), and the two implants are 0.840 µm
+  apart (`rpm.2`). Head contacts sit 0.310 µm from the body, so the implant edge does not cut a licon (issue #502).
+  `drc/check_osc_subth_rpm.py` checks these rules in CI.
 - LVT header pFETs use `lvtn` (125/44), which the sky130A tech file defines for LVT devices.
 
 ## Area (derived from the stream; `klt stats --top <cell>`)
@@ -155,11 +156,11 @@ Footprint = bounding box of the cell (includes port stubs and, for `osc_wire`, t
 | `osc_nmos` | 84.8 × 8.8 | 742 |
 | `osc_pmos` | 84.8 × 11.3 | 961 |
 | `osc_wire` | 99.7 × 155.5 | 15 506 |
-| `osc_subth` | 96.4 × 27.1 | 2 613 |
-| **Sum of footprints** | | **19 968 µm² = 0.01997 mm²** |
+| `osc_subth` | 96.5 × 27.3 | 2 632 |
+| **Sum of footprints** | | **19 987 µm² = 0.01999 mm²** |
 
 Against spec §8 (≤ 0.02 mm² for the **whole** block, fallback ≤ 0.05 mm²): the oscillators alone,
-as laid out here, are 99.8 % of the target budget and 39.9 % of the fallback, before any readout
+as laid out here, are 99.9 % of the target budget and 40.0 % of the fallback, before any readout
 (#24). **This issue does not pass/fail §8**; it records the oscillator share. `osc_wire` was
 23 212 µm² before the repack (202.3 × 114.8 µm) and 12 257 µm² after it (83.9 × 146.1 µm); the 31 MiM
 loads of issue #26 add 3 249 µm² (+26.5 %). All figures are derived from the committed stream

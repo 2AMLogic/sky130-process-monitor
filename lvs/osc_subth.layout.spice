@@ -134,8 +134,8 @@ M$45 vdd vbp \$32 vdd pfet L=0.5U W=0.42U AS=0.2205P AD=0.1218P PS=1.54U
 * device instance $46 r0 *1 50.11,3.97 pfet
 M$46 vdd vbp \$33 vdd pfet L=0.5U W=0.42U AS=0.2205P AD=0.1218P PS=1.54U
 + PD=1.42U
-* device instance $47 r0 *1 75.627,10.9 res_high_po
+* device instance $47 r0 *1 75.687,10.9 res_high_po
 X$47 vss vbp vss res_high_po r=1263179.60497 L=1359.92U W=0.35U
-* device instance $48 r0 *1 72.515,24.4 res_high_po
+* device instance $48 r0 *1 72.575,24.49 res_high_po
 X$48 vbp vdd vss res_high_po r=251639.724822 L=269.99U W=0.35U
 .ENDS osc_subth

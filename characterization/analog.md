@@ -431,11 +431,11 @@ band):
 | `osc_nmos` | 84.8 × 8.8 | 742 |
 | `osc_pmos` | 84.8 × 11.3 | 961 |
 | `osc_wire` | 99.7 × 155.5 | 15 506 |
-| `osc_subth` | 96.4 × 27.1 | 2 613 |
-| **Sum of footprints** | | **19 968 µm² = 0.01997 mm²** |
+| `osc_subth` | 96.5 × 27.3 | 2 632 |
+| **Sum of footprints** | | **19 987 µm² = 0.01999 mm²** |
 
-Against the spec §8 whole-block target, the oscillators alone are **99.8 % of the
-target budget and 39.9 % of the fallback**, before any readout (the `osc_wire`
+Against the spec §8 whole-block target, the oscillators alone are **99.9 % of the
+target budget and 40.0 % of the fallback**, before any readout (the `osc_wire`
 MiM loads of issue #26 took that cell from 12 257 µm² to 15 506 µm²). `layout/README.md`
 states verbatim that *"this issue does not pass/fail §8"* — it records the
 oscillator share only. None of these figures is DRC- or LVS-checked as an area
@@ -496,7 +496,7 @@ oscillator and solve failures below (five cold `osc_subth` cells under row 1's
 extracted frequencies) are unchanged and are not what `7.analog` grades. All
 five cited PEX reports were extracted from earlier oscillator-bank streams —
 `input_verified: false` for every citation since issue #26 changed the layout
-(`manifests/README.md`). The 2026-12-22 re-run on the current stream `838d0a8c…`
+(`manifests/README.md`). The 2026-12-22 re-run on the previous stream `838d0a8c…`
 (issue #282, `sim/pex/records/2026-12-22-freq-osc_hd.pex.report.json` and the four
 beside it — the `osc_subth` one is dated 2026-12-23 — **SIMULATED**) changes no citation.
 Per `sim/pex/README.md`: the extracted side meets the §1 "oscillates" criterion
@@ -532,8 +532,9 @@ converged single-corner supplements for those two cells in place of the two
 (45 corners per oscillator), and `7.analog` now grades `met`; the 2026-11-10
 `osc_nmos` / `osc_wire` reports are no longer cited by any manifest evidence key.
 
-**2026-12-22/23 re-run on the current layout `838d0a8c…` (issue #282, complete — all five
-oscillators).** The five oscillators were re-extracted
+**2026-12-22/23 re-run on layout `838d0a8c…` (issue #282, complete — all five
+oscillators).** Issue #502 later changed only the `osc_subth` divider, and the bank has not been
+re-extracted since. The five oscillators were re-extracted
 and re-measured with the same estimator
 (`sim/pex/records/2026-12-22-freq-osc_{hd,nmos,pmos,wire}.pex.report.json` and
 `sim/pex/records/2026-12-23-freq-osc_subth.pex.report.json`, **SIMULATED**;
@@ -554,7 +555,7 @@ sf / 1.98 V / −40 °C cell no longer converges (it ran to 171 edges on
 −8.8 % to +73.2 % against November although the two netlists differ only in how
 each net's series resistance is split (finding 8 in `sim/pex/README.md`).
 
-**Rows 2–4 re-graded on both legs of the current layout**
+**Rows 2–4 re-graded on both legs of that layout**
 (`sim/pex/records/2026-12-23-grade-extracted-frequencies.json`, **SIMULATED**;
 `grade_pex.py freq` on the five reports above, the same `sim/solve/solve.py`
 replay with seed 20261105 and 2000 row-2 draws, the pooled mismatch model

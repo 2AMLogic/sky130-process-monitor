@@ -566,7 +566,11 @@ stays `met`, 15/22 T1 rows `met`). Decision 0006 covers item-7 post-layout evide
 oscillator and solve performance grades above (5 cold `osc_subth` cells below 9 edges, and spec rows 1, 3
 and 4 failing their targets on measured extracted frequencies) stand unchanged.
 
-## Re-run 2026-12-22 (issue #282): measured frequencies on the **current** layout (`838d0a8c…`)
+## Re-run 2026-12-22 (issue #282): measured frequencies on layout `838d0a8c…`
+
+`838d0a8c…` was the committed stream for this run, and "current layout" below means that stream. Issue #502 has since
+redrawn the `osc_subth` divider (wider `rpm` implant, resistor bodies moved 60 nm right, `Rb0` 90 nm up). The
+other four cells are unchanged. No frequency has been re-measured on the new stream.
 
 SIMULATED only (ngspice-47 on the batch fleet; klayout 0.30.14; client `klt
 0.10.11.dev254+gbac42b3ebdb9` for the four 2026-12-22 oscillators and `klt

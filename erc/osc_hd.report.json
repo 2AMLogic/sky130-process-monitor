@@ -150,11 +150,11 @@
       "released": true
     },
     "input": {
-      "content_hash": "sha256:838d0a8ccde14d5162b24050e96718e14e57c8c7a6f206d72eb6ce117c3f2d5a",
+      "content_hash": "sha256:638ca3820e393d6bd66f62286b0c405f5caecf3f36a3b4a0d8f740df154f65b3",
       "role": "layout"
     },
     "spec": {
-      "content_hash": "sha256:03e99e3d099d68884089c7106e6b7b5538c78e7c7b43ce5a77d78937cae231ee"
+      "content_hash": "sha256:6cefb3f32a5f61ac617885ffa1d41c0b81981a3a66c1ecfeddc7c24345802051"
     },
     "devices": [],
     "net_exclusions": [],

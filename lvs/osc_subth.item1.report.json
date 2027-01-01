@@ -234,12 +234,12 @@
     "engine": "klayout",
     "engine_version": "0.30.14",
     "netgen_binary": null,
-    "layout_sha256": "6c34b327e09906cdc66410b7c3e66e582cf700769e150b89f975b9ec245ea7a3",
+    "layout_sha256": "a8130a508d3712273927562cdb2e2ab3a82c1f495c829bc410dcb3a4d98d5d8e",
     "layout_netlist_closure": [
       {
         "path": "lvs/osc_subth.layout.spice",
         "scope": "repo",
-        "sha256": "6c34b327e09906cdc66410b7c3e66e582cf700769e150b89f975b9ec245ea7a3"
+        "sha256": "a8130a508d3712273927562cdb2e2ab3a82c1f495c829bc410dcb3a4d98d5d8e"
       }
     ],
     "reference_sha256": "b26767202fb2594d0055db35b12b1b51c1a86168d2462b1366ddb5bdbe04c00e",
@@ -264,7 +264,7 @@
       "released": true
     },
     "input": {
-      "content_hash": "sha256:6c34b327e09906cdc66410b7c3e66e582cf700769e150b89f975b9ec245ea7a3",
+      "content_hash": "sha256:a8130a508d3712273927562cdb2e2ab3a82c1f495c829bc410dcb3a4d98d5d8e",
       "role": "netlist"
     },
     "klayout_version_mismatch": false

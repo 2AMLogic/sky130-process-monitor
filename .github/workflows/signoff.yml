@@ -44,6 +44,9 @@ jobs:
       - name: Check the osc_wire MiM design rules on the committed stream
         run: python drc/check_osc_wire_mim.py layout/osc_bank.gds
 
+      - name: Check the osc_subth divider rpm rules on the committed stream
+        run: python drc/check_osc_subth_rpm.py layout/osc_bank.gds
+
       - name: Check the osc_hd substrate boxes and replay each oscillator's ERC report
         run: |
           python erc/derive_substrate_boxes.py --check
