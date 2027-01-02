@@ -313,13 +313,14 @@ meaning (a testbench or the request that drives one):
   (`4556cec`), `sim/solve/test_records_reproduce.py` (`d157a7f`),
   `sim/power/test_analyze_power.py` (`81c12d8`, found unnamed by the issue #183 invariant
   spot-check — the row was missed when that suite landed),
+  `sim/power/test_gen_requests.py` (issue #504),
   `sim/sensitivity/test_gen_requests.py` (issue #183) and `sim/test_check_env.py` (issue #412:
   `sim/check_env.sh`'s partition contract, on stub tools and a skeleton PDK). All are plain stdlib
   `unittest` files over committed inputs (no simulator, no PDK) run by `npm test` in `package.json`,
   and so by `.github/workflows/tests.yml`. They are **not** inventoried and `klt signoff --attest 9`
   does not run them: the three suites that *are* inventoried — `sim/sensitivity/test_analyze.py`,
   `sim/solve/test_solve.py` and `sim/solve/test_gen_binding_mc.py` — each carry a declared cold
-  start in `attest/item9_analog.json`, and these five carry none. Whether they belong with those
+  start in `attest/item9_analog.json`, and these six carry none. Whether they belong with those
   three is a separate question this list does not settle; it only states the omission.
 
 Of the four classes, only the extracted netlists are an input to a cited row (`7.analog`); the

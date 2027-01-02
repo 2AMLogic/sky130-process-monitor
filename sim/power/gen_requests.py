@@ -115,13 +115,12 @@ IC_NODES = {
 
 def settle_tb_text(osc):
     """Idle settle deck: the idle deck with the settle header (the measurement lives in the request)."""
-    body = open(os.path.join(HERE, "tb", "idle_%s.spice" % osc)).read()
+    body = tb_text(osc, True).split("\n", 1)[1]  # drop the one-line idle header
     head = ("* Idle settle bench for %s. Enable stays at vss throughout the transient.\n"
             "* The graded request starts from the DC operating point and averages i(Vdd) over the final half-window.\n"
             "* See the cross-check decks and requests for their initial conditions and shunt settings.\n"
             "* SIMULATED, schematic-level. See records/2026-11-21-idle-settle.md.\n") % osc
-    return head + body[len("* Power bench (IDLE): %s with the enable tied to vss; supply leakage current. "
-                           "SIMULATION, schematic-level.\n" % osc):]
+    return head + body
 
 
 def settle_request(osc):
@@ -137,54 +136,38 @@ def settle_request(osc):
     return r
 
 
-def xcheck_request(osc, variant):
-    """Cross-check the settle bench on the flagged cells: norshunt (rshunt removed) or ic (all ring
-    nodes started at 1.8 V). Same window and measurement as the settle request it checks."""
-    r = settle_request(osc)
-    r["netlist"] = "../tb/xcheck_settle_%s_%s.spice" % (osc, variant)
-    if variant == "norshunt":
-        body = re.sub(r"^\.options rshunt=1e12\n", "", open(os.path.join(HERE, "tb", "idle_%s_settle.spice" % osc)).read(),
-                      count=1, flags=re.M)
-    else:
-        body = open(os.path.join(HERE, "tb", "idle_%s_settle.spice" % osc)).read()
-        body += ".ic " + " ".join("v(%s)=1.8" % ("out" if n == "out" else "xdut." + n) for n in IC_NODES[osc]) + "\n"
-    with open(os.path.join(HERE, "tb", "xcheck_settle_%s_%s.spice" % (osc, variant)), "w") as f:
-        f.write(body)
-    del r["measurements"][1]  # one window is enough for a cross-check
-    r["corners"] = {"units": [{"process": p, "temperature_c": t, "supply_v": {"vdd": v}}
-                              for p, v, t in SUSPECT[osc]]}
-    return r
-
-
-# Review follow-up (PR #295, findings 2 and 6): a defined ZERO start (`uic`, every ring node 0 V) at the nine
-# suspect cells, and a converged shunt-sensitivity check at the two ss / -40 C osc_wire cells whose norshunt
-# cross-check failed. The plain settle bench starts from the DC operating point. The zero-start request skips
-# that solve with `uic`.
+# Cross-checks of the settle bench. Each variant changes one thing and keeps the settle window:
+#   norshunt          rshunt removed, on the suspect cells
+#   ic                every ring node started at 1.8 V, on the suspect cells
+#   zero              every ring node started at 0 V with `uic`, on the suspect cells
+#   shunt13, shunt14  a larger shunt resistance (less shunt current), on the cells the norshunt run lost
+# zero and shunt* are the review follow-up (PR #295, findings 2 and 6): a defined ZERO start, and a converged
+# shunt-sensitivity check at the two ss / -40 C osc_wire cells whose norshunt cross-check failed. The plain
+# settle bench starts from the DC operating point; the zero-start request skips that solve with `uic`.
 SHUNT_CELLS = {"osc_wire": [("ss", 1.62, -40), ("ss", 1.80, -40)]}
-SHUNT_VARIANTS = {"shunt13": "1e13", "shunt14": "1e14"}
+SHUNT_OPTIONS = {"norshunt": "", "shunt13": ".options rshunt=1e13\n", "shunt14": ".options rshunt=1e14\n"}
+START_V = {"ic": "1.8", "zero": "0"}
+XCHECKS = ([(osc, variant) for osc in SETTLE for variant in ("norshunt", "ic", "zero")]
+           + [(osc, variant) for osc in SHUNT_CELLS for variant in ("shunt13", "shunt14")])
 
 
-def xcheck2_text(osc, variant):
-    body = open(os.path.join(HERE, "tb", "idle_%s_settle.spice" % osc)).read()
-    if variant == "zero":
-        body += ".ic " + " ".join("v(%s)=0" % ("out" if n == "out" else "xdut." + n) for n in IC_NODES[osc]) + "\n"
-    else:
-        body = body.replace(".options rshunt=1e12\n", ".options rshunt=%s\n" % SHUNT_VARIANTS[variant], 1)
-        assert ".options rshunt=%s" % SHUNT_VARIANTS[variant] in body
-    return body
+def xcheck_text(osc, variant):
+    body = settle_tb_text(osc)
+    if variant in START_V:
+        nodes = ("out" if n == "out" else "xdut." + n for n in IC_NODES[osc])
+        return body + ".ic " + " ".join("v(%s)=%s" % (n, START_V[variant]) for n in nodes) + "\n"
+    shunt = ".options rshunt=1e12\n"
+    assert shunt in body, "rshunt option not found in the settle bench"
+    return body.replace(shunt, SHUNT_OPTIONS[variant], 1)
 
 
-def xcheck2_request(osc, variant):
-    """`zero`: tran with `uic` and every ring node at 0 V, on the suspect cells. `shunt13`/`shunt14`: the
-    settle bench with a larger shunt resistance (less shunt current), on the cells the norshunt run lost."""
+def xcheck_request(osc, variant):
     r = settle_request(osc)
     r["netlist"] = "../tb/xcheck_settle_%s_%s.spice" % (osc, variant)
-    del r["measurements"][1]
+    del r["measurements"][1]  # one window is enough for a cross-check
     if variant == "zero":
-        r["analysis"] = {"kind": "tran", "args": "10n %dn uic" % SETTLE[osc]}
-        cells = SUSPECT[osc]
-    else:
-        cells = SHUNT_CELLS[osc]
+        r["analysis"]["args"] += " uic"
+    cells = SHUNT_CELLS[osc] if variant in ("shunt13", "shunt14") else SUSPECT[osc]
     r["corners"] = {"units": [{"process": p, "temperature_c": t, "supply_v": {"vdd": v}} for p, v, t in cells]}
     return r
 
@@ -302,94 +285,88 @@ def gated_units():
     return [{"process": p, "temperature_c": t, "supply_v": {"vdd": v}} for p, v, t in cells]
 
 
-if __name__ == "__main__":
-    os.makedirs(os.path.join(HERE, "tb"), exist_ok=True)
-    os.makedirs(os.path.join(HERE, "requests"), exist_ok=True)
-    for osc in WINDOWS:
-        for idle in (False, True):
-            kind = "idle" if idle else "active"
-            with open(os.path.join(HERE, "tb", "%s_%s.spice" % (kind, osc)), "w") as f:
-                f.write(tb_text(osc, idle))
-            with open(os.path.join(HERE, "requests", "%s_%s.json" % (kind, osc)), "w") as f:
-                json.dump(request(osc, idle), f, indent=2)
-                f.write("\n")
-    # issue #279: settle idle benches + cross-checks + the gated-divider candidate benches
-    os.makedirs(os.path.join(HERE, "cand"), exist_ok=True)
-    with open(os.path.join(HERE, "cand", "osc_subth_gated.spice"), "w") as f:
-        f.write(gated_subth_text())
-    for osc in SETTLE:
-        with open(os.path.join(HERE, "tb", "idle_%s_settle.spice" % osc), "w") as f:
-            f.write(settle_tb_text(osc))
-        with open(os.path.join(HERE, "requests", "idle_%s_settle.json" % osc), "w") as f:
-            json.dump(settle_request(osc), f, indent=2)
-            f.write("\n")
-        for variant in ("norshunt", "ic"):
-            with open(os.path.join(HERE, "requests", "xcheck_settle_%s_%s.json" % (osc, variant)), "w") as f:
-                json.dump(xcheck_request(osc, variant), f, indent=2)
-                f.write("\n")
-    variants = [(o, "zero") for o in SETTLE] + [(o, v) for o in SHUNT_CELLS for v in SHUNT_VARIANTS]
-    for osc, variant in variants:
-        with open(os.path.join(HERE, "tb", "xcheck_settle_%s_%s.spice" % (osc, variant)), "w") as f:
-            f.write(xcheck2_text(osc, variant))
-        with open(os.path.join(HERE, "requests", "xcheck_settle_%s_%s.json" % (osc, variant)), "w") as f:
-            json.dump(xcheck2_request(osc, variant), f, indent=2)
-            f.write("\n")
-    for v in ("a", "b"):
-        with open(os.path.join(HERE, "requests", "probe_op_osc_nmos_sf162_%s.json" % v), "w") as f:
-            json.dump(op_probe_request(v), f, indent=2)
-            f.write("\n")
-    with open(os.path.join(HERE, "tb", "probe_off_devices.spice"), "w") as f:
-        f.write(probe_tb_text())
-    with open(os.path.join(HERE, "requests", "probe_off_devices.json"), "w") as f:
-        json.dump(probe_request(), f, indent=2)
-        f.write("\n")
-    with open(os.path.join(HERE, "tb", "gated_subth_idle.spice"), "w") as f:
-        f.write(GATED_IDLE_BODY.format(
-            mode="IDLE, candidate",
-            analysis="op with rshunt=1e12. The switch opens the return to vss. Rb0 connects vbp to vdd through 300 kOhm.\n"
-                     "* Transient cross-check in requests/gated_subth_idle_tran_xcheck.json."))
-    with open(os.path.join(HERE, "tb", "gated_subth_active.spice"), "w") as f:
-        f.write(GATED_ACTIVE_BODY)
-    with open(os.path.join(HERE, "tb", "gated_subth_idle_tran.spice"), "w") as f:
-        f.write(GATED_IDLE_BODY.format(
-            mode="IDLE, candidate, tran settle",
-            analysis="transient settle form (rshunt=1e12 kept): en held at vss from t=0; final-half mean."))
-    # gated idle: 45-cell op grid + a 16-cell tran cross-check (nominal + 5 corners x cold/room/hot)
+def gated_idle_request():
+    """45-cell op grid on the gated candidate."""
     r = request("osc_subth", True)
     r["netlist"] = "../tb/gated_subth_idle.spice"
-    with open(os.path.join(HERE, "requests", "gated_subth_idle.json"), "w") as f:
-        json.dump(r, f, indent=2)
-        f.write("\n")
-    cells = [{"process": "tt", "temperature_c": 27, "supply_v": {"vdd": 1.80}}]
+    return r
+
+
+def gated_idle_tran_request():
+    """Transient cross-check of the gated idle grid: nominal, then 5 corners x cold/room/hot (15 units)."""
+    cells = [("tt", 1.80, 27)]
     for p in PROCESS:
         for v, t in ((1.62, -40), (1.80, 27), (1.98, 125)):
-            if (p, v, t) != ("tt", 1.80, 27):
-                cells.append({"process": p, "temperature_c": t, "supply_v": {"vdd": v}})
-    r = {"netlist": "../tb/gated_subth_idle_tran.spice", "engine": "ngspice",
-         "models": r["models"], "options": r["options"], "batch": r["batch"], "backend": r["backend"],
-         "corners": {"units": cells},
-         "analysis": {"kind": "tran", "args": "10n 500000n"},
-         "measurements": [
-             {"name": "i_vdd", "spice": ".meas tran i_vdd avg i(Vdd) from=250000n to=500000n", "unit": "A"},
-             {"name": "vbp_f", "spice": ".meas tran vbp_f find v(xdut.vbp) at=500000n", "unit": "V"}]}
-    with open(os.path.join(HERE, "requests", "gated_subth_idle_tran_xcheck.json"), "w") as f:
-        json.dump(r, f, indent=2)
-        f.write("\n")
-    # active A/B on the nominal + cold cells: gated candidate vs the unchanged design bench
+            if (p, v, t) not in cells:
+                cells.append((p, v, t))
+    r = request("osc_subth", True)
+    r["netlist"] = "../tb/gated_subth_idle_tran.spice"
+    r["corners"] = {"units": [{"process": p, "temperature_c": t, "supply_v": {"vdd": v}} for p, v, t in cells]}
+    r["analysis"] = {"kind": "tran", "args": "10n 500000n"}
+    r["measurements"] = [
+        {"name": "i_vdd", "spice": ".meas tran i_vdd avg i(Vdd) from=250000n to=500000n", "unit": "A"},
+        {"name": "vbp_f", "spice": ".meas tran vbp_f find v(xdut.vbp) at=500000n", "unit": "V"}]
+    return r
+
+
+def active_cells_request(tb):
+    """One side of the active A/B on the nominal + cold cells: the gated candidate or the unchanged design bench.
+
+    Both sides take the same measurement set. Edge timestamps (`t_rise` crossings, cap 400) give the
+    oscillator frequency and first output edge via sensitivity/analyze.py freq_from_crossings; the vbp
+    samples give bias settling separately (PR #295 finding 4): vbp_avg is the settled reference, the
+    timed samples show when vbp is within tolerance of it."""
     r = request("osc_subth", False)
+    r["netlist"] = "../tb/%s.spice" % tb
     r["corners"] = {"units": gated_units()}
-    # The same measurement set on BOTH benches. Edge timestamps (`t_rise` crossings, cap 400) give the
-    # oscillator frequency and first output edge via sensitivity/analyze.py freq_from_crossings; the vbp
-    # samples give bias settling separately (PR #295 finding 4): vbp_avg is the settled reference, the
-    # timed samples show when vbp is within tolerance of it.
-    r["measurements"] = r["measurements"] + [
+    r["measurements"] += [
         {"name": "vbp_avg", "spice": ".meas tran vbp_avg avg v(xdut.vbp) from=1000000n to=2000000n", "unit": "V"}] + [
         {"name": "vbp_%s" % t, "spice": ".meas tran vbp_%s find v(xdut.vbp) at=%s" % (t, t), "unit": "V"}
         for t in ("2n", "5n", "10n", "20n", "50n", "100n", "1u")]
-    with open(os.path.join(HERE, "requests", "active_osc_subth_cells.json"), "w") as f:
-        json.dump(r, f, indent=2)
-        f.write("\n")
-    r["netlist"] = "../tb/gated_subth_active.spice"
-    with open(os.path.join(HERE, "requests", "gated_subth_active_cells.json"), "w") as f:
-        json.dump(r, f, indent=2)
-        f.write("\n")
+    return r
+
+
+def all_files():
+    """{path relative to sim/power: exact text} for every file this script writes."""
+    decks = {
+        "probe_off_devices": probe_tb_text(),
+        "gated_subth_idle": GATED_IDLE_BODY.format(
+            mode="IDLE, candidate",
+            analysis="op with rshunt=1e12. The switch opens the return to vss. Rb0 connects vbp to vdd through 300 kOhm.\n"
+                     "* Transient cross-check in requests/gated_subth_idle_tran_xcheck.json."),
+        "gated_subth_idle_tran": GATED_IDLE_BODY.format(
+            mode="IDLE, candidate, tran settle",
+            analysis="transient settle form (rshunt=1e12 kept): en held at vss from t=0; final-half mean."),
+        "gated_subth_active": GATED_ACTIVE_BODY,
+    }
+    requests = {
+        "probe_off_devices": probe_request(),
+        "probe_op_osc_nmos_sf162_a": op_probe_request("a"),
+        "probe_op_osc_nmos_sf162_b": op_probe_request("b"),
+        "gated_subth_idle": gated_idle_request(),
+        "gated_subth_idle_tran_xcheck": gated_idle_tran_request(),
+        "active_osc_subth_cells": active_cells_request("active_osc_subth"),
+        "gated_subth_active_cells": active_cells_request("gated_subth_active"),
+    }
+    for osc in WINDOWS:
+        for kind, idle in (("active", False), ("idle", True)):
+            name = "%s_%s" % (kind, osc)
+            decks[name], requests[name] = tb_text(osc, idle), request(osc, idle)
+    for osc in SETTLE:
+        name = "idle_%s_settle" % osc
+        decks[name], requests[name] = settle_tb_text(osc), settle_request(osc)
+    for osc, variant in XCHECKS:
+        name = "xcheck_settle_%s_%s" % (osc, variant)
+        decks[name], requests[name] = xcheck_text(osc, variant), xcheck_request(osc, variant)
+    files = {"cand/osc_subth_gated.spice": gated_subth_text()}
+    files.update(("tb/%s.spice" % name, text) for name, text in decks.items())
+    files.update(("requests/%s.json" % name, json.dumps(r, indent=2) + "\n") for name, r in requests.items())
+    return files
+
+
+if __name__ == "__main__":
+    for rel, text in all_files().items():
+        path = os.path.join(HERE, rel)
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path, "w") as f:
+            f.write(text)
